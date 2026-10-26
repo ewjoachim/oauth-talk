@@ -62,7 +62,7 @@ Each beat = one clicker press. **Screen** is what's shown; **Explain** is the po
   adding OpenID login and wanted third-party apps to use its API without passwords. Ma.gnolia
   had the same need. OpenID covers *who you are*, not *what an app may do for you*, and there
   was no open standard for that. A small group (Blaine Cook, Chris Messina,
-  Larry Halff, later Google folks) wrote one. OAuth Core 1.0: December 2007.
+  Larry Halff, later Google folks) wrote one. OAuth Core 1.0 final: October 2007.
 
 **1.3 — How OAuth 1.0 worked**
 - Screen: three legs (request token → user authorizes → access token), then a signed API call.
@@ -172,7 +172,7 @@ Each beat = one clicker press. **Screen** is what's shown; **Explain** is the po
   ~1 minute, works once, and is useless without the client's credentials.
 
 **3.4 — ④ Code → token on the back channel**
-- Screen: `POST /token` with `grant_type=authorization_code`, code, redirect_uri, client auth → JSON with `access_token`, `refresh_token`, `expires_in`, `scope`.
+- Screen: `POST https://app.botify.com/oauth/token/` with `grant_type=authorization_code`, code, redirect_uri, client auth → JSON with `access_token`, `refresh_token`, `expires_in`, `scope`.
 - Explain: Botify authenticates itself and redeems the code. The tokens never touch the browser.
 
 **3.5 — ⑤ Calling the API**
@@ -335,7 +335,8 @@ rely on most at Botify.
   `aud: sts.amazonaws.com`, `repository`, `workflow`, `environment`.
 - Explain: same statement, the subject is a *job* instead of a person. No browser, no
   `/authorize`, no consent: the platform running the workload is the OP and vouches for it.
-  Kubernetes does the same for pods, cloud providers for their VMs/functions. Names vary
+  Kubernetes does the same for pods, cloud providers for their VMs/functions (AWS since late
+  2025, "outbound identity federation"). Names vary
   (workload identity federation, web identity federation, "OIDC" in GitHub's docs); the
   building blocks are 5.2 and 5.3.
 
@@ -369,6 +370,8 @@ rely on most at Botify.
   ROPC removed. Redirect URIs compared by exact string match (no wildcards or prefixes). No
   bearer tokens in query strings. Refresh tokens for public clients must be rotated or bound to
   the client. Implementing 2.1 = implementing 2.0 the way the security BCP (RFC 9700) says.
+  Status: still an IETF draft (-16, Sept 2026), widely implemented already; the working group
+  aims to send it for final review by end of 2026.
 
 **6.3 — 2.1 vs OIDC**
 - Screen: two axes: vertical 2.0 → 2.1 (hardening), horizontal OIDC (identity on top).
@@ -442,12 +445,13 @@ rely on most at Botify.
   still be a local CLI. (Echo of 1.2:
   OpenID 1/2 did the same for users, where your identity was a URL the site fetched.) Cost for the AS:
   fetching arbitrary URLs safely (SSRF, timeouts, caching). Limit: localhost redirects for
-  native apps can still be impersonated.
+  native apps can still be impersonated. Status: an IETF working-group draft (2026), young
+  but already supported by real servers.
 
 **7.9 — Choosing**
 - Screen: table pre-registered / DCR / CIMD × trust anchor, storage, effort, fit.
 - Explain: pre-registration for known partners (and where a contract exists). CIMD for open
-  ecosystems. DCR as fallback for clients that don't support CIMD.
+  ecosystems. DCR as fallback for servers that don't support CIMD yet.
 
 ## 8 · Token exchange — 4'
 
@@ -491,8 +495,9 @@ the next message. Layout: the Stage
 the side. Each log line is tagged with its RFC and the talk section where we saw it.
 
 Actors: Jean-Bob, his browser, the **agent** (MCP client, public), the agent's website
-(`agent.example`, hosting its CIMD document), the Botify **MCP server** (RS), the Botify
-**AS**, the Botify **API**.
+(`agent.example`, hosting its CIMD document), the Botify **MCP server** (RS, `mcp.botify.com`),
+the Botify **AS** (`app.botify.com`), the Botify **API**. Hosts, scope and metadata are Botify's
+real public ones; 9.13 is the one illustrative step.
 
 Shortcuts we still take: Jean-Bob's login is pre-filled; the agent's "brain" is a scripted
 tool call, not an LLM.
@@ -503,22 +508,26 @@ tool call, not an LLM.
   pre-arrangement. Everything from the last 40 minutes is how it gets from here to a token.
 
 **9.2 — `401` tells where to go**
-- Screen: `POST /mcp` (`initialize`) without a token → `401` +
-  `WWW-Authenticate: Bearer resource_metadata="https://mcp.botify.com/.well-known/oauth-protected-resource", scope="…"`.
+- Screen: `POST https://mcp.botify.com/` (`initialize`) without a token → `401` +
+  `WWW-Authenticate: Bearer scope="read_write", resource_metadata="https://mcp.botify.com/.well-known/oauth-protected-resource"`.
 - Explain: the server says "you need a token, and here's where to learn how to get one".
 
 **9.3 — Protected Resource Metadata**
-- Screen: `GET /.well-known/oauth-protected-resource` → `resource`, `authorization_servers`,
-  `scopes_supported`.
+- Screen: `GET https://mcp.botify.com/.well-known/oauth-protected-resource` →
+  `{ "resource": "https://mcp.botify.com/", "authorization_servers": ["https://app.botify.com/"],
+  "scopes_supported": ["read_write"] }`.
 - Explain: RFC 9728 (7.4). The API publishes which AS it trusts. The RS and AS can be
   different services, even different companies.
 
 **9.4 — AS metadata**
-- Screen: `GET https://auth.botify.example/.well-known/oauth-authorization-server` →
-  `authorization_endpoint`, `token_endpoint`, `jwks_uri`, `code_challenge_methods_supported:
-  ["S256"]`, `client_id_metadata_document_supported: true`.
-- Explain: discovery again (5.3), RFC 8414 flavour. The agent now knows the endpoints, and
-  that this AS accepts CIMD, so no registration step is needed.
+- Screen: `GET https://app.botify.com/.well-known/oauth-authorization-server` → `issuer`,
+  `authorization_endpoint: …/oauth/authorize`, `token_endpoint: …/oauth/token/`,
+  `code_challenge_methods_supported: ["S256"]`, `client_id_metadata_document_supported: true`,
+  `registration_endpoint`.
+- Explain: discovery again (5.3), RFC 8414 flavour. The agent checks that `issuer` matches the
+  URL it came from, then knows the endpoints, and that this AS accepts CIMD, so no
+  registration step is needed (a `registration_endpoint` is there too, for clients that only
+  do DCR). Note what's *not* there: no `jwks_uri`. We'll see why in 9.12.
 
 **9.5 — The agent prepares**
 - Screen: agent's local state: `code_verifier`, `code_challenge`, `state`; its `client_id` is
@@ -526,7 +535,7 @@ tool call, not an LLM.
 - Explain: PKCE (3.9) and `state` (3.6), generated per attempt. Nothing has left the agent yet.
 
 **9.6 — To `/authorize`, through the browser**
-- Screen: browser opens `/authorize?response_type=code&client_id=https://agent.example/oauth/client.json&redirect_uri=…&code_challenge=…&code_challenge_method=S256&state=…&scope=…&resource=https://mcp.botify.com/`.
+- Screen: browser opens `https://app.botify.com/oauth/authorize?response_type=code&client_id=https://agent.example/oauth/client.json&redirect_uri=…&code_challenge=…&code_challenge_method=S256&state=…&scope=read_write&resource=https://mcp.botify.com/`.
 - Explain: the front channel (2.5). New here: `resource` (RFC 8707) names the server the token
   is for, so its `aud` will be the MCP server.
 
@@ -535,11 +544,12 @@ tool call, not an LLM.
   `redirect_uris`, `logo_uri`. Checks light up: `client_id` in the document equals the URL;
   requested `redirect_uri` is listed.
 - Explain: CIMD (7.8). The only time the AS calls out (2.5), and to a public document, not to
-  the agent. Trust is anchored in whoever controls `agent.example`.
+  the agent. Trust is anchored in whoever controls `agent.example`. The MCP spec prefers CIMD
+  and now marks DCR as deprecated, kept only for older servers.
 
 **9.8 — Login and consent**
-- Screen: Botify login (pre-filled), then consent: "*Agent* (agent.example) wants to read your
-  Botify projects", name and logo from the CIMD document.
+- Screen: Botify login (pre-filled), then consent: "*Agent* (agent.example) wants to access your
+  Botify data", name and logo from the CIMD document.
 - Explain: the consent screen shows a domain the AS verified, not a self-asserted name (the
   DCR weakness of 7.7).
 
@@ -548,35 +558,41 @@ tool call, not an LLM.
 - Explain: same as 3.3 and 3.6.
 
 **9.10 — Code → token**
-- Screen: `POST /token` with `grant_type=authorization_code`, `code`, `code_verifier`,
+- Screen: `POST https://app.botify.com/oauth/token/` with `grant_type=authorization_code`, `code`, `code_verifier`,
   `redirect_uri`, `client_id` (URL), `resource`; no client secret. Response: `access_token`,
   `refresh_token`, `expires_in`.
 - Explain: public client (7.2): no secret, PKCE carries the proof (3.10).
 
 **9.11 — ⌨ Decode the access token**
-- Screen: JWT decoder: `iss = https://auth.botify.example`, `sub`, `aud =
-  https://mcp.botify.com/`, `client_id`, `scope`, `exp`.
+- Screen: JWT decoder: header `alg: HS256`; claims `iss = https://app.botify.com/`, `sub`,
+  `aud = https://mcp.botify.com/`, `client_id`, `scope = read_write`, `exp`.
 - Explain: the agent itself doesn't need to read it (courier, 5.4); we peek for the demo.
   Note `aud`: thanks to `resource`, it's bound to this MCP server only.
 
 **9.12 — The MCP server validates**
-- Screen: retry `POST /mcp` with `Authorization: Bearer …`; MCP server fetches the AS's JWKS
-  (or uses its cache), checks signature, `iss`, `aud`, `exp`, `scope` → `200` `initialize`,
-  then `tools/list`.
+- Screen: retry `POST https://mcp.botify.com/` with `Authorization: Bearer …`; the MCP server
+  checks the HS256 signature with the secret it shares with the AS, then `iss`, `aud`, `exp`,
+  `scope` → `200` `initialize`, then `tools/list`.
 - Explain: an ordinary resource server (4.5). A token for any other audience, even from the
-  same AS, is rejected.
+  same AS, is rejected. And the missing `jwks_uri` from 9.4: the token is signed with a shared
+  secret (4.3), so there's no public key to publish. A real design choice: simple, and fine
+  here because the AS and the MCP server are run by the same company, but whoever holds the
+  secret can also *mint* tokens. With an asymmetric key (RS256/ES256), only the AS could sign
+  and anyone could verify.
 
-**9.13 — Calling downstream: token exchange**
-- Screen: agent calls `tools/call get_crawl_stats`. MCP server → `POST /token` with
+**9.13 — Calling downstream: token exchange** *(illustrative)*
+- Screen: agent calls `tools/call get_crawl_stats`. Label: "pattern, not Botify's current setup". MCP server → `POST /token` with
   `grant_type=urn:ietf:params:oauth:grant-type:token-exchange`, `subject_token`,
   `audience=https://api.botify.example` → new token with `act: {sub: mcp-server}` → API call →
   result back to the agent.
-- Explain: no passthrough (8.1); the MCP server gets a token for the API, scoped down, with
-  delegation recorded (8.3).
+- Explain: the MCP spec forbids passing the agent's token along (8.1): it says servers "MUST
+  NOT accept or transit any other tokens". Token exchange is the standard way to get a token
+  for the API, scoped down, with delegation recorded (8.3). Botify's AS doesn't offer token
+  exchange today; this beat shows the pattern, not our implementation.
 
 **9.14 — The whole picture**
-- Screen: the full log, each line tagged: RFC 9728, 8414, CIMD, 7636, 8707, 6749, 7519/7517,
-  8693.
+- Screen: the full log, each line tagged: RFC 9728, 8414, CIMD, 7636, 8707, 6749, 7519,
+  8693 (illustrative).
 - Explain: nothing MCP-specific was invented: MCP is a profile choosing which existing RFCs to
   require. Our MCP server works like any compliant one, and these pieces apply to any API
   that wants unknown clients to connect.
@@ -602,15 +618,45 @@ tool call, not an LLM.
 
 ---
 
-## To verify before building
+## Verified (2026-10-26)
 
-- OAuth 2.1: still an IETF draft, or published as an RFC?
-- CIMD: current IETF draft name/status.
-- ID-JAG: current name/status, and MCP's enterprise-managed authorization extension.
-- History dates (1.0 final Dec 2007, 1.0a June 2009, Hammer's post July 2012).
-- MCP authorization details as of the current spec: `WWW-Authenticate` parameters, PRM
-  fallback, AS metadata field for CIMD support, CIMD validation rules.
-- AWS "outbound" identity federation (AWS workloads getting JWTs for external services): details, date.
+- OAuth 2.1: still an IETF draft, draft-ietf-oauth-v2-1-16 (Sept 2026); WG milestone: to the
+  IESG by Dec 2026. https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/
+- CIMD: draft-ietf-oauth-client-id-metadata-document-02 (July 2026), OAuth WG draft. AS must
+  check that the document's `client_id` equals the URL, must not follow redirects, must not
+  cache errors; advertises support with `client_id_metadata_document_supported`.
+  https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/
+- ID-JAG: "Identity Assertion JWT Authorization Grant",
+  draft-ietf-oauth-identity-assertion-authz-grant-04 (May 2026), WG draft.
+- History: OAuth started Nov 2006 (Blaine Cook, Chris Messina, David Recordon, Larry Halff);
+  Core 1.0 final draft Oct 3, 2007; session fixation advisory Apr 23, 2009; 1.0a June 24,
+  2009; Hammer's "Road to Hell" post July 2012. https://oauth.net/about/introduction/,
+  https://oauth.net/advisories/2009-1
+- MCP spec 2026-07-28: client registration priority = pre-registered → CIMD → DCR → ask the
+  user; DCR is marked deprecated. 401 carries `WWW-Authenticate: Bearer
+  resource_metadata="…", scope="…"`; without it, clients probe
+  `/.well-known/oauth-protected-resource/<path>` then `/.well-known/oauth-protected-resource`.
+  AS metadata: try RFC 8414 then OIDC discovery; `issuer` must equal the URL it was built
+  from. `resource` (RFC 8707) required on both `/authorize` and `/token`. Servers must check
+  the token's audience and "MUST NOT accept or transit any other tokens". New since 2025:
+  clients validate the `iss` parameter in the authorization response (RFC 9207, mix-up
+  protection). https://modelcontextprotocol.io/specification/latest/basic/authorization
+- AWS outbound identity federation: Nov 19, 2025; `GetWebIdentityToken` gives AWS workloads
+  signed JWTs for external services.
+  https://aws.amazon.com/blogs/aws/simplify-access-to-external-services-using-aws-iam-outbound-identity-federation
+- Botify's real MCP setup (public metadata, fetched 2026-10-26):
+  - `https://mcp.botify.com/` → 401 `WWW-Authenticate: Bearer scope="mcp_read_write",
+    resource_metadata="https://mcp.botify.com/.well-known/oauth-protected-resource"`
+  - PRM: `resource: https://mcp.botify.com/`, `authorization_servers: ["https://app.botify.com/"]`,
+    `scopes_supported: ["mcp_read_write"]`
+  - The scope is being renamed to `read_write` before the talk; the demo uses `read_write`.
+  - AS metadata at `https://app.botify.com/.well-known/oauth-authorization-server` (no OIDC
+    discovery): `client_id_metadata_document_supported: true`, `registration_endpoint` (DCR),
+    `code_challenge_methods_supported: ["S256"]`, `introspection_endpoint`,
+    `authorization_response_iss_parameter_supported: true`, grants `authorization_code` +
+    `refresh_token`. No `jwks_uri`, no token-exchange grant.
+  - Access tokens are JWTs signed with HS256 (shared secret between AS and MCP server), per
+    Joachim. Botify also has a custom `/profile` (`/me`-style) endpoint; not used in the demo.
 
 ## Reserve beats (cut for time)
 
