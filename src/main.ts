@@ -8,8 +8,10 @@ import "./styles.css";
 
 import { gsap } from "gsap";
 import { authCodeBeats } from "./beats/authCode";
+import { authCodeSceneBeats, type SceneCtx } from "./beats/authCodeScene";
 import { Deck } from "./engine/deck";
 import { Stage } from "./engine/stage";
+import { World } from "./scene/world";
 
 const canvas = document.getElementById("canvas");
 if (!canvas) throw new Error("missing #canvas");
@@ -28,15 +30,33 @@ const beatId = document.createElement("div");
 beatId.className = "notes";
 canvas.append(stageRoot, progress, beatId);
 
-let stage: Stage;
+const chapter = document.createElement("div");
+chapter.className = "chapter";
 
-new Deck(
-  authCodeBeats,
-  () => (stage = new Stage(stageRoot)),
-  (beat, index, total) => {
-    stage.header(beat.section, beat.title);
-    progress.style.width = `${((index + 1) / total) * 100}%`;
-    beatId.textContent = beat.id;
-  },
-  () => gsap.globalTimeline.clear(),
-).start();
+const finishAnimations = () => gsap.globalTimeline.clear();
+
+if (new URLSearchParams(location.search).has("slides")) {
+  let stage: Stage;
+  new Deck(
+    authCodeBeats,
+    () => (stage = new Stage(stageRoot)),
+    (beat, index, total) => {
+      stage.header(beat.section, beat.title);
+      progress.style.width = `${((index + 1) / total) * 100}%`;
+      beatId.textContent = beat.id;
+    },
+    finishAnimations,
+  ).start();
+} else {
+  canvas.append(chapter);
+  new Deck<SceneCtx>(
+    authCodeSceneBeats,
+    () => ({ world: new World(stageRoot) }),
+    (beat, index, total) => {
+      chapter.textContent = beat.section;
+      progress.style.width = `${((index + 1) / total) * 100}%`;
+      beatId.textContent = beat.id;
+    },
+    finishAnimations,
+  ).start();
+}
