@@ -1,0 +1,341 @@
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/700.css";
+
+:root {
+  --bg: #0b0911;
+  --surface: #211b32;
+  --surface-2: #322a4c;
+  --border: #423766;
+  --text: #f4f2fa;
+  --muted: #9c99a3;
+  --accent: #a973ff;
+  --accent-soft: #c7a3ff;
+  --accent-pale: #ddc7ff;
+  --front: #ff7333;
+  --back: #99eb47;
+  --info: #33bbff;
+
+  --font-display: "Space Grotesk", Arial, sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+.slidev-layout {
+  background:
+    radial-gradient(1200px 700px at 85% -10%, rgba(169, 115, 255, 0.18), transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, rgba(51, 187, 255, 0.08), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+.slidev-layout h1,
+.slidev-layout h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.lane {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.lane.front {
+  stroke: var(--front);
+  stroke-dasharray: 14 12;
+}
+
+.lane.back {
+  stroke: var(--back);
+}
+
+.lane.api {
+  stroke: var(--info);
+}
+
+.lane-label {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.world {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.world .actor-box {
+  fill: var(--surface);
+  stroke: var(--border);
+  stroke-width: 2;
+}
+
+.world .actor-box.accent {
+  stroke: var(--accent);
+}
+
+.world .actor-label,
+.world .person-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 34px;
+  fill: var(--text);
+}
+
+.world .role {
+  font-family: var(--font-body);
+  font-size: 22px;
+  fill: var(--muted);
+}
+
+.world .person circle,
+.world .person path {
+  fill: var(--surface-2);
+  stroke: var(--accent-soft);
+  stroke-width: 2;
+}
+
+.browser-frame {
+  fill: var(--surface);
+  stroke: var(--border);
+  stroke-width: 2;
+}
+
+.browser-divider {
+  stroke: var(--border);
+  stroke-width: 2;
+}
+
+.address-bar {
+  fill: var(--bg);
+}
+
+.url {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  fill: var(--accent-pale);
+}
+
+.page-brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 28px;
+  fill: var(--text);
+}
+
+.page-text {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 22px;
+  fill: var(--text);
+}
+
+.page-muted {
+  font-family: var(--font-body);
+  font-size: 18px;
+  fill: var(--muted);
+}
+
+.page-field {
+  fill: var(--bg);
+  stroke: var(--border);
+}
+
+.page-button rect {
+  fill: var(--back);
+}
+
+.page-button text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  fill: var(--bg);
+}
+
+.object-note text {
+  font-family: var(--font-display);
+  font-size: 24px;
+  fill: var(--muted);
+}
+
+
+.card-body {
+  fill: #2b2145;
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.card-chip {
+  fill: var(--accent-soft);
+  opacity: 0.8;
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  fill: var(--accent-pale);
+}
+
+.card-field {
+  font-family: var(--font-body);
+  font-size: 20px;
+  fill: var(--muted);
+}
+
+.card-value {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  fill: var(--text);
+}
+
+.server-unit {
+  fill: var(--surface);
+  stroke: var(--border);
+  stroke-width: 2;
+}
+
+.server.accent .server-unit {
+  stroke: var(--accent);
+}
+
+.server-led {
+  fill: var(--back);
+}
+
+.server-led.dim {
+  fill: var(--surface-2);
+}
+
+.server-vent {
+  stroke: var(--border);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.page-button.accent rect {
+  fill: var(--accent);
+}
+
+.page-success {
+  fill: var(--back);
+}
+
+.url-code {
+  fill: var(--front);
+}
+
+.http-card rect.card {
+  fill: var(--surface-2);
+  stroke-width: 2;
+}
+
+.halo {
+  fill: var(--bg);
+  filter: url(#halo);
+}
+
+.http-card text {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  fill: var(--text);
+}
+
+.http-card .http-first {
+  font-weight: 700;
+}
+
+.url-big {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  fill: var(--text);
+}
+
+.url-explanation {
+  font-family: var(--font-display);
+  font-size: 30px;
+}
+
+
+.url-box {
+  fill: var(--surface);
+  stroke: var(--border);
+  stroke-width: 2;
+}
+
+.page-figure {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 44px;
+  fill: var(--text);
+}
+
+.page-bar {
+  fill: var(--info);
+}
+
+.provider-frame {
+  fill: var(--surface);
+  stroke: var(--border);
+  stroke-width: 2;
+}
+
+.provider-divider {
+  stroke: var(--border);
+  stroke-width: 2;
+  stroke-dasharray: 8 8;
+}
+
+.endpoint rect {
+  fill: var(--bg);
+  stroke: var(--accent-soft);
+  stroke-width: 2;
+}
+
+.endpoint text {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  fill: var(--text);
+}
+
+.detail-card rect.card {
+  fill: var(--surface-2);
+  stroke-width: 2;
+}
+
+.detail-card text {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  fill: var(--text);
+  white-space: pre;
+}
+
+.detail-card .http-first {
+  font-weight: 700;
+}
+
+.detail-card .detail-note {
+  font-family: var(--font-display);
+  font-size: 24px;
+}
+
+.slot rect {
+  fill: none;
+  stroke-width: 2;
+  stroke-dasharray: 10 10;
+  opacity: 0.35;
+}
+
+.fly-code {
+  font-family: var(--font-mono);
+  fill: var(--front);
+}

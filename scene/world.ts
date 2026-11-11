@@ -41,32 +41,72 @@ export function fadeIn(target: gsap.TweenTarget, instant: boolean, vars: Vars = 
   return to(target, { opacity: 1, duration: 0.8, ...vars }, instant);
 }
 
-export function wait(seconds: number, instant: boolean): Promise<void> {
-  if (instant) return Promise.resolve();
-  return new Promise((resolve) => gsap.delayedCall(seconds, () => resolve()));
-}
+export type Point = { x: number; y: number };
 
-export type Hop = { path: SVGPathElement; reverse?: boolean };
-
-export function endOf(hop: Hop) {
-  return hop.path.getPointAtLength(hop.reverse ? 0 : hop.path.getTotalLength());
-}
-
-export async function travel(target: SVGGElement, hops: Hop[], instant: boolean, duration = 1) {
+export function along(
+  target: SVGGElement,
+  path: SVGPathElement,
+  reverse: boolean,
+  destination: Point,
+  instant: boolean,
+  duration = 1.2,
+): Promise<void> {
   if (instant) {
-    const end = endOf(hops[hops.length - 1]);
-    gsap.set(target, { x: end.x, y: end.y });
-    return;
+    gsap.set(target, destination);
+    return Promise.resolve();
   }
-  const timeline = gsap.timeline();
-  for (const hop of hops) {
-    timeline.to(target, {
-      duration,
-      ease: "power1.inOut",
-      motionPath: { path: hop.path, start: hop.reverse ? 1 : 0, end: hop.reverse ? 0 : 1 },
+  const length = path.getTotalLength();
+  const at = (t: number) => path.getPointAtLength((reverse ? 1 - t : t) * length);
+  const start = { x: Number(gsap.getProperty(target, "x")), y: Number(gsap.getProperty(target, "y")) };
+  const first = at(0);
+  const last = at(1);
+  const fromOffset = { x: start.x - first.x, y: start.y - first.y };
+  const toOffset = { x: destination.x - last.x, y: destination.y - last.y };
+  const points: Point[] = [];
+  for (let i = 0; i <= 8; i++) {
+    const t = i / 8;
+    const p = at(t);
+    points.push({
+      x: p.x + fromOffset.x + (toOffset.x - fromOffset.x) * t,
+      y: p.y + fromOffset.y + (toOffset.y - fromOffset.y) * t,
     });
   }
-  await timeline.then();
+  return new Promise((resolve) => {
+    gsap.to(target, {
+      duration,
+      ease: "power1.inOut",
+      motionPath: { path: points, curviness: 1 },
+      onComplete: () => resolve(),
+    });
+  });
+}
+
+export function pointOnPath(path: SVGPathElement, t: number, offset: Point = { x: 0, y: 0 }): Point {
+  const p = path.getPointAtLength(t * path.getTotalLength());
+  return { x: p.x + offset.x, y: p.y + offset.y };
+}
+
+export function ride(
+  target: SVGGElement,
+  path: SVGPathElement,
+  from: number,
+  until: number,
+  offset: Point,
+  instant: boolean,
+  duration = 1.2,
+): Promise<void> {
+  if (instant) {
+    gsap.set(target, pointOnPath(path, until, offset));
+    return Promise.resolve();
+  }
+  return new Promise((resolve) => {
+    gsap.to(target, {
+      duration,
+      ease: "power1.inOut",
+      motionPath: { path, start: from, end: until, offsetX: offset.x, offsetY: offset.y },
+      onComplete: () => resolve(),
+    });
+  });
 }
 
 export type View = { x: number; y: number; zoom: number };
@@ -82,6 +122,8 @@ export class World {
     container.replaceChildren();
     this.svg = el("svg", { class: "world", viewBox: "0 0 1920 1080" });
     const defs = el("defs", {}, this.svg);
+    const halo = el("filter", { id: "halo", x: "-50%", y: "-50%", width: "200%", height: "200%" }, defs);
+    el("feGaussianBlur", { stdDeviation: 22 }, halo);
     for (const [name, color] of [
       ["front", "var(--front)"],
       ["back", "var(--back)"],
@@ -104,8 +146,8 @@ export class World {
     }
     this.root = el("g", {}, this.svg);
     this.layers = {
-      lanes: el("g", {}, this.root),
       actors: el("g", {}, this.root),
+      lanes: el("g", {}, this.root),
       objects: el("g", {}, this.root),
       overlay: el("g", {}, this.root),
     };
