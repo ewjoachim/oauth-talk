@@ -23,7 +23,7 @@ const comments = ref<Comment[]>([]);
 const editing = ref<Editing | null>(null);
 const note = ref("");
 
-const here = computed(() => comments.value.filter((c) => c.slide === currentSlideNo.value));
+const here = computed(() => comments.value.filter((c) => c.slide === currentSlideNo.value && c.clicks === clicks.value));
 
 async function call(init?: RequestInit, query = "") {
   const response = await fetch(`/__comments${query}`, init);
@@ -112,7 +112,7 @@ function onKey(event: KeyboardEvent) {
 
 const at = (c: { x: number; y: number }) => ({ left: `${c.x * 100}%`, top: `${c.y * 100}%` });
 
-watch(currentSlideNo, save);
+watch([currentSlideNo, clicks], save);
 
 onMounted(() => {
   refresh();
@@ -129,7 +129,7 @@ onUnmounted(() => {
 <template>
   <div ref="root" class="comments">
     <div v-for="(c, i) in here" :key="c.id" class="pin" :style="at(c)">
-      <button class="dot" :class="{ other: c.clicks !== clicks, active: editing?.id === c.id }" @mousedown.prevent @click="select(c)">
+      <button class="dot" :class="{ active: editing?.id === c.id }" @mousedown.prevent @click="select(c)">
         {{ i + 1 }}
       </button>
     </div>
@@ -174,10 +174,6 @@ onUnmounted(() => {
   text-align: center;
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
-}
-
-.dot.other {
-  opacity: 0.4;
 }
 
 .dot.active {
