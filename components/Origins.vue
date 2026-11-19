@@ -101,7 +101,7 @@ Authorization: OAuth oauth_token="ad180jjd733klru7",
   oauth_signature_method="HMAC-SHA1",
   <mark>oauth_signature="wOJIO9A2W5mFwDgiDvZbTSMK%2FPY%3D"</mark></pre>
             <ul class="tradeoffs">
-              <li class="plus">works without TLS</li>
+              <li class="plus">no HTTPS needed (2007!)</li>
               <li class="plus">a stolen token alone is useless</li>
               <li class="minus">Encoding is hard to get right</li>
             </ul>
