@@ -52,7 +52,7 @@ export function along(
   duration = 1.2,
 ): Promise<void> {
   if (instant) {
-    gsap.set(target, destination);
+    gsap.set(target, { x: destination.x, y: destination.y });
     return Promise.resolve();
   }
   const length = path.getTotalLength();

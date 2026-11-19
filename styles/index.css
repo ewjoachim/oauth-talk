@@ -328,14 +328,47 @@
   font-size: 24px;
 }
 
-.slot rect {
-  fill: none;
+.dock rect {
+  fill: var(--bg);
+  fill-opacity: 0.5;
+  stroke: var(--border);
   stroke-width: 2;
-  stroke-dasharray: 10 10;
-  opacity: 0.35;
+  stroke-dasharray: 10 8;
+}
+
+.detail-card .brief text {
+  font-size: 26px;
+}
+
+.provider.accent .provider-frame {
+  stroke: var(--accent);
 }
 
 .fly-code {
   font-family: var(--font-mono);
   fill: var(--front);
+}
+
+.cursor {
+  fill: #fff;
+  stroke: var(--bg);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.spinner {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 110 53;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }

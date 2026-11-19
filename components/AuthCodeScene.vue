@@ -8,7 +8,7 @@ import { useScene } from "../scene/useScene";
 const container = ref<HTMLDivElement>();
 const { $clicks } = useSlideContext();
 
-const show = useScene<SceneCtx>(authCodeSceneBeats, () => ({ world: new World(container.value!) }));
+const show = useScene<SceneCtx>(authCodeSceneBeats, () => ({ world: new World(container.value!), cards: {} }));
 
 onMounted(() => show($clicks.value, false));
 onSlideEnter(() => show($clicks.value, false));

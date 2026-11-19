@@ -20,28 +20,6 @@ export function place(node: SVGGElement, x: number, y: number) {
   return node;
 }
 
-export function server(
-  world: World,
-  id: string,
-  opts: { label: string; role: string; x: number; y: number; accent?: boolean },
-) {
-  const g = place(el("g", { class: `server${opts.accent ? " accent" : ""}` }, world.layers.actors), opts.x, opts.y);
-  for (let i = 0; i < 3; i++) {
-    const y = -59 + i * 42;
-    el("rect", { class: "server-unit", x: -100, y, width: 200, height: 34, rx: 6 }, g);
-    el("circle", { class: "server-led", cx: -80, cy: y + 17, r: 5 }, g);
-    el("circle", { class: "server-led dim", cx: -64, cy: y + 17, r: 5 }, g);
-    for (let v = 0; v < 4; v++) {
-      el("line", { class: "server-vent", x1: 30 + v * 16, x2: 30 + v * 16, y1: y + 9, y2: y + 25 }, g);
-    }
-  }
-  text(g, opts.label, { class: "actor-label", "text-anchor": "middle", y: 98 });
-  text(g, opts.role, { class: "role", "text-anchor": "middle", y: 128 });
-  return world.add(id, g);
-}
-
-export const VISITSTATS = { left: 1500, right: 1880, top: 630, divider: 935, bottom: 1170 };
-
 export function serverIcon(parent: SVGGElement, x: number, y: number, scale: number) {
   const g = el("g", { class: "server", transform: `translate(${x} ${y}) scale(${scale})` }, parent);
   for (let i = 0; i < 3; i++) {
@@ -55,21 +33,45 @@ export function serverIcon(parent: SVGGElement, x: number, y: number, scale: num
   return g;
 }
 
-export function visitStats(world: World, id: string, endpoints: { id: string; label: string; y: number }[]) {
-  const { left, right, top, divider, bottom } = VISITSTATS;
-  const center = (left + right) / 2;
-  const g = el("g", { class: "visitstats" }, world.layers.actors);
+export type Frame = { left: number; right: number; top: number; bottom: number };
+export const DOCK = { width: 320, height: 140 };
+
+export function provider(
+  world: World,
+  id: string,
+  opts: {
+    label: string;
+    frame: Frame;
+    accent?: boolean;
+    headerRight?: boolean;
+    divider?: number;
+    roles: { text: string; x: number; y: number }[];
+    endpoints: { id: string; label: string; x: number; y: number }[];
+    docks: { id: string; x: number; y: number }[];
+  },
+) {
+  const { left, right, top, bottom } = opts.frame;
+  const g = el("g", { class: `provider${opts.accent ? " accent" : ""}` }, world.layers.actors);
   el("rect", { class: "provider-frame", x: left, y: top, width: right - left, height: bottom - top, rx: 24 }, g);
-  serverIcon(g, left + 58, top + 46, 0.36);
-  text(g, "VisitStats", { class: "actor-label", x: left + 110, y: top + 58 });
-  el("line", { class: "provider-divider", x1: left, x2: right, y1: divider, y2: divider }, g);
-  text(g, "authorization server", { class: "role", "text-anchor": "middle", x: center, y: divider - 20 });
-  text(g, "API · resource server", { class: "role", "text-anchor": "middle", x: center, y: bottom - 20 });
+  if (opts.headerRight) {
+    serverIcon(g, right - 58, top + 46, 0.36);
+    text(g, opts.label, { class: "actor-label", x: right - 110, y: top + 58, "text-anchor": "end" });
+  } else {
+    serverIcon(g, left + 58, top + 46, 0.36);
+    text(g, opts.label, { class: "actor-label", x: left + 110, y: top + 58 });
+  }
+  if (opts.divider) el("line", { class: "provider-divider", x1: left, x2: right, y1: opts.divider, y2: opts.divider }, g);
+  for (const role of opts.roles) text(g, role.text, { class: "role", "text-anchor": "middle", x: role.x, y: role.y });
   world.add(id, g);
-  for (const endpoint of endpoints) {
+  for (const dock of opts.docks) {
+    const d = el("g", { class: "dock" }, g);
+    el("rect", { x: dock.x - DOCK.width / 2, y: dock.y - DOCK.height / 2, ...DOCK, rx: 22 }, d);
+    world.add(dock.id, d);
+  }
+  for (const endpoint of opts.endpoints) {
     const pill = el("g", { class: "endpoint" }, g);
-    el("rect", { x: left + 20, y: endpoint.y - 24, width: 200, height: 48, rx: 24 }, pill);
-    text(pill, endpoint.label, { x: left + 120, y: endpoint.y + 8, "text-anchor": "middle" });
+    el("rect", { x: endpoint.x - 90, y: endpoint.y - 24, width: 180, height: 48, rx: 24 }, pill);
+    text(pill, endpoint.label, { x: endpoint.x, y: endpoint.y + 8, "text-anchor": "middle" });
     world.add(endpoint.id, pill);
   }
   return g;
@@ -157,29 +159,9 @@ export function pathOf(world: World, id: string) {
   return path;
 }
 
-export function httpCard(world: World, id: string, channel: Channel, lines: UrlSegment[][]) {
-  const g = el("g", { class: "http-card" }, world.layers.objects);
-  g.setAttribute("opacity", "0");
-  const fontSize = 20;
-  const longest = Math.max(...lines.map((line) => line.reduce((n, s) => n + s.text.length, 0)));
-  const width = longest * fontSize * MONO_ADVANCE + 48;
-  const height = lines.length * 32 + 28;
-  el("rect", { class: "halo", x: -width / 2 - 40, y: -height / 2 - 40, width: width + 80, height: height + 80, rx: 40 }, g);
-  el("rect", { class: "card", x: -width / 2, y: -height / 2, width, height, rx: 14, stroke: CHANNEL_COLOR[channel] }, g);
-  lines.forEach((line, i) => {
-    const row = el("text", { x: -width / 2 + 24, y: -height / 2 + 40 + i * 32, class: i === 0 ? "http-first" : "" }, g);
-    for (const segment of line) {
-      const span = el("tspan", segment.cls ? { class: segment.cls } : {}, row);
-      span.textContent = segment.text;
-    }
-  });
-  return world.add(id, g);
-}
-
 export function tokenCard(world: World, id: string, fields: [string, string][]) {
   const g = el("g", { class: "token-card" }, world.layers.objects);
   g.setAttribute("opacity", "0");
-  el("rect", { class: "halo", x: -190, y: -135, width: 380, height: 270, rx: 50 }, g);
   el("rect", { class: "card-body", x: -150, y: -95, width: 300, height: 190, rx: 18 }, g);
   el("rect", { class: "card-chip", x: -126, y: -70, width: 44, height: 34, rx: 6 }, g);
   text(g, "ACCESS TOKEN", { class: "card-title", x: -68, y: -45 });
@@ -229,16 +211,22 @@ export function expandedUrl(
 }
 
 export type Note = { line: number; text: string; color: string };
-export type Face = { lines: UrlSegment[][]; notes?: Note[] };
-export type DetailCard = {
+export type CardFace = { brief: UrlSegment[][]; detail: UrlSegment[][]; notes?: Note[] };
+type Size = { width: number; height: number };
+export type ExchangeCard = {
   group: SVGGElement;
   inner: SVGGElement;
-  faces: SVGGElement[];
-  notes: SVGTextElement[][];
-  state: { s: number; sx: number };
+  frame: SVGRectElement;
+  halo: SVGRectElement;
+  faces: { root: SVGGElement; brief: SVGGElement; detail: SVGGElement; notes: SVGTextElement[] }[];
+  size: { brief: Size; detail: Size };
+  state: { sx: number; k: number; home: { x: number; y: number } };
 };
 
+export const BRIEF = { width: 290, height: 110, line: 36, font: 26 };
+export const DETAIL_SCALE = 0.6;
 const DETAIL_LINE = 36;
+export const HALO = 40;
 
 function segments(row: SVGTextElement, line: UrlSegment[]) {
   for (const segment of line) {
@@ -249,50 +237,46 @@ function segments(row: SVGTextElement, line: UrlSegment[]) {
   }
 }
 
-export function detailCard(world: World, id: string, channel: Channel, faces: Face[], width: number): DetailCard {
+export function widthFor(lines: UrlSegment[][], fontSize = 22) {
+  const longest = Math.max(...lines.map((line) => line.reduce((n, seg) => n + seg.text.length, 0)));
+  return longest * fontSize * MONO_ADVANCE + 56;
+}
+
+export function rectFor(size: Size, margin = 0) {
+  return { x: -size.width / 2 - margin, y: -size.height / 2 - margin, width: size.width + 2 * margin, height: size.height + 2 * margin };
+}
+
+export function exchangeCard(world: World, id: string, channel: Channel, faces: CardFace[], detailWidth?: number): ExchangeCard {
   const group = el("g", { class: "detail-card" }, world.layers.objects);
   group.setAttribute("opacity", "0");
   const inner = el("g", {}, group);
-  const height = Math.max(...faces.map((face) => face.lines.length)) * DETAIL_LINE + 40;
-  el("rect", { class: "halo", x: -width / 2 - 40, y: -height / 2 - 40, width: width + 80, height: height + 80, rx: 40 }, inner);
-  el("rect", { class: "card", x: -width / 2, y: -height / 2, width, height, rx: 16, stroke: CHANNEL_COLOR[channel] }, inner);
-  const faceGroups: SVGGElement[] = [];
-  const notes: SVGTextElement[][] = [];
-  faces.forEach((face, f) => {
-    const g = el("g", {}, inner);
-    if (f > 0) g.style.display = "none";
-    const lineY = (i: number) => -height / 2 + 46 + i * DETAIL_LINE;
-    face.lines.forEach((line, i) => {
-      segments(el("text", { x: -width / 2 + 24, y: lineY(i), class: i === 0 ? "http-first" : "" }, g), line);
+  const width = detailWidth ?? Math.max(...faces.map((face) => widthFor(face.detail)));
+  const height = Math.max(...faces.map((face) => face.detail.length)) * DETAIL_LINE + 40;
+  const brief = { width: BRIEF.width, height: BRIEF.height };
+  const detail = {
+    width: Math.max(brief.width, width * DETAIL_SCALE),
+    height: Math.max(brief.height, height * DETAIL_SCALE),
+  };
+  const halo = el("rect", { class: "halo", rx: 40, ...rectFor(brief, HALO) }, inner);
+  const frame = el("rect", { class: "card", rx: 16, stroke: CHANNEL_COLOR[channel], ...rectFor(brief) }, inner);
+  const built = faces.map((face, f) => {
+    const root = el("g", {}, inner);
+    if (f > 0) root.style.display = "none";
+    const briefGroup = el("g", { class: "brief" }, root);
+    face.brief.forEach((line, i) => {
+      const y = -BRIEF.height / 2 + 46 + i * BRIEF.line + (face.brief.length === 1 ? BRIEF.line / 2 : 0);
+      segments(el("text", { x: -BRIEF.width / 2 + 22, y, class: i === 0 ? "http-first" : "" }, briefGroup), line);
     });
-    notes.push(
-      (face.notes ?? []).map((note) =>
-        text(g, note.text, { class: "detail-note", x: width / 2 - 380, y: lineY(note.line), style: `fill: ${note.color}`, opacity: 0 }),
-      ),
+    const detailGroup = el("g", { transform: `scale(${DETAIL_SCALE})`, opacity: 0 }, root);
+    const lineY = (i: number) => -height / 2 + 46 + i * DETAIL_LINE;
+    face.detail.forEach((line, i) => {
+      segments(el("text", { x: -width / 2 + 24, y: lineY(i), class: i === 0 ? "http-first" : "" }, detailGroup), line);
+    });
+    const notes = (face.notes ?? []).map((note) =>
+      text(detailGroup, note.text, { class: "detail-note", x: width / 2 - 380, y: lineY(note.line), style: `fill: ${note.color}`, opacity: 0 }),
     );
-    faceGroups.push(g);
+    return { root, brief: briefGroup, detail: detailGroup, notes };
   });
   world.add(id, group);
-  return { group, inner, faces: faceGroups, notes, state: { s: 1, sx: 1 } };
-}
-
-export function slot(
-  world: World,
-  id: string,
-  opts: { channel: Channel; x: number; y: number; width: number; height: number; label: { text: string; x: number; y: number; anchor?: string } },
-) {
-  const g = el("g", { class: "slot" }, world.layers.actors);
-  el(
-    "rect",
-    { x: opts.x - opts.width / 2, y: opts.y - opts.height / 2, width: opts.width, height: opts.height, rx: 24, stroke: CHANNEL_COLOR[opts.channel] },
-    g,
-  );
-  text(g, opts.label.text, {
-    class: "lane-label",
-    x: opts.label.x,
-    y: opts.label.y,
-    "text-anchor": opts.label.anchor ?? "start",
-    fill: CHANNEL_COLOR[opts.channel],
-  });
-  return world.add(id, g);
+  return { group, inner, frame, halo, faces: built, size: { brief, detail }, state: { sx: 1, k: 1, home: { x: 0, y: 0 } } };
 }

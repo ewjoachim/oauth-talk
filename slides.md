@@ -12,7 +12,7 @@ layout: center
 # OAuth, from the ground up
 
 ---
-clicks: 36
+clicks: 49
 ---
 
 <AuthCodeScene />

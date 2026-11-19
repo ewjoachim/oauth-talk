@@ -1,48 +1,56 @@
 import { gsap } from "gsap";
 import type { Beat } from "./beat";
 import {
+  BRIEF,
+  BROWSER,
+  HALO,
   browser,
+  exchangeCard,
   expandedUrl,
-  httpCard,
   lane,
   pathOf,
   person,
-  visitStats,
   place,
-  server,
-  slot,
+  provider,
+  rectFor,
   tokenCard,
-  detailCard,
   type Browser,
-  type DetailCard,
+  type CardFace,
+  type Channel,
+  type ExchangeCard,
   type UrlPart,
 } from "./objects";
-import { el, fadeIn, pointOnPath, ride, text, to, type Point, type View, type World } from "./world";
+import { along, el, fadeIn, text, to, type Point, type View, type World } from "./world";
 
 export type SceneCtx = {
   world: World;
   browser?: Browser;
   url?: { group: SVGGElement; box: SVGRectElement; parts: UrlPart[] };
-  post?: DetailCard;
-  apiCall?: DetailCard;
+  cards: Record<string, ExchangeCard>;
 };
 
 const FULL: View = { x: 960, y: 620, zoom: 0.88 };
 const DETAIL: View = { x: 960, y: 480, zoom: 1.2 };
+const ENLARGE = 2.5;
 
-const POS = {
-  botify: { x: 220, y: 840 },
-  browser: { x: 960, y: 200 },
-  jeanBob: { x: 400, y: 110 },
-  postAtBotify: { x: 600, y: 670 },
-  backSlot: { x: 920, y: 840 },
-  token: { x: 470, y: 545 },
-  apiAtBotify: { x: 480, y: 1010 },
-  apiSlot: { x: 920, y: 1110 },
+const BOTIFY = { left: -60, right: 480, top: 600, bottom: 1180 };
+const VISITSTATS = { left: 1440, right: 1980, top: 600, divider: 900, bottom: 1180 };
+
+const DOCKS = {
+  botify: { x: 110, y: 780 },
+  as: { x: 1810, y: 760 },
+  api: { x: 1810, y: 1030 },
 };
 
-const TOKEN_VIEW: View = { x: 920, y: 840, zoom: 1.3 };
-const SMALL = 0.5;
+const POS = {
+  browser: { x: 960, y: 200 },
+  jeanBob: { x: 400, y: 110 },
+  nearBrowserLeft: { x: 830, y: 225 },
+  nearBrowserRight: { x: 1090, y: 225 },
+  postAtBotify: { x: 670, y: 730 },
+  apiAtBotify: { x: 670, y: 960 },
+  token: { x: 150, y: 975 },
+};
 
 const URL_FONT = 30;
 const URL_ORIGIN = { x: 465, y: 450 };
@@ -61,25 +69,27 @@ const PARAMS = [
 const LANES = {
   frontIn: {
     channel: "front" as const,
-    d: "M220 776 Q220 200 656 200",
+    d: "M656 200 Q110 200 110 704",
     arrow: "both" as const,
-    label: { lines: ["front", "channel"], x: 130, y: 420 },
+    label: { lines: ["front", "channel"], x: 40, y: 420 },
   },
   frontOut: {
     channel: "front" as const,
-    d: "M1264 200 C1430 200 1380 740 1516 740",
+    d: "M1264 200 Q1810 200 1810 684",
     arrow: "both" as const,
-    label: { lines: ["front", "channel"], x: 1470, y: 380 },
+    label: { lines: ["front", "channel"], x: 1880, y: 420 },
   },
   back: {
     channel: "back" as const,
-    d: "M325 840 L1516 840",
+    d: "M484 800 L1436 800",
     arrow: "end" as const,
+    label: { lines: ["back channel"], x: 960, y: 846 },
   },
   api: {
     channel: "api" as const,
-    d: "M130 905 Q130 1080 310 1080 L1516 1080",
+    d: "M484 1030 L1436 1030",
     arrow: "end" as const,
+    label: { lines: ["API call"], x: 960, y: 1076 },
   },
 };
 
@@ -113,13 +123,6 @@ async function dismiss(world: World, id: string, instant: boolean) {
   world.remove(id);
 }
 
-const LANE_OFFSET: Record<keyof typeof LANES, Point> = {
-  frontIn: { x: 140, y: 0 },
-  frontOut: { x: -140, y: 0 },
-  back: { x: 0, y: 0 },
-  api: { x: 0, y: 0 },
-};
-
 const OUT_OF_FOCUS = ["botify", "visitstats", "jean-bob", "frontIn"];
 
 function focus(world: World, opacity: number, instant: boolean) {
@@ -128,48 +131,85 @@ function focus(world: World, opacity: number, instant: boolean) {
   );
 }
 
-const OUT_OF_FOCUS_TOKEN = ["browser", "jean-bob", "frontIn", "frontOut"];
-
-function dimAll(world: World, ids: string[], opacity: number, instant: boolean) {
-  return Promise.all(ids.filter((id) => world.has(id)).map((id) => to(world.get(id), { opacity, duration: 0.8 }, instant)));
+function dimScene(world: World, opacity: number, instant: boolean) {
+  const { actors, lanes, objects } = world.layers;
+  return to([actors, lanes, objects], { opacity, duration: 0.8 }, instant);
 }
 
-function applyCard(card: DetailCard) {
-  card.inner.setAttribute("transform", `scale(${card.state.s * card.state.sx} ${card.state.s})`);
+function applyFlip(card: ExchangeCard) {
+  const { sx, k } = card.state;
+  card.inner.setAttribute("transform", `scale(${sx * k} ${k})`);
 }
 
-function cardTo(card: DetailCard, target: Point & { s: number }, instant: boolean, duration = 1.2): Promise<void> {
+function scaleCard(card: ExchangeCard, k: number, instant: boolean): Promise<void> {
   if (instant) {
-    gsap.set(card.group, { x: target.x, y: target.y });
-    card.state.s = target.s;
-    applyCard(card);
+    card.state.k = k;
+    applyFlip(card);
     return Promise.resolve();
   }
-  return Promise.all([
-    to(card.group, { x: target.x, y: target.y, duration, ease: "power2.inOut" }, false),
-    new Promise<void>((resolve) =>
-      gsap.to(card.state, { s: target.s, duration, ease: "power2.inOut", onUpdate: () => applyCard(card), onComplete: () => resolve() }),
-    ),
-  ]).then(() => undefined);
+  return new Promise((resolve) =>
+    gsap.to(card.state, { k, duration: 1, ease: "power2.inOut", onUpdate: () => applyFlip(card), onComplete: () => resolve() }),
+  );
 }
 
-function turnOver(card: DetailCard) {
-  card.faces[0].style.display = "none";
-  card.faces[1].style.display = "";
+function turnOver(card: ExchangeCard) {
+  card.faces[0].root.style.display = "none";
+  card.faces[1].root.style.display = "";
 }
 
-async function flip(card: DetailCard, instant: boolean) {
+async function flip(card: ExchangeCard, instant: boolean) {
   if (instant) {
     turnOver(card);
     return;
   }
   await new Promise<void>((resolve) =>
-    gsap.to(card.state, { sx: 0, duration: 0.35, ease: "power2.in", onUpdate: () => applyCard(card), onComplete: () => resolve() }),
+    gsap.to(card.state, { sx: 0, duration: 0.35, ease: "power2.in", onUpdate: () => applyFlip(card), onComplete: () => resolve() }),
   );
   turnOver(card);
   await new Promise<void>((resolve) =>
-    gsap.to(card.state, { sx: 1, duration: 0.35, ease: "power2.out", onUpdate: () => applyCard(card), onComplete: () => resolve() }),
+    gsap.to(card.state, { sx: 1, duration: 0.35, ease: "power2.out", onUpdate: () => applyFlip(card), onComplete: () => resolve() }),
   );
+}
+
+async function resize(card: ExchangeCard, mode: "brief" | "detail", instant: boolean) {
+  const size = card.size[mode];
+  const shown = card.faces.map((face) => (mode === "brief" ? face.brief : face.detail));
+  const hidden = card.faces.map((face) => (mode === "brief" ? face.detail : face.brief));
+  await to(hidden, { opacity: 0, duration: 0.3 }, instant);
+  await Promise.all([
+    to(card.frame, { attr: rectFor(size), duration: 0.9, ease: "power2.inOut" }, instant),
+    to(card.halo, { attr: rectFor(size, HALO), opacity: mode === "brief" ? 1 : 0, duration: 0.9, ease: "power2.inOut" }, instant),
+  ]);
+  await to(shown, { opacity: 1, duration: 0.4 }, instant);
+}
+
+function cardPosition(card: ExchangeCard): Point {
+  return { x: Number(gsap.getProperty(card.group, "x")), y: Number(gsap.getProperty(card.group, "y")) };
+}
+
+async function zoomIn(ctx: SceneCtx, id: string, instant: boolean) {
+  const { world } = ctx;
+  const card = ctx.cards[id];
+  card.state.home = cardPosition(card);
+  world.layers.overlay.append(card.group);
+  await Promise.all([
+    to(card.group, { x: FULL.x, y: FULL.y, duration: 1, ease: "power2.inOut" }, instant),
+    scaleCard(card, ENLARGE, instant),
+    dimScene(world, 0.15, instant),
+    resize(card, "detail", instant),
+  ]);
+}
+
+async function zoomOut(ctx: SceneCtx, id: string, instant: boolean) {
+  const { world } = ctx;
+  const card = ctx.cards[id];
+  await Promise.all([
+    to(card.group, { ...card.state.home, duration: 1, ease: "power2.inOut" }, instant),
+    scaleCard(card, 1, instant),
+    dimScene(world, 1, instant),
+    resize(card, "brief", instant),
+  ]);
+  world.layers.objects.append(card.group);
 }
 
 function worldPoint(world: World, node: SVGTextContentElement): Point {
@@ -179,34 +219,20 @@ function worldPoint(world: World, node: SVGTextContentElement): Point {
   return { x: p.x, y: p.y };
 }
 
-async function flyCode(world: World, from: SVGTSpanElement, target: SVGTSpanElement, targetFont: number, instant: boolean) {
+async function flyText(world: World, content: string, from: Point, target: SVGTSpanElement, color: string, instant: boolean) {
   if (instant) {
     target.style.opacity = "1";
     return;
   }
-  const a = worldPoint(world, from);
   const b = worldPoint(world, target);
-  const flying = text(world.layers.objects, from.textContent ?? "", { class: "fly-code", x: a.x, y: a.y, "font-size": 20 });
-  await to(flying, { attr: { x: b.x, y: b.y, "font-size": targetFont }, duration: 1.4, ease: "power2.inOut" }, false);
+  const flying = text(world.layers.overlay, content, { class: "fly-code", x: from.x, y: from.y, "font-size": BRIEF.font, style: `fill: ${color}` });
+  await to(flying, { attr: { x: b.x, y: b.y }, duration: 1.4, ease: "power2.inOut" }, false);
   target.style.opacity = "1";
   flying.remove();
 }
 
-function show(card: SVGGElement, at: Point, instant: boolean) {
-  place(card, at.x, at.y);
-  return fadeIn(card, instant, { duration: 0.4 });
-}
-
-function onLane(world: World, laneId: keyof typeof LANES, t: number) {
-  return pointOnPath(pathOf(world, laneId), t, LANE_OFFSET[laneId]);
-}
-
-function showOnLane(world: World, card: SVGGElement, laneId: keyof typeof LANES, t: number, instant: boolean) {
-  return show(card, onLane(world, laneId, t), instant);
-}
-
-function rideLane(world: World, id: string, laneId: keyof typeof LANES, from: number, until: number, instant: boolean) {
-  return ride(world.get(id), pathOf(world, laneId), from, until, LANE_OFFSET[laneId], instant);
+function onLane(world: World, laneId: keyof typeof LANES) {
+  return pathOf(world, laneId);
 }
 
 function ping(world: World, endpointId: string, instant: boolean) {
@@ -215,10 +241,27 @@ function ping(world: World, endpointId: string, instant: boolean) {
   return to(pill, { strokeWidth: 7, duration: 0.25, yoyo: true, repeat: 1 }, false);
 }
 
-function pressButton(b: Browser, instant: boolean) {
-  const button = b.page.querySelector(".page-button rect");
-  if (!button || instant) return Promise.resolve();
-  return to(button, { opacity: 0.4, duration: 0.15, yoyo: true, repeat: 1 }, false);
+async function pressButton(b: Browser, instant: boolean) {
+  const button = b.page.querySelector<SVGRectElement>(".page-button rect");
+  if (!button || instant) return;
+  const box = button.getBBox();
+  const target = { x: box.x + box.width * 0.6, y: box.y + box.height * 0.6 };
+  const cursor = el("path", { class: "cursor", d: "M0 0 L0 30 L8 23 L14 36 L20 33 L14 21 L24 21 Z" }, b.group);
+  gsap.set(cursor, { x: target.x + 120, y: target.y + 90, opacity: 0 });
+  await to(cursor, { opacity: 1, duration: 0.2 }, false);
+  await to(cursor, { x: target.x, y: target.y, duration: 0.7, ease: "power2.inOut" }, false);
+  await Promise.all([
+    to(cursor, { scale: 0.85, duration: 0.12, yoyo: true, repeat: 1 }, false),
+    to(button, { opacity: 0.4, duration: 0.15, yoyo: true, repeat: 1 }, false),
+  ]);
+  await to(cursor, { opacity: 0, duration: 0.3 }, false);
+  cursor.remove();
+}
+
+function spinnerPage(page: SVGGElement) {
+  page.replaceChildren();
+  const g = el("g", { transform: "translate(0 30)" }, page);
+  el("circle", { class: "spinner", cx: 0, cy: 0, r: 26 }, g);
 }
 
 function botifyPage(page: SVGGElement, state: "connect" | "loading" | "connected") {
@@ -266,8 +309,7 @@ function consentPage(page: SVGGElement) {
   text(button, "Allow", { x: -190, y: 68, "text-anchor": "middle" });
 }
 
-function growFromAddressBar(node: SVGGElement, origin: Point, instant: boolean) {
-  const scale = 15 / URL_FONT;
+function growFromAddressBar(node: SVGGElement, origin: Point, scale: number, instant: boolean) {
   const state = { s: scale };
   const apply = () => {
     const k = (state.s - scale) / (1 - scale);
@@ -294,27 +336,86 @@ const CALLBACK_URL = [
 ];
 
 const ACCESS_TOKEN = "var(--accent-soft)";
+const CODE = "code=SplxlOBeZQQYbYS6WxSbIA";
 
-const TOKEN_FACES = [
+
+const CONNECT_FACES: CardFace[] = [
   {
-    lines: [
+    brief: [[{ text: "GET /connect" }]],
+    detail: [[{ text: "GET /connect/visitstats" }], [{ text: "Host: app.botify.example" }]],
+  },
+  {
+    brief: [[{ text: "302 Found" }], [{ text: "→ /authorize" }]],
+    detail: [
+      [{ text: "HTTP/1.1 302 Found" }],
+      [{ text: "Location: https://visitstats.example" }],
+      [{ text: "  /authorize?response_type=code&…" }],
+    ],
+  },
+];
+
+const AUTHORIZE_FACES: CardFace[] = [
+  {
+    brief: [[{ text: "GET /authorize" }]],
+    detail: [[{ text: "GET /authorize?response_type=code&…" }], [{ text: "Host: visitstats.example" }]],
+  },
+  {
+    brief: [[{ text: "200 OK" }], [{ text: "login form" }]],
+    detail: [[{ text: "HTTP/1.1 200 OK" }], [{ text: "<form> sign in · consent </form>" }]],
+  },
+];
+
+const CONSENT_FACES: CardFace[] = [
+  {
+    brief: [[{ text: "POST /authorize" }], [{ text: "consent=allow" }]],
+    detail: [[{ text: "POST /authorize" }], [{ text: "Host: visitstats.example" }], [{ text: "consent=allow" }]],
+  },
+  {
+    brief: [[{ text: "302 Found" }], [{ text: "→ /cb?" }, { text: "code=…", cls: "url-code" }]],
+    detail: [
+      [{ text: "HTTP/1.1 302 Found" }],
+      [{ text: "Location: https://app.botify.example/cb" }],
+      [{ text: "  ?" }, { text: CODE, cls: "url-code" }, { text: "&state=x7Kp2" }],
+    ],
+  },
+];
+
+const CALLBACK_FACES: CardFace[] = [
+  {
+    brief: [[{ text: "GET /cb?" }, { text: "code=…", cls: "url-code" }]],
+    detail: [
+      [{ text: "GET /cb?" }, { text: CODE, cls: "url-code" }, { text: "&state=x7Kp2" }],
+      [{ text: "Host: app.botify.example" }],
+    ],
+  },
+  {
+    brief: [[{ text: "200 OK" }], [{ text: "connected ✓" }]],
+    detail: [[{ text: "HTTP/1.1 200 OK" }], [{ text: "<p>VisitStats connected ✓</p>" }]],
+  },
+];
+
+const TOKEN_FACES: CardFace[] = [
+  {
+    brief: [[{ text: "POST /token" }], [{ text: "code=…", cls: "url-code" }]],
+    detail: [
       [{ text: "POST /token" }],
       [{ text: "Host: visitstats.example" }],
       [{ text: "Authorization: " }, { text: "Basic Ym90aWZ5OnMzY3IzdA==", color: "#ffd166" }],
-      [],
+      [{ text: "  = base64(" }, { text: "client_id", color: "#ffd166" }, { text: ":" }, { text: "client_secret", color: "#ffd166" }, { text: ")" }],
       [{ text: "grant_type=authorization_code", color: "#c7a3ff" }],
-      [{ text: "&" }, { text: "code=SplxlOBeZQQYbYS6WxSbIA", cls: "url-code" }],
+      [{ text: "&" }, { text: CODE, cls: "url-code" }],
       [{ text: "&" }, { text: "redirect_uri=https://app.botify.example/cb", color: "#7ee0ff" }],
     ],
     notes: [
-      { line: 2, text: "Botify proves who it is", color: "#ffd166" },
+      { line: 3, text: "Botify proves who it is", color: "#ffd166" },
       { line: 4, text: "I'm trading a code", color: "#c7a3ff" },
       { line: 5, text: "from the redirect · single use", color: "var(--front)" },
       { line: 6, text: "must match the first request", color: "#7ee0ff" },
     ],
   },
   {
-    lines: [
+    brief: [[{ text: "200 OK" }], [{ text: "access_token", color: ACCESS_TOKEN }]],
+    detail: [
       [{ text: "HTTP/1.1 200 OK" }],
       [{ text: "{" }],
       [{ text: '  "access_token": "eyJhbGciOi…",', color: ACCESS_TOKEN }],
@@ -333,18 +434,54 @@ const TOKEN_FACES = [
   },
 ];
 
-const API_FACES = [
+const API_FACES: CardFace[] = [
   {
-    lines: [
+    brief: [[{ text: "GET /v1/visits" }], [{ text: "Bearer eyJ…", color: ACCESS_TOKEN, cls: "bearer" }]],
+    detail: [
       [{ text: "GET /v1/visits?site=acme.com" }],
       [{ text: "Host: api.visitstats.example" }],
       [{ text: "Authorization: " }, { text: "Bearer eyJhbGciOi…", color: ACCESS_TOKEN }],
     ],
   },
   {
-    lines: [[{ text: "HTTP/1.1 200 OK" }], [{ text: '{ "visits": 48213 }' }]],
+    brief: [[{ text: "200 OK" }], [{ text: "visits: 48213" }]],
+    detail: [[{ text: "HTTP/1.1 200 OK" }], [{ text: '{ "visits": 48213 }' }]],
   },
 ];
+
+async function newCard(
+  ctx: SceneCtx,
+  id: string,
+  channel: Channel,
+  faces: CardFace[],
+  at: Point,
+  instant: boolean,
+  opts: { detailWidth?: number; hide?: string } = {},
+) {
+  const card = exchangeCard(ctx.world, id, channel, faces, opts.detailWidth);
+  ctx.cards[id] = card;
+  place(card.group, at.x, at.y);
+  if (opts.hide) card.faces[0].brief.querySelector<SVGTSpanElement>(opts.hide)!.style.opacity = "0";
+  await fadeIn(card.group, instant, { duration: 0.4 });
+  return card;
+}
+
+function travel(ctx: SceneCtx, id: string, laneId: keyof typeof LANES, reverse: boolean, target: Point, instant: boolean) {
+  return along(ctx.cards[id].group, onLane(ctx.world, laneId), reverse, target, instant);
+}
+
+async function arrive(ctx: SceneCtx, id: string, laneId: keyof typeof LANES, reverse: boolean, dock: Point, endpoint: string, instant: boolean) {
+  await travel(ctx, id, laneId, reverse, dock, instant);
+  await ping(ctx.world, endpoint, instant);
+  await zoomIn(ctx, id, instant);
+}
+
+function exchangeAtServer(name: string, id: string): Beat<SceneCtx>[] {
+  return [
+    { id: `${name}-flip`, run: (ctx, instant) => flip(ctx.cards[id], instant) },
+    { id: `${name}-zoom-out`, run: (ctx, instant) => zoomOut(ctx, id, instant) },
+  ];
+}
 
 export const authCodeSceneBeats: Beat<SceneCtx>[] = [
   {
@@ -352,12 +489,37 @@ export const authCodeSceneBeats: Beat<SceneCtx>[] = [
     async run(ctx, instant) {
       const { world } = ctx;
       await world.look(FULL, true);
-      server(world, "botify", { label: "Botify", role: "client", ...POS.botify, accent: true });
-      visitStats(world, "visitstats", [
-        { id: "ep-authorize", label: "/authorize", y: 740 },
-        { id: "ep-token", label: "/token", y: 840 },
-        { id: "ep-visits", label: "/v1/visits", y: 1080 },
-      ]);
+      provider(world, "botify", {
+        label: "Botify",
+        frame: BOTIFY,
+        accent: true,
+        headerRight: true,
+        roles: [{ text: "client", x: (BOTIFY.left + BOTIFY.right) / 2, y: BOTIFY.bottom - 20 }],
+        endpoints: [
+          { id: "ep-connect", label: "/connect", x: 380, y: 740 },
+          { id: "ep-cb", label: "/cb", x: 380, y: 820 },
+        ],
+        docks: [{ id: "dock-botify", ...DOCKS.botify }],
+      });
+      const center = (VISITSTATS.left + VISITSTATS.right) / 2;
+      provider(world, "visitstats", {
+        label: "VisitStats",
+        frame: VISITSTATS,
+        divider: VISITSTATS.divider,
+        roles: [
+          { text: "authorization server", x: center, y: VISITSTATS.divider - 20 },
+          { text: "API · resource server", x: center, y: VISITSTATS.bottom - 20 },
+        ],
+        endpoints: [
+          { id: "ep-authorize", label: "/authorize", x: 1540, y: 720 },
+          { id: "ep-token", label: "/token", x: 1540, y: 800 },
+          { id: "ep-visits", label: "/v1/visits", x: 1540, y: 1030 },
+        ],
+        docks: [
+          { id: "dock-as", ...DOCKS.as },
+          { id: "dock-api", ...DOCKS.api },
+        ],
+      });
       person(world, "jean-bob", { label: "Jean-Bob", role: "resource owner", ...POS.jeanBob });
       ctx.browser = browser(world, "browser", POS.browser);
       ctx.browser.setUrl([{ text: "app.botify.example/settings/integrations" }]);
@@ -368,47 +530,40 @@ export const authCodeSceneBeats: Beat<SceneCtx>[] = [
   {
     id: "connect-click",
     async run(ctx, instant) {
-      const { world } = ctx;
       await pressButton(ctx.browser!, instant);
-      const card = httpCard(world, "msg", "front", [
-        [{ text: "GET /connect/visitstats" }],
-        [{ text: "Host: app.botify.example" }],
-      ]);
-      await drawLane(world, "frontIn", instant);
-      await showOnLane(world, card, "frontIn", 0.84, instant);
+      await drawLane(ctx.world, "frontIn", instant);
+      await newCard(ctx, "connect", "front", CONNECT_FACES, POS.nearBrowserLeft, instant);
     },
   },
   {
     id: "connect-to-botify",
-    run: ({ world }, instant) => rideLane(world, "msg", "frontIn", 0.84, 0.06, instant),
+    run: (ctx, instant) => arrive(ctx, "connect", "frontIn", false, DOCKS.botify, "ep-connect", instant),
   },
-  {
-    id: "302-appears",
-    async run({ world }, instant) {
-      await dismiss(world, "msg", instant);
-      const card = httpCard(world, "msg", "front", [
-        [{ text: "302 Found" }],
-        [{ text: "Location: https://visitstats.example" }],
-        [{ text: "  /authorize?response_type=code&…" }],
-      ]);
-      await showOnLane(world, card, "frontIn", 0.06, instant);
-    },
-  },
+  ...exchangeAtServer("connect", "connect"),
   {
     id: "302-to-browser",
     async run(ctx, instant) {
-      await rideLane(ctx.world, "msg", "frontIn", 0.06, 0.84, instant);
+      await travel(ctx, "connect", "frontIn", true, POS.nearBrowserLeft, instant);
       ctx.browser!.setUrl(AUTHORIZE_URL);
-      ctx.browser!.page.replaceChildren();
-      await fadeIn(ctx.browser!.url, instant, { duration: 0.4 });
+      spinnerPage(ctx.browser!.page);
+      await Promise.all([
+        fadeIn(ctx.browser!.url, instant, { duration: 0.4 }),
+        fadeIn(ctx.browser!.page, instant, { duration: 0.4 }),
+        dismiss(ctx.world, "connect", instant),
+      ]);
     },
   },
   {
     id: "url-expand",
     async run(ctx, instant) {
       const { world } = ctx;
-      void dismiss(world, "msg", instant);
-      await Promise.all([world.look(DETAIL, instant), focus(world, 0.15, instant)]);
+      await focus(world, 0.15, instant);
+      const k = DETAIL.zoom / FULL.zoom;
+      const wrapper = el(
+        "g",
+        { transform: `translate(${FULL.x} ${FULL.y}) scale(${k}) translate(${-DETAIL.x} ${-DETAIL.y})` },
+        world.layers.objects,
+      );
       ctx.url = expandedUrl(world, "url", {
         base: "https://visitstats.example/authorize",
         params: PARAMS,
@@ -419,7 +574,16 @@ export const authCodeSceneBeats: Beat<SceneCtx>[] = [
         lineHeight: 54,
         box: URL_BOX,
       });
-      await growFromAddressBar(ctx.url.group, ctx.browser!.urlOrigin, instant);
+      wrapper.append(ctx.url.group);
+      world.add("url", wrapper);
+      const origin = ctx.browser!.urlOrigin;
+      const prefix = "https://".length * BROWSER.urlFont * 0.6;
+      await growFromAddressBar(
+        ctx.url.group,
+        { x: (origin.x - prefix - FULL.x) / k + DETAIL.x, y: (origin.y - FULL.y) / k + DETAIL.y },
+        BROWSER.urlFont / (URL_FONT * k),
+        instant,
+      );
     },
   },
   {
@@ -457,147 +621,132 @@ export const authCodeSceneBeats: Beat<SceneCtx>[] = [
   ),
   {
     id: "get-authorize",
-    async run({ world }, instant) {
+    async run(ctx, instant) {
+      const { world } = ctx;
       await dismiss(world, "url", instant);
-      await Promise.all([world.look(FULL, instant), focus(world, 1, instant)]);
-      const card = httpCard(world, "msg", "front", [
-        [{ text: "GET /authorize?response_type=code&…" }],
-        [{ text: "Host: visitstats.example" }],
-      ]);
+      await focus(world, 1, instant);
       await drawLane(world, "frontOut", instant);
-      await showOnLane(world, card, "frontOut", 0.16, instant);
+      await newCard(ctx, "authorize", "front", AUTHORIZE_FACES, POS.nearBrowserRight, instant);
     },
   },
   {
     id: "authorize-to-as",
-    async run({ world }, instant) {
-      await rideLane(world, "msg", "frontOut", 0.16, 0.86, instant);
-      await ping(world, "ep-authorize", instant);
-    },
+    run: (ctx, instant) => arrive(ctx, "authorize", "frontOut", false, DOCKS.as, "ep-authorize", instant),
   },
+  ...exchangeAtServer("authorize", "authorize"),
   {
-    id: "consent-page",
+    id: "login-page-to-browser",
     async run(ctx, instant) {
-      await dismiss(ctx.world, "msg", instant);
+      await travel(ctx, "authorize", "frontOut", true, POS.nearBrowserRight, instant);
       consentPage(ctx.browser!.page);
-      await fadeIn(ctx.browser!.page, instant, { duration: 0.6 });
+      await Promise.all([fadeIn(ctx.browser!.page, instant, { duration: 0.6 }), dismiss(ctx.world, "authorize", instant)]);
     },
   },
   {
     id: "allow",
     async run(ctx, instant) {
       await pressButton(ctx.browser!, instant);
-      const card = httpCard(ctx.world, "msg", "front", [
-        [{ text: "302 Found" }],
-        [{ text: "Location: https://app.botify.example/cb" }],
-        [{ text: "  ?" }, { text: "code=SplxlOBeZQQYbYS6WxSbIA", cls: "url-code" }, { text: "&state=x7Kp2" }],
-      ]);
-      await showOnLane(ctx.world, card, "frontOut", 0.86, instant);
+      await newCard(ctx, "consent", "front", CONSENT_FACES, POS.nearBrowserRight, instant);
     },
   },
   {
+    id: "consent-to-as",
+    run: (ctx, instant) => arrive(ctx, "consent", "frontOut", false, DOCKS.as, "ep-authorize", instant),
+  },
+  ...exchangeAtServer("consent", "consent"),
+  {
     id: "302-code-to-browser",
     async run(ctx, instant) {
-      await rideLane(ctx.world, "msg", "frontOut", 0.86, 0.16, instant);
+      await travel(ctx, "consent", "frontOut", true, POS.nearBrowserRight, instant);
       ctx.browser!.setUrl(CALLBACK_URL);
-      ctx.browser!.page.replaceChildren();
-      await fadeIn(ctx.browser!.url, instant, { duration: 0.4 });
+      spinnerPage(ctx.browser!.page);
+      await Promise.all([
+        fadeIn(ctx.browser!.url, instant, { duration: 0.4 }),
+        fadeIn(ctx.browser!.page, instant, { duration: 0.4 }),
+        dismiss(ctx.world, "consent", instant),
+      ]);
     },
   },
   {
     id: "get-callback",
     async run(ctx, instant) {
-      const { world } = ctx;
-      await dismiss(world, "msg", instant);
-      botifyPage(ctx.browser!.page, "loading");
-      void fadeIn(ctx.browser!.page, instant, { duration: 0.4 });
-      const card = httpCard(world, "msg", "front", [
-        [{ text: "GET /cb?" }, { text: "code=SplxlOBeZQQYbYS6WxSbIA", cls: "url-code" }, { text: "&state=x7Kp2" }],
-        [{ text: "Host: app.botify.example" }],
-      ]);
-      await showOnLane(world, card, "frontIn", 0.84, instant);
+      await newCard(ctx, "cb", "front", CALLBACK_FACES, POS.nearBrowserLeft, instant);
     },
   },
   {
     id: "callback-to-botify",
-    run: ({ world }, instant) => rideLane(world, "msg", "frontIn", 0.84, 0.06, instant),
+    run: (ctx, instant) => arrive(ctx, "cb", "frontIn", false, DOCKS.botify, "ep-cb", instant),
+  },
+  {
+    id: "callback-park",
+    run: (ctx, instant) => zoomOut(ctx, "cb", instant),
   },
   {
     id: "post-token",
     async run(ctx, instant) {
       const { world } = ctx;
-      slot(world, "back-slot", {
-        channel: "back",
-        ...POS.backSlot,
-        width: 1110,
-        height: 340,
-        label: { text: "back channel", x: POS.backSlot.x + 555, y: POS.backSlot.y + 202, anchor: "end" },
+      await drawLane(world, "back", instant);
+      const card = await newCard(ctx, "post", "back", TOKEN_FACES, POS.postAtBotify, instant, {
+        detailWidth: 1040,
+        hide: "tspan.url-code",
       });
-      void fadeIn(world.get("back-slot"), instant, { duration: 0.6 });
-      void drawLane(world, "back", instant);
-      const card = detailCard(world, "post", "back", TOKEN_FACES, 1040);
-      const code = card.faces[0].querySelector<SVGTSpanElement>("tspan.url-code")!;
-      code.style.opacity = "0";
-      await cardTo(card, { ...POS.postAtBotify, s: SMALL }, true);
-      await fadeIn(card.group, instant, { duration: 0.5 });
-      ctx.post = card;
-      const from = world.get("msg").querySelector<SVGTSpanElement>("tspan.url-code")!;
-      await flyCode(world, from, code, 22 * SMALL, instant);
-      await dismiss(world, "msg", instant);
+      const code = card.faces[0].brief.querySelector<SVGTSpanElement>("tspan.url-code")!;
+      const from = ctx.cards.cb.faces[0].brief.querySelector<SVGTSpanElement>("tspan.url-code")!;
+      await flyText(world, from.textContent ?? "", worldPoint(world, from), code, "var(--front)", instant);
     },
   },
   {
-    id: "post-token-to-slot",
-    async run(ctx, instant) {
-      const { world } = ctx;
-      await Promise.all([
-        world.look(TOKEN_VIEW, instant),
-        dimAll(world, OUT_OF_FOCUS_TOKEN, 0.15, instant),
-        cardTo(ctx.post!, { ...POS.backSlot, s: 1 }, instant),
-      ]);
-    },
+    id: "post-token-to-as",
+    run: (ctx, instant) => arrive(ctx, "post", "back", false, DOCKS.as, "ep-token", instant),
   },
   ...[0, 1, 2, 3].map(
     (i): Beat<SceneCtx> => ({
       id: `token-request-note-${i}`,
-      run: (ctx, instant) => fadeIn(ctx.post!.notes[0][i], instant, { duration: 0.5 }),
+      run: (ctx, instant) => fadeIn(ctx.cards.post.faces[0].notes[i], instant, { duration: 0.5 }),
     }),
   ),
   {
     id: "token-flip",
-    async run(ctx, instant) {
-      await Promise.all([flip(ctx.post!, instant), ping(ctx.world, "ep-token", instant)]);
-    },
+    run: (ctx, instant) => flip(ctx.cards.post, instant),
   },
   ...[0, 1, 2, 3].map(
     (i): Beat<SceneCtx> => ({
       id: `token-response-note-${i}`,
-      run: (ctx, instant) => fadeIn(ctx.post!.notes[1][i], instant, { duration: 0.5 }),
+      run: (ctx, instant) => fadeIn(ctx.cards.post.faces[1].notes[i], instant, { duration: 0.5 }),
     }),
   ),
   {
+    id: "token-zoom-out",
+    run: (ctx, instant) => zoomOut(ctx, "post", instant),
+  },
+  {
     id: "token-response-to-botify",
-    async run(ctx, instant) {
-      const { world } = ctx;
-      await Promise.all([
-        world.look(FULL, instant),
-        dimAll(world, OUT_OF_FOCUS_TOKEN, 1, instant),
-        cardTo(ctx.post!, { ...POS.postAtBotify, s: SMALL }, instant),
-      ]);
-      botifyPage(ctx.browser!.page, "connected");
-      await fadeIn(ctx.browser!.page, instant, { duration: 0.5 });
-    },
+    run: (ctx, instant) => travel(ctx, "post", "back", true, POS.postAtBotify, instant),
   },
   {
     id: "token-stored",
-    async run({ world }, instant) {
-      void dismiss(world, "post", instant);
-      const card = tokenCard(world, "token", [
+    async run(ctx, instant) {
+      const card = tokenCard(ctx.world, "token", [
         ["for", "VisitStats API"],
         ["scope", "visits:read"],
         ["expires", "in 1 h"],
       ]);
-      await show(card, POS.token, instant);
+      place(card, POS.token.x, POS.token.y);
+      await to(ctx.cards.post.group, { ...POS.token, duration: 1, ease: "power2.inOut" }, instant);
+      await Promise.all([dismiss(ctx.world, "post", instant), fadeIn(card, instant, { duration: 0.5 })]);
+    },
+  },
+  {
+    id: "callback-zoom-in",
+    run: (ctx, instant) => zoomIn(ctx, "cb", instant),
+  },
+  ...exchangeAtServer("callback", "cb"),
+  {
+    id: "connected-page-to-browser",
+    async run(ctx, instant) {
+      await travel(ctx, "cb", "frontIn", true, POS.nearBrowserLeft, instant);
+      botifyPage(ctx.browser!.page, "connected");
+      await Promise.all([fadeIn(ctx.browser!.page, instant, { duration: 0.5 }), dismiss(ctx.world, "cb", instant)]);
     },
   },
   {
@@ -608,35 +757,21 @@ export const authCodeSceneBeats: Beat<SceneCtx>[] = [
       reportPage(browser!.page, false);
       void fadeIn(browser!.url, instant, { duration: 0.4 });
       void fadeIn(browser!.page, instant, { duration: 0.4 });
-      slot(world, "api-slot", {
-        channel: "api",
-        ...POS.apiSlot,
-        width: 680,
-        height: 170,
-        label: { text: "API call", x: POS.apiSlot.x + 360, y: POS.apiSlot.y + 8 },
-      });
-      void fadeIn(world.get("api-slot"), instant, { duration: 0.6 });
-      void drawLane(world, "api", instant);
-      const card = detailCard(world, "api-call", "api", API_FACES, 640);
-      await cardTo(card, { ...POS.apiAtBotify, s: SMALL }, true);
-      ctx.apiCall = card;
-      await fadeIn(card.group, instant, { duration: 0.5 });
+      await drawLane(world, "api", instant);
+      const card = await newCard(ctx, "api-call", "api", API_FACES, POS.apiAtBotify, instant, { hide: "tspan.bearer" });
+      const bearer = card.faces[0].brief.querySelector<SVGTSpanElement>("tspan.bearer")!;
+      await flyText(world, bearer.textContent ?? "", { x: POS.token.x - 110, y: POS.token.y + 10 }, bearer, ACCESS_TOKEN, instant);
     },
   },
   {
-    id: "api-to-slot",
-    run: (ctx, instant) => cardTo(ctx.apiCall!, { ...POS.apiSlot, s: 1 }, instant),
+    id: "api-to-visitstats",
+    run: (ctx, instant) => arrive(ctx, "api-call", "api", false, DOCKS.api, "ep-visits", instant),
   },
-  {
-    id: "api-flip",
-    async run(ctx, instant) {
-      await Promise.all([flip(ctx.apiCall!, instant), ping(ctx.world, "ep-visits", instant)]);
-    },
-  },
+  ...exchangeAtServer("api", "api-call"),
   {
     id: "api-response-to-botify",
     async run(ctx, instant) {
-      await cardTo(ctx.apiCall!, { ...POS.apiAtBotify, s: SMALL }, instant);
+      await travel(ctx, "api-call", "api", true, POS.apiAtBotify, instant);
       reportPage(ctx.browser!.page, true);
       await fadeIn(ctx.browser!.page, instant, { duration: 0.6 });
     },
