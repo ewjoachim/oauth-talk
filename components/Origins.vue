@@ -4,22 +4,26 @@ import { computed } from "vue";
 
 const { $clicks } = useSlideContext();
 
-const STAGE_BY_CLICK = [0, 1, 2, 2, 3, 4, 5];
+const STAGE_BY_CLICK = [0, 1, 1, 2, 2, 3, 4, 5];
 const stage = computed(() => STAGE_BY_CLICK[Math.min($clicks.value, STAGE_BY_CLICK.length - 1)]);
 
 const reached = computed(() => {
-  if ($clicks.value >= 4) return 3;
-  if ($clicks.value >= 3) return 2;
-  if ($clicks.value >= 1) return 1;
+  if ($clicks.value >= 5) return 3;
+  if ($clicks.value >= 4) return 2;
+  if ($clicks.value >= 2) return 1;
   return 0;
 });
 
+const GOOGLE = ["#4285f4", "#ea4335", "#fbbc05", "#4285f4", "#34a853", "#ea4335"];
+
 const schemes = [
-  { name: "Google AuthSub", color: "#33bbff" },
-  { name: "Yahoo! BBAuth", color: "#a973ff" },
-  { name: "Flickr Auth", color: "#ff5c7a" },
-  { name: "AOL OpenAuth", color: "#ffd166" },
+  { name: "AuthSub", tint: "#4285f4", mark: [..."Google"].map((ch, i) => ({ ch, color: GOOGLE[i] })) },
+  { name: "BBAuth", tint: "#ff0033", mark: [{ ch: "Yahoo!", color: "#ff3355" }] },
+  { name: "Flickr Auth", tint: "#ff0084", mark: [{ ch: "flick", color: "#3388ff" }, { ch: "r", color: "#ff0084" }] },
+  { name: "OpenAuth", tint: "#3d8ee8", mark: [{ ch: "AOL", color: "#5aa2ff" }] },
 ];
+
+const OPENID_STACK = ["XRDS", "Yadis", "XRI", "Diffie-Hellman"];
 </script>
 
 <template>
@@ -28,18 +32,18 @@ const schemes = [
       <Transition name="swap" mode="out-in">
         <section v-if="stage === 0" key="before">
           <div class="kicker">2006</div>
-          <h2>Everyone had their own scheme</h2>
+          <h2>To each their own</h2>
           <div class="schemes">
-            <div v-for="scheme in schemes" :key="scheme.name" class="scheme" :style="{ '--tint': scheme.color }">
+            <div v-for="scheme in schemes" :key="scheme.name" class="scheme" :style="{ '--tint': scheme.tint }">
+              <div class="wordmark"><span v-for="part in scheme.mark" :key="part.ch" :style="{ color: part.color }">{{ part.ch }}</span></div>
               <strong>{{ scheme.name }}</strong>
               <span>own URLs</span><span>own params</span><span>own signatures</span>
             </div>
           </div>
-          <p class="caption">Same problem, four incompatible answers. Every client implements all of them.</p>
           <div class="everyone-else">
             <span class="label">Everyone else</span>
-            <span class="mini-field">email</span>
-            <span class="mini-field">password</span>
+            <div class="mini-field">bob@acme.com</div>
+            <div class="mini-field secret">••••••••••••</div>
           </div>
         </section>
 
@@ -48,20 +52,30 @@ const schemes = [
           <h2>An open standard for delegation</h2>
           <div class="pair">
             <div class="box">
-              <div class="box-kicker">OpenID · 2005</div>
-              <strong>Who you are</strong>
-              <span>Log in anywhere; your identity is a URL.</span>
-              <span class="aside">Not OpenID Connect.</span>
+              <div class="bar">OpenID · 2005</div>
+              <div class="body">
+                <strong>Authentication</strong>
+                <span>Log in anywhere; your identity is a URL.</span>
+                <div class="stack"><code v-for="tech in OPENID_STACK" :key="tech">{{ tech }}</code></div>
+              </div>
             </div>
-            <div class="box missing">
-              <div class="box-kicker">no open standard</div>
-              <strong>What an app may do for you</strong>
-              <span>Twitter wants third-party apps on its API. Ma.gnolia too.</span>
+            <div class="slot">
+              <div class="box missing">
+                <div class="bar">no open standard</div>
+                <div class="body">
+                  <strong>Authorization</strong>
+                  <span>Use features of site A in site B.</span>
+                </div>
+              </div>
+              <div class="box oauth" :class="{ on: $clicks >= 2 }">
+                <div class="bar">OAuth Core 1.0 · October 2007</div>
+                <div class="body">
+                  <strong>Authorization</strong>
+                  <span>Use features of site A in site B.</span>
+                  <span class="authors">Blaine Cook, Chris Messina, Larry Halff, …</span>
+                </div>
+              </div>
             </div>
-          </div>
-          <div class="birth">
-            <span class="birth-name">OAuth Core 1.0</span>
-            <span class="birth-date">October 2007 · Blaine Cook, Chris Messina, Larry Halff, …</span>
           </div>
         </section>
 
@@ -75,7 +89,7 @@ const schemes = [
             <span class="leg-arrow">→</span>
             <div class="leg third">
               <span class="num">3</span><strong>access token</strong><span>provider → client</span>
-              <div class="sticker" :class="{ on: $clicks >= 3 }">
+              <div class="sticker" :class="{ on: $clicks >= 4 }">
                 <b>1.0a · 2009</b>
                 <code>+ oauth_verifier</code>
               </div>
@@ -89,10 +103,10 @@ Authorization: OAuth oauth_token="ad180jjd733klru7",
             <ul class="tradeoffs">
               <li class="plus">works without TLS</li>
               <li class="plus">a stolen token alone is useless</li>
-              <li class="minus">one encoding slip = invalid signature</li>
+              <li class="minus">Encoding is hard to get right</li>
             </ul>
           </div>
-          <p class="lesson reveal" :class="{ on: $clicks >= 3 }">Bind the end of the flow to whoever started it.</p>
+          <p class="lesson reveal" :class="{ on: $clicks >= 4 }">Bind the end of the flow to whoever started it.</p>
         </section>
 
         <section v-else-if="stage === 3" key="oauth2">
@@ -177,24 +191,32 @@ b {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 28px;
-  margin-bottom: 36px;
 }
 
 .scheme {
-  padding: 30px 28px;
+  padding: 26px 28px 28px;
   border-radius: 20px;
   background: var(--surface);
   border-top: 6px solid var(--tint);
 }
 
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 50px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+
 .scheme strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 34px;
+  font-size: 28px;
   margin-bottom: 10px;
 }
 
-.scheme span {
+.scheme > span {
   display: block;
   line-height: 1.5;
   font-family: var(--font-mono);
@@ -203,25 +225,34 @@ b {
 }
 
 .everyone-else {
-  margin-top: 64px;
+  flex: 1;
   display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 18px;
 }
 
 .label {
   font-family: var(--font-display);
-  font-size: 30px;
+  font-size: 48px;
   font-weight: 700;
-  margin-right: 12px;
+  margin-bottom: 6px;
 }
 
 .mini-field {
-  padding: 12px 26px;
+  width: 520px;
+  box-sizing: border-box;
+  padding: 16px 22px;
   border: 2px solid var(--danger);
-  border-radius: 10px;
-  color: var(--danger);
-  font-size: 24px;
+  border-radius: 12px;
+  background: var(--bg);
+  font-size: 26px;
+  color: var(--text);
+}
+
+.mini-field.secret {
+  letter-spacing: 0.12em;
 }
 
 /* birth */
@@ -231,20 +262,113 @@ b {
   gap: 36px;
 }
 
+.slot {
+  position: relative;
+  display: grid;
+}
+
 .box {
-  padding: 32px 36px;
   border-radius: 22px;
   background: var(--surface);
   border: 2px solid var(--border);
+  overflow: hidden;
+}
+
+.bar {
+  padding: 16px 36px;
+  background: var(--surface-2);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 34px;
+  color: var(--text);
+}
+
+.body {
+  padding: 26px 36px 32px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
+}
+
+.box strong {
+  font-family: var(--font-display);
+  font-size: 46px;
+}
+
+.box span {
+  font-size: 28px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.stack {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.stack code {
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--accent-pale);
+  font-family: var(--font-mono);
+  font-size: 21px;
 }
 
 .box.missing {
   border-style: dashed;
   border-color: var(--accent);
-  background: rgba(169, 115, 255, 0.08);
+  background: rgba(169, 115, 255, 0.06);
+}
+
+.box.missing .bar {
+  background: none;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding-top: 22px;
+  padding-bottom: 0;
+}
+
+.box.oauth {
+  position: absolute;
+  inset: 0;
+  border-color: var(--accent);
+  background: #2a1f47;
+  box-shadow: 0 30px 60px -24px rgba(169, 115, 255, 0.55);
+  opacity: 0;
+  translate: -120px 360px;
+  rotate: -4deg;
+  transition:
+    opacity 0.4s ease,
+    translate 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    rotate 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.box.oauth.on {
+  opacity: 1;
+  translate: 0 0;
+  rotate: 0deg;
+}
+
+.box.oauth .bar {
+  background: var(--accent);
+  color: #fff;
+}
+
+.box.oauth span {
+  color: var(--accent-pale);
+}
+
+.box.oauth .authors {
+  font-size: 22px;
+  color: var(--muted);
 }
 
 .box-kicker {
@@ -253,45 +377,6 @@ b {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
-}
-
-.box strong {
-  font-family: var(--font-display);
-  font-size: 42px;
-}
-
-.box span {
-  font-size: 26px;
-  color: var(--muted);
-  line-height: 1.35;
-}
-
-.box .aside {
-  font-size: 22px;
-  font-style: italic;
-}
-
-.birth {
-  margin-top: 72px;
-  align-self: center;
-  display: flex;
-  align-items: baseline;
-  gap: 24px;
-  padding: 18px 36px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #fff;
-}
-
-.birth-name {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 36px;
-}
-
-.birth-date {
-  font-size: 22px;
-  opacity: 0.9;
 }
 
 /* OAuth 1.0 */

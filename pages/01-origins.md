@@ -1,6 +1,6 @@
 ---
 layout: full
-clicks: 6
+clicks: 7
 ---
 
 <Origins />
@@ -11,9 +11,11 @@ own delegation scheme. Every client had to implement each one. Everyone else jus
 the password.
 
 [click] OpenID already existed: decentralized login, your identity is a URL. Not OpenID Connect,
-which comes much later. OpenID says who you are, not what an app may do for you. Twitter wanted
-third-party apps on its API without passwords, Ma.gnolia had the same need. A small group wrote
-an open standard: OAuth Core 1.0, October 2007.
+which comes much later, and built on a scary XML stack. OpenID is authentication: who you are.
+Nothing open for authorization: what an app may do for you. Twitter wanted third-party apps on
+its API without passwords, Ma.gnolia had the same need.
+
+[click] A small group wrote an open standard for that: OAuth Core 1.0, October 2007.
 
 [click] Same overall dance as today: get a request token, send the user to approve, swap it for
 an access token. The difference: every API call is signed with HMAC. Upside: it works without
