@@ -6,10 +6,23 @@ canvasWidth: 1920
 fonts:
   provider: none
 transition: fade
-layout: center
+layout: full
 ---
 
-# OAuth, from the ground up
+<TitleSlide />
+
+<!--
+Welcome. From why OAuth exists to how an AI agent connects to our MCP server.
+Questions at the end.
+-->
+
+---
+src: ./pages/00-cold-open.md
+---
+
+---
+src: ./pages/01-origins.md
+---
 
 ---
 clicks: 49

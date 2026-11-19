@@ -1,0 +1,129 @@
+<script setup lang="ts">
+import { computed } from "vue";
+import { TIMELINE } from "../data/timeline";
+
+const props = defineProps<{ reached: number; future?: boolean; questions?: boolean }>();
+
+const progress = computed(() => {
+  if (props.reached <= 1) return 0;
+  return (props.reached - 1) / (TIMELINE.length - 1);
+});
+
+function state(i: number) {
+  if (i < props.reached) return "lit";
+  return props.future ? "ghost" : "hidden";
+}
+</script>
+
+<template>
+  <div class="timeline" :style="{ '--progress': progress }">
+    <div class="rail" />
+    <div class="rail-fill" />
+    <div v-for="(entry, i) in TIMELINE" :key="entry.name" class="entry" :class="state(i)">
+      <span class="year">{{ entry.year }}</span>
+      <span class="dot" />
+      <span class="name">{{ state(i) === "ghost" ? "?" : entry.name }}</span>
+      <span v-if="questions" class="question">{{ entry.question }}</span>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.timeline {
+  --slot: 180px;
+  --line-y: 54px;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+}
+
+.rail,
+.rail-fill {
+  position: absolute;
+  top: calc(var(--line-y) - 2px);
+  left: calc(var(--slot) / 2);
+  height: 4px;
+  border-radius: 2px;
+}
+
+.rail {
+  right: calc(var(--slot) / 2);
+  background: var(--surface-2);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.timeline:has(.ghost) .rail {
+  opacity: 1;
+}
+
+.rail-fill {
+  width: calc((100% - var(--slot)) * var(--progress));
+  background: var(--accent);
+  transition: width 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.entry {
+  position: relative;
+  width: var(--slot);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: opacity 0.6s ease;
+}
+
+.year {
+  height: 36px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  color: var(--muted);
+}
+
+.dot {
+  width: 28px;
+  height: 28px;
+  margin: 4px 0 14px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  border: 4px solid var(--accent);
+  background: var(--bg);
+  transition:
+    background 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.question {
+  margin-top: 8px;
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+.lit .dot {
+  background: var(--accent);
+  box-shadow: 0 0 22px rgba(169, 115, 255, 0.7);
+}
+
+.ghost .dot {
+  border-color: var(--border);
+  border-style: dashed;
+}
+
+.ghost .name {
+  color: var(--border);
+}
+
+.hidden {
+  opacity: 0;
+}
+</style>
