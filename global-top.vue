@@ -2,7 +2,8 @@
 import { useNav } from "@slidev/client";
 import { computed } from "vue";
 
-const { slides, currentSlideNo, clicks, isPresenter } = useNav();
+const { slides, currentSlideNo, clicks, isPresenter, isPrintMode } = useNav();
+const dev = import.meta.env.DEV;
 
 const steps = computed(() => slides.value.map((route) => 1 + Number(route.meta?.slide?.frontmatter?.clicks ?? 0)));
 
@@ -17,6 +18,7 @@ const progress = computed(() => {
   <div v-if="!isPresenter" class="progress">
     <div class="progress-fill" :style="{ width: `${progress * 100}%` }" />
   </div>
+  <CommentLayer v-if="dev && !isPresenter && !isPrintMode" />
 </template>
 
 <style scoped>
