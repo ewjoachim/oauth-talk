@@ -13,16 +13,15 @@ type Comment = {
   note: string;
 };
 
-type Draft = Omit<Comment, "id" | "note">;
+type Editing = Omit<Comment, "id" | "note"> & { id?: string; original: string };
 
 const { currentSlideNo, clicks } = useNav();
 
 const root = ref<HTMLElement>();
 const input = ref<HTMLTextAreaElement>();
 const comments = ref<Comment[]>([]);
-const draft = ref<Draft | null>(null);
+const editing = ref<Editing | null>(null);
 const note = ref("");
-const openId = ref<string | null>(null);
 
 const here = computed(() => comments.value.filter((c) => c.slide === currentSlideNo.value));
 
@@ -33,28 +32,39 @@ async function call(init?: RequestInit, query = "") {
 
 const refresh = () => call();
 
+function open(target: Editing) {
+  editing.value = target;
+  note.value = target.original;
+  nextTick(() => input.value?.focus());
+}
+
 function close() {
-  input.value?.blur();
-  draft.value = null;
+  const el = input.value;
+  editing.value = null;
   note.value = "";
+  el?.blur();
 }
 
 async function save() {
+  const current = editing.value;
   const text = note.value.trim();
-  const pending = draft.value;
   close();
-  if (pending && text) await call({ method: "POST", body: JSON.stringify({ ...pending, note: text }) });
+  if (!current || !text || text === current.original) return;
+  const { id, original, ...draft } = current;
+  if (id) await call({ method: "PATCH", body: JSON.stringify({ note: text }) }, `?id=${id}`);
+  else await call({ method: "POST", body: JSON.stringify({ ...draft, note: text }) });
 }
 
-function toggle(event: MouseEvent, id: string) {
-  (event.currentTarget as HTMLElement).blur();
-  openId.value = openId.value === id ? null : id;
+async function remove() {
+  const id = editing.value?.id;
+  close();
+  if (id) await call({ method: "DELETE" }, `?id=${id}`);
 }
 
-async function remove(event: MouseEvent, id: string) {
-  (event.currentTarget as HTMLElement).blur();
-  openId.value = null;
-  await call({ method: "DELETE" }, `?id=${id}`);
+async function select(c: Comment) {
+  const same = editing.value?.id === c.id;
+  await save();
+  if (!same) open({ ...c, original: c.note });
 }
 
 function describe(el: Element) {
@@ -80,16 +90,15 @@ function onClick(event: MouseEvent) {
   event.preventDefault();
   event.stopPropagation();
   const target = event.target as Element;
-  openId.value = null;
-  draft.value = {
+  open({
     slide: currentSlideNo.value,
     clicks: clicks.value,
     x,
     y,
     element: describe(target),
     text: textNear(target),
-  };
-  nextTick(() => input.value?.focus());
+    original: "",
+  });
 }
 
 function onKey(event: KeyboardEvent) {
@@ -103,10 +112,7 @@ function onKey(event: KeyboardEvent) {
 
 const at = (c: { x: number; y: number }) => ({ left: `${c.x * 100}%`, top: `${c.y * 100}%` });
 
-watch(currentSlideNo, () => {
-  draft.value = null;
-  openId.value = null;
-});
+watch(currentSlideNo, save);
 
 onMounted(() => {
   refresh();
@@ -123,21 +129,17 @@ onUnmounted(() => {
 <template>
   <div ref="root" class="comments">
     <div v-for="(c, i) in here" :key="c.id" class="pin" :style="at(c)">
-      <button class="dot" :class="{ other: c.clicks !== clicks }" @click="toggle($event, c.id)">
+      <button class="dot" :class="{ other: c.clicks !== clicks, active: editing?.id === c.id }" @mousedown.prevent @click="select(c)">
         {{ i + 1 }}
       </button>
-      <div v-if="openId === c.id" class="card">
-        <div class="meta">click {{ c.clicks }}</div>
-        <div class="note">{{ c.note }}</div>
-        <button class="delete" @click="remove($event, c.id)">Delete</button>
-      </div>
     </div>
 
-    <div v-if="draft" class="pin" :style="at(draft)">
-      <span class="dot new">+</span>
+    <div v-if="editing" class="pin" :style="at(editing)">
+      <span v-if="!editing.id" class="dot active">+</span>
       <div class="card">
-        <div class="meta">slide {{ draft.slide }} · click {{ draft.clicks }} · {{ draft.element }}</div>
-        <textarea ref="input" v-model="note" rows="3" placeholder="Enter to save · Shift+Enter for a new line · Esc to cancel" @keydown="onKey" />
+        <div class="meta">slide {{ editing.slide }} · click {{ editing.clicks }} · {{ editing.element }}</div>
+        <textarea ref="input" v-model="note" rows="3" placeholder="Enter to save · Shift+Enter for a new line · Esc to cancel" @keydown="onKey" @blur="save" />
+        <button v-if="editing.id" class="delete" @mousedown.prevent @click="remove">Delete</button>
       </div>
     </div>
   </div>
@@ -178,6 +180,11 @@ onUnmounted(() => {
   opacity: 0.4;
 }
 
+.dot.active {
+  opacity: 1;
+  background: #fff;
+}
+
 .card {
   position: absolute;
   top: 28px;
@@ -196,12 +203,6 @@ onUnmounted(() => {
   font-size: 16px;
   color: #7a6a30;
   overflow-wrap: anywhere;
-}
-
-.note {
-  font-size: 24px;
-  line-height: 1.35;
-  white-space: pre-wrap;
 }
 
 textarea {

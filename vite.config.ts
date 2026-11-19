@@ -29,11 +29,14 @@ function reviewComments(): Plugin {
     configureServer(server) {
       server.middlewares.use("/__comments", async (req, res) => {
         const comments = await load();
+        const id = new URL(req.url ?? "", "http://local").searchParams.get("id");
         if (req.method === "POST") {
-          const id = randomUUID().slice(0, 8);
-          await store([...comments, { id, ...(await body(req)), at: new Date().toISOString() }]);
+          const newId = randomUUID().slice(0, 8);
+          await store([...comments, { id: newId, ...(await body(req)), at: new Date().toISOString() }]);
+        } else if (req.method === "PATCH") {
+          const { note } = await body(req);
+          await store(comments.map((comment) => (comment.id === id ? { ...comment, note } : comment)));
         } else if (req.method === "DELETE") {
-          const id = new URL(req.url ?? "", "http://local").searchParams.get("id");
           await store(comments.filter((comment) => comment.id !== id));
         }
         res.setHeader("Content-Type", "application/json");
