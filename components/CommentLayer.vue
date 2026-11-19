@@ -33,14 +33,26 @@ async function call(init?: RequestInit, query = "") {
 
 const refresh = () => call();
 
-async function save() {
-  const text = note.value.trim();
-  if (draft.value && text) await call({ method: "POST", body: JSON.stringify({ ...draft.value, note: text }) });
+function close() {
+  input.value?.blur();
   draft.value = null;
   note.value = "";
 }
 
-async function remove(id: string) {
+async function save() {
+  const text = note.value.trim();
+  const pending = draft.value;
+  close();
+  if (pending && text) await call({ method: "POST", body: JSON.stringify({ ...pending, note: text }) });
+}
+
+function toggle(event: MouseEvent, id: string) {
+  (event.currentTarget as HTMLElement).blur();
+  openId.value = openId.value === id ? null : id;
+}
+
+async function remove(event: MouseEvent, id: string) {
+  (event.currentTarget as HTMLElement).blur();
   openId.value = null;
   await call({ method: "DELETE" }, `?id=${id}`);
 }
@@ -82,7 +94,7 @@ function onClick(event: MouseEvent) {
 
 function onKey(event: KeyboardEvent) {
   event.stopPropagation();
-  if (event.key === "Escape") draft.value = null;
+  if (event.key === "Escape") close();
   if (event.key === "Enter" && !event.shiftKey) {
     event.preventDefault();
     save();
@@ -111,13 +123,13 @@ onUnmounted(() => {
 <template>
   <div ref="root" class="comments">
     <div v-for="(c, i) in here" :key="c.id" class="pin" :style="at(c)">
-      <button class="dot" :class="{ other: c.clicks !== clicks }" @click="openId = openId === c.id ? null : c.id">
+      <button class="dot" :class="{ other: c.clicks !== clicks }" @click="toggle($event, c.id)">
         {{ i + 1 }}
       </button>
       <div v-if="openId === c.id" class="card">
         <div class="meta">click {{ c.clicks }}</div>
         <div class="note">{{ c.note }}</div>
-        <button class="delete" @click="remove(c.id)">Delete</button>
+        <button class="delete" @click="remove($event, c.id)">Delete</button>
       </div>
     </div>
 
