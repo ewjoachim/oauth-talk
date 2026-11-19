@@ -42,8 +42,12 @@ const OPENID_STACK = ["XRDS", "Yadis", "XRI", "Diffie-Hellman"];
           </div>
           <div class="everyone-else">
             <span class="label">Everyone else</span>
-            <div class="mini-field">bob@acme.com</div>
-            <div class="mini-field secret">••••••••••••</div>
+            <div class="fields">
+              <span class="field-label">login</span>
+              <div class="mini-field">bob@acme.com</div>
+              <span class="field-label">password</span>
+              <div class="mini-field secret">••••••••••••</div>
+            </div>
           </div>
         </section>
 
@@ -238,6 +242,21 @@ b {
   font-size: 48px;
   font-weight: 700;
   margin-bottom: 6px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: auto 520px;
+  align-items: center;
+  gap: 18px 24px;
+  margin-left: -170px;
+}
+
+.field-label {
+  justify-self: end;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--accent-pale);
 }
 
 .mini-field {
