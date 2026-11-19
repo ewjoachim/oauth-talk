@@ -8,7 +8,7 @@
     <label>VisitStats password</label>
     <div class="field secret">••••••••••••</div>
     <div class="button">Connect</div>
-    <p class="fine">Your credentials are stored securely.</p>
+    <p class="fine">Your credentials are stored somewhat securely.</p>
   </BrowserWindow>
 </template>
 

@@ -13,11 +13,11 @@ const words = ["delegated", "scoped", "time-limited", "revocable"];
 
     <div class="stage">
       <figure class="master" :class="{ crossed: $clicks >= 1 }">
-        <svg viewBox="0 0 220 200" aria-hidden="true">
-          <circle cx="62" cy="100" r="38" />
-          <circle cx="62" cy="100" r="12" />
-          <path d="M100 100 H200 M170 100 V130 M192 100 V124" />
-        </svg>
+        <div class="card master-card">
+          <span class="stripe" />
+          <span class="room">MASTER</span>
+          <span class="until">all doors</span>
+        </div>
         <figcaption>master key</figcaption>
         <div class="tag reveal" :class="{ on: $clicks >= 2 }">= the password</div>
         <span class="strike" />
@@ -38,7 +38,7 @@ const words = ["delegated", "scoped", "time-limited", "revocable"];
 
         <figure>
           <div class="card">
-            <span class="chip" />
+            <span class="stripe" />
             <span class="room">ROOM 412</span>
             <span class="until">until Fri 11:00</span>
           </div>
@@ -139,12 +139,12 @@ figcaption {
 .master .strike {
   position: absolute;
   top: 96px;
-  left: -20px;
-  width: 240px;
+  left: -30px;
+  width: 360px;
   height: 8px;
   border-radius: 4px;
   background: var(--danger);
-  rotate: -28deg;
+  rotate: -33deg;
   scale: 0 1;
   transform-origin: center;
   transition: scale 0.5s ease 0.2s;
@@ -186,14 +186,18 @@ figcaption {
   color: #fff;
 }
 
-.chip {
+.master-card {
+  background: linear-gradient(135deg, #8a8796, #4a4757);
+  box-shadow: none;
+}
+
+.stripe {
   position: absolute;
-  top: 26px;
-  left: 26px;
-  width: 52px;
-  height: 40px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #ffd98a, #c99a3c);
+  top: 30px;
+  left: 0;
+  right: 0;
+  height: 42px;
+  background: #15111f;
 }
 
 .room {

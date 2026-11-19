@@ -10,7 +10,7 @@ Meet Bob, SEO lead at Acme, a Botify customer. Acme's visit data lives at VisitS
 wants Botify to import it. Until around 2008, this is what that looked like: Yelp, Facebook
 asked for your Gmail password to "find your friends".
 
-[click] Show of hands: who would type their password here?
+[click] Remember 2008? Show of hands: who would type their password here?
 
 [click] Botify now gets everything Bob can do, not just reading visits.
 

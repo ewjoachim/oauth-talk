@@ -4,11 +4,11 @@ import { useSlideContext } from "@slidev/client";
 const { $clicks } = useSlideContext();
 
 const consequences = [
-  { title: "Everything Bob can do", detail: "Not just reading visits: settings, billing, deleting data." },
-  { title: "Forever", detail: "No expiry. It works until the password changes." },
-  { title: "Stored, recoverably", detail: "A Botify breach leaks VisitStats accounts. With password reuse, more." },
-  { title: "Revoke = change the password", detail: "Which breaks every other integration at once." },
-  { title: "No 2FA, no SSO", detail: "Botify can't type Bob's 2FA code or go through Acme's SSO." },
+  "Everything on VisitStats",
+  "… forever",
+  "Stored readable",
+  "Revoke? Change the password!",
+  "No 2FA, no SSO",
 ];
 </script>
 
@@ -18,14 +18,11 @@ const consequences = [
       <PasswordForm />
     </div>
     <div class="side">
-      <h2 class="question reveal" :class="{ on: $clicks >= 1 }">Would you type it?</h2>
+      <h2 class="question reveal" :class="{ on: $clicks >= 1 }">Remember 2008?</h2>
       <ul>
-        <li v-for="(item, i) in consequences" :key="item.title" class="reveal" :class="{ on: $clicks >= i + 2 }">
+        <li v-for="(item, i) in consequences" :key="item" class="reveal" :class="{ on: $clicks >= i + 2 }">
           <span class="cross" aria-hidden="true">✕</span>
-          <div>
-            <strong>{{ item.title }}</strong>
-            <span>{{ item.detail }}</span>
-          </div>
+          <strong>{{ item }}</strong>
         </li>
       </ul>
     </div>
@@ -71,13 +68,13 @@ ul {
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 26px;
+  gap: 34px;
 }
 
 li {
   display: flex;
   gap: 24px;
-  align-items: flex-start;
+  align-items: center;
 }
 
 .cross {
@@ -94,19 +91,9 @@ li {
 }
 
 strong {
-  display: block;
   font-family: var(--font-display);
-  font-size: 36px;
+  font-size: 44px;
   font-weight: 700;
   color: var(--text);
-}
-
-li span:not(.cross) {
-  display: block;
-  margin-top: 4px;
-  font-size: 25px;
-  line-height: 1.35;
-  color: var(--muted);
-  text-wrap: pretty;
 }
 </style>

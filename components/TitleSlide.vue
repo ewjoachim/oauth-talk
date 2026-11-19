@@ -34,7 +34,7 @@ p {
   max-width: 1100px;
   font-size: 36px;
   line-height: 1.35;
-  color: var(--muted);
+  color: var(--accent-pale);
   text-wrap: balance;
 }
 </style>
