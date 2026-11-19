@@ -44,7 +44,7 @@ const DOCKS = {
 
 const POS = {
   browser: { x: 960, y: 200 },
-  jeanBob: { x: 400, y: 110 },
+  bob: { x: 400, y: 110 },
   nearBrowserLeft: { x: 830, y: 225 },
   nearBrowserRight: { x: 1090, y: 225 },
   postAtBotify: { x: 670, y: 730 },
@@ -123,7 +123,7 @@ async function dismiss(world: World, id: string, instant: boolean) {
   world.remove(id);
 }
 
-const OUT_OF_FOCUS = ["botify", "visitstats", "jean-bob", "frontIn"];
+const OUT_OF_FOCUS = ["botify", "visitstats", "bob", "frontIn"];
 
 function focus(world: World, opacity: number, instant: boolean) {
   return Promise.all(
@@ -302,7 +302,7 @@ function reportPage(page: SVGGElement, loaded: boolean) {
 function consentPage(page: SVGGElement) {
   page.replaceChildren();
   text(page, "VisitStats", { class: "page-brand", x: -250, y: -58 });
-  text(page, "Signed in as jean-bob@acme.com", { class: "page-muted", x: -250, y: -28 });
+  text(page, "Signed in as bob@acme.com", { class: "page-muted", x: -250, y: -28 });
   text(page, "Botify wants to read your visits", { class: "page-text", x: -250, y: 18 });
   const button = el("g", { class: "page-button" }, page);
   el("rect", { x: -250, y: 38, width: 120, height: 46, rx: 10 }, button);
@@ -429,7 +429,7 @@ const TOKEN_FACES: CardFace[] = [
       { line: 2, text: "the key card for the API", color: ACCESS_TOKEN },
       { line: 4, text: "valid for one hour", color: "#ffd166" },
       { line: 5, text: "to get a new one later", color: "#7ee0ff" },
-      { line: 6, text: "what Jean-Bob agreed to", color: "#ff8fab" },
+      { line: 6, text: "what Bob agreed to", color: "#ff8fab" },
     ],
   },
 ];
@@ -520,7 +520,7 @@ export const authCodeSceneBeats: Beat<SceneCtx>[] = [
           { id: "dock-api", ...DOCKS.api },
         ],
       });
-      person(world, "jean-bob", { label: "Jean-Bob", role: "resource owner", ...POS.jeanBob });
+      person(world, "bob", { label: "Bob", role: "resource owner", ...POS.bob });
       ctx.browser = browser(world, "browser", POS.browser);
       ctx.browser.setUrl([{ text: "app.botify.example/settings/integrations" }]);
       botifyPage(ctx.browser.page, "connect");
