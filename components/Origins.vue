@@ -4,12 +4,12 @@ import { computed } from "vue";
 
 const { $clicks } = useSlideContext();
 
-const STAGE_BY_CLICK = [0, 1, 1, 2, 2, 3, 4, 5];
+const STAGE_BY_CLICK = [0, 1, 1, 2, 2, 2, 3, 4, 5];
 const stage = computed(() => STAGE_BY_CLICK[Math.min($clicks.value, STAGE_BY_CLICK.length - 1)]);
 
 const reached = computed(() => {
-  if ($clicks.value >= 5) return 3;
-  if ($clicks.value >= 4) return 2;
+  if ($clicks.value >= 6) return 3;
+  if ($clicks.value >= 5) return 2;
   if ($clicks.value >= 2) return 1;
   return 0;
 });
@@ -86,17 +86,21 @@ const OPENID_STACK = ["XRDS", "Yadis", "XRI", "Diffie-Hellman"];
         <section v-else-if="stage === 2" key="oauth1">
           <div class="kicker">OAuth 1.0 · 2007</div>
           <h2>Today's dance, with signed calls</h2>
-          <div class="legs">
+          <div class="legs" :class="{ broken: $clicks === 4 }">
             <div class="leg"><span class="num">1</span><strong>request token</strong><div class="sub"><RoleChip role="client">Botify</RoleChip>asks<RoleChip role="as">VisitStats</RoleChip></div></div>
             <span class="leg-arrow">→</span>
             <div class="leg"><span class="num">2</span><strong>Bob approves</strong><div class="sub"><RoleChip role="user">Bob</RoleChip>at<RoleChip role="as">VisitStats</RoleChip></div></div>
             <span class="leg-arrow">→</span>
-            <div class="leg third">
+            <div class="leg">
               <span class="num">3</span><strong>access token</strong><div class="sub"><RoleChip role="as">VisitStats</RoleChip>sends to<RoleChip role="client">Botify</RoleChip></div>
-              <div class="sticker" :class="{ on: $clicks >= 4 }">
-                <b>1.0a · 2009</b>
-                <code>+ oauth_verifier</code>
-              </div>
+            </div>
+            <div class="stamp" :class="{ on: $clicks >= 4 }">
+              <b>⚠ Security hole</b>
+              <span>April 2009</span>
+            </div>
+            <div class="patch" :class="{ on: $clicks >= 5 }">
+              <b>1.0a</b>
+              <span>June 2009</span>
             </div>
           </div>
           <div class="signed">
@@ -110,7 +114,6 @@ Authorization: OAuth oauth_token="ad180jjd733klru7",
               <li class="minus">Encoding is hard to get right</li>
             </ul>
           </div>
-          <p class="lesson reveal" :class="{ on: $clicks >= 4 }">Bind the end of the flow to whoever started it.</p>
         </section>
 
         <section v-else-if="stage === 3" key="oauth2">
@@ -452,42 +455,72 @@ b {
   color: var(--muted);
 }
 
-.sticker {
-  position: absolute;
-  top: -62px;
-  right: -26px;
-  padding: 10px 18px;
-  border-radius: 12px;
-  background: #ffd166;
-  color: #1b1530;
-  rotate: 6deg;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.6);
-  opacity: 0;
-  scale: 1.6;
-  transition:
-    opacity 0.3s ease,
-    scale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+.legs {
+  position: relative;
 }
 
-.sticker.on {
+.legs .leg {
+  transition: border-color 0.4s ease;
+}
+
+.legs.broken .leg {
+  border-color: var(--danger);
+}
+
+.stamp,
+.patch {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 14px;
+  opacity: 0;
+  transition:
+    opacity 0.25s ease,
+    scale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stamp {
+  padding: 14px 40px;
+  border: 5px solid var(--danger);
+  background: var(--bg);
+  color: var(--danger);
+  translate: -50% -50%;
+  rotate: -5deg;
+  scale: 1.8;
+}
+
+.patch {
+  padding: 12px 36px;
+  background: #ffd166;
+  color: #1b1530;
+  box-shadow: 0 16px 30px -10px rgba(0, 0, 0, 0.7);
+  translate: -50% -50%;
+  rotate: 4deg;
+  scale: 1.8;
+}
+
+.stamp.on,
+.patch.on {
   opacity: 1;
   scale: 1;
 }
 
-.sticker b {
+.stamp b,
+.patch b {
   color: inherit;
   font-family: var(--font-display);
-  font-size: 24px;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.1;
 }
 
-.sticker code {
-  padding: 0;
-  background: none;
-  color: inherit;
+.stamp span,
+.patch span {
   font-family: var(--font-mono);
-  font-size: 19px;
+  font-size: 22px;
 }
 
 .signed {
@@ -543,14 +576,6 @@ mark {
 .minus::before {
   content: "−";
   color: var(--danger);
-}
-
-.lesson {
-  margin: 44px 0 0;
-  font-family: var(--font-display);
-  font-size: 34px;
-  font-weight: 700;
-  color: #ffd166;
 }
 
 /* OAuth 2.0 */
