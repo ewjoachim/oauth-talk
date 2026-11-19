@@ -87,12 +87,12 @@ const OPENID_STACK = ["XRDS", "Yadis", "XRI", "Diffie-Hellman"];
           <div class="kicker">OAuth 1.0 · 2007</div>
           <h2>Today's dance, with signed calls</h2>
           <div class="legs">
-            <div class="leg"><span class="num">1</span><strong>request token</strong><span>client → provider</span></div>
+            <div class="leg"><span class="num">1</span><strong>request token</strong><div class="sub"><RoleChip role="client">Botify</RoleChip>→<RoleChip role="as">VisitStats</RoleChip></div></div>
             <span class="leg-arrow">→</span>
-            <div class="leg"><span class="num">2</span><strong>Bob approves</strong><span>on the provider's site</span></div>
+            <div class="leg"><span class="num">2</span><strong>Bob approves</strong><div class="sub"><RoleChip role="user">Bob</RoleChip>at<RoleChip role="as">VisitStats</RoleChip></div></div>
             <span class="leg-arrow">→</span>
             <div class="leg third">
-              <span class="num">3</span><strong>access token</strong><span>provider → client</span>
+              <span class="num">3</span><strong>access token</strong><div class="sub"><RoleChip role="as">VisitStats</RoleChip>→<RoleChip role="client">Botify</RoleChip></div>
               <div class="sticker" :class="{ on: $clicks >= 4 }">
                 <b>1.0a · 2009</b>
                 <code>+ oauth_verifier</code>
@@ -437,8 +437,12 @@ b {
   font-size: 32px;
 }
 
-.leg span:not(.num) {
-  font-size: 21px;
+.leg .sub {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
   color: var(--muted);
 }
 

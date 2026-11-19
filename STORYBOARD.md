@@ -607,6 +607,10 @@ tool call, not an LLM.
 - Visual components: Stage (actors + lanes + packets), HTTP inspector, JWT decoder, PKCE box,
   timeline, comparison table, grid.
 - Style: Botify-ish palette and type; tokens to be pulled from botify.com at build time.
+- Role code, everywhere a party is named: a coloured shape before the name (`RoleChip`).
+  ● yellow = user, ■ purple = client, ▲ pink = authorization server, ◆ cyan = API / resource
+  server. The shape follows the role, not the company: Botify is ■ in the first half and ▲/◆
+  once the Stage flips. Kept clear of the channel colours (orange front, green back).
 - Consent screens (2.3 VisitStats, 8.8 Botify): loosely modelled on Botify's real one,
   `design/botify-consent-screen.png`. Two-panel card: left, provider logo, client icon ⇄
   provider icon, client name in bold, "wants to connect to your … account" (8.8 adds the

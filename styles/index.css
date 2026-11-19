@@ -20,6 +20,11 @@
   --info: #33bbff;
   --danger: #ff5c7a;
 
+  --role-user: #ffd166;
+  --role-client: #a973ff;
+  --role-as: #ff8fab;
+  --role-api: #7ee0ff;
+
   --font-display: "Space Grotesk", Arial, sans-serif;
   --font-body: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
