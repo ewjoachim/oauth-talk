@@ -98,12 +98,12 @@ one is then dead. That's rotation. Look at the access token: it's the one we'll 
 
 ---
 layout: full
-clicks: 9
+clicks: 8
 ---
 
 <SlideTitle kicker="Channels" title="Two roads" />
 <StageScene scene="channels" />
-<ConceptTrack :current="$clicks >= 9 ? 'grant-types' : $clicks >= 8 ? 'endpoints' : 'channels'" />
+<ConceptTrack :current="$clicks >= 8 ? 'endpoints' : 'channels'" />
 
 <!--
 Same picture, plus the browser. The most useful idea of the talk.
@@ -131,11 +131,24 @@ short-lived, single-use, useless-on-their-own things in the front channel.
 
 [click] One endpoint per lane. /authorize is a web page Bob visits: login, consent. /token is an
 API Botify calls.
+-->
 
-[click] At /token, grant_type says what proof Botify brings in exchange for a token: a code, a
-refresh token, its own credentials, a JWT… The list is extensible, that's how later RFCs keep
-adding grants. Only one grant goes through /authorize at all. Same endpoint, different proof:
-that's the pattern of the next section.
+---
+layout: full
+clicks: 1
+---
+
+<GrantTypes />
+<ConceptTrack current="grant-types" />
+
+<!--
+POST /token is one endpoint. grant_type says what Botify brings as proof, in exchange for a token.
+A code that Bob approved: that's the flow of the next section. A refresh token, as we saw. Or
+Botify's own credentials, when there's no Bob at all.
+
+[click] And the list is extensible: later RFCs add their own, with these URN names. A signed
+assertion, a code typed on another device, another token. Same endpoint, different proof: that's
+the pattern of the next section.
 -->
 
 ---

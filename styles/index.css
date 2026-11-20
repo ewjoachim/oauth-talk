@@ -515,26 +515,7 @@
   stroke: var(--back);
 }
 
-.grant-card rect {
-  fill: var(--surface-2);
-  stroke: var(--back);
-  stroke-width: 2;
-}
 
-.grant-card text {
-  font-family: var(--font-mono);
-  font-size: 24px;
-  fill: var(--text);
-}
 
-.grant-card .grant-first {
-  font-weight: 700;
-}
 
-.grant-card .grant-key {
-  fill: var(--muted);
-}
 
-.grant-card .grant-value {
-  fill: var(--accent-pale);
-}

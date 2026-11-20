@@ -119,15 +119,6 @@ function hideTraits(world: World, rows: Trait[][], instant: boolean) {
   return to(rows.flat().map((trait) => world.get(trait.id)), { opacity: 0, duration: 0.4 }, instant);
 }
 
-const GRANT_TYPES = [
-  "authorization_code",
-  "refresh_token",
-  "client_credentials",
-  "urn:ietf:params:oauth:grant-type:jwt-bearer",
-  "urn:ietf:params:oauth:grant-type:device_code",
-  "urn:ietf:params:oauth:grant-type:token-exchange",
-];
-
 function endpoint(world: World, id: string, label: string, x: number, y: number) {
   const pill = el("g", { class: "endpoint" }, world.get("visitstats"));
   el("rect", { x: x - 90, y: y - 24, width: 180, height: 48, rx: 24 }, pill);
@@ -273,27 +264,6 @@ export const channelsBeats: Beat<CoreCtx>[] = [
       gsap.set([authorize, token], { opacity: 0 });
       await to(authorize, { opacity: 1, duration: 0.5 }, instant);
       await to(token, { opacity: 1, duration: 0.5 }, instant);
-    },
-  },
-  {
-    id: "grant-type",
-    async run({ world }, instant) {
-      const card = el("g", { class: "grant-card" }, world.layers.objects);
-      world.add("grant-card", card);
-      const lineHeight = 40;
-      const height = (GRANT_TYPES.length + 1) * lineHeight + 40;
-      el("rect", { x: 520, y: 440, width: 880, height, rx: 20 }, card);
-      text(card, "POST /token", { class: "grant-first", x: 556, y: 490 });
-      const lines = GRANT_TYPES.map((value, i) => {
-        const row = el("text", { x: 556, y: 490 + (i + 1) * lineHeight }, card);
-        el("tspan", { class: "grant-key" }, row).textContent = "grant_type=";
-        el("tspan", { class: "grant-value" }, row).textContent = value;
-        return row;
-      });
-      gsap.set(card, { opacity: 0 });
-      gsap.set(lines, { opacity: 0 });
-      await to(card, { opacity: 1, duration: 0.4 }, instant);
-      await to(lines, { opacity: 1, duration: 0.3, stagger: 0.35 }, instant);
     },
   },
 ];
