@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useNav } from "@slidev/client";
-import { computed } from "vue";
+import { configs, sharedState, useNav } from "@slidev/client";
+import { computed, onMounted, onUnmounted, ref } from "vue";
 
 const { slides, currentSlideNo, clicks, isPresenter, isPrintMode } = useNav();
 const dev = import.meta.env.DEV;
@@ -12,11 +12,34 @@ const progress = computed(() => {
   const total = steps.value.reduce((a, b) => a + b, 0);
   return total > 1 ? (before + clicks.value) / (total - 1) : 0;
 });
+
+function seconds(value: unknown) {
+  const match = /^(\d+)\s*min$/.exec(String(value ?? ""));
+  return match ? Number(match[1]) * 60 : 0;
+}
+
+const now = ref(Date.now());
+let tick: ReturnType<typeof setInterval> | undefined;
+onMounted(() => (tick = setInterval(() => (now.value = Date.now()), 1000)));
+onUnmounted(() => clearInterval(tick));
+
+const expected = computed(() => {
+  const timer = sharedState.timer;
+  const total = seconds(configs.duration);
+  if (!timer || timer.status === "stopped" || !timer.startedAt || !total) return undefined;
+  const end = timer.status === "paused" ? timer.pausedAt : now.value;
+  return Math.min(1, (end - timer.startedAt) / 1000 / total);
+});
+
+const shared = computed(() => (expected.value === undefined ? progress.value : Math.min(progress.value, expected.value)));
+const gap = computed(() => (expected.value === undefined ? 0 : Math.abs(progress.value - expected.value)));
+const ahead = computed(() => expected.value !== undefined && progress.value >= expected.value);
 </script>
 
 <template>
   <div v-if="!isPresenter" class="progress">
-    <div class="progress-fill" :style="{ width: `${progress * 100}%` }" />
+    <div class="progress-fill" :style="{ width: `${shared * 100}%` }" />
+    <div class="progress-gap" :class="{ ahead }" :style="{ left: `${shared * 100}%`, width: `${gap * 100}%` }" />
   </div>
   <CommentLayer v-if="dev && !isPresenter && !isPrintMode" />
 </template>
@@ -29,6 +52,20 @@ const progress = computed(() => {
   bottom: 0;
   height: 8px;
   background: var(--surface);
+}
+
+.progress-gap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--danger);
+  transition:
+    left 0.4s ease,
+    width 0.4s ease;
+}
+
+.progress-gap.ahead {
+  background: var(--back);
 }
 
 .progress-fill {
