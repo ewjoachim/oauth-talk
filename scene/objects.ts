@@ -126,7 +126,7 @@ export type Browser = {
   urlOrigin: { x: number; y: number };
 };
 
-export const BROWSER = { width: 600, height: 300, urlFont: 15 };
+export const BROWSER = { width: 600, height: 300, urlFont: 20 };
 
 export function browser(world: World, id: string, opts: { x: number; y: number; label?: string }): Browser {
   const { width, height } = BROWSER;
@@ -136,9 +136,9 @@ export function browser(world: World, id: string, opts: { x: number; y: number; 
   for (const [i, color] of ["#ff5f57", "#febc2e", "#28c840"].entries()) {
     el("circle", { cx: -width / 2 + 26 + i * 22, cy: -height / 2 + 26, r: 7, fill: color }, g);
   }
-  el("rect", { class: "address-bar", x: -width / 2 + 100, y: -height / 2 + 12, width: width - 120, height: 28, rx: 14 }, g);
+  el("rect", { class: "address-bar", x: -width / 2 + 100, y: -height / 2 + 9, width: width - 120, height: 34, rx: 17 }, g);
   const urlX = -width / 2 + 116;
-  const urlY = -height / 2 + 32;
+  const urlY = -height / 2 + 33;
   const url = el("text", { class: "url", x: urlX, y: urlY }, g);
   const page = el("g", { class: "page" }, g);
   text(g, opts.label ?? "browser", { class: "role", "text-anchor": "middle", y: height / 2 + 36 });
