@@ -58,8 +58,12 @@ const { $clicks } = useSlideContext();
     <div class="botify-box" :class="{ on: $clicks >= 4 }">
       <div class="box-head">
         <span>Botify</span>
-        <svg viewBox="0 0 200 118" aria-hidden="true">
-          <rect v-for="i in 3" :key="i" x="0" :y="(i - 1) * 42" width="200" height="34" rx="6" />
+        <svg viewBox="-102 -61 204 122" aria-hidden="true">
+          <g v-for="i in 3" :key="i" class="server">
+            <rect class="server-unit" x="-100" :y="-59 + (i - 1) * 42" width="200" height="34" rx="6" />
+            <circle class="server-led" cx="-80" :cy="-42 + (i - 1) * 42" r="5" />
+            <line v-for="v in 4" :key="v" class="server-vent" :x1="14 + v * 16" :x2="14 + v * 16" :y1="-50 + (i - 1) * 42" :y2="-34 + (i - 1) * 42" />
+          </g>
         </svg>
       </div>
       <div class="box-creds">
@@ -338,12 +342,6 @@ label {
 .box-head svg {
   width: 64px;
   height: 38px;
-}
-
-.box-head rect {
-  fill: var(--surface-2);
-  stroke: var(--accent-soft);
-  stroke-width: 6;
 }
 
 .box-creds {
