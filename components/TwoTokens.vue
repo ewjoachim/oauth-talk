@@ -23,8 +23,8 @@ const { $clicks } = useSlideContext();
           <pre class="reveal" :class="{ on: $clicks >= 2 }"><span class="method">POST</span> /token
 grant_type=refresh_token
 &refresh_token=<mark class="refresh">8xLqT0vNw…</mark>
-<mark class="client">&client_id=botify</mark>
-<mark class="client">&client_secret=s3cr3t-••••</mark></pre>
+&client_id=<mark class="client">botify</mark>
+&client_secret=<mark class="client">s3cr3t-••••</mark></pre>
         </div>
         <RoleChip role="as" class="target">VisitStats authorization server</RoleChip>
       </div>
