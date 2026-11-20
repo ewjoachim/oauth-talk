@@ -74,7 +74,7 @@ onUnmounted(() => clearInterval(wsTimer));
         </section>
 
         <section v-else-if="stage === 1" key="birth">
-          <h2>Auth<span class="blank" aria-label="…" /> standards</h2>
+          <h2>Auth<span class="blank" aria-label="…" />ation standards</h2>
           <div class="pair">
             <div class="box">
               <div class="bar">OpenID 1.0 · 2005 → 2.0 · 2007</div>
