@@ -23,7 +23,7 @@ const schemes = [
   { name: "OpenAuth", tint: "#3d8ee8", mark: [{ ch: "AOL", color: "#5aa2ff" }] },
 ];
 
-const OPENID_STACK = ["XRDS", "Yadis", "XRI", "Diffie-Hellman"];
+const OPENID_STACK = ["XML", "XRDS", "Yadis", "XRI", "Diffie-Hellman"];
 </script>
 
 <template>
