@@ -4,9 +4,12 @@ import { computed } from "vue";
 const props = defineProps<{ url: string; highlight?: string }>();
 
 const parts = computed(() => {
-  const at = props.highlight ? props.url.indexOf(props.highlight) : -1;
-  if (at < 0) return { before: props.url, match: "", after: "" };
-  return { before: props.url.slice(0, at), match: props.highlight!, after: props.url.slice(at + props.highlight!.length) };
+  const end = props.url.search(/[/?]/);
+  const host = end < 0 ? props.url : props.url.slice(0, end);
+  const rest = props.url.slice(host.length);
+  const at = props.highlight ? rest.indexOf(props.highlight) : -1;
+  if (at < 0) return { host, before: rest, match: "", after: "" };
+  return { host, before: rest.slice(0, at), match: props.highlight!, after: rest.slice(at + props.highlight!.length) };
 });
 </script>
 
@@ -16,7 +19,7 @@ const parts = computed(() => {
       <span class="light red" />
       <span class="light yellow" />
       <span class="light green" />
-      <div class="url">{{ parts.before }}<span class="match">{{ parts.match }}</span>{{ parts.after }}</div>
+      <div class="url"><span class="host">{{ parts.host }}</span>{{ parts.before }}<span class="match">{{ parts.match }}</span>{{ parts.after }}</div>
     </div>
     <div class="page">
       <slot />
@@ -71,6 +74,10 @@ const parts = computed(() => {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.host {
+  color: var(--text);
 }
 
 .match {
