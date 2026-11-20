@@ -1,16 +1,12 @@
 ---
 layout: full
-clicks: 4
+clicks: 2
 ---
 
 <StageScene scene="roles" />
 
 <!--
-Four roles. First, Bob: the resource owner. Whoever can grant access to the data.
-
-[click] Botify: the client. The app that wants access. An app, not a user.
-
-[click] VisitStats' authorization server: it issues tokens.
+VisitStats plays two roles. Its authorization server issues tokens.
 
 [click] And VisitStats' API, the resource server: it accepts them. Often the same company as the
 authorization server, but two separate jobs.

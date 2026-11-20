@@ -1,7 +1,7 @@
 import { gsap } from "gsap";
 import type { Beat } from "./beat";
 import { monoWidth, pathOf } from "./objects";
-import { FULL, bobActor, botifyActor, browserActor, revealLane, visitstatsActor, type LaneSpec } from "./layout";
+import { FULL, VISITSTATS, bobActor, botifyActor, browserActor, revealLane, visitstatsActor, type LaneSpec } from "./layout";
 import { along, el, fadeIn, text, to, type World } from "./world";
 
 export type CoreCtx = { world: World };
@@ -34,21 +34,13 @@ function hidden(nodes: Element[]) {
   return nodes;
 }
 
+const VISITSTATS_CLOSE = { x: (VISITSTATS.left + VISITSTATS.right) / 2, y: 870, zoom: 1.5 };
+
 export const rolesBeats: Beat<CoreCtx>[] = [
-  {
-    id: "user",
-    async run({ world }, instant) {
-      await world.look(FULL, true);
-      await fadeIn(bobActor(world), instant);
-    },
-  },
-  {
-    id: "client",
-    run: ({ world }, instant) => fadeIn(botifyActor(world), instant),
-  },
   {
     id: "authorization-server",
     async run({ world }, instant) {
+      await world.look(VISITSTATS_CLOSE, true);
       const visitstats = visitstatsActor(world);
       hidden([visitstats.querySelectorAll(".role-label")[1], visitstats.querySelector(".provider-divider")!]);
       await fadeIn(visitstats, instant);
