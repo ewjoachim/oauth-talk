@@ -74,11 +74,10 @@ onUnmounted(() => clearInterval(wsTimer));
         </section>
 
         <section v-else-if="stage === 1" key="birth">
-          <div class="kicker">2006 – 2007</div>
-          <h2>An open standard for delegation</h2>
+          <h2>Auth<span class="blank" aria-label="…" /> standards</h2>
           <div class="pair">
             <div class="box">
-              <div class="bar">OpenID · 2005</div>
+              <div class="bar">OpenID 1.0 · 2005 → 2.0 · 2007</div>
               <div class="body">
                 <strong>Authentication</strong>
                 <span>Log in anywhere; your identity is a URL.</span>
@@ -200,6 +199,16 @@ h2 {
   font-size: 68px;
   line-height: 1.05;
   text-wrap: balance;
+}
+
+.blank {
+  display: inline-block;
+  width: 1.5em;
+  height: 0.78em;
+  margin: 0 0.08em;
+  border: 3px dashed var(--border);
+  border-radius: 10px;
+  vertical-align: -0.04em;
 }
 
 b {
