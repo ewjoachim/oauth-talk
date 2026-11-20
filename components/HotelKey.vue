@@ -12,14 +12,14 @@ const words = ["delegated", "scoped", "time-limited", "revocable"];
     <h2>The key card</h2>
 
     <div class="stage">
-      <figure class="master" :class="{ crossed: $clicks >= 1 }">
+      <figure class="master" :class="{ crossed: $clicks >= 1, alone: $clicks === 0 }">
         <div class="card master-card">
           <span class="stripe" />
           <span class="room">MASTER</span>
           <span class="until">all doors</span>
         </div>
         <figcaption>master key</figcaption>
-        <div class="tag reveal" :class="{ on: $clicks >= 2 }">= the password</div>
+        <div class="tag">= the password</div>
         <span class="strike" />
       </figure>
 
@@ -129,7 +129,14 @@ figcaption {
 
 .master {
   position: relative;
-  transition: opacity 0.6s ease;
+  transition:
+    opacity 0.6s ease,
+    translate 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.master.alone {
+  translate: 690px 0;
+  scale: 1.15;
 }
 
 .master.crossed {

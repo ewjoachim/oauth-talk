@@ -33,13 +33,14 @@ clicks: 3
 <HotelKey />
 
 <!--
-The real world solved this a long time ago. Hotels.
+The real world solved this a long time ago. Hotels. The master key opens every door, forever:
+that's what the password is.
 
 [click] You don't get the master key. The front desk checks who you are, then hands you a card.
 It opens one door, it stops working at checkout.
 
 [click] Map it: the front desk is the authorization server, the card is the access token, the
-door is the API. And the master key is your password. The desk can cancel your card without
+door is the API. The desk can cancel your card without
 changing a single lock.
 
 [click] That's OAuth in four words: delegated, scoped, time-limited, revocable. The rest of the
