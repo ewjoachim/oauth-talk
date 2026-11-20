@@ -6,7 +6,7 @@ defineProps<{ connected?: boolean }>();
   <div class="integration">
     <div class="top">
       <span class="brand">botify</span>
-      <span class="who">Bob<span class="avatar">B</span></span>
+      <span class="who">Bob<BobAvatar /></span>
     </div>
     <h3>VisitStats</h3>
     <template v-if="!connected">
@@ -51,16 +51,6 @@ defineProps<{ connected?: boolean }>();
   color: var(--text);
 }
 
-.avatar {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--role-user);
-  color: #1d1b2e;
-  font-weight: 700;
-}
 
 h3 {
   margin: 28px 0 24px;

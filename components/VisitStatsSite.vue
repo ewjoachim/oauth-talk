@@ -13,7 +13,7 @@ const TOP_PAGES = [
     <div class="site">
       <header>
         <span class="logo">VisitStats</span>
-        <span class="who"><span class="avatar">B</span>Bob</span>
+        <span class="who"><BobAvatar />Bob</span>
       </header>
 
       <div class="metric">
@@ -78,15 +78,6 @@ header {
   font-size: 24px;
 }
 
-.avatar {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--role-user);
-  font-weight: 700;
-}
 
 .metric {
   display: flex;

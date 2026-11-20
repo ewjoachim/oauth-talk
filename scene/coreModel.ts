@@ -97,11 +97,13 @@ function endpoint(world: World, id: string, label: string, x: number, y: number)
   return world.add(id, pill);
 }
 
+const CHANNELS_VIEW = { ...FULL, y: 596 };
+
 export const channelsBeats: Beat<CoreCtx>[] = [
   {
     id: "stage",
     async run({ world }, instant) {
-      await world.look(FULL, true);
+      await world.look(CHANNELS_VIEW, true);
       bobActor(world);
       browserActor(world);
       botifyActor(world);

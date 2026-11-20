@@ -5,6 +5,7 @@ clicks: 2
 
 <StageScene scene="roles" />
 <VisitStatsSite class="absolute left-[120px] top-[135px] w-[810px] h-[870px]" />
+<ConceptTrack current="servers" />
 
 <!--
 VisitStats: the website Bob uses, and behind it an API. That's the resource server: it holds
@@ -23,6 +24,7 @@ clicks: 4
 ---
 
 <ClientRegistration />
+<ConceptTrack current="registration" />
 
 <!--
 Before any flow, the authorization server has to know the client. Botify registers on VisitStats'
@@ -46,6 +48,7 @@ clicks: 5
 ---
 
 <ScopesConsent />
+<ConceptTrack current="consent" />
 
 <!--
 What Bob sees. Same Botify page as in 2008, but no password field any more: one button.
@@ -70,6 +73,7 @@ clicks: 3
 ---
 
 <TwoTokens />
+<ConceptTrack current="tokens" />
 
 <!--
 Two tokens. The access token goes to the API, on every single call. It travels a lot, so it's
@@ -91,6 +95,7 @@ clicks: 7
 ---
 
 <StageScene scene="channels" />
+<ConceptTrack :current="$clicks >= 7 ? 'grant-types' : 'channels'" />
 
 <!--
 Same picture, plus the browser. The most useful idea of the talk.
@@ -117,4 +122,16 @@ API Botify calls. And the API, on the side.
 refresh token, its own credentials, a JWT… The list is extensible, that's how later RFCs keep
 adding grants. Only one grant goes through /authorize at all. Same endpoint, different proof:
 that's the pattern of the next section.
+-->
+
+---
+layout: full
+---
+
+<div class="absolute inset-0 grid place-items-center">
+  <ConceptTrack current="done" big />
+</div>
+
+<!--
+That's the vocabulary. Everything from here on is built from these pieces.
 -->
