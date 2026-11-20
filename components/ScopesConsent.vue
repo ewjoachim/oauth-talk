@@ -23,6 +23,8 @@ const ELSEWHERE = [
     <div class="kicker">Consent</div>
     <h2>What Bob sees</h2>
 
+    <BobFigure class="bob" :class="{ away: $clicks === 3 || $clicks === 4 }" />
+
     <div class="stage">
       <div class="screen" :class="{ centered: $clicks < 3 || $clicks >= 5 }">
         <BrowserWindow :url="url" highlight="scope=visits:read">
@@ -85,6 +87,18 @@ h2 {
   font-weight: 700;
   font-size: 68px;
   line-height: 1.05;
+}
+
+.bob {
+  position: absolute;
+  left: 160px;
+  top: 420px;
+  width: 280px;
+  transition: opacity 0.5s ease;
+}
+
+.bob.away {
+  opacity: 0;
 }
 
 .stage {

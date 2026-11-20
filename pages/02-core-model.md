@@ -51,7 +51,8 @@ clicks: 5
 <ConceptTrack current="consent" />
 
 <!--
-What Bob sees. Same Botify page as in 2008, but no password field any more: one button.
+Bob is the resource owner: whoever can grant access to the data. What he sees: the same Botify
+page as in 2008, but no password field any more. One button.
 
 [click] He clicks, and lands on VisitStats. VisitStats asks him: Botify wants to read your visit
 statistics.
