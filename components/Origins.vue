@@ -146,7 +146,10 @@ Authorization: OAuth oauth_token="ad180jjd733klru7",
                 <div class="box-kicker">dropped</div>
                 <s>per-request signatures</s>
               </div>
-              <div class="instead"><b>TLS</b> does the protecting</div>
+              <div class="added">
+                <div class="box-kicker">added</div>
+                <span><b>TLS</b> does the protecting</span>
+              </div>
             </div>
             <div class="brought">
               <div class="box-kicker">and brought</div>
@@ -631,7 +634,8 @@ mark {
   gap: 36px;
 }
 
-.dropped {
+.dropped,
+.added {
   padding: 30px 34px;
   border-radius: 22px;
   border: 2px dashed var(--danger);
@@ -649,14 +653,19 @@ mark {
   text-decoration-thickness: 4px;
 }
 
-.instead {
-  font-size: 36px;
+.added {
+  border: 2px solid #7fc79a;
 }
 
-.instead::before {
-  content: "→";
-  margin-right: 18px;
-  color: var(--accent);
+.added span {
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 36px;
+  color: var(--text);
+}
+
+.added b {
+  color: #8fe3a8;
 }
 
 .brought {
