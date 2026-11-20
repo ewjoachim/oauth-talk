@@ -74,20 +74,27 @@ const LANES: Record<string, LaneSpec> = {
   api: { channel: "api", d: "M484 1030 L1436 1030", arrow: "end", label: { lines: ["API call"], x: 960, y: 1076 } },
 };
 
-const FRONT_TRAITS = [
+type Trait = { id: string; label: string };
+
+const FRONT_TRAITS: Trait[] = [
   { id: "trait-leaks", label: "URLs leak" },
   { id: "trait-network", label: "reaches private networks" },
   { id: "trait-visible", label: "Bob sees it" },
   { id: "trait-html", label: "HTML pages" },
 ];
 
-const TRAIT_GAP = 24;
-const TRAIT_ROWS = [480, 544];
+const BACK_TRAITS: Trait[] = [
+  { id: "trait-private", label: "nothing leaks" },
+  { id: "trait-auth", label: "Botify proves who it is" },
+  { id: "trait-hidden", label: "Bob never sees it" },
+  { id: "trait-json", label: "JSON APIs" },
+];
 
-function traitPlaces() {
-  return TRAIT_ROWS.flatMap((y, row) => {
-    const traits = FRONT_TRAITS.slice(row * 2, row * 2 + 2);
-    const widths = traits.map((trait) => monoWidth(trait.label, 22) + 36);
+const TRAIT_GAP = 24;
+function traitPlaces(traits: Trait[], rows: number[]) {
+  return rows.flatMap((y, row) => {
+    const pair = traits.slice(row * 2, row * 2 + 2);
+    const widths = pair.map((trait) => monoWidth(trait.label, 22) + 36);
     let left = 960 - (widths.reduce((sum, width) => sum + width, 0) + TRAIT_GAP * (widths.length - 1)) / 2;
     return widths.map((width) => {
       const x = left + width / 2;
@@ -95,6 +102,17 @@ function traitPlaces() {
       return { x, y };
     });
   });
+}
+
+async function showTraits(world: World, traits: Trait[], rows: number[], cls: string, instant: boolean) {
+  const places = traitPlaces(traits, rows);
+  const chips = traits.map((trait, i) => chip(world, trait.id, trait.label, places[i].x, places[i].y, cls));
+  chips.forEach((c, i) => gsap.set(c, { opacity: 0, y: places[i].y - 30 }));
+  await to(chips, { opacity: 1, y: (i: number) => places[i].y, duration: 0.5, stagger: 0.2 }, instant);
+}
+
+function hideTraits(world: World, traits: Trait[], instant: boolean) {
+  return to(traits.map((trait) => world.get(trait.id)), { opacity: 0, duration: 0.4 }, instant);
 }
 
 const GRANT_TYPES = [
@@ -136,27 +154,25 @@ export const channelsBeats: Beat<CoreCtx>[] = [
   {
     id: "front-traits",
     async run({ world }, instant) {
-      const places = traitPlaces();
-      const chips = FRONT_TRAITS.map((trait, i) => chip(world, trait.id, trait.label, places[i].x, places[i].y, "leak"));
-      chips.forEach((c, i) => gsap.set(c, { opacity: 0, y: places[i].y - 30 }));
-      await to(chips, { opacity: 1, y: (i: number) => places[i].y, duration: 0.5, stagger: 0.2 }, instant);
+      await showTraits(world, FRONT_TRAITS, [480, 544], "leak", instant);
     },
   },
   {
     id: "back-channel",
     async run({ world }, instant) {
-      await to(FRONT_TRAITS.map((trait) => world.get(trait.id)), { opacity: 0, duration: 0.4 }, instant);
+      await hideTraits(world, FRONT_TRAITS, instant);
       await revealLane(world, "back", LANES.back, instant);
+      await showTraits(world, BACK_TRAITS, [912, 976], "secret", instant);
       const secret = chip(world, "secret", "client_secret", 0, 0, "secret");
       gsap.set(secret, { x: 600, y: 760, opacity: 0 });
-      await to(secret, { opacity: 1, duration: 0.3 }, instant);
-      await to(secret, { x: 1300, duration: 1.4, ease: "power1.inOut" }, instant);
+      await to(secret, { opacity: 1, duration: 0.4 }, instant);
+      await to(secret, { x: 1300, duration: 1.4, delay: 0.8, ease: "power1.inOut" }, instant);
     },
   },
   {
     id: "one-way",
     async run({ world }, instant) {
-      await to(world.get("secret"), { opacity: 0, duration: 0.3 }, instant);
+      await Promise.all([to(world.get("secret"), { opacity: 0, duration: 0.3 }, instant), hideTraits(world, BACK_TRAITS, instant)]);
       const g = el("g", { class: "one-way" }, world.layers.objects);
       world.add("one-way", g);
       el("path", { class: "one-way-path", d: "M1436 720 L488 720", "marker-end": world.url("arrow-blocked") }, g);

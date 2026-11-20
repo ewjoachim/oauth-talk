@@ -115,8 +115,8 @@ extensions. The browser reaches private networks, Bob's laptop, the intranet. Bo
 act: log in, consent. And it speaks HTML pages, made for a person, not JSON for a program. It can also be tampered
 with, and Botify can't prove who it is there.
 
-[click] The back channel: a direct TLS call from Botify to VisitStats, where Botify proves who it is.
-Real secrets only ever travel here.
+[click] The back channel: a direct TLS call from Botify to VisitStats. Nothing leaks, Botify proves
+who it is, Bob never sees it, and it's JSON, for programs. Real secrets only ever travel here.
 
 [click] And it only goes one way. VisitStats can't call Botify: Botify may be a CLI on a laptop,
 behind NAT, on an internal network.
