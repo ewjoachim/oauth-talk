@@ -490,6 +490,11 @@
   stroke-linejoin: round;
 }
 
+.envelope.back rect,
+.envelope.back path {
+  stroke: var(--back);
+}
+
 .grant-card rect {
   fill: var(--surface-2);
   stroke: var(--back);

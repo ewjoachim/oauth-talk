@@ -167,10 +167,13 @@ export const channelsBeats: Beat<CoreCtx>[] = [
     async run({ world }, instant) {
       await revealLane(world, "back", LANES.back, instant);
       await showTraits(world, BACK_TRAITS, [912], "secret", instant);
-      const secret = chip(world, "secret", "client_secret", 0, 0, "secret");
-      gsap.set(secret, { x: 600, y: 760, opacity: 0 });
+      const secret = el("g", { class: "envelope back" }, world.layers.objects);
+      world.add("secret", secret);
+      el("rect", { x: -30, y: -21, width: 60, height: 42, rx: 6 }, secret);
+      el("path", { d: "M-30 -19 L0 4 L30 -19" }, secret);
+      gsap.set(secret, { x: 560, y: 750, opacity: 0 });
       await to(secret, { opacity: 1, duration: 0.4 }, instant);
-      await to(secret, { x: 1300, duration: 1.4, delay: 0.8, ease: "power1.inOut" }, instant);
+      await to(secret, { x: 1360, duration: 1.4, delay: 0.5, ease: "power1.inOut" }, instant);
     },
   },
   {
