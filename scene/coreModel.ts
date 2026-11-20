@@ -34,7 +34,7 @@ function hidden(nodes: Element[]) {
   return nodes;
 }
 
-const VISITSTATS_CLOSE = { x: 1420, y: 870, zoom: 1.5 };
+const VISITSTATS_CLOSE = { x: 1334, y: 823, zoom: 1.3 };
 
 export const rolesBeats: Beat<CoreCtx>[] = [
   {

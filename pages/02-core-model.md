@@ -3,8 +3,9 @@ layout: full
 clicks: 2
 ---
 
+<SlideTitle kicker="Servers" title="Enter VisitStats" />
 <StageScene scene="roles" />
-<VisitStatsSite class="absolute left-[120px] top-[135px] w-[810px] h-[870px]" />
+<VisitStatsSite class="absolute left-[120px] top-[250px] w-[900px] h-[755px]" />
 <ConceptTrack current="servers" />
 
 <!--

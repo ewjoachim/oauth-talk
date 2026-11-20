@@ -51,8 +51,8 @@ const TOP_PAGES = [
   height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 34px;
-  padding: 30px 40px 40px;
+  gap: 26px;
+  padding: 26px 40px 32px;
   box-sizing: border-box;
   color: #1d1b2e;
   font-family: var(--font-body);
@@ -102,7 +102,7 @@ header {
 
 .chart {
   width: 100%;
-  height: 200px;
+  height: 160px;
 }
 
 .chart rect {
