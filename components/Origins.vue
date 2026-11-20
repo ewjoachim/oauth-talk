@@ -77,7 +77,7 @@ onUnmounted(() => clearInterval(wsTimer));
           <h2>Auth<span class="blank" aria-label="…" />ation standards</h2>
           <div class="pair">
             <div class="box">
-              <div class="bar">OpenID 1.0 · 2005 → 2.0 · 2007</div>
+              <div class="bar versions"><span>OpenID 1.0 · 2005</span><span class="later">2.0 · 2007</span></div>
               <div class="body">
                 <strong>Authentication</strong>
                 <span>Log in anywhere; your identity is a URL.</span>
@@ -328,6 +328,15 @@ b {
   color: var(--text);
 }
 
+.bar.versions {
+  display: flex;
+  justify-content: space-between;
+}
+
+.bar .later {
+  color: var(--muted);
+}
+
 .body {
   padding: 26px 36px 32px;
   display: flex;
@@ -340,7 +349,7 @@ b {
   font-size: 46px;
 }
 
-.box span {
+.body span {
   font-size: 28px;
   color: var(--muted);
   line-height: 1.35;
