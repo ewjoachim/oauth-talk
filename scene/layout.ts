@@ -6,7 +6,7 @@ export const FULL: View = { x: 960, y: 620, zoom: 0.88 };
 
 export const BOTIFY = { left: -60, right: 480, top: 600, bottom: 1180 };
 export const VISITSTATS = { left: 1440, right: 1980, top: 600, divider: 900, bottom: 1180 };
-export const BOB_AT = { x: 400, y: 110 };
+export const BOB_AT = { x: 520, y: 85 };
 export const BROWSER_AT = { x: 960, y: 200 };
 
 type Endpoint = { id: string; label: string; x: number; y: number };
@@ -45,7 +45,7 @@ export function bobActor(world: World) {
 }
 
 export function browserActor(world: World): Browser {
-  return browser(world, "browser", BROWSER_AT);
+  return browser(world, "browser", { ...BROWSER_AT, label: "Bob's browser" });
 }
 
 export type LaneSpec = {

@@ -128,7 +128,7 @@ export type Browser = {
 
 export const BROWSER = { width: 600, height: 300, urlFont: 15 };
 
-export function browser(world: World, id: string, opts: { x: number; y: number }): Browser {
+export function browser(world: World, id: string, opts: { x: number; y: number; label?: string }): Browser {
   const { width, height } = BROWSER;
   const g = place(el("g", { class: "browser" }, world.layers.actors), opts.x, opts.y);
   el("rect", { class: "browser-frame", x: -width / 2, y: -height / 2, width, height, rx: 18 }, g);
@@ -141,7 +141,7 @@ export function browser(world: World, id: string, opts: { x: number; y: number }
   const urlY = -height / 2 + 32;
   const url = el("text", { class: "url", x: urlX, y: urlY }, g);
   const page = el("g", { class: "page" }, g);
-  text(g, "browser", { class: "role", "text-anchor": "middle", y: height / 2 + 36 });
+  text(g, opts.label ?? "browser", { class: "role", "text-anchor": "middle", y: height / 2 + 36 });
   world.add(id, g);
 
   return {
