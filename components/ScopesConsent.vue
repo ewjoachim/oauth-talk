@@ -116,18 +116,18 @@ h2 {
 
 .perms {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 10px;
 }
 
 .perm {
-  padding: 6px 14px;
+  padding: 5px 10px;
   border-radius: 8px;
   border: 2px solid var(--accent);
   background: rgba(169, 115, 255, 0.12);
   color: var(--accent-pale);
   font-family: var(--font-mono);
-  font-size: 21px;
+  font-size: 19px;
 }
 
 .perm.off {
@@ -153,7 +153,7 @@ h2 {
 
 .other {
   display: grid;
-  grid-template-columns: 110px 1fr;
+  grid-template-columns: 100px 1fr;
   align-items: baseline;
   gap: 16px;
 }
@@ -168,8 +168,8 @@ h2 {
   padding: 0;
   background: none;
   font-family: var(--font-mono);
-  font-size: 22px;
+  font-size: 20px;
   color: var(--accent-pale);
-  overflow-wrap: anywhere;
+  white-space: nowrap;
 }
 </style>
