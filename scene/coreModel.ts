@@ -68,7 +68,7 @@ export const rolesBeats: Beat<CoreCtx>[] = [
 ];
 
 const LANES: Record<string, LaneSpec> = {
-  frontIn: { channel: "front", d: "M656 300 Q170 300 170 592", arrow: "both", label: { lines: ["front", "channel"], x: 70, y: 440 } },
+  frontIn: { channel: "front", d: "M656 300 Q170 300 170 592", arrow: "both", label: { lines: ["front", "channel"], x: 360, y: 440 } },
   frontOut: { channel: "front", d: "M1264 300 Q1840 300 1840 596", arrow: "both", label: { lines: ["front", "channel"], x: 1560, y: 440 } },
   back: { channel: "back", d: "M484 800 L1436 800", arrow: "end", label: { lines: ["back channel"], x: 960, y: 846 } },
   api: { channel: "api", d: "M484 1030 L1436 1030", arrow: "end", label: { lines: ["API call"], x: 960, y: 1076 } },
