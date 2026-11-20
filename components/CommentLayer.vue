@@ -134,7 +134,7 @@ onUnmounted(() => {
       </button>
     </div>
 
-    <div v-if="editing" class="pin" :style="at(editing)">
+    <div v-if="editing" class="pin" :class="{ left: editing.x > 0.7, up: editing.y > 0.7 }" :style="at(editing)">
       <span v-if="!editing.id" class="dot active">+</span>
       <div class="card">
         <div class="meta">slide {{ editing.slide }} · click {{ editing.clicks }} · {{ editing.element }}</div>
@@ -223,5 +223,15 @@ textarea {
   color: #fff8e0;
   font-size: 18px;
   cursor: pointer;
+}
+
+.pin.left .card {
+  left: auto;
+  right: -20px;
+}
+
+.pin.up .card {
+  top: auto;
+  bottom: 28px;
 }
 </style>
