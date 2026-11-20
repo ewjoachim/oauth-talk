@@ -38,19 +38,19 @@ const VISITSTATS_CLOSE = { x: 1420, y: 870, zoom: 1.5 };
 
 export const rolesBeats: Beat<CoreCtx>[] = [
   {
-    id: "authorization-server",
+    id: "resource-server",
     async run({ world }, instant) {
       await world.look(VISITSTATS_CLOSE, true);
       const visitstats = visitstatsActor(world);
-      hidden([visitstats.querySelectorAll(".role-label")[1], visitstats.querySelector(".provider-divider")!]);
+      hidden([visitstats.querySelectorAll(".role-label")[0], visitstats.querySelector(".provider-divider")!]);
       await fadeIn(visitstats, instant);
     },
   },
   {
-    id: "resource-server",
+    id: "authorization-server",
     async run({ world }, instant) {
       const visitstats = world.get("visitstats");
-      await to([visitstats.querySelectorAll(".role-label")[1], visitstats.querySelector(".provider-divider")!], { opacity: 1, duration: 0.8 }, instant);
+      await to([visitstats.querySelectorAll(".role-label")[0], visitstats.querySelector(".provider-divider")!], { opacity: 1, duration: 0.8 }, instant);
     },
   },
   {

@@ -7,10 +7,11 @@ clicks: 2
 <VisitStatsSite class="absolute left-[120px] top-[135px] w-[810px] h-[870px]" />
 
 <!--
-VisitStats plays two roles. Its authorization server issues tokens.
+VisitStats: the website Bob uses, and behind it an API. That's the resource server: it holds
+Bob's data.
 
-[click] And VisitStats' API, the resource server: it accepts them. Often the same company as the
-authorization server, but two separate jobs.
+[click] OAuth adds a second job: the authorization server, which issues tokens. Often the same
+company as the API, but two separate jobs.
 
 [click] The authorization server is the only one that ever sees Bob's password, and turns it into a
 token. The API only checks tokens.
