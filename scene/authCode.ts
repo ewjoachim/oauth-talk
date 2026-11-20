@@ -4,14 +4,10 @@ import {
   BRIEF,
   BROWSER,
   HALO,
-  browser,
   exchangeCard,
   expandedUrl,
-  lane,
   pathOf,
-  person,
   place,
-  provider,
   rectFor,
   tokenCard,
   type Browser,
@@ -21,6 +17,7 @@ import {
   type UrlPart,
 } from "./objects";
 import { along, el, fadeIn, text, to, type Point, type View, type World } from "./world";
+import { FULL, bobActor, botifyActor, browserActor, revealLane, visitstatsActor } from "./layout";
 
 export type SceneCtx = {
   world: World;
@@ -29,12 +26,9 @@ export type SceneCtx = {
   cards: Record<string, ExchangeCard>;
 };
 
-const FULL: View = { x: 960, y: 620, zoom: 0.88 };
 const DETAIL: View = { x: 960, y: 480, zoom: 1.2 };
 const ENLARGE = 2.5;
 
-const BOTIFY = { left: -60, right: 480, top: 600, bottom: 1180 };
-const VISITSTATS = { left: 1440, right: 1980, top: 600, divider: 900, bottom: 1180 };
 
 const DOCKS = {
   botify: { x: 110, y: 780 },
@@ -43,8 +37,6 @@ const DOCKS = {
 };
 
 const POS = {
-  browser: { x: 960, y: 200 },
-  bob: { x: 400, y: 110 },
   nearBrowserLeft: { x: 830, y: 225 },
   nearBrowserRight: { x: 1090, y: 225 },
   postAtBotify: { x: 670, y: 730 },
@@ -93,28 +85,8 @@ const LANES = {
   },
 };
 
-async function drawLane(world: World, id: keyof typeof LANES, instant: boolean) {
-  const { group, path } = lane(world, id, LANES[id]);
-  if (instant) return;
-  const labels = group.querySelectorAll("text");
-  const length = path.getTotalLength();
-  const maskId = `reveal-${id}`;
-  const mask = el(
-    "mask",
-    { id: maskId, maskUnits: "userSpaceOnUse", x: -1000, y: -1000, width: 4000, height: 3000 },
-    world.svg.querySelector("defs")!,
-  );
-  const reveal = el(
-    "path",
-    { d: path.getAttribute("d")!, fill: "none", stroke: "white", "stroke-width": 48, "stroke-dasharray": length, "stroke-dashoffset": length },
-    mask,
-  );
-  path.setAttribute("mask", `url(#${maskId})`);
-  gsap.set(labels, { opacity: 0 });
-  await to(reveal, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, false);
-  path.removeAttribute("mask");
-  mask.remove();
-  await fadeIn(labels, false, { duration: 0.5 });
+function drawLane(world: World, id: keyof typeof LANES, instant: boolean) {
+  return revealLane(world, id, LANES[id], instant);
 }
 
 async function dismiss(world: World, id: string, instant: boolean) {
@@ -489,27 +461,14 @@ export const authCodeSceneBeats: Beat<SceneCtx>[] = [
     async run(ctx, instant) {
       const { world } = ctx;
       await world.look(FULL, true);
-      provider(world, "botify", {
-        label: "Botify",
-        frame: BOTIFY,
-        accent: true,
-        headerRight: true,
-        roles: [{ text: "client", x: (BOTIFY.left + BOTIFY.right) / 2, y: BOTIFY.bottom - 20, kind: "client" }],
+      botifyActor(world, {
         endpoints: [
           { id: "ep-connect", label: "/connect", x: 380, y: 740 },
           { id: "ep-cb", label: "/cb", x: 380, y: 820 },
         ],
         docks: [{ id: "dock-botify", ...DOCKS.botify }],
       });
-      const center = (VISITSTATS.left + VISITSTATS.right) / 2;
-      provider(world, "visitstats", {
-        label: "VisitStats",
-        frame: VISITSTATS,
-        divider: VISITSTATS.divider,
-        roles: [
-          { text: "authorization server", x: center, y: VISITSTATS.divider - 20, kind: "as" },
-          { text: "API · resource server", x: center, y: VISITSTATS.bottom - 20, kind: "api" },
-        ],
+      visitstatsActor(world, {
         endpoints: [
           { id: "ep-authorize", label: "/authorize", x: 1540, y: 720 },
           { id: "ep-token", label: "/token", x: 1540, y: 800 },
@@ -520,8 +479,8 @@ export const authCodeSceneBeats: Beat<SceneCtx>[] = [
           { id: "dock-api", ...DOCKS.api },
         ],
       });
-      person(world, "bob", { label: "Bob", role: "resource owner", kind: "user", ...POS.bob });
-      ctx.browser = browser(world, "browser", POS.browser);
+      bobActor(world);
+      ctx.browser = browserActor(world);
       ctx.browser.setUrl([{ text: "app.botify.example/settings/integrations" }]);
       botifyPage(ctx.browser.page, "connect");
       await fadeIn(world.layers.actors.children, instant, { duration: 0.6 });
