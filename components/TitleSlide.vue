@@ -5,7 +5,7 @@
     <p>From a password form to an AI agent connecting to an API it has never seen.</p>
     <div class="credits">
       <span><b>Content</b> Joachim Jablon</span>
-      <span><b>Slide design</b> Slidev &amp; Claude</span>
+      <span><b>Slide design</b> Joachim Jablon, Slidev &amp; Claude</span>
     </div>
   </div>
 </template>
