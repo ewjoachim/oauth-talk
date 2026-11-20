@@ -110,7 +110,7 @@ onUnmounted(() => clearInterval(wsTimer));
           <div class="legs" :class="{ broken: $clicks === 7 }">
             <div class="leg"><span class="num">1</span><strong>request token</strong><div class="sub"><RoleChip role="client">Botify</RoleChip>asks<RoleChip role="as">VisitStats</RoleChip></div></div>
             <span class="leg-arrow">→</span>
-            <div class="leg"><span class="num">2</span><strong>Bob approves</strong><div class="sub"><RoleChip role="user">Bob</RoleChip>at<RoleChip role="as">VisitStats</RoleChip></div></div>
+            <div class="leg"><span class="num">2</span><strong>User approves</strong><div class="sub"><RoleChip role="user">user</RoleChip>at<RoleChip role="as">VisitStats</RoleChip></div></div>
             <span class="leg-arrow">→</span>
             <div class="leg">
               <span class="num">3</span><strong>access token</strong><div class="sub"><RoleChip role="as">VisitStats</RoleChip>sends to<RoleChip role="client">Botify</RoleChip></div>
