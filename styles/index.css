@@ -119,8 +119,8 @@
 
 .world .role {
   font-family: var(--font-body);
-  font-size: 22px;
-  fill: var(--muted);
+  font-size: 26px;
+  fill: #c9c6d2;
 }
 
 .world .role-shape.user { fill: var(--role-user); }

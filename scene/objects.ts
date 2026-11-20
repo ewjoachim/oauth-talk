@@ -35,7 +35,7 @@ export function serverIcon(parent: SVGGElement, x: number, y: number, scale: num
 
 export type RoleKind = "user" | "client" | "as" | "api";
 
-const ROLE_SHAPE = 9;
+const ROLE_SHAPE = 10;
 
 function roleShape(parent: SVGElement, kind: RoleKind, cx: number, cy: number) {
   const r = ROLE_SHAPE;
@@ -53,7 +53,7 @@ export function roleLabel(parent: SVGElement, content: string, x: number, y: num
     return g;
   }
   const label = text(g, content, { class: "role", "text-anchor": "middle", x: x + 14, y });
-  const shape = roleShape(g, kind, 0, y - 8);
+  const shape = roleShape(g, kind, 0, y - 9);
   const align = () => {
     const width = label.getComputedTextLength() || content.length * 11;
     gsap.set(shape, { x: x + 14 - width / 2 - 20 });
