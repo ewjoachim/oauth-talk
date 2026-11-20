@@ -19,7 +19,7 @@ const ELSEWHERE = [
 
     <div class="stage">
       <div class="screen" :class="{ centered: $clicks < 2 }">
-        <BrowserWindow url="visitstats.example/authorize?…&scope=visits:read">
+        <BrowserWindow url="visitstats.example/authorize?…&scope=visits:read" highlight="scope=visits:read">
           <ConsentScreen provider="VisitStats" client="Botify" :permissions="[{ label: 'Read your visit statistics' }]">
             <template #after-permission>
               <code class="scope reveal" :class="{ on: $clicks >= 1 }">scope=visits:read</code>

@@ -1,5 +1,13 @@
 <script setup lang="ts">
-defineProps<{ url: string }>();
+import { computed } from "vue";
+
+const props = defineProps<{ url: string; highlight?: string }>();
+
+const parts = computed(() => {
+  const at = props.highlight ? props.url.indexOf(props.highlight) : -1;
+  if (at < 0) return { before: props.url, match: "", after: "" };
+  return { before: props.url.slice(0, at), match: props.highlight!, after: props.url.slice(at + props.highlight!.length) };
+});
 </script>
 
 <template>
@@ -8,7 +16,7 @@ defineProps<{ url: string }>();
       <span class="light red" />
       <span class="light yellow" />
       <span class="light green" />
-      <div class="url">{{ url }}</div>
+      <div class="url">{{ parts.before }}<span class="match">{{ parts.match }}</span>{{ parts.after }}</div>
     </div>
     <div class="page">
       <slot />
@@ -63,6 +71,10 @@ defineProps<{ url: string }>();
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.match {
+  color: var(--role-as);
 }
 
 .page {
