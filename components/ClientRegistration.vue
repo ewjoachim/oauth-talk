@@ -42,7 +42,7 @@ const { $clicks } = useSlideContext();
       </div>
       <div class="form" :class="{ centered: $clicks === 0 }">
         <BrowserWindow url="developers.visitstats.example/apps/new">
-          <div class="brand">VisitStats <span>for developers</span></div>
+          <div class="top"><div class="brand">VisitStats <span>for developers</span></div><DevBadge /></div>
           <h3>New app</h3>
           <label>Name</label>
           <div class="field">Botify</div>
@@ -123,7 +123,15 @@ h2 {
   translate: -480px 0;
 }
 
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
 .brand {
+  white-space: nowrap;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 30px;
