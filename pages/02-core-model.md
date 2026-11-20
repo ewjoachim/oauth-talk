@@ -21,7 +21,7 @@ token. The API only checks tokens.
 
 ---
 layout: full
-clicks: 3
+clicks: 4
 ---
 
 <ClientRegistration />
@@ -37,6 +37,9 @@ that Botify is Botify. And it declares its redirect URI: where codes may be sent
 Anything else than the registered URI is refused.
 
 [click] Keep this in mind: registered beforehand, by hand. Section 7 is about breaking that.
+
+[click] Botify keeps its client_id and client_secret. That's the client box you'll see on every
+diagram from now on.
 -->
 
 ---

@@ -30,13 +30,17 @@ const ELSEWHERE = [
 
       <div class="side">
         <div class="subset reveal" :class="{ on: $clicks >= 2 }">
-          <div class="who"><RoleChip role="user">Bob</RoleChip></div>
-          <div class="perms">
-            <code v-for="perm in BOB_CAN" :key="perm" class="perm">{{ perm }}</code>
+          <div class="group">
+            <div class="group-label"><RoleChip role="user">Bob</RoleChip> can</div>
+            <div class="perms">
+              <code v-for="perm in BOB_CAN" :key="perm" class="perm">{{ perm }}</code>
+            </div>
           </div>
-          <div class="who"><span class="token-chip">token</span></div>
-          <div class="perms">
-            <code v-for="perm in BOB_CAN" :key="perm" class="perm" :class="{ off: perm !== 'visits:read' }">{{ perm }}</code>
+          <div class="group">
+            <div class="group-label"><span class="token-chip">token</span> may access</div>
+            <div class="perms">
+              <code v-for="perm in BOB_CAN" :key="perm" class="perm" :class="{ off: perm !== 'visits:read' }">{{ perm }}</code>
+            </div>
           </div>
         </div>
 
@@ -108,10 +112,16 @@ h2 {
 
 .subset {
   display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 22px 24px;
+  gap: 30px;
   font-size: 26px;
+}
+
+.group-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  color: var(--muted);
 }
 
 .perms {
@@ -121,13 +131,13 @@ h2 {
 }
 
 .perm {
-  padding: 5px 10px;
+  padding: 6px 12px;
   border-radius: 8px;
   border: 2px solid var(--accent);
   background: rgba(169, 115, 255, 0.12);
   color: var(--accent-pale);
   font-family: var(--font-mono);
-  font-size: 19px;
+  font-size: 21px;
 }
 
 .perm.off {
@@ -139,11 +149,12 @@ h2 {
 
 .token-chip {
   display: inline-block;
-  padding: 4px 16px;
+  padding: 2px 14px;
   border-radius: 8px;
   background: #6a3fc4;
   color: #fff;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 24px;
 }
 
 .elsewhere {

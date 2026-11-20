@@ -10,20 +10,8 @@ const { $clicks } = useSlideContext();
     <h2>Botify registers with VisitStats</h2>
 
     <div class="stage">
-      <div class="form" :class="{ centered: $clicks === 0 }">
-        <BrowserWindow url="developers.visitstats.example/apps/new">
-          <div class="brand">VisitStats <span>for developers</span></div>
-          <h3>New app</h3>
-          <label>Name</label>
-          <div class="field">Botify</div>
-          <label>Redirect URI</label>
-          <div class="field mono">https://app.botify.example/cb</div>
-          <div class="button">Register</div>
-        </BrowserWindow>
-      </div>
-
       <div class="side">
-        <div class="credentials reveal" :class="{ on: $clicks >= 1 }">
+        <div class="credentials reveal" :class="{ on: $clicks >= 1, gone: $clicks >= 4 }">
           <div class="row">
             <span class="key">client_id</span>
             <span class="value">botify</span>
@@ -40,7 +28,7 @@ const { $clicks } = useSlideContext();
           </div>
         </div>
 
-        <div class="attempts reveal" :class="{ on: $clicks >= 2 }">
+        <div class="attempts reveal" :class="{ on: $clicks >= 2, gone: $clicks >= 4 }">
           <div class="attempt ok">
             <span class="mark">✓</span>
             <code>redirect_uri=https://app.botify.example/cb</code>
@@ -51,8 +39,34 @@ const { $clicks } = useSlideContext();
           </div>
         </div>
 
+      </div>
+      <div class="form" :class="{ centered: $clicks === 0 }">
+        <BrowserWindow url="developers.visitstats.example/apps/new">
+          <div class="brand">VisitStats <span>for developers</span></div>
+          <h3>New app</h3>
+          <label>Name</label>
+          <div class="field">Botify</div>
+          <label>Redirect URI</label>
+          <div class="field mono">https://app.botify.example/cb</div>
+          <div class="button">Register</div>
+        </BrowserWindow>
         <div class="sticker" :class="{ on: $clicks >= 3 }">by hand · in advance</div>
       </div>
+
+    </div>
+
+    <div class="botify-box" :class="{ on: $clicks >= 4 }">
+      <div class="box-head">
+        <span>Botify</span>
+        <svg viewBox="0 0 200 118" aria-hidden="true">
+          <rect v-for="i in 3" :key="i" x="0" :y="(i - 1) * 42" width="200" height="34" rx="6" />
+        </svg>
+      </div>
+      <div class="box-creds">
+        <div><span class="key">client_id</span>botify</div>
+        <div><span class="key">client_secret</span><span class="secret">s3cr3t-••••</span></div>
+      </div>
+      <div class="box-role"><RoleChip role="client" class="bare">client</RoleChip></div>
     </div>
   </div>
 </template>
@@ -78,17 +92,30 @@ h2 {
 .stage {
   flex: 1;
   display: grid;
-  grid-template-columns: 720px 1fr;
+  grid-template-columns: 1fr 720px;
   gap: 80px;
   align-items: start;
 }
 
 .form {
-  transition: translate 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+  position: relative;
+}
+
+.form,
+.credentials,
+.attempts {
+  transition:
+    translate 0.8s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0.5s ease;
+}
+
+.credentials.gone,
+.attempts.gone {
+  opacity: 0;
 }
 
 .form.centered {
-  translate: 480px 0;
+  translate: -480px 0;
 }
 
 .brand {
@@ -251,8 +278,8 @@ label {
 
 .sticker {
   position: absolute;
-  top: -70px;
-  right: 0;
+  top: -36px;
+  right: -30px;
   padding: 12px 24px;
   border-radius: 12px;
   background: #ffd166;
@@ -272,5 +299,79 @@ label {
 .sticker.on {
   opacity: 1;
   scale: 1;
+}
+
+.botify-box {
+  position: absolute;
+  left: 62px;
+  top: 522px;
+  width: 476px;
+  height: 511px;
+  box-sizing: border-box;
+  padding: 22px 18px 14px 28px;
+  border: 2px solid var(--accent);
+  border-radius: 21px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transition: opacity 0.6s ease 0.3s;
+}
+
+.botify-box.on {
+  opacity: 1;
+}
+
+.box-head {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 30px;
+}
+
+.box-head svg {
+  width: 64px;
+  height: 38px;
+}
+
+.box-head rect {
+  fill: var(--surface-2);
+  stroke: var(--accent-soft);
+  stroke-width: 6;
+}
+
+.box-creds {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 24px;
+}
+
+.box-creds .key {
+  display: inline-block;
+  width: 210px;
+  color: var(--muted);
+}
+
+.box-creds .secret {
+  color: var(--back);
+}
+
+.box-role {
+  display: flex;
+  justify-content: center;
+  font-size: 23px;
+}
+
+.bare {
+  padding: 0;
+  background: none;
+  color: #c9c6d2;
 }
 </style>
