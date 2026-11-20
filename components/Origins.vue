@@ -166,7 +166,6 @@ Authorization: OAuth oauth_token="ad180jjd733klru7",
         <section v-else key="ahead">
           <div class="kicker">2012 → today</div>
           <h2>The road ahead</h2>
-          <p class="caption">Each grey slot is a small spec answering one question 2.0 left open.</p>
         </section>
       </Transition>
     </div>
