@@ -1,7 +1,7 @@
 import { gsap } from "gsap";
 import type { Beat } from "./beat";
 import { monoWidth, pathOf } from "./objects";
-import { FULL, VISITSTATS, bobActor, botifyActor, browserActor, revealLane, visitstatsActor, type LaneSpec } from "./layout";
+import { FULL, bobActor, botifyActor, browserActor, revealLane, visitstatsActor, type LaneSpec } from "./layout";
 import { along, el, fadeIn, text, to, type World } from "./world";
 
 export type CoreCtx = { world: World };
@@ -34,7 +34,7 @@ function hidden(nodes: Element[]) {
   return nodes;
 }
 
-const VISITSTATS_CLOSE = { x: (VISITSTATS.left + VISITSTATS.right) / 2, y: 870, zoom: 1.5 };
+const VISITSTATS_CLOSE = { x: 1420, y: 870, zoom: 1.5 };
 
 export const rolesBeats: Beat<CoreCtx>[] = [
   {

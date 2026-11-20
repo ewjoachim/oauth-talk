@@ -4,6 +4,7 @@ clicks: 2
 ---
 
 <StageScene scene="roles" />
+<VisitStatsSite class="absolute left-[120px] top-[135px] w-[810px] h-[870px]" />
 
 <!--
 VisitStats plays two roles. Its authorization server issues tokens.
