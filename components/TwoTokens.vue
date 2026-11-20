@@ -7,26 +7,10 @@ const { $clicks } = useSlideContext();
 <template>
   <div class="tokens">
     <div class="kicker">Two tokens</div>
-    <h2>One travels a lot, one stays home</h2>
+    <h2>One stays home, one travels a lot</h2>
 
     <div class="rows">
       <div class="row">
-        <div class="card access">
-          <span class="stripe" />
-          <span class="name">ACCESS TOKEN</span>
-          <span class="life">1 hour</span>
-        </div>
-        <div class="lane">
-          <div class="trips many">
-            <span v-for="i in 6" :key="i" class="trip" :style="{ animationDelay: `${i * 0.35}s` }" />
-          </div>
-          <pre class="reveal" :class="{ on: $clicks >= 2 }"><span class="method">GET</span> /v1/visits
-Authorization: Bearer <mark class="access">eyJhbGciOiJSUzI1NiIs…</mark></pre>
-        </div>
-        <RoleChip role="api" class="target">VisitStats API</RoleChip>
-      </div>
-
-      <div class="row reveal" :class="{ on: $clicks >= 1 }">
         <div class="card refresh">
           <span class="stripe" />
           <span class="name">REFRESH TOKEN</span>
@@ -36,7 +20,7 @@ Authorization: Bearer <mark class="access">eyJhbGciOiJSUzI1NiIs…</mark></pre>
           <div class="trips">
             <span class="trip once" />
           </div>
-          <pre class="reveal" :class="{ on: $clicks >= 3 }"><span class="method">POST</span> /token
+          <pre class="reveal" :class="{ on: $clicks >= 2 }"><span class="method">POST</span> /token
 grant_type=refresh_token
 &refresh_token=<mark class="refresh">8xLqT0vNw…</mark>
 <mark class="client">&client_id=botify</mark>
@@ -44,6 +28,22 @@ grant_type=refresh_token
         </div>
         <RoleChip role="as" class="target">VisitStats authorization server</RoleChip>
       </div>
+      <div class="row reveal" :class="{ on: $clicks >= 1 }">
+        <div class="card access">
+          <span class="stripe" />
+          <span class="name">ACCESS TOKEN</span>
+          <span class="life">1 hour</span>
+        </div>
+        <div class="lane">
+          <div class="trips many">
+            <span v-for="i in 6" :key="i" class="trip" :style="{ animationDelay: `${i * 0.35}s` }" />
+          </div>
+          <pre class="reveal" :class="{ on: $clicks >= 3 }"><span class="method">GET</span> /v1/visits
+Authorization: Bearer <mark class="access">eyJhbGciOiJSUzI1NiIs…</mark></pre>
+        </div>
+        <RoleChip role="api" class="target">VisitStats API</RoleChip>
+      </div>
+
     </div>
 
   </div>
@@ -195,25 +195,21 @@ pre {
 }
 
 mark {
-  border-radius: 4px;
-  padding: 0 4px;
+  padding: 0;
+  background: none;
+  font-weight: 700;
 }
 
 mark.access {
-  background: rgba(169, 115, 255, 0.18);
   color: var(--accent-pale);
 }
 
 mark.refresh {
-  background: rgba(127, 199, 154, 0.18);
   color: #8fe3a8;
 }
 
 mark.client {
-  padding: 0;
-  background: none;
   color: var(--role-client);
-  font-weight: 700;
 }
 
 @media (prefers-reduced-motion: reduce) {

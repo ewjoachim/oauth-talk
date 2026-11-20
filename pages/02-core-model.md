@@ -76,19 +76,19 @@ clicks: 3
 <ConceptTrack current="tokens" />
 
 <!--
-Two tokens. The access token goes to the API, on every single call. It travels a lot, so it's
+Two tokens. The refresh token only ever goes back to the authorization server, over the back
+channel. It stays home, so it can live long, and gets new access tokens without bothering Bob.
+Revocation mostly happens on the refresh token.
+
+[click] The access token goes to the API, on every single call. It travels a lot, so it's
 short-lived: if it leaks, the damage is limited in time.
-
-[click] The refresh token only ever goes back to the authorization server, over the back channel.
-So it can live longer, and gets new access tokens without bothering Bob. Revocation mostly
-happens on the refresh token.
-
-[click] Using the access token: you send it, alone. Whoever holds it gets the data. That's what
-"bearer" means, RFC 6750.
 
 [click] Using the refresh token: Botify also has to prove it's Botify, with its client_id and
 secret, on the back channel. A leaked refresh token alone is useless. (Apps that can't keep a
 secret, mobile or single-page apps, rely on rotating refresh tokens instead.)
+
+[click] Using the access token: you send it, alone. Whoever holds it gets the data. That's what
+"bearer" means, RFC 6750.
 -->
 
 ---
