@@ -172,7 +172,7 @@ export const channelsBeats: Beat<CoreCtx>[] = [
   {
     id: "one-way",
     async run({ world }, instant) {
-      await Promise.all([to(world.get("secret"), { opacity: 0, duration: 0.3 }, instant), hideTraits(world, BACK_TRAITS, instant)]);
+      await to(world.get("secret"), { opacity: 0, duration: 0.3 }, instant);
       const g = el("g", { class: "one-way" }, world.layers.objects);
       world.add("one-way", g);
       el("path", { class: "one-way-path", d: "M1436 720 L488 720", "marker-end": world.url("arrow-blocked") }, g);
@@ -205,7 +205,10 @@ export const channelsBeats: Beat<CoreCtx>[] = [
   {
     id: "endpoints",
     async run({ world }, instant) {
-      await to([world.get("one-way"), world.get("envelope")], { opacity: 0, duration: 0.4 }, instant);
+      await Promise.all([
+        to([world.get("one-way"), world.get("envelope")], { opacity: 0, duration: 0.4 }, instant),
+        hideTraits(world, BACK_TRAITS, instant),
+      ]);
       const authorize = endpoint(world, "ep-authorize", "/authorize", 1840, 652);
       const token = endpoint(world, "ep-token", "/token", 1540, 800);
       const visits = endpoint(world, "ep-visits", "/v1/visits", 1540, 1030);
