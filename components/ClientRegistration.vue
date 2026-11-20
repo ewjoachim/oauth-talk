@@ -112,6 +112,7 @@ h2 {
 .credentials.gone,
 .attempts.gone {
   opacity: 0;
+  pointer-events: none;
 }
 
 .form.centered {
@@ -315,11 +316,13 @@ label {
   display: flex;
   flex-direction: column;
   opacity: 0;
+  pointer-events: none;
   transition: opacity 0.6s ease 0.3s;
 }
 
 .botify-box.on {
   opacity: 1;
+  pointer-events: auto;
 }
 
 .box-head {

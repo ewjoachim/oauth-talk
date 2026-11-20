@@ -61,6 +61,10 @@
     translate 0.5s ease;
 }
 
+.reveal:not(.on) {
+  pointer-events: none;
+}
+
 .reveal.on {
   opacity: 1;
   translate: 0 0;
