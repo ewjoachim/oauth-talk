@@ -126,7 +126,7 @@ That's why the flow goes through the browser at all. Rule: only short-lived, sin
 useless-on-their-own things in the front channel.
 
 [click] One endpoint per lane. /authorize is a web page Bob visits: login, consent. /token is an
-API Botify calls. And the API, on the side.
+API Botify calls.
 
 [click] At /token, grant_type says what proof Botify brings in exchange for a token: a code, a
 refresh token, its own credentials, a JWT… The list is extensible, that's how later RFCs keep
