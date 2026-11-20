@@ -112,7 +112,7 @@ Same picture, plus the browser. The most useful idea of the talk.
 
 [click] What it's like there. URLs leak: browser history, server logs, the Referer header,
 extensions. The browser reaches private networks, Bob's laptop, the intranet. Bob sees it, and can
-act: log in, consent. And it speaks HTML pages, made for a person, not JSON for a program. It can also be tampered
+act: log in, consent. And it speaks HTML pages, made for a person, not JSON for a program. Both sides can send through it. It can also be tampered
 with, and Botify can't prove who it is there.
 
 [click] The back channel: a direct TLS call from Botify to VisitStats. Nothing leaks, Botify proves

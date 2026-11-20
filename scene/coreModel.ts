@@ -76,43 +76,52 @@ const LANES: Record<string, LaneSpec> = {
 
 type Trait = { id: string; label: string };
 
-const FRONT_TRAITS: Trait[] = [
-  { id: "trait-leaks", label: "URLs leak" },
-  { id: "trait-network", label: "reaches private networks" },
-  { id: "trait-visible", label: "Bob sees it" },
-  { id: "trait-html", label: "HTML pages" },
+const FRONT_TRAITS: Trait[][] = [
+  [
+    { id: "trait-leaks", label: "URLs leak" },
+    { id: "trait-visible", label: "Bob sees it" },
+    { id: "trait-two-way", label: "two-way" },
+  ],
+  [
+    { id: "trait-network", label: "reaches private networks" },
+    { id: "trait-html", label: "HTML pages" },
+  ],
 ];
 
-const BACK_TRAITS: Trait[] = [
-  { id: "trait-private", label: "nothing leaks" },
-  { id: "trait-auth", label: "Botify proves who it is" },
-  { id: "trait-hidden", label: "Bob never sees it" },
-  { id: "trait-json", label: "JSON APIs" },
+const BACK_TRAITS: Trait[][] = [
+  [
+    { id: "trait-private", label: "nothing leaks" },
+    { id: "trait-hidden", label: "Bob never sees it" },
+    { id: "trait-one-way", label: "one-way" },
+  ],
+  [
+    { id: "trait-auth", label: "Botify proves who it is" },
+    { id: "trait-json", label: "JSON APIs" },
+  ],
 ];
 
 const TRAIT_GAP = 24;
-function traitPlaces(traits: Trait[], rows: number[]) {
-  return rows.flatMap((y, row) => {
-    const pair = traits.slice(row * 2, row * 2 + 2);
-    const widths = pair.map((trait) => monoWidth(trait.label, 22) + 36);
+function traitPlaces(rows: Trait[][], ys: number[]) {
+  return rows.flatMap((row, r) => {
+    const widths = row.map((trait) => monoWidth(trait.label, 22) + 36);
     let left = 960 - (widths.reduce((sum, width) => sum + width, 0) + TRAIT_GAP * (widths.length - 1)) / 2;
     return widths.map((width) => {
       const x = left + width / 2;
       left += width + TRAIT_GAP;
-      return { x, y };
+      return { x, y: ys[r] };
     });
   });
 }
 
-async function showTraits(world: World, traits: Trait[], rows: number[], cls: string, instant: boolean) {
-  const places = traitPlaces(traits, rows);
-  const chips = traits.map((trait, i) => chip(world, trait.id, trait.label, places[i].x, places[i].y, cls));
+async function showTraits(world: World, rows: Trait[][], ys: number[], cls: string, instant: boolean) {
+  const places = traitPlaces(rows, ys);
+  const chips = rows.flat().map((trait, i) => chip(world, trait.id, trait.label, places[i].x, places[i].y, cls));
   chips.forEach((c, i) => gsap.set(c, { opacity: 0, y: places[i].y - 30 }));
   await to(chips, { opacity: 1, y: (i: number) => places[i].y, duration: 0.5, stagger: 0.2 }, instant);
 }
 
-function hideTraits(world: World, traits: Trait[], instant: boolean) {
-  return to(traits.map((trait) => world.get(trait.id)), { opacity: 0, duration: 0.4 }, instant);
+function hideTraits(world: World, rows: Trait[][], instant: boolean) {
+  return to(rows.flat().map((trait) => world.get(trait.id)), { opacity: 0, duration: 0.4 }, instant);
 }
 
 const GRANT_TYPES = [
