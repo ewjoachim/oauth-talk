@@ -16,8 +16,12 @@ const { $clicks } = useSlideContext();
           <span class="name">ACCESS TOKEN</span>
           <span class="life">1 hour</span>
         </div>
-        <div class="trips many">
-          <span v-for="i in 6" :key="i" class="trip" :style="{ animationDelay: `${i * 0.35}s` }" />
+        <div class="lane">
+          <div class="trips many">
+            <span v-for="i in 6" :key="i" class="trip" :style="{ animationDelay: `${i * 0.35}s` }" />
+          </div>
+          <pre class="reveal" :class="{ on: $clicks >= 2 }"><span class="method">GET</span> /v1/visits
+Authorization: Bearer <mark class="access">eyJhbGciOiJSUzI1NiIs…</mark></pre>
         </div>
         <RoleChip role="api" class="target">VisitStats API</RoleChip>
       </div>
@@ -28,22 +32,20 @@ const { $clicks } = useSlideContext();
           <span class="name">REFRESH TOKEN</span>
           <span class="life">90 days</span>
         </div>
-        <div class="trips">
-          <span class="trip once" />
+        <div class="lane">
+          <div class="trips">
+            <span class="trip once" />
+          </div>
+          <pre class="reveal" :class="{ on: $clicks >= 3 }"><span class="method">POST</span> /token
+grant_type=refresh_token
+&refresh_token=<mark class="refresh">8xLqT0vNw…</mark>
+<mark class="client">&client_id=botify</mark>
+<mark class="client">&client_secret=s3cr3t-••••</mark></pre>
         </div>
         <RoleChip role="as" class="target">VisitStats authorization server</RoleChip>
       </div>
     </div>
 
-    <div class="requests">
-      <pre class="reveal" :class="{ on: $clicks >= 2 }"><span class="method">GET</span> /v1/visits
-Authorization: Bearer <mark class="access">eyJhbGciOiJSUzI1NiIs…</mark></pre>
-      <pre class="reveal" :class="{ on: $clicks >= 3 }"><span class="method">POST</span> /token
-grant_type=refresh_token
-&refresh_token=<mark class="refresh">8xLqT0vNw…</mark>
-<mark class="client">&client_id=botify</mark>
-<mark class="client">&client_secret=s3cr3t-••••</mark></pre>
-    </div>
   </div>
 </template>
 
@@ -66,14 +68,25 @@ h2 {
 
 .rows {
   display: grid;
-  gap: 40px;
+  gap: 30px;
 }
 
 .row {
   display: grid;
   grid-template-columns: 300px 1fr auto;
-  align-items: center;
+  align-items: start;
   gap: 40px;
+}
+
+.lane {
+  padding-top: 73px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.target {
+  margin-top: 52px;
 }
 
 .card {
@@ -164,22 +177,16 @@ h2 {
   font-weight: 600;
 }
 
-.requests {
-  margin-top: 64px;
-  display: flex;
-  align-items: flex-start;
-  gap: 40px;
-}
-
 pre {
   margin: 0;
-  padding: 24px 30px;
+  align-self: flex-start;
+  padding: 20px 28px;
   border-radius: 18px;
   background: var(--surface-2);
   border: 2px solid var(--border);
   font-family: var(--font-mono);
-  font-size: 26px;
-  line-height: 1.55;
+  font-size: 24px;
+  line-height: 1.5;
   color: var(--text);
 }
 
