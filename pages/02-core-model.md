@@ -116,7 +116,7 @@ act: log in, consent. And it speaks HTML pages, made for a person, not JSON for 
 with, and Botify can't prove who it is there.
 
 [click] The back channel: a direct TLS call from Botify to VisitStats, where Botify proves who it
-is. Secure, and JSON, for programs. Real secrets only ever travel here.
+is. Leak-proof, and JSON, for programs. Real secrets only ever travel here.
 
 [click] And it only goes one way. VisitStats can't call Botify: Botify may be a CLI on a laptop,
 behind NAT, on an internal network.

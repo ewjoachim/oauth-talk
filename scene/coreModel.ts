@@ -90,7 +90,7 @@ const FRONT_TRAITS: Trait[][] = [
 
 const BACK_TRAITS: Trait[][] = [
   [
-    { id: "trait-secure", label: "secure" },
+    { id: "trait-sealed", label: "leak-proof" },
     { id: "trait-one-way", label: "one-way" },
     { id: "trait-json", label: "JSON APIs" },
   ],
