@@ -21,6 +21,65 @@ token. The API only checks tokens.
 
 ---
 layout: full
+clicks: 3
+---
+
+<ClientRegistration />
+
+<!--
+Before any flow, the authorization server has to know the client. Botify registers on VisitStats'
+developer portal.
+
+[click] It gets a client_id, which is public, and a client_secret, which proves on the back channel
+that Botify is Botify. And it declares its redirect URI: where codes may be sent.
+
+[click] That's what stops an attacker from asking for codes to be delivered to their own site.
+Anything else than the registered URI is refused.
+
+[click] Keep this in mind: registered beforehand, by hand. Section 7 is about breaking that.
+-->
+
+---
+layout: full
+clicks: 3
+---
+
+<ScopesConsent />
+
+<!--
+The consent screen. VisitStats asks Bob: Botify wants to read your visit statistics.
+
+[click] That line is a scope. Scopes limit what the token allows.
+
+[click] Independently of what Bob himself can do. Bob can do a lot. The token only gets what he
+agreed to, and he can only delegate what he has.
+
+[click] Scope names are free-form strings, defined by each API. OAuth doesn't standardise them.
+-->
+
+---
+layout: full
+clicks: 3
+---
+
+<TwoTokens />
+
+<!--
+Two tokens. The access token goes to the API, on every single call. It travels a lot, so it's
+short-lived: if it leaks, the damage is limited in time.
+
+[click] The refresh token only ever goes back to the authorization server, over the back channel.
+So it can live longer, and gets new access tokens without bothering Bob. Revocation mostly
+happens on the refresh token.
+
+[click] Both are bearer tokens, RFC 6750.
+
+[click] Like cash: whoever holds it can spend it. No proof required. That's why TLS is mandatory
+and lifetimes are short.
+-->
+
+---
+layout: full
 clicks: 7
 ---
 
