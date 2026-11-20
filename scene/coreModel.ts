@@ -74,12 +74,25 @@ const LANES: Record<string, LaneSpec> = {
   api: { channel: "api", d: "M484 1030 L1436 1030", arrow: "end", label: { lines: ["API call"], x: 960, y: 1076 } },
 };
 
-const LEAKS = [
-  { id: "leak-history", label: "history", x: 700 },
-  { id: "leak-logs", label: "server logs", x: 880 },
-  { id: "leak-referer", label: "Referer", x: 1060 },
-  { id: "leak-extensions", label: "extensions", x: 1230 },
+const FRONT_TRAITS = [
+  { id: "trait-leaks", label: "URLs leak" },
+  { id: "trait-network", label: "reaches private networks" },
+  { id: "trait-visible", label: "Bob sees it" },
+  { id: "trait-html", label: "HTML pages" },
 ];
+
+const TRAIT_GAP = 24;
+
+function traitCentres() {
+  const widths = FRONT_TRAITS.map((trait) => monoWidth(trait.label, 22) + 36);
+  const total = widths.reduce((a, b) => a + b, 0) + TRAIT_GAP * (widths.length - 1);
+  let left = 960 - total / 2;
+  return widths.map((width) => {
+    const centre = left + width / 2;
+    left += width + TRAIT_GAP;
+    return centre;
+  });
+}
 
 const GRANT_TYPES = [
   "authorization_code",
@@ -118,9 +131,10 @@ export const channelsBeats: Beat<CoreCtx>[] = [
     },
   },
   {
-    id: "front-leaks",
+    id: "front-traits",
     async run({ world }, instant) {
-      const chips = LEAKS.map((leak) => chip(world, leak.id, leak.label, leak.x, 490, "leak"));
+      const centres = traitCentres();
+      const chips = FRONT_TRAITS.map((trait, i) => chip(world, trait.id, trait.label, centres[i], 490, "leak"));
       gsap.set(chips, { opacity: 0, y: 460 });
       await to(chips, { opacity: 1, y: 490, duration: 0.5, stagger: 0.2 }, instant);
     },
@@ -128,7 +142,7 @@ export const channelsBeats: Beat<CoreCtx>[] = [
   {
     id: "back-channel",
     async run({ world }, instant) {
-      await to(LEAKS.map((leak) => world.get(leak.id)), { opacity: 0, duration: 0.4 }, instant);
+      await to(FRONT_TRAITS.map((trait) => world.get(trait.id)), { opacity: 0, duration: 0.4 }, instant);
       await revealLane(world, "back", LANES.back, instant);
       const secret = chip(world, "secret", "client_secret", 0, 0, "secret");
       gsap.set(secret, { x: 600, y: 760, opacity: 0 });
