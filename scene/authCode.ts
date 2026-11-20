@@ -494,7 +494,7 @@ export const authCodeSceneBeats: Beat<SceneCtx>[] = [
         frame: BOTIFY,
         accent: true,
         headerRight: true,
-        roles: [{ text: "client", x: (BOTIFY.left + BOTIFY.right) / 2, y: BOTIFY.bottom - 20 }],
+        roles: [{ text: "client", x: (BOTIFY.left + BOTIFY.right) / 2, y: BOTIFY.bottom - 20, kind: "client" }],
         endpoints: [
           { id: "ep-connect", label: "/connect", x: 380, y: 740 },
           { id: "ep-cb", label: "/cb", x: 380, y: 820 },
@@ -507,8 +507,8 @@ export const authCodeSceneBeats: Beat<SceneCtx>[] = [
         frame: VISITSTATS,
         divider: VISITSTATS.divider,
         roles: [
-          { text: "authorization server", x: center, y: VISITSTATS.divider - 20 },
-          { text: "API · resource server", x: center, y: VISITSTATS.bottom - 20 },
+          { text: "authorization server", x: center, y: VISITSTATS.divider - 20, kind: "as" },
+          { text: "API · resource server", x: center, y: VISITSTATS.bottom - 20, kind: "api" },
         ],
         endpoints: [
           { id: "ep-authorize", label: "/authorize", x: 1540, y: 720 },
@@ -520,7 +520,7 @@ export const authCodeSceneBeats: Beat<SceneCtx>[] = [
           { id: "dock-api", ...DOCKS.api },
         ],
       });
-      person(world, "bob", { label: "Bob", role: "resource owner", ...POS.bob });
+      person(world, "bob", { label: "Bob", role: "resource owner", kind: "user", ...POS.bob });
       ctx.browser = browser(world, "browser", POS.browser);
       ctx.browser.setUrl([{ text: "app.botify.example/settings/integrations" }]);
       botifyPage(ctx.browser.page, "connect");

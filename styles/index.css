@@ -123,8 +123,13 @@
   fill: var(--muted);
 }
 
-.world .person circle,
-.world .person path {
+.world .role-shape.user { fill: var(--role-user); }
+.world .role-shape.client { fill: var(--role-client); }
+.world .role-shape.as { fill: var(--role-as); }
+.world .role-shape.api { fill: var(--role-api); }
+
+.world .person > circle,
+.world .person > path {
   fill: var(--surface-2);
   stroke: var(--accent-soft);
   stroke-width: 2;

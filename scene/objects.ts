@@ -33,6 +33,36 @@ export function serverIcon(parent: SVGGElement, x: number, y: number, scale: num
   return g;
 }
 
+export type RoleKind = "user" | "client" | "as" | "api";
+
+const ROLE_SHAPE = 9;
+
+function roleShape(parent: SVGElement, kind: RoleKind, cx: number, cy: number) {
+  const r = ROLE_SHAPE;
+  const attrs = { class: `role-shape ${kind}` };
+  if (kind === "user") return el("circle", { ...attrs, cx, cy, r }, parent);
+  if (kind === "client") return el("rect", { ...attrs, x: cx - r, y: cy - r, width: 2 * r, height: 2 * r, rx: 2 }, parent);
+  if (kind === "as") return el("path", { ...attrs, d: `M${cx} ${cy - r - 1} L${cx + r + 1} ${cy + r} L${cx - r - 1} ${cy + r} Z` }, parent);
+  return el("path", { ...attrs, d: `M${cx} ${cy - r - 1} L${cx + r + 1} ${cy} L${cx} ${cy + r + 1} L${cx - r - 1} ${cy} Z` }, parent);
+}
+
+export function roleLabel(parent: SVGElement, content: string, x: number, y: number, kind?: RoleKind) {
+  const g = el("g", { class: "role-label" }, parent);
+  if (!kind) {
+    text(g, content, { class: "role", "text-anchor": "middle", x, y });
+    return g;
+  }
+  const label = text(g, content, { class: "role", "text-anchor": "middle", x: x + 14, y });
+  const shape = roleShape(g, kind, 0, y - 8);
+  const align = () => {
+    const width = label.getComputedTextLength() || content.length * 11;
+    gsap.set(shape, { x: x + 14 - width / 2 - 20 });
+  };
+  align();
+  document.fonts.ready.then(align);
+  return g;
+}
+
 export type Frame = { left: number; right: number; top: number; bottom: number };
 export const DOCK = { width: 320, height: 140 };
 
@@ -45,7 +75,7 @@ export function provider(
     accent?: boolean;
     headerRight?: boolean;
     divider?: number;
-    roles: { text: string; x: number; y: number }[];
+    roles: { text: string; x: number; y: number; kind?: RoleKind }[];
     endpoints: { id: string; label: string; x: number; y: number }[];
     docks: { id: string; x: number; y: number }[];
   },
@@ -61,7 +91,7 @@ export function provider(
     text(g, opts.label, { class: "actor-label", x: left + 110, y: top + 58 });
   }
   if (opts.divider) el("line", { class: "provider-divider", x1: left, x2: right, y1: opts.divider, y2: opts.divider }, g);
-  for (const role of opts.roles) text(g, role.text, { class: "role", "text-anchor": "middle", x: role.x, y: role.y });
+  for (const role of opts.roles) roleLabel(g, role.text, role.x, role.y, role.kind);
   world.add(id, g);
   for (const dock of opts.docks) {
     const d = el("g", { class: "dock" }, g);
@@ -77,12 +107,12 @@ export function provider(
   return g;
 }
 
-export function person(world: World, id: string, opts: { label: string; role: string; x: number; y: number }) {
+export function person(world: World, id: string, opts: { label: string; role: string; kind?: RoleKind; x: number; y: number }) {
   const g = place(el("g", { class: "person" }, world.layers.actors), opts.x, opts.y);
   el("circle", { cx: 0, cy: -34, r: 18 }, g);
   el("path", { d: "M-32 20 Q-32 -8 0 -8 Q32 -8 32 20 Z" }, g);
   text(g, opts.label, { class: "person-label", "text-anchor": "middle", y: 56 });
-  text(g, opts.role, { class: "role", "text-anchor": "middle", y: 86 });
+  roleLabel(g, opts.role, 0, 86, opts.kind);
   return world.add(id, g);
 }
 
