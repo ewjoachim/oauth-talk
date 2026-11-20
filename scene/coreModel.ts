@@ -169,7 +169,6 @@ export const channelsBeats: Beat<CoreCtx>[] = [
   {
     id: "back-channel",
     async run({ world }, instant) {
-      await hideTraits(world, FRONT_TRAITS, instant);
       await revealLane(world, "back", LANES.back, instant);
       await showTraits(world, BACK_TRAITS, [912, 976], "secret", instant);
       const secret = chip(world, "secret", "client_secret", 0, 0, "secret");
@@ -216,7 +215,7 @@ export const channelsBeats: Beat<CoreCtx>[] = [
     async run({ world }, instant) {
       await Promise.all([
         to([world.get("one-way"), world.get("envelope")], { opacity: 0, duration: 0.4 }, instant),
-        hideTraits(world, BACK_TRAITS, instant),
+        hideTraits(world, [...FRONT_TRAITS, ...BACK_TRAITS], instant),
       ]);
       const authorize = endpoint(world, "ep-authorize", "/authorize", 1840, 652);
       const token = endpoint(world, "ep-token", "/token", 1540, 800);
