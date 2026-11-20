@@ -30,8 +30,8 @@ function state(i: number) {
 
 <style scoped>
 .timeline {
-  --slot: 180px;
-  --line-y: 54px;
+  --slot: 186px;
+  --line-y: 62px;
   position: relative;
   display: flex;
   justify-content: space-between;
@@ -74,16 +74,16 @@ function state(i: number) {
 }
 
 .year {
-  height: 36px;
+  height: 40px;
   font-family: var(--font-mono);
-  font-size: 22px;
+  font-size: 26px;
   color: var(--muted);
 }
 
 .dot {
-  width: 28px;
-  height: 28px;
-  margin: 4px 0 14px;
+  width: 36px;
+  height: 36px;
+  margin: 4px 0 16px;
   border-radius: 50%;
   box-sizing: border-box;
   border: 4px solid var(--accent);
@@ -96,14 +96,14 @@ function state(i: number) {
 .name {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 24px;
+  font-size: 30px;
   line-height: 1.15;
   color: var(--text);
 }
 
 .question {
   margin-top: 8px;
-  font-size: 18px;
+  font-size: 21px;
   line-height: 1.3;
   color: var(--muted);
   text-wrap: balance;
