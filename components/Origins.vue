@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useSlideContext } from "@slidev/client";
-import { computed, onMounted, onUnmounted, ref } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 
 const { $clicks } = useSlideContext();
 
@@ -32,6 +32,15 @@ const WS_SPECS = [
 ];
 
 const wsIndex = ref(0);
+const wsMeasure = ref<HTMLElement>();
+const wsWidth = ref<number>();
+watch(
+  [wsIndex, wsMeasure],
+  () => {
+    if (wsMeasure.value) wsWidth.value = wsMeasure.value.offsetWidth;
+  },
+  { flush: "post" },
+);
 let wsTimer: ReturnType<typeof setInterval> | undefined;
 onMounted(() => {
   wsTimer = setInterval(() => (wsIndex.value = (wsIndex.value + 1) % WS_SPECS.length), 900);
@@ -149,7 +158,7 @@ Authorization: OAuth oauth_token="ad180jjd733klru7",
         <section v-else-if="stage === 4" key="hell">
           <div class="kicker">July 2012</div>
           <blockquote>
-            “OAuth 2.0 is a bad protocol. <span class="nowrap ws">WS-* bad.<svg class="ws-arrow" viewBox="0 0 44 300" aria-hidden="true"><path d="M40 4 C 14 4, 10 10, 10 40 L 10 262 C 10 290, 16 292, 34 292" /><path d="M26 284 L 36 292 L 26 300" /></svg><div class="ws-card"><span class="ws-prefix">WS-</span><Transition name="ws-swap" mode="out-in"><span :key="wsIndex" class="ws-suffix">{{ WS_SPECS[wsIndex] }}</span></Transition></div></span> It is bad enough that I no longer want to be associated with it.”
+            “OAuth 2.0 is a bad protocol. <span class="nowrap ws">WS-* bad.<svg class="ws-arrow" viewBox="0 0 44 300" aria-hidden="true"><path d="M40 4 C 14 4, 10 10, 10 40 L 10 262 C 10 290, 16 292, 34 292" /><path d="M26 284 L 36 292 L 26 300" /></svg><div class="ws-card"><span class="ws-prefix">WS-</span><span class="ws-slot" :style="wsWidth ? { width: `${wsWidth}px` } : {}"><Transition name="ws-swap" mode="out-in"><span :key="wsIndex" class="ws-suffix">{{ WS_SPECS[wsIndex] }}</span></Transition></span><span ref="wsMeasure" class="ws-measure" aria-hidden="true">{{ WS_SPECS[wsIndex] }}</span></div></span> It is bad enough that I no longer want to be associated with it.”
           </blockquote>
           <p class="cite">Eran Hammer, lead editor, resigning: <i>OAuth 2.0 and the Road to Hell</i></p>
         </section>
@@ -691,7 +700,7 @@ blockquote {
   position: absolute;
   left: 0;
   top: 300px;
-  width: 860px;
+  width: max-content;
   padding: 22px 36px;
   border: 2px solid var(--border);
   border-radius: 18px;
@@ -708,9 +717,27 @@ blockquote {
   color: var(--text);
 }
 
+.ws-slot {
+  display: inline-block;
+  vertical-align: bottom;
+  transition: width 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
 .ws-suffix {
   display: inline-block;
   color: var(--accent-pale);
+}
+
+.ws-measure {
+  position: absolute;
+  visibility: hidden;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-slot {
+    transition: none;
+  }
 }
 
 .ws-swap-enter-active,
