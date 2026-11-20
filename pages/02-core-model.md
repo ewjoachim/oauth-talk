@@ -42,13 +42,16 @@ diagram from now on.
 
 ---
 layout: full
-clicks: 3
+clicks: 5
 ---
 
 <ScopesConsent />
 
 <!--
-The consent screen. VisitStats asks Bob: Botify wants to read your visit statistics.
+What Bob sees. Same Botify page as in 2008, but no password field any more: one button.
+
+[click] He clicks, and lands on VisitStats. VisitStats asks him: Botify wants to read your visit
+statistics.
 
 [click] That line is a scope. Scopes limit what the token allows.
 
@@ -56,6 +59,9 @@ The consent screen. VisitStats asks Bob: Botify wants to read your visit statist
 agreed to, and he can only delegate what he has.
 
 [click] Scope names are free-form strings, defined by each API. OAuth doesn't standardise them.
+
+[click] Bob clicks Allow, and he's back on Botify, connected. He never typed his VisitStats
+password into Botify. How the token got there is section 3.
 -->
 
 ---

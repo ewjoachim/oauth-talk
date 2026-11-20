@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import { useSlideContext } from "@slidev/client";
+import { computed } from "vue";
 
 const { $clicks } = useSlideContext();
+
+const page = computed(() => ($clicks.value === 0 ? "before" : $clicks.value >= 5 ? "after" : "consent"));
+const url = computed(() =>
+  page.value === "consent" ? "visitstats.example/authorize?…&scope=visits:read" : "app.botify.com/integrations/visitstats",
+);
 
 const BOB_CAN = ["visits:read", "visits:write", "billing", "users:admin"];
 
@@ -14,22 +20,25 @@ const ELSEWHERE = [
 
 <template>
   <div class="scopes">
-    <div class="kicker">Scopes and consent</div>
-    <h2>Bob says yes to one thing</h2>
+    <div class="kicker">Consent</div>
+    <h2>What Bob sees</h2>
 
     <div class="stage">
-      <div class="screen" :class="{ centered: $clicks < 2 }">
-        <BrowserWindow url="visitstats.example/authorize?…&scope=visits:read" highlight="scope=visits:read">
-          <ConsentScreen provider="VisitStats" client="Botify" :permissions="[{ label: 'Read your visit statistics' }]">
-            <template #after-permission>
-              <code class="scope reveal" :class="{ on: $clicks >= 1 }">scope=visits:read</code>
-            </template>
-          </ConsentScreen>
+      <div class="screen" :class="{ centered: $clicks < 3 || $clicks >= 5, consent: page === 'consent' }">
+        <BrowserWindow :url="url" highlight="scope=visits:read">
+          <Transition name="page" mode="out-in">
+            <ConsentScreen v-if="page === 'consent'" provider="VisitStats" client="Botify" :permissions="[{ label: 'Read your visit statistics' }]">
+              <template #after-permission>
+                <code class="scope reveal" :class="{ on: $clicks >= 2 }">scope=visits:read</code>
+              </template>
+            </ConsentScreen>
+            <BotifyIntegration v-else :key="page" :connected="page === 'after'" />
+          </Transition>
         </BrowserWindow>
       </div>
 
       <div class="side">
-        <div class="subset reveal" :class="{ on: $clicks >= 2 }">
+        <div class="subset reveal" :class="{ on: $clicks >= 3 && $clicks < 5 }">
           <div class="group">
             <div class="group-label"><RoleChip role="user">Bob</RoleChip> can</div>
             <div class="perms">
@@ -44,7 +53,7 @@ const ELSEWHERE = [
           </div>
         </div>
 
-        <div class="elsewhere reveal" :class="{ on: $clicks >= 3 }">
+        <div class="elsewhere reveal" :class="{ on: $clicks === 4 }">
           <div v-for="item in ELSEWHERE" :key="item.api" class="other">
             <span class="api">{{ item.api }}</span>
             <code>{{ item.scope }}</code>
@@ -88,9 +97,19 @@ h2 {
   translate: 390px 0;
 }
 
-.screen :deep(.page) {
+.screen.consent :deep(.page) {
   padding: 32px;
   background: #f3f1fb;
+}
+
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
 }
 
 .scope {
