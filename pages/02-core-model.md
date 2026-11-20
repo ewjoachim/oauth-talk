@@ -101,6 +101,7 @@ layout: full
 clicks: 7
 ---
 
+<SlideTitle kicker="Channels" title="Two roads" />
 <StageScene scene="channels" />
 <ConceptTrack :current="$clicks >= 7 ? 'grant-types' : $clicks >= 6 ? 'endpoints' : 'channels'" />
 

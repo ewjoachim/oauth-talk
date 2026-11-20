@@ -68,8 +68,8 @@ export const rolesBeats: Beat<CoreCtx>[] = [
 ];
 
 const LANES: Record<string, LaneSpec> = {
-  frontIn: { channel: "front", d: "M656 200 Q170 200 170 592", arrow: "both", label: { lines: ["front", "channel"], x: 70, y: 380 } },
-  frontOut: { channel: "front", d: "M1264 200 Q1840 200 1840 596", arrow: "both", label: { lines: ["front", "channel"], x: 1560, y: 380 } },
+  frontIn: { channel: "front", d: "M656 300 Q170 300 170 592", arrow: "both", label: { lines: ["front", "channel"], x: 70, y: 440 } },
+  frontOut: { channel: "front", d: "M1264 300 Q1840 300 1840 596", arrow: "both", label: { lines: ["front", "channel"], x: 1560, y: 440 } },
   back: { channel: "back", d: "M484 800 L1436 800", arrow: "end", label: { lines: ["back channel"], x: 960, y: 846 } },
   api: { channel: "api", d: "M484 1030 L1436 1030", arrow: "end", label: { lines: ["API call"], x: 960, y: 1076 } },
 };
@@ -120,9 +120,9 @@ export const channelsBeats: Beat<CoreCtx>[] = [
   {
     id: "front-leaks",
     async run({ world }, instant) {
-      const chips = LEAKS.map((leak) => chip(world, leak.id, leak.label, leak.x, 450, "leak"));
-      gsap.set(chips, { opacity: 0, y: 420 });
-      await to(chips, { opacity: 1, y: 450, duration: 0.5, stagger: 0.2 }, instant);
+      const chips = LEAKS.map((leak) => chip(world, leak.id, leak.label, leak.x, 490, "leak"));
+      gsap.set(chips, { opacity: 0, y: 460 });
+      await to(chips, { opacity: 1, y: 490, duration: 0.5, stagger: 0.2 }, instant);
     },
   },
   {
@@ -164,7 +164,7 @@ export const channelsBeats: Beat<CoreCtx>[] = [
         return;
       }
       await to(envelope, { opacity: 1, duration: 0.3 }, false);
-      await along(envelope, pathOf(world, "frontOut"), true, { x: 1264, y: 200 }, false, 1.2);
+      await along(envelope, pathOf(world, "frontOut"), true, { x: 1264, y: 300 }, false, 1.2);
       await to(envelope, { x: 656, duration: 0.8, ease: "power1.inOut" }, false);
       await along(envelope, pathOf(world, "frontIn"), false, { x: 170, y: 560 }, false, 1.2);
     },
@@ -190,10 +190,10 @@ export const channelsBeats: Beat<CoreCtx>[] = [
       world.add("grant-card", card);
       const lineHeight = 40;
       const height = (GRANT_TYPES.length + 1) * lineHeight + 40;
-      el("rect", { x: 520, y: 400, width: 880, height, rx: 20 }, card);
-      text(card, "POST /token", { class: "grant-first", x: 556, y: 450 });
+      el("rect", { x: 520, y: 440, width: 880, height, rx: 20 }, card);
+      text(card, "POST /token", { class: "grant-first", x: 556, y: 490 });
       const lines = GRANT_TYPES.map((value, i) => {
-        const row = el("text", { x: 556, y: 450 + (i + 1) * lineHeight }, card);
+        const row = el("text", { x: 556, y: 490 + (i + 1) * lineHeight }, card);
         el("tspan", { class: "grant-key" }, row).textContent = "grant_type=";
         el("tspan", { class: "grant-value" }, row).textContent = value;
         return row;
