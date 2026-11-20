@@ -41,6 +41,7 @@ const ahead = computed(() => expected.value !== undefined && progress.value >= e
     <div class="progress-fill" :style="{ width: `${shared * 100}%` }" />
     <div class="progress-gap" :class="{ ahead }" :style="{ left: `${shared * 100}%`, width: `${gap * 100}%` }" />
   </div>
+  <div v-if="!isPresenter" class="slide-number">{{ currentSlideNo }}<span v-if="clicks">·{{ clicks }}</span></div>
   <CommentLayer v-if="dev && !isPresenter && !isPrintMode" />
 </template>
 
@@ -52,6 +53,20 @@ const ahead = computed(() => expected.value !== undefined && progress.value >= e
   bottom: 0;
   height: 8px;
   background: var(--surface);
+}
+
+.slide-number {
+  position: absolute;
+  right: 28px;
+  bottom: 22px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.slide-number span {
+  opacity: 0.6;
 }
 
 .progress-gap {
