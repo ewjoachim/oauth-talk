@@ -1,25 +1,26 @@
 <template>
-  <svg class="click-cursor" viewBox="-2 -2 28 40" aria-hidden="true">
-    <path d="M0 0 L0 30 L8 23 L14 36 L20 33 L14 21 L24 21 Z" />
+  <svg class="click-cursor" viewBox="1 1 17 27" aria-hidden="true">
+    <path d="M1 1 L1 23.5 L6.3 18.6 L9.6 26.4 Q9.9 27.1 10.6 26.8 L13.1 25.7 Q13.8 25.4 13.5 24.7 L10.3 17.1 L17.4 17.1 Z" />
   </svg>
 </template>
 
 <style scoped>
 .click-cursor {
   position: absolute;
-  width: 30px;
-  height: 46px;
-  margin: -2px 0 0 -2px;
+  width: 24px;
+  height: 38px;
+  overflow: visible;
   pointer-events: none;
   z-index: 3;
-  transform-origin: 2px 2px;
+  transform-origin: 0 0;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
   animation: press 0.72s 0.3s both;
 }
 
 path {
-  fill: #fff;
-  stroke: var(--bg);
-  stroke-width: 2;
+  fill: #111;
+  stroke: #fff;
+  stroke-width: 1.4;
   stroke-linejoin: round;
 }
 
