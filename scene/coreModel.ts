@@ -1,10 +1,10 @@
 import { gsap } from "gsap";
 import type { Beat } from "./beat";
-import { monoWidth, pathOf } from "./objects";
+import { monoWidth, pathOf, type Browser } from "./objects";
 import { FULL, bobActor, botifyActor, browserActor, revealLane, visitstatsActor, type LaneSpec } from "./layout";
 import { along, el, fadeIn, text, to, type World } from "./world";
 
-export type CoreCtx = { world: World };
+export type CoreCtx = { world: World; browser?: Browser };
 
 function chip(world: World, id: string, label: string, x: number, y: number, cls: string) {
   const width = monoWidth(label, 22) + 36;
@@ -83,7 +83,7 @@ const FRONT_TRAITS: Trait[][] = [
   ],
   [
     { id: "trait-visible", label: "Bob is there" },
-    { id: "trait-html", label: "HTML pages" },
+    { id: "trait-html", label: "302 & HTML" },
   ],
 ];
 
@@ -137,13 +137,34 @@ function endpoint(world: World, id: string, label: string, x: number, y: number)
 
 const CHANNELS_VIEW = { ...FULL, y: 596 };
 
+const IN_BROWSER = { x: 960, y: 270 };
+const AT_ADDRESS_BAR = 150;
+const AUTHORIZE_URL = [{ text: "visitstats.example", cls: "url-host" }, { text: "/authorize?…" }];
+const CALLBACK_URL = [
+  { text: "app.botify.example", cls: "url-host" },
+  { text: "/cb?" },
+  { text: "code=SplxlOBe…", cls: "url-code" },
+];
+
+async function bumpHost(world: World, browser: Browser) {
+  const host = browser.url.querySelector(".url-host");
+  if (!host?.textContent) return;
+  host.setAttribute("fill-opacity", "0");
+  const copy = text(world.layers.overlay, host.textContent, { class: "url url-host", x: browser.urlOrigin.x, y: browser.urlOrigin.y });
+  gsap.set(copy, { transformOrigin: "50% 50%", scale: 1.8, rotation: -12 });
+  await to(copy, { scale: 1, rotation: 0, duration: 0.8, ease: "elastic.out(1, 0.45)" }, false);
+  copy.remove();
+  host.removeAttribute("fill-opacity");
+}
+
 export const channelsBeats: Beat<CoreCtx>[] = [
   {
     id: "stage",
-    async run({ world }, instant) {
+    async run(ctx, instant) {
+      const { world } = ctx;
       await world.look(CHANNELS_VIEW, true);
       bobActor(world);
-      browserActor(world);
+      ctx.browser = browserActor(world);
       botifyActor(world);
       visitstatsActor(world);
       await fadeIn([world.layers.actors], instant);
@@ -194,20 +215,49 @@ export const channelsBeats: Beat<CoreCtx>[] = [
     },
   },
   {
-    id: "bounce",
-    async run({ world }, instant) {
-      const envelope = el("g", { class: "envelope" }, world.layers.objects);
+    id: "bounce-in",
+    async run({ world, browser }, instant) {
+      browser?.setUrl(AUTHORIZE_URL);
+      const envelope = el("g", { class: "envelope" }, world.layers.overlay);
       world.add("envelope", envelope);
-      el("rect", { x: -30, y: -21, width: 60, height: 42, rx: 6 }, envelope);
-      el("path", { d: "M-30 -19 L0 4 L30 -19" }, envelope);
+      el("rect", { x: -40, y: -28, width: 80, height: 56, rx: 8 }, envelope);
+      el("path", { d: "M-40 -26 L0 0 L40 -26" }, envelope);
+      text(envelope, "302", { class: "envelope-tag", x: 0, y: 21, "text-anchor": "middle" });
       gsap.set(envelope, { x: 1840, y: 596, opacity: 0 });
       if (instant) {
-        gsap.set(envelope, { x: 170, y: 560, opacity: 1 });
+        gsap.set(envelope, { ...IN_BROWSER, opacity: 1 });
         return;
       }
       await to(envelope, { opacity: 1, duration: 0.3 }, false);
       await along(envelope, pathOf(world, "frontOut"), true, { x: 1264, y: 300 }, false, 1.2);
-      await to(envelope, { x: 656, duration: 0.8, ease: "power1.inOut" }, false);
+      await to(envelope, { ...IN_BROWSER, duration: 0.6, ease: "power1.out" }, false);
+    },
+  },
+  {
+    id: "redirect",
+    async run({ world, browser }, instant) {
+      const envelope = world.get("envelope");
+      if (instant) {
+        browser?.setUrl(CALLBACK_URL);
+        return;
+      }
+      await to(envelope, { y: AT_ADDRESS_BAR, duration: 0.35, ease: "power2.in" }, false);
+      browser?.setUrl(CALLBACK_URL);
+      await Promise.all([
+        browser ? bumpHost(world, browser) : Promise.resolve(),
+        to(envelope, { y: IN_BROWSER.y, duration: 0.5, ease: "back.out(2)" }, false),
+      ]);
+    },
+  },
+  {
+    id: "bounce-out",
+    async run({ world }, instant) {
+      const envelope = world.get("envelope");
+      if (instant) {
+        gsap.set(envelope, { x: 170, y: 560 });
+        return;
+      }
+      await to(envelope, { x: 656, y: 300, duration: 0.6, ease: "power1.in" }, false);
       await along(envelope, pathOf(world, "frontIn"), false, { x: 170, y: 560 }, false, 1.2);
     },
   },

@@ -157,6 +157,10 @@ export class World {
     container.append(this.svg);
   }
 
+  dispose() {
+    gsap.killTweensOf([this.camera, ...this.svg.querySelectorAll("*")]);
+  }
+
   ref(name: string) {
     return `${this.uid}-${name}`;
   }

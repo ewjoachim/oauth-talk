@@ -270,6 +270,18 @@
   fill: var(--front);
 }
 
+.url-host {
+  fill: var(--text);
+}
+
+.envelope-tag {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 18px;
+  fill: var(--front);
+  stroke: none;
+}
+
 .http-card rect.card {
   fill: var(--surface-2);
   stroke-width: 2;

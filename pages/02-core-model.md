@@ -98,12 +98,12 @@ one is then dead. That's rotation. Look at the access token: it's the one we'll 
 
 ---
 layout: full
-clicks: 7
+clicks: 9
 ---
 
 <SlideTitle kicker="Channels" title="Two roads" />
 <StageScene scene="channels" />
-<ConceptTrack :current="$clicks >= 7 ? 'grant-types' : $clicks >= 6 ? 'endpoints' : 'channels'" />
+<ConceptTrack :current="$clicks >= 9 ? 'grant-types' : $clicks >= 8 ? 'endpoints' : 'channels'" />
 
 <!--
 Same picture, plus the browser. The most useful idea of the talk.
@@ -112,7 +112,7 @@ Same picture, plus the browser. The most useful idea of the talk.
 
 [click] What it's like there. URLs leak: browser history, server logs, the Referer header,
 extensions. It works with Bob's VPN: the browser reaches private networks, the intranet. Bob is there, and can
-act: log in, consent. And it speaks HTML pages, made for a person, not JSON for a program. Either side can start an exchange. It can also be tampered
+act: log in, consent. And it speaks 302 redirects and HTML pages, made for a person, not JSON for a program. Either side can start an exchange. It can also be tampered
 with, and Botify can't prove who it is there.
 
 [click] The back channel: a direct TLS call from Botify to VisitStats, where Botify proves who it
@@ -121,9 +121,13 @@ is. Leak-proof, and JSON, for programs. Real secrets only ever travel here.
 [click] Only Botify dials. VisitStats answers, of course, but it can never call Botify first: Botify
 may be a CLI on a laptop, behind NAT, on an internal network.
 
-[click] So anything VisitStats sends to Botify has to bounce through the browser, with a redirect.
-That's why the flow goes through the browser at all. Rule: only short-lived, single-use,
-useless-on-their-own things in the front channel.
+[click] So anything VisitStats sends to Botify has to bounce through the browser. VisitStats answers
+Bob's browser with a 302 redirect.
+
+[click] The browser follows it: the address bar switches to Botify, with the code in the URL.
+
+[click] And Botify receives it. That's why the flow goes through the browser at all. Rule: only
+short-lived, single-use, useless-on-their-own things in the front channel.
 
 [click] One endpoint per lane. /authorize is a web page Bob visits: login, consent. /token is an
 API Botify calls.
