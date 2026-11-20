@@ -82,15 +82,18 @@ const FRONT_TRAITS = [
 ];
 
 const TRAIT_GAP = 24;
+const TRAIT_ROWS = [480, 544];
 
-function traitCentres() {
-  const widths = FRONT_TRAITS.map((trait) => monoWidth(trait.label, 22) + 36);
-  const total = widths.reduce((a, b) => a + b, 0) + TRAIT_GAP * (widths.length - 1);
-  let left = 960 - total / 2;
-  return widths.map((width) => {
-    const centre = left + width / 2;
-    left += width + TRAIT_GAP;
-    return centre;
+function traitPlaces() {
+  return TRAIT_ROWS.flatMap((y, row) => {
+    const traits = FRONT_TRAITS.slice(row * 2, row * 2 + 2);
+    const widths = traits.map((trait) => monoWidth(trait.label, 22) + 36);
+    let left = 960 - (widths.reduce((sum, width) => sum + width, 0) + TRAIT_GAP * (widths.length - 1)) / 2;
+    return widths.map((width) => {
+      const x = left + width / 2;
+      left += width + TRAIT_GAP;
+      return { x, y };
+    });
   });
 }
 
@@ -133,10 +136,10 @@ export const channelsBeats: Beat<CoreCtx>[] = [
   {
     id: "front-traits",
     async run({ world }, instant) {
-      const centres = traitCentres();
-      const chips = FRONT_TRAITS.map((trait, i) => chip(world, trait.id, trait.label, centres[i], 490, "leak"));
-      gsap.set(chips, { opacity: 0, y: 460 });
-      await to(chips, { opacity: 1, y: 490, duration: 0.5, stagger: 0.2 }, instant);
+      const places = traitPlaces();
+      const chips = FRONT_TRAITS.map((trait, i) => chip(world, trait.id, trait.label, places[i].x, places[i].y, "leak"));
+      chips.forEach((c, i) => gsap.set(c, { opacity: 0, y: places[i].y - 30 }));
+      await to(chips, { opacity: 1, y: (i: number) => places[i].y, duration: 0.5, stagger: 0.2 }, instant);
     },
   },
   {
