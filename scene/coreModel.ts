@@ -95,7 +95,6 @@ const BACK_TRAITS: Trait[][] = [
     { id: "trait-one-way", label: "one-way" },
   ],
   [
-    { id: "trait-auth", label: "Botify proves who it is" },
     { id: "trait-json", label: "JSON APIs" },
   ],
 ];
