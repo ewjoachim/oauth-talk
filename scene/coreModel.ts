@@ -189,6 +189,9 @@ export const channelsBeats: Beat<CoreCtx>[] = [
       gsap.set(cross, { scale: 0, transformOrigin: "50% 50%" });
       await to(g, { opacity: 1, duration: 0.5 }, instant);
       await to(cross, { scale: 1, duration: 0.4, ease: "back.out(2)" }, instant);
+      const pill = chip(world, "cant-dial", "VisitStats can't dial", 960, 636, "danger");
+      gsap.set(pill, { opacity: 0 });
+      await to(pill, { opacity: 1, duration: 0.4 }, instant);
     },
   },
   {
@@ -213,7 +216,7 @@ export const channelsBeats: Beat<CoreCtx>[] = [
     id: "endpoints",
     async run({ world }, instant) {
       await Promise.all([
-        to([world.get("one-way"), world.get("envelope")], { opacity: 0, duration: 0.4 }, instant),
+        to([world.get("one-way"), world.get("cant-dial"), world.get("envelope")], { opacity: 0, duration: 0.4 }, instant),
         hideTraits(world, [...FRONT_TRAITS, ...BACK_TRAITS], instant),
       ]);
       const authorize = endpoint(world, "ep-authorize", "/authorize", 1840, 652);

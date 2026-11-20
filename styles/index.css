@@ -434,6 +434,14 @@
   fill: var(--back);
 }
 
+.stage-chip.danger rect {
+  stroke: var(--danger);
+}
+
+.stage-chip.danger text {
+  fill: var(--danger);
+}
+
 .mini-password rect {
   fill: var(--bg);
   stroke: var(--border);
