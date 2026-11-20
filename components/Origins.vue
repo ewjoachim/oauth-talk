@@ -202,13 +202,6 @@ h2 {
   text-wrap: balance;
 }
 
-.caption {
-  margin: 0;
-  font-size: 30px;
-  color: var(--muted);
-  text-wrap: balance;
-}
-
 b {
   color: var(--accent-pale);
   font-weight: 600;
