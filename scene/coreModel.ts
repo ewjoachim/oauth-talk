@@ -90,11 +90,8 @@ const FRONT_TRAITS: Trait[][] = [
 
 const BACK_TRAITS: Trait[][] = [
   [
-    { id: "trait-private", label: "nothing leaks" },
-    { id: "trait-hidden", label: "Bob never sees it" },
+    { id: "trait-secure", label: "secure" },
     { id: "trait-one-way", label: "one-way" },
-  ],
-  [
     { id: "trait-json", label: "JSON APIs" },
   ],
 ];
@@ -169,7 +166,7 @@ export const channelsBeats: Beat<CoreCtx>[] = [
     id: "back-channel",
     async run({ world }, instant) {
       await revealLane(world, "back", LANES.back, instant);
-      await showTraits(world, BACK_TRAITS, [912, 976], "secret", instant);
+      await showTraits(world, BACK_TRAITS, [912], "secret", instant);
       const secret = chip(world, "secret", "client_secret", 0, 0, "secret");
       gsap.set(secret, { x: 600, y: 760, opacity: 0 });
       await to(secret, { opacity: 1, duration: 0.4 }, instant);
