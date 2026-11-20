@@ -69,7 +69,7 @@ password into Botify. How the token got there is section 3.
 
 ---
 layout: full
-clicks: 3
+clicks: 4
 ---
 
 <TwoTokens />
@@ -86,6 +86,9 @@ short-lived: if it leaks, the damage is limited in time.
 [click] Using the refresh token: Botify also has to prove it's Botify, with its client_id and
 secret, on the back channel. A leaked refresh token alone is useless. (Apps that can't keep a
 secret, mobile or single-page apps, rely on rotating refresh tokens instead.)
+
+[click] Back comes a fresh access token, good for an hour, and often a new refresh token: the old
+one is then dead. That's rotation. Look at the access token: it's the one we'll use next.
 
 [click] Using the access token: you send it, alone. Whoever holds it gets the data. That's what
 "bearer" means, RFC 6750.

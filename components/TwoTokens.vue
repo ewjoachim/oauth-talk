@@ -20,11 +20,18 @@ const { $clicks } = useSlideContext();
           <div class="trips">
             <span class="trip once" />
           </div>
-          <pre class="reveal" :class="{ on: $clicks >= 2 }"><span class="method">POST</span> /token
+          <div class="exchange">
+            <pre class="reveal" :class="{ on: $clicks >= 2 }"><span class="method">POST</span> /token
 grant_type=refresh_token
 &refresh_token=<mark class="refresh">8xLqT0vNw…</mark>
 &client_id=<mark class="client">botify</mark>
 &client_secret=<mark class="client">s3cr3t-••••</mark></pre>
+            <span class="reply-arrow reveal" :class="{ on: $clicks >= 3 }" aria-hidden="true">→</span>
+            <pre class="reveal" :class="{ on: $clicks >= 3 }"><span class="method">200 OK</span>
+{ "access_token": "<mark class="access">eyJhbGciOiJSUzI1NiIs…</mark>",
+  "expires_in": 3600,
+  "refresh_token": "<mark class="refresh">9yMrQ2pLx…</mark>" }</pre>
+          </div>
         </div>
         <RoleChip role="as" class="target">VisitStats authorization server</RoleChip>
       </div>
@@ -38,7 +45,7 @@ grant_type=refresh_token
           <div class="trips many">
             <span v-for="i in 6" :key="i" class="trip" :style="{ animationDelay: `${i * 0.35}s` }" />
           </div>
-          <pre class="reveal" :class="{ on: $clicks >= 3 }"><span class="method">GET</span> /v1/visits
+          <pre class="reveal" :class="{ on: $clicks >= 4 }"><span class="method">GET</span> /v1/visits
 Authorization: Bearer <mark class="access">eyJhbGciOiJSUzI1NiIs…</mark></pre>
         </div>
         <RoleChip role="api" class="target">VisitStats API</RoleChip>
@@ -79,6 +86,7 @@ h2 {
 }
 
 .lane {
+  min-width: 0;
   padding-top: 73px;
   display: flex;
   flex-direction: column;
@@ -175,6 +183,19 @@ h2 {
 .target {
   font-size: 28px;
   font-weight: 600;
+}
+
+.exchange {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  width: max-content;
+}
+
+.reply-arrow {
+  align-self: center;
+  font-size: 40px;
+  color: var(--muted);
 }
 
 pre {
