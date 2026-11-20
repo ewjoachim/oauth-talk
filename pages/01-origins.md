@@ -35,7 +35,7 @@ the talk: someone finds a hole, the protocol evolves.
 
 [click] 2012, OAuth 2.0. Built on WRAP, from Microsoft, Google and Yahoo. No more signatures:
 TLS protects everything. Much simpler to implement, which is why it won. And it brought a
-vocabulary: these six. The next part ticks them off, one by one.
+vocabulary: these seven. The next part ticks them off, one by one.
 
 [click] July 2012, a few months before the RFC came out, the lead editor quit. His point: 2.0 had become a
 framework full of options rather than a protocol, and security now depended on implementers

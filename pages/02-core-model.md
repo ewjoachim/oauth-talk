@@ -102,7 +102,7 @@ clicks: 7
 ---
 
 <StageScene scene="channels" />
-<ConceptTrack :current="$clicks >= 7 ? 'grant-types' : 'channels'" />
+<ConceptTrack :current="$clicks >= 7 ? 'grant-types' : $clicks >= 6 ? 'endpoints' : 'channels'" />
 
 <!--
 Same picture, plus the browser. The most useful idea of the talk.
