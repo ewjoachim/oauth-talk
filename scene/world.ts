@@ -112,6 +112,8 @@ export function ride(
 export type View = { x: number; y: number; zoom: number };
 
 export class World {
+  private static count = 0;
+  readonly uid = `w${++World.count}`;
   readonly svg: SVGSVGElement;
   readonly root: SVGGElement;
   readonly layers: Record<"lanes" | "actors" | "objects" | "overlay", SVGGElement>;
@@ -122,17 +124,18 @@ export class World {
     container.replaceChildren();
     this.svg = el("svg", { class: "world", viewBox: "0 0 1920 1080" });
     const defs = el("defs", {}, this.svg);
-    const halo = el("filter", { id: "halo", x: "-50%", y: "-50%", width: "200%", height: "200%" }, defs);
+    const halo = el("filter", { id: this.ref("halo"), x: "-50%", y: "-50%", width: "200%", height: "200%" }, defs);
     el("feGaussianBlur", { stdDeviation: 22 }, halo);
     for (const [name, color] of [
       ["front", "var(--front)"],
       ["back", "var(--back)"],
       ["api", "var(--info)"],
+      ["blocked", "var(--danger)"],
     ]) {
       const marker = el(
         "marker",
         {
-          id: `arrow-${name}`,
+          id: this.ref(`arrow-${name}`),
           viewBox: "0 0 10 10",
           refX: 8,
           refY: 5,
@@ -152,6 +155,14 @@ export class World {
       overlay: el("g", {}, this.root),
     };
     container.append(this.svg);
+  }
+
+  ref(name: string) {
+    return `${this.uid}-${name}`;
+  }
+
+  url(name: string) {
+    return `url(#${this.ref(name)})`;
   }
 
   add(id: string, node: SVGGElement) {

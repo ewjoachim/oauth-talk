@@ -166,8 +166,8 @@ export function lane(
 ) {
   const g = el("g", {}, world.layers.lanes);
   const path = el("path", { class: `lane ${opts.channel}`, d: opts.d }, g);
-  if (opts.arrow === "end" || opts.arrow === "both") path.setAttribute("marker-end", `url(#arrow-${opts.channel})`);
-  if (opts.arrow === "start" || opts.arrow === "both") path.setAttribute("marker-start", `url(#arrow-${opts.channel})`);
+  if (opts.arrow === "end" || opts.arrow === "both") path.setAttribute("marker-end", world.url(`arrow-${opts.channel}`));
+  if (opts.arrow === "start" || opts.arrow === "both") path.setAttribute("marker-start", world.url(`arrow-${opts.channel}`));
   if (opts.label) {
     opts.label.lines.forEach((line, i) => {
       text(g, line, {
@@ -287,7 +287,7 @@ export function exchangeCard(world: World, id: string, channel: Channel, faces: 
     width: Math.max(brief.width, width * DETAIL_SCALE),
     height: Math.max(brief.height, height * DETAIL_SCALE),
   };
-  const halo = el("rect", { class: "halo", rx: 40, ...rectFor(brief, HALO) }, inner);
+  const halo = el("rect", { class: "halo", rx: 40, filter: world.url("halo"), ...rectFor(brief, HALO) }, inner);
   const frame = el("rect", { class: "card", rx: 16, stroke: CHANNEL_COLOR[channel], ...rectFor(brief) }, inner);
   const built = faces.map((face, f) => {
     const root = el("g", {}, inner);

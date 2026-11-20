@@ -60,7 +60,7 @@ export async function revealLane(world: World, id: string, spec: LaneSpec, insta
   if (instant) return;
   const labels = group.querySelectorAll("text");
   const length = path.getTotalLength();
-  const maskId = `reveal-${id}`;
+  const maskId = world.ref(`reveal-${id}`);
   const mask = el(
     "mask",
     { id: maskId, maskUnits: "userSpaceOnUse", x: -1000, y: -1000, width: 4000, height: 3000 },

@@ -26,7 +26,11 @@ src: ./pages/01-origins.md
 ---
 
 ---
+src: ./pages/02-core-model.md
+---
+
+---
 clicks: 49
 ---
 
-<AuthCodeScene />
+<StageScene scene="authCode" />

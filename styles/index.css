@@ -273,7 +273,6 @@
 
 .halo {
   fill: var(--bg);
-  filter: url(#halo);
 }
 
 .http-card text {
@@ -403,4 +402,110 @@
   to {
     transform: rotate(360deg);
   }
+}
+
+.stage-chip rect {
+  fill: var(--bg);
+  stroke-width: 2;
+}
+
+.stage-chip text {
+  font-family: var(--font-mono);
+  font-size: 22px;
+}
+
+.stage-chip.leak rect {
+  stroke: var(--front);
+}
+
+.stage-chip.leak text {
+  fill: var(--front);
+}
+
+.stage-chip.secret rect {
+  stroke: var(--back);
+}
+
+.stage-chip.secret text {
+  fill: var(--back);
+}
+
+.mini-password rect {
+  fill: var(--bg);
+  stroke: var(--border);
+  stroke-width: 2;
+}
+
+.mini-password text {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  fill: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+.mini-token rect {
+  fill: #6a3fc4;
+}
+
+.mini-token .stripe {
+  fill: #15111f;
+}
+
+.jobs-arrow {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 3;
+}
+
+.jobs-check {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 44px;
+  fill: var(--back);
+}
+
+.one-way-path {
+  fill: none;
+  stroke: var(--danger);
+  stroke-width: 4;
+  stroke-dasharray: 12 10;
+}
+
+.one-way-cross path {
+  fill: none;
+  stroke: var(--danger);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.envelope rect,
+.envelope path {
+  fill: var(--bg);
+  stroke: var(--front);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.grant-card rect {
+  fill: var(--surface-2);
+  stroke: var(--back);
+  stroke-width: 2;
+}
+
+.grant-card text {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  fill: var(--text);
+}
+
+.grant-card .grant-first {
+  font-weight: 700;
+}
+
+.grant-card .grant-key {
+  fill: var(--muted);
+}
+
+.grant-card .grant-value {
+  fill: var(--accent-pale);
 }
