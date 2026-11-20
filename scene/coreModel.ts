@@ -78,7 +78,7 @@ type Trait = { id: string; label: string };
 const FRONT_TRAITS: Trait[][] = [
   [
     { id: "trait-leaks", label: "URLs leak" },
-    { id: "trait-visible", label: "Bob sees it" },
+    { id: "trait-visible", label: "Bob is there" },
     { id: "trait-two-way", label: "either side dials" },
   ],
   [

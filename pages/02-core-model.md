@@ -111,7 +111,7 @@ Same picture, plus the browser. The most useful idea of the talk.
 [click] The front channel: anything that goes through the browser. Redirects, URLs, query strings.
 
 [click] What it's like there. URLs leak: browser history, server logs, the Referer header,
-extensions. It works with Bob's VPN: the browser reaches private networks, the intranet. Bob sees it, and can
+extensions. It works with Bob's VPN: the browser reaches private networks, the intranet. Bob is there, and can
 act: log in, consent. And it speaks HTML pages, made for a person, not JSON for a program. Either side can start an exchange. It can also be tampered
 with, and Botify can't prove who it is there.
 
