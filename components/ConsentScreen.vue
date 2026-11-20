@@ -4,6 +4,7 @@ defineProps<{
   client: string;
   domain?: string;
   permissions: { label: string; note?: string }[];
+  cursor?: boolean;
 }>();
 </script>
 
@@ -32,7 +33,7 @@ defineProps<{
       </div>
       <div class="buttons">
         <span class="deny">Deny</span>
-        <span class="allow">Allow</span>
+        <span class="allow">Allow<ClickCursor v-if="cursor" class="cursor" /></span>
       </div>
     </div>
   </div>
@@ -180,7 +181,15 @@ defineProps<{
 }
 
 .allow {
+  position: relative;
   background: #7b3fe4;
   color: #fff;
+}
+</style>
+
+<style scoped>
+.cursor {
+  left: 60%;
+  top: 62%;
 }
 </style>

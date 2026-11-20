@@ -10,7 +10,7 @@ defineProps<{ connected?: boolean }>();
     </div>
     <h3>VisitStats</h3>
     <template v-if="!connected">
-      <div class="button">Connect with <strong>VisitStats</strong></div>
+      <div class="button">Connect with <strong>VisitStats</strong><ClickCursor class="cursor" /></div>
     </template>
     <template v-else>
       <div class="status">✓ Connected</div>
@@ -62,6 +62,7 @@ h3 {
 }
 
 .button {
+  position: relative;
   margin-top: auto;
   padding: 22px;
   border-radius: 12px;
@@ -69,6 +70,11 @@ h3 {
   color: #1d1b2e;
   text-align: center;
   font-size: 28px;
+}
+
+.cursor {
+  left: 62%;
+  top: 58%;
 }
 
 .status {

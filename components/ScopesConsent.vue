@@ -31,7 +31,7 @@ const ELSEWHERE = [
           <div class="pages">
             <Transition name="page">
               <div v-if="page === 'consent'" key="consent" class="consent-page">
-                <ConsentScreen provider="VisitStats" client="Botify" :permissions="[{ label: 'Read your visit statistics' }]">
+                <ConsentScreen provider="VisitStats" client="Botify" :cursor="$clicks === 4" :permissions="[{ label: 'Read your visit statistics' }]">
                   <template #after-permission>
                     <code class="scope reveal" :class="{ on: $clicks >= 2 }">scope=visits:read</code>
                   </template>
