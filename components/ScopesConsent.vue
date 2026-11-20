@@ -24,16 +24,22 @@ const ELSEWHERE = [
     <h2>What Bob sees</h2>
 
     <div class="stage">
-      <div class="screen" :class="{ centered: $clicks < 3 || $clicks >= 5, consent: page === 'consent' }">
+      <div class="screen" :class="{ centered: $clicks < 3 || $clicks >= 5 }">
         <BrowserWindow :url="url" highlight="scope=visits:read">
-          <Transition name="page" mode="out-in">
-            <ConsentScreen v-if="page === 'consent'" provider="VisitStats" client="Botify" :permissions="[{ label: 'Read your visit statistics' }]">
-              <template #after-permission>
-                <code class="scope reveal" :class="{ on: $clicks >= 2 }">scope=visits:read</code>
-              </template>
-            </ConsentScreen>
-            <BotifyIntegration v-else :key="page" :connected="page === 'after'" />
-          </Transition>
+          <div class="pages">
+            <Transition name="page">
+              <div v-if="page === 'consent'" key="consent" class="consent-page">
+                <ConsentScreen provider="VisitStats" client="Botify" :permissions="[{ label: 'Read your visit statistics' }]">
+                  <template #after-permission>
+                    <code class="scope reveal" :class="{ on: $clicks >= 2 }">scope=visits:read</code>
+                  </template>
+                </ConsentScreen>
+              </div>
+              <div v-else :key="page" class="botify-page">
+                <BotifyIntegration :connected="page === 'after'" />
+              </div>
+            </Transition>
+          </div>
         </BrowserWindow>
       </div>
 
@@ -97,9 +103,25 @@ h2 {
   translate: 390px 0;
 }
 
-.screen.consent :deep(.page) {
+.screen :deep(.page) {
+  padding: 0;
+}
+
+.pages {
+  display: grid;
+}
+
+.pages > * {
+  grid-area: 1 / 1;
+}
+
+.consent-page {
   padding: 32px;
   background: #f3f1fb;
+}
+
+.botify-page {
+  padding: 44px 52px 48px;
 }
 
 .page-enter-active,
