@@ -1,7 +1,18 @@
 <script setup lang="ts">
 import { useSlideContext } from "@slidev/client";
+import { onUnmounted, ref, watch } from "vue";
 
 const { $clicks } = useSlideContext();
+
+const registering = ref(false);
+let release: ReturnType<typeof setTimeout> | undefined;
+
+watch($clicks, (now, before) => {
+  clearTimeout(release);
+  registering.value = now === 1 && before === 0;
+  if (registering.value) release = setTimeout(() => (registering.value = false), 1150);
+});
+onUnmounted(() => clearTimeout(release));
 </script>
 
 <template>
@@ -11,7 +22,7 @@ const { $clicks } = useSlideContext();
 
     <div class="stage">
       <div class="side">
-        <div class="credentials reveal" :class="{ on: $clicks >= 1, gone: $clicks >= 4 }">
+        <div class="credentials reveal" :class="{ on: $clicks >= 1 && !registering, gone: $clicks >= 4 }">
           <div class="row">
             <span class="key">client_id</span>
             <span class="value">botify</span>
@@ -40,7 +51,7 @@ const { $clicks } = useSlideContext();
         </div>
 
       </div>
-      <div class="form" :class="{ centered: $clicks === 0 }">
+      <div class="form" :class="{ centered: $clicks === 0 || registering }">
         <BrowserWindow url="developers.visitstats.example/apps/new">
           <div class="top"><div class="brand">VisitStats <span>for developers</span></div><DevBadge /></div>
           <h3>New app</h3>
@@ -48,7 +59,7 @@ const { $clicks } = useSlideContext();
           <div class="field">Botify</div>
           <label>Redirect URI</label>
           <div class="field mono">https://app.botify.example/cb</div>
-          <div class="button">Register</div>
+          <div class="button">Register<ClickCursor v-if="registering" class="cursor" /></div>
         </BrowserWindow>
         <div class="sticker" :class="{ on: $clicks >= 3 }">by hand · in advance</div>
       </div>
@@ -173,6 +184,7 @@ label {
 }
 
 .button {
+  position: relative;
   padding: 16px;
   border-radius: 12px;
   background: var(--role-as);
@@ -180,6 +192,11 @@ label {
   text-align: center;
   font-size: 26px;
   font-weight: 700;
+}
+
+.cursor {
+  left: 58%;
+  top: 60%;
 }
 
 .side {
