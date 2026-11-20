@@ -24,6 +24,13 @@ const schemes = [
 ];
 
 const OPENID_STACK = ["XML", "XRDS", "Yadis", "XRI"];
+
+const WS_SPECS = [
+  "WS-Security", "WS-SecurityPolicy", "WS-Trust", "WS-SecureConversation", "WS-Federation",
+  "WS-Policy", "WS-PolicyAttachment", "WS-Addressing", "WS-ReliableMessaging", "WS-Coordination",
+  "WS-AtomicTransaction", "WS-BusinessActivity", "WS-MetadataExchange", "WS-Discovery",
+  "WS-Eventing", "WS-Transfer", "WS-I Basic Profile",
+];
 </script>
 
 <template>
@@ -136,7 +143,7 @@ Authorization: OAuth oauth_token="ad180jjd733klru7",
         <section v-else-if="stage === 4" key="hell">
           <div class="kicker">July 2012</div>
           <blockquote>
-            “OAuth 2.0 is a bad protocol. <span class="nowrap">WS-* bad.</span> It is bad enough that I no longer want to be associated with it.”
+            “OAuth 2.0 is a bad protocol. <span class="nowrap ws">WS-* bad.<svg class="ws-arrow" viewBox="0 0 44 300" aria-hidden="true"><path d="M40 4 C 14 4, 10 10, 10 40 L 10 262 C 10 290, 16 292, 34 292" /><path d="M26 284 L 36 292 L 26 300" /></svg><div class="ws-card"><code v-for="spec in WS_SPECS" :key="spec">{{ spec }}</code><span class="more">…and dozens more</span></div></span> It is bad enough that I no longer want to be associated with it.”
           </blockquote>
           <p class="cite">Eran Hammer, lead editor, resigning: <i>OAuth 2.0 and the Road to Hell</i></p>
         </section>
@@ -649,6 +656,71 @@ blockquote {
 
 .nowrap {
   white-space: nowrap;
+}
+
+.ws {
+  position: relative;
+}
+
+.ws-arrow {
+  position: absolute;
+  left: -44px;
+  top: 38px;
+  width: 44px;
+  height: 300px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: ws-in 0.6s ease 1s both;
+}
+
+.ws-arrow path + path {
+  stroke-dasharray: none;
+}
+
+.ws-card {
+  position: absolute;
+  left: 0;
+  top: 300px;
+  width: 1000px;
+  padding: 18px 22px;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  white-space: normal;
+  line-height: 1;
+  animation: ws-in 0.6s ease 1.2s both;
+}
+
+.ws-card code {
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 17px;
+}
+
+.ws-card .more {
+  align-self: center;
+  margin-left: 6px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+@keyframes ws-in {
+  from {
+    opacity: 0;
+  }
 }
 
 /* timeline */

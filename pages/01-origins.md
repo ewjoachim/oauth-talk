@@ -40,7 +40,8 @@ of clients. Much simpler to implement, which is why it won.
 
 [click] July 2012, a few months before the RFC came out, the lead editor quit. His point: 2.0 had become a
 framework full of options rather than a protocol, and security now depended on implementers
-making the right choices. He was partly right.
+making the right choices. He was partly right. (WS-*: the 2000s' bloated SOAP/XML enterprise
+standards, the card at the bottom.)
 
 [click] The next 13 years are mostly extensions and security patches. That's the rest of this
 talk: we'll fill in these slots as we go.
