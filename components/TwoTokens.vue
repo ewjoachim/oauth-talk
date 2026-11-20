@@ -35,19 +35,14 @@ const { $clicks } = useSlideContext();
       </div>
     </div>
 
-    <div class="bearer reveal" :class="{ on: $clicks >= 2 }">
-      <pre><span class="method">GET</span> /v1/visits
-Authorization: <mark>Bearer eyJhbGciOiJSUzI1NiIs…</mark></pre>
-      <div class="cash reveal" :class="{ on: $clicks >= 3 }">
-        <span class="approx">≈</span>
-        <svg viewBox="0 0 220 110" aria-hidden="true">
-          <rect x="4" y="4" width="212" height="102" rx="10" />
-          <circle cx="110" cy="55" r="28" />
-          <text x="110" y="66" text-anchor="middle">€</text>
-          <text x="22" y="32">50</text>
-          <text x="174" y="96">50</text>
-        </svg>
-      </div>
+    <div class="requests">
+      <pre class="reveal" :class="{ on: $clicks >= 2 }"><span class="method">GET</span> /v1/visits
+Authorization: Bearer <mark class="access">eyJhbGciOiJSUzI1NiIs…</mark></pre>
+      <pre class="reveal" :class="{ on: $clicks >= 3 }"><span class="method">POST</span> /token
+grant_type=refresh_token
+&refresh_token=<mark class="refresh">8xLqT0vNw…</mark>
+<mark class="client">&client_id=botify</mark>
+<mark class="client">&client_secret=s3cr3t-••••</mark></pre>
     </div>
   </div>
 </template>
@@ -169,21 +164,21 @@ h2 {
   font-weight: 600;
 }
 
-.bearer {
+.requests {
   margin-top: 64px;
   display: flex;
-  align-items: center;
-  gap: 48px;
+  align-items: flex-start;
+  gap: 40px;
 }
 
 pre {
   margin: 0;
-  padding: 26px 32px;
+  padding: 24px 30px;
   border-radius: 18px;
   background: var(--surface-2);
   border: 2px solid var(--border);
   font-family: var(--font-mono);
-  font-size: 28px;
+  font-size: 26px;
   line-height: 1.55;
   color: var(--text);
 }
@@ -193,45 +188,25 @@ pre {
 }
 
 mark {
+  border-radius: 4px;
+  padding: 0 4px;
+}
+
+mark.access {
   background: rgba(169, 115, 255, 0.18);
   color: var(--accent-pale);
-  border-radius: 4px;
 }
 
-.cash {
-  display: flex;
-  align-items: center;
-  gap: 36px;
+mark.refresh {
+  background: rgba(127, 199, 154, 0.18);
+  color: #8fe3a8;
 }
 
-.approx {
-  font-family: var(--font-display);
-  font-size: 72px;
-  color: var(--muted);
-}
-
-.cash svg {
-  width: 260px;
-  height: 130px;
-}
-
-.cash rect {
-  fill: #2f5a3f;
-  stroke: #7fc79a;
-  stroke-width: 4;
-}
-
-.cash circle {
-  fill: none;
-  stroke: #7fc79a;
-  stroke-width: 4;
-}
-
-.cash text {
-  fill: #b8f2c8;
-  font-family: var(--font-display);
+mark.client {
+  padding: 0;
+  background: none;
+  color: var(--role-client);
   font-weight: 700;
-  font-size: 26px;
 }
 
 @media (prefers-reduced-motion: reduce) {

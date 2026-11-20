@@ -83,10 +83,12 @@ short-lived: if it leaks, the damage is limited in time.
 So it can live longer, and gets new access tokens without bothering Bob. Revocation mostly
 happens on the refresh token.
 
-[click] Both are bearer tokens, RFC 6750.
+[click] Using the access token: you send it, alone. Whoever holds it gets the data. That's what
+"bearer" means, RFC 6750.
 
-[click] Like cash: whoever holds it can spend it. No proof required. That's why TLS is mandatory
-and lifetimes are short.
+[click] Using the refresh token: Botify also has to prove it's Botify, with its client_id and
+secret, on the back channel. A leaked refresh token alone is useless. (Apps that can't keep a
+secret, mobile or single-page apps, rely on rotating refresh tokens instead.)
 -->
 
 ---
