@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useSlideContext } from "@slidev/client";
-import { computed } from "vue";
+import { computed, onMounted, onUnmounted, ref } from "vue";
 
 const { $clicks } = useSlideContext();
 
@@ -26,11 +26,17 @@ const schemes = [
 const OPENID_STACK = ["XML", "XRDS", "Yadis", "XRI"];
 
 const WS_SPECS = [
-  "WS-Security", "WS-SecurityPolicy", "WS-Trust", "WS-SecureConversation", "WS-Federation",
-  "WS-Policy", "WS-PolicyAttachment", "WS-Addressing", "WS-ReliableMessaging", "WS-Coordination",
-  "WS-AtomicTransaction", "WS-BusinessActivity", "WS-MetadataExchange", "WS-Discovery",
-  "WS-Eventing", "WS-Transfer", "WS-I Basic Profile",
+  "Security", "Trust", "Federation", "Policy", "SecureConversation", "Addressing",
+  "ReliableMessaging", "SecurityPolicy", "Coordination", "AtomicTransaction", "BusinessActivity",
+  "MetadataExchange", "PolicyAttachment", "Discovery", "Eventing", "Transfer",
 ];
+
+const wsIndex = ref(0);
+let wsTimer: ReturnType<typeof setInterval> | undefined;
+onMounted(() => {
+  wsTimer = setInterval(() => (wsIndex.value = (wsIndex.value + 1) % WS_SPECS.length), 900);
+});
+onUnmounted(() => clearInterval(wsTimer));
 </script>
 
 <template>
@@ -143,7 +149,7 @@ Authorization: OAuth oauth_token="ad180jjd733klru7",
         <section v-else-if="stage === 4" key="hell">
           <div class="kicker">July 2012</div>
           <blockquote>
-            “OAuth 2.0 is a bad protocol. <span class="nowrap ws">WS-* bad.<svg class="ws-arrow" viewBox="0 0 44 300" aria-hidden="true"><path d="M40 4 C 14 4, 10 10, 10 40 L 10 262 C 10 290, 16 292, 34 292" /><path d="M26 284 L 36 292 L 26 300" /></svg><div class="ws-card"><code v-for="spec in WS_SPECS" :key="spec">{{ spec }}</code><span class="more">…and dozens more</span></div></span> It is bad enough that I no longer want to be associated with it.”
+            “OAuth 2.0 is a bad protocol. <span class="nowrap ws">WS-* bad.<svg class="ws-arrow" viewBox="0 0 44 300" aria-hidden="true"><path d="M40 4 C 14 4, 10 10, 10 40 L 10 262 C 10 290, 16 292, 34 292" /><path d="M26 284 L 36 292 L 26 300" /></svg><div class="ws-card"><span class="ws-prefix">WS-</span><Transition name="ws-swap" mode="out-in"><span :key="wsIndex" class="ws-suffix">{{ WS_SPECS[wsIndex] }}</span></Transition></div></span> It is bad enough that I no longer want to be associated with it.”
           </blockquote>
           <p class="cite">Eran Hammer, lead editor, resigning: <i>OAuth 2.0 and the Road to Hell</i></p>
         </section>
@@ -685,36 +691,43 @@ blockquote {
   position: absolute;
   left: 0;
   top: 300px;
-  width: 1000px;
-  padding: 18px 22px;
+  width: 860px;
+  padding: 22px 36px;
   border: 2px solid var(--border);
-  border-radius: 16px;
+  border-radius: 18px;
   background: var(--surface);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  white-space: normal;
-  line-height: 1;
+  font-family: var(--font-mono);
+  font-size: 54px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--muted);
   animation: ws-in 0.6s ease 1.2s both;
 }
 
-.ws-card code {
-  padding: 5px 10px;
-  border-radius: 6px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 17px;
+.ws-prefix {
+  color: var(--text);
 }
 
-.ws-card .more {
-  align-self: center;
-  margin-left: 6px;
-  font-family: var(--font-body);
-  font-size: 18px;
-  font-style: italic;
-  color: var(--muted);
+.ws-suffix {
+  display: inline-block;
+  color: var(--accent-pale);
+}
+
+.ws-swap-enter-active,
+.ws-swap-leave-active {
+  transition:
+    opacity 0.18s ease,
+    translate 0.18s ease;
+}
+
+.ws-swap-enter-from {
+  opacity: 0;
+  translate: 0 0.4em;
+}
+
+.ws-swap-leave-to {
+  opacity: 0;
+  translate: 0 -0.4em;
 }
 
 @keyframes ws-in {
