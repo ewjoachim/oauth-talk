@@ -1,5 +1,5 @@
 <script setup lang="ts">
-defineProps<{ connected?: boolean }>();
+defineProps<{ connected?: boolean; cursor?: boolean }>();
 </script>
 
 <template>
@@ -10,7 +10,7 @@ defineProps<{ connected?: boolean }>();
     </div>
     <h3>VisitStats</h3>
     <template v-if="!connected">
-      <div class="button">Connect with <strong>VisitStats</strong><ClickCursor class="cursor" /></div>
+      <div class="button">Connect with <strong>VisitStats</strong><ClickCursor v-if="cursor" class="cursor" /></div>
     </template>
     <template v-else>
       <div class="status">✓ Connected</div>

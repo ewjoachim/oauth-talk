@@ -1,10 +1,24 @@
 <script setup lang="ts">
 import { useSlideContext } from "@slidev/client";
-import { computed } from "vue";
+import { computed, onUnmounted, ref, watch } from "vue";
 
 const { $clicks } = useSlideContext();
 
-const page = computed(() => ($clicks.value === 0 ? "before" : $clicks.value >= 5 ? "after" : "consent"));
+const pressing = ref<"connect" | "allow" | null>(null);
+let release: ReturnType<typeof setTimeout> | undefined;
+
+watch($clicks, (now, before) => {
+  clearTimeout(release);
+  pressing.value = now === before + 1 && now === 1 ? "connect" : now === before + 1 && now === 5 ? "allow" : null;
+  if (pressing.value) release = setTimeout(() => (pressing.value = null), 1150);
+});
+onUnmounted(() => clearTimeout(release));
+
+const page = computed(() => {
+  if (pressing.value === "connect") return "before";
+  if (pressing.value === "allow") return "consent";
+  return $clicks.value === 0 ? "before" : $clicks.value >= 5 ? "after" : "consent";
+});
 const url = computed(() =>
   page.value === "consent" ? "visitstats.example/authorize?…&scope=visits:read" : "app.botify.com/integrations/visitstats",
 );
@@ -31,14 +45,14 @@ const ELSEWHERE = [
           <div class="pages">
             <Transition name="page">
               <div v-if="page === 'consent'" key="consent" class="consent-page">
-                <ConsentScreen provider="VisitStats" client="Botify" :cursor="$clicks === 4" :permissions="[{ label: 'Read your visit statistics' }]">
+                <ConsentScreen provider="VisitStats" client="Botify" :cursor="pressing === 'allow'" :permissions="[{ label: 'Read your visit statistics' }]">
                   <template #after-permission>
                     <code class="scope reveal" :class="{ on: $clicks >= 2 }">scope=visits:read</code>
                   </template>
                 </ConsentScreen>
               </div>
               <div v-else :key="page" class="botify-page">
-                <BotifyIntegration :connected="page === 'after'" />
+                <BotifyIntegration :connected="page === 'after'" :cursor="pressing === 'connect'" />
               </div>
             </Transition>
           </div>
