@@ -141,16 +141,17 @@ Authorization: OAuth oauth_token="ad180jjd733klru7",
           <div class="kicker">2012 · RFC 6749 + RFC 6750</div>
           <h2>OAuth 2.0: simpler, so it won</h2>
           <div class="diff">
-            <div class="dropped">
-              <div class="box-kicker">dropped</div>
-              <s>per-request signatures</s>
+            <div class="swap">
+              <div class="dropped">
+                <div class="box-kicker">dropped</div>
+                <s>per-request signatures</s>
+              </div>
+              <div class="instead"><b>TLS</b> does the protecting</div>
             </div>
-            <ul class="instead">
-              <li><b>TLS</b> does the protecting</li>
-              <li>short-lived <b>bearer</b> tokens + <b>refresh</b> tokens</li>
-              <li><b>authorization server</b> ≠ <b>resource server</b></li>
-              <li>several <b>grant types</b> for different clients</li>
-            </ul>
+            <div class="brought">
+              <div class="box-kicker">and brought</div>
+              <ConceptTrack current="none" big />
+            </div>
           </div>
         </section>
 
@@ -619,10 +620,15 @@ mark {
 
 /* OAuth 2.0 */
 .diff {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 60px;
-  align-items: start;
+  display: flex;
+  gap: 140px;
+  align-items: flex-start;
+}
+
+.swap {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
 }
 
 .dropped {
@@ -644,18 +650,40 @@ mark {
 }
 
 .instead {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 22px;
   font-size: 36px;
 }
 
-.instead li::before {
+.instead::before {
   content: "→";
   margin-right: 18px;
   color: var(--accent);
+}
+
+.brought {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-top: 30px;
+}
+
+.brought :deep(.concept-track) {
+  gap: 22px;
+  font-size: 38px;
+}
+
+.brought :deep(li) {
+  color: var(--text);
+}
+
+.brought :deep(li:not(.done):not(.current) .shapes) {
+  opacity: 1;
+}
+
+.brought :deep(.mark) {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  border-color: var(--border);
 }
 
 /* quote */
