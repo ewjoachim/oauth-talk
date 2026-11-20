@@ -146,12 +146,12 @@ h2 {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--role-api);
+  background: var(--accent-pale);
   animation: travel 2.1s linear infinite;
 }
 
 .trip.once {
-  background: var(--role-as);
+  background: #8fe3a8;
   animation-duration: 6s;
 }
 
