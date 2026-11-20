@@ -4,12 +4,12 @@ import { computed } from "vue";
 
 const { $clicks } = useSlideContext();
 
-const STAGE_BY_CLICK = [0, 1, 1, 2, 2, 2, 3, 4, 5];
+const STAGE_BY_CLICK = [0, 1, 1, 2, 2, 2, 2, 2, 2, 3, 4, 5];
 const stage = computed(() => STAGE_BY_CLICK[Math.min($clicks.value, STAGE_BY_CLICK.length - 1)]);
 
 const reached = computed(() => {
-  if ($clicks.value >= 6) return 3;
-  if ($clicks.value >= 5) return 2;
+  if ($clicks.value >= 9) return 3;
+  if ($clicks.value >= 8) return 2;
   if ($clicks.value >= 2) return 1;
   return 0;
 });
@@ -23,7 +23,7 @@ const schemes = [
   { name: "OpenAuth", tint: "#3d8ee8", mark: [{ ch: "AOL", color: "#5aa2ff" }] },
 ];
 
-const OPENID_STACK = ["XML", "XRDS", "Yadis", "XRI", "Diffie-Hellman"];
+const OPENID_STACK = ["XML", "XRDS", "Yadis", "XRI"];
 </script>
 
 <template>
@@ -86,7 +86,7 @@ const OPENID_STACK = ["XML", "XRDS", "Yadis", "XRI", "Diffie-Hellman"];
         <section v-else-if="stage === 2" key="oauth1">
           <div class="kicker">OAuth 1.0 · 2007</div>
           <h2>Today's dance, with signed calls</h2>
-          <div class="legs" :class="{ broken: $clicks === 4 }">
+          <div class="legs" :class="{ broken: $clicks === 7 }">
             <div class="leg"><span class="num">1</span><strong>request token</strong><div class="sub"><RoleChip role="client">Botify</RoleChip>asks<RoleChip role="as">VisitStats</RoleChip></div></div>
             <span class="leg-arrow">→</span>
             <div class="leg"><span class="num">2</span><strong>Bob approves</strong><div class="sub"><RoleChip role="user">Bob</RoleChip>at<RoleChip role="as">VisitStats</RoleChip></div></div>
@@ -94,11 +94,11 @@ const OPENID_STACK = ["XML", "XRDS", "Yadis", "XRI", "Diffie-Hellman"];
             <div class="leg">
               <span class="num">3</span><strong>access token</strong><div class="sub"><RoleChip role="as">VisitStats</RoleChip>sends to<RoleChip role="client">Botify</RoleChip></div>
             </div>
-            <div class="stamp" :class="{ on: $clicks >= 4 }">
+            <div class="stamp" :class="{ on: $clicks >= 7 }">
               <b>⚠ Security hole</b>
               <span>April 2009</span>
             </div>
-            <div class="patch" :class="{ on: $clicks >= 5 }">
+            <div class="patch" :class="{ on: $clicks >= 8 }">
               <b>1.0a</b>
               <span>June 2009</span>
             </div>
@@ -109,9 +109,9 @@ Authorization: OAuth oauth_token="ad180jjd733klru7",
   oauth_signature_method="HMAC-SHA1",
   <mark>oauth_signature="wOJIO9A2W5mFwDgiDvZbTSMK%2FPY%3D"</mark></pre>
             <ul class="tradeoffs">
-              <li class="plus">no HTTPS needed (2007!)</li>
-              <li class="plus">a stolen token alone is useless</li>
-              <li class="minus">Encoding is hard to get right</li>
+              <li class="plus reveal" :class="{ on: $clicks >= 4 }">no HTTPS needed (2007!)</li>
+              <li class="plus reveal" :class="{ on: $clicks >= 5 }">a stolen token alone is useless</li>
+              <li class="minus reveal" :class="{ on: $clicks >= 6 }">Encoding is hard to get right</li>
             </ul>
           </div>
         </section>
@@ -524,10 +524,9 @@ b {
 }
 
 .signed {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 48px;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
 }
 
 pre {
@@ -557,9 +556,17 @@ mark {
   margin: 0;
   padding: 0;
   list-style: none;
-  display: grid;
-  gap: 14px;
-  font-size: 26px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tradeoffs li {
+  margin: 0;
+  padding: 0;
 }
 
 .tradeoffs li::before {

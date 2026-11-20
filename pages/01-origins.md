@@ -1,6 +1,6 @@
 ---
 layout: full
-clicks: 8
+clicks: 11
 ---
 
 <Origins />
@@ -18,9 +18,13 @@ its API without passwords, Ma.gnolia had the same need.
 [click] A small group wrote an open standard for that: OAuth Core 1.0, October 2007.
 
 [click] Same overall dance as today: get a request token, send the user to approve, swap it for
-an access token. The difference: every API call is signed with HMAC. Upside: it works without
-TLS, and a stolen token alone is useless. Downside: miserable to implement. One encoding
-difference and the signature is invalid.
+an access token. The difference: every API call is signed with HMAC.
+
+[click] Upside: it works without TLS. In 2007, certificates cost money and HTTPS was "slow".
+
+[click] And a stolen token alone is useless: you also need the secret to sign.
+
+[click] Downside: miserable to implement. One encoding difference and the signature is invalid.
 
 [click] April 2009: a security hole. (It's called session fixation, no need to name it.) An
 attacker starts a flow, gets a victim to approve it, then finishes it and gets a token to the
