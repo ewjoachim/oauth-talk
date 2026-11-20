@@ -80,10 +80,10 @@ const FRONT_TRAITS: Trait[][] = [
   [
     { id: "trait-leaks", label: "URLs leak" },
     { id: "trait-visible", label: "Bob sees it" },
-    { id: "trait-two-way", label: "two-way" },
+    { id: "trait-two-way", label: "either side dials" },
   ],
   [
-    { id: "trait-network", label: "reaches private networks" },
+    { id: "trait-network", label: "works with VPN" },
     { id: "trait-html", label: "HTML pages" },
   ],
 ];
@@ -91,7 +91,7 @@ const FRONT_TRAITS: Trait[][] = [
 const BACK_TRAITS: Trait[][] = [
   [
     { id: "trait-sealed", label: "leak-proof" },
-    { id: "trait-one-way", label: "one-way" },
+    { id: "trait-one-way", label: "Botify dials" },
     { id: "trait-json", label: "JSON APIs" },
   ],
 ];
