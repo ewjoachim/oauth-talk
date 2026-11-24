@@ -14,7 +14,8 @@ const STACK = 56;
 const KEPT = { x: 130, state: 720, verifier: 815, challenge: 925 };
 const COMPARED = 340;
 const VS = { x: 1610, verifier: 815, challenge: 925, code: 1840 };
-const MALLORY = { x: 760, y: 930 };
+const MALLORY = { x: 960, y: 640 };
+const SNATCHED = { x: MALLORY.x + 190, y: MALLORY.y - 30 };
 
 type Item = { id: string; label: string; cls: string };
 
@@ -118,10 +119,31 @@ export const pkceBeats: Beat<CoreCtx>[] = [
         { id: "out-state", label: "state", cls: "leak" },
         { id: "out-challenge", label: "challenge", cls: "challenge" },
       ], AT_BOTIFY);
-      gsap.set(out, { opacity: 0 });
+      const mallory = person(world, "mallory", { label: "Mallory", role: "attacker", ...MALLORY });
+      mallory.classList.add("mallory");
+      gsap.set([out, mallory], { opacity: 0 });
+      await to(mallory, { opacity: 1, duration: 0.4 }, instant);
       await to(out, { opacity: 1, duration: 0.3 }, instant);
       await settle(instant);
-      await frontToVisitStats(world, out, instant);
+      const copy = carrier(world, "snatched", [
+        { id: "snatched-state", label: "state", cls: "leak" },
+        { id: "snatched-challenge", label: "challenge", cls: "challenge" },
+      ], BROWSER_RIGHT);
+      const leak = chip(world, "leak-pill", "URLs leak", MALLORY.x, MALLORY.y - 120, "leak");
+      gsap.set([copy, leak], { opacity: 0 });
+      if (instant) {
+        gsap.set(out, AT_VISITSTATS);
+        gsap.set(copy, { ...SNATCHED, opacity: 1 });
+        gsap.set(leak, { opacity: 1 });
+      } else {
+        await along(out, pathOf(world, "frontIn"), true, BROWSER_LEFT, false, 0.9);
+        await to(out, { ...BROWSER_RIGHT, duration: 0.5, ease: "none" }, false);
+        gsap.set(copy, { opacity: 1 });
+        await to(copy, { ...SNATCHED, duration: 0.9, ease: "power2.inOut" }, false);
+        await to(leak, { opacity: 1, duration: 0.4 }, false);
+        await settle(false);
+        await along(out, pathOf(world, "frontOut"), false, AT_VISITSTATS, false, 0.9);
+      }
       const kept = drop(world, "out-challenge", out);
       await to(kept, { x: VS.x, y: VS.challenge, duration: 0.6 }, instant);
     },
@@ -170,19 +192,18 @@ export const pkceBeats: Beat<CoreCtx>[] = [
   {
     id: "forged-callback",
     async run({ world }, instant) {
-      await fadeAway(world, ["out-state", "state-ok", "code", "sent-verifier", "vs-hash", "challenge-ok"], instant);
-      const mallory = person(world, "mallory", { label: "Mallory", role: "attacker", ...MALLORY });
-      mallory.classList.add("mallory");
-      const path = el("path", { class: "attack-path", d: `M${MALLORY.x} ${MALLORY.y - 70} L${MALLORY.x} 420` }, world.layers.lanes);
+      await fadeAway(world, ["out-state", "state-ok", "code", "sent-verifier", "vs-hash", "challenge-ok", "snatched", "leak-pill"], instant);
+      const start = { x: MALLORY.x - 150, y: MALLORY.y - 30 };
+      const path = el("path", { class: "attack-path", d: `M${start.x} ${start.y - 30} L${BROWSER_LEFT.x + 60} 400` }, world.layers.lanes);
       world.add("csrf-path", path as unknown as SVGGElement);
-      gsap.set([mallory, path], { opacity: 0 });
-      await to([mallory, path], { opacity: 1, duration: 0.5 }, instant);
-      const forged = carrier(world, "forged", [{ id: "forged-code", label: "code", cls: "danger" }], { x: MALLORY.x + 110, y: MALLORY.y - 40 });
+      gsap.set(path, { opacity: 0 });
+      await to(path, { opacity: 1, duration: 0.5 }, instant);
+      const forged = carrier(world, "forged", [{ id: "forged-code", label: "code", cls: "danger" }], start);
       if (instant) gsap.set(forged, AT_BOTIFY);
       else {
         await pop(forged, false);
         await settle(false);
-        await to(forged, { x: MALLORY.x, y: 420, duration: 0.9, ease: "power1.inOut" }, false);
+        await to(forged, { x: BROWSER_LEFT.x + 60, y: 400, duration: 0.9, ease: "power1.inOut" }, false);
         await to(forged, { ...BROWSER_LEFT, duration: 0.3 }, false);
         await along(forged, pathOf(world, "frontIn"), false, AT_BOTIFY, false, 0.9);
       }
@@ -197,17 +218,17 @@ export const pkceBeats: Beat<CoreCtx>[] = [
     async run({ world }, instant) {
       await fadeAway(world, ["forged", "csrf-no", "csrf-pill", "csrf-path"], instant);
       const stolen = carrier(world, "stolen", [{ id: "stolen-code", label: "code", cls: "leak" }], { x: 300, y: 340 });
-      const path = el("path", { class: "attack-path", d: `M${MALLORY.x + 90} ${MALLORY.y + 40} L${VISITSTATS_SHORT.left - 4} ${MALLORY.y + 40}`, "marker-end": world.url("arrow-blocked") }, world.layers.lanes);
+      const path = el("path", { class: "attack-path", d: `M${MALLORY.x + 90} ${MALLORY.y + 60} L${VISITSTATS_SHORT.left - 4} ${MALLORY.y + 60}`, "marker-end": world.url("arrow-blocked") }, world.layers.lanes);
       world.add("steal-path", path as unknown as SVGGElement);
       gsap.set(path, { opacity: 0 });
       await pop(stolen, instant);
       await settle(instant);
-      await to(stolen, { x: MALLORY.x + 110, y: MALLORY.y - 40, duration: 1, ease: "power2.inOut" }, instant);
+      await to(stolen, { ...SNATCHED, duration: 1, ease: "power2.inOut" }, instant);
       world.get("stolen-code").setAttribute("class", "stage-chip danger");
       await to(path, { opacity: 1, duration: 0.4 }, instant);
-      await to(stolen, { x: VISITSTATS_SHORT.left - 90, y: MALLORY.y + 40, duration: 1.1, ease: "power1.inOut" }, instant);
-      await pop(verdict(world, "steal-no", false, { x: VISITSTATS_SHORT.left - 4, y: MALLORY.y + 40 }), instant);
-      const pill = chip(world, "steal-pill", "no verifier: invalid_grant", 1130, MALLORY.y - 30, "danger");
+      await to(stolen, { x: VISITSTATS_SHORT.left - 90, y: MALLORY.y + 60, duration: 1.1, ease: "power1.inOut" }, instant);
+      await pop(verdict(world, "steal-no", false, { x: VISITSTATS_SHORT.left - 4, y: MALLORY.y + 60 }), instant);
+      const pill = chip(world, "steal-pill", "no verifier: invalid_grant", 1230, MALLORY.y - 30, "danger");
       gsap.set(pill, { opacity: 0 });
       await to(pill, { opacity: 1, duration: 0.4 }, instant);
     },

@@ -196,8 +196,9 @@ Same picture. When Bob clicks Connect, before anything leaves, Botify makes up t
 [click] state, and a verifier. The verifier stays home; what leaves is its SHA-256 hash, the
 challenge. You can't work back from the hash to the verifier.
 
-[click] state and challenge ride the front channel to the authorization endpoint. VisitStats
-keeps the challenge next to the code it's about to issue.
+[click] state and challenge ride the front channel to the authorization endpoint. Mallory is
+watching: URLs leak, so she gets a copy of both. Neither helps her: the challenge is a hash.
+VisitStats keeps the challenge next to the code it's about to issue.
 
 [click] The code comes back with state, untouched. Botify checks it's the state it made: this
 callback belongs to a flow Botify started.
