@@ -140,8 +140,11 @@ function envelope(world: World, tag: string) {
 }
 
 async function trip(world: World, side: "botify" | "visitstats", request: string, response: string, instant: boolean) {
-  if (instant) return undefined;
-  const { g, label } = envelope(world, request);
+  const { g, label } = envelope(world, instant ? response : request);
+  if (instant) {
+    gsap.set(g, BROWSER_EDGE[side]);
+    return world.add("in-flight", g);
+  }
   const lane = pathOf(world, LANE_TO[side]);
   gsap.set(g, { ...BROWSER_EDGE[side], opacity: 0 });
   await to(g, { opacity: 1, duration: 0.3 }, false);
@@ -152,22 +155,24 @@ async function trip(world: World, side: "botify" | "visitstats", request: string
   await to(label, { opacity: 1, duration: 0.15 }, false);
   await settle(false);
   await along(g, lane, true, BROWSER_EDGE[side], false, 1.1);
-  return g;
+  return world.add("in-flight", g);
 }
 
-async function arrive(g: SVGGElement | undefined) {
-  if (!g) return;
-  await to(g, { opacity: 0, duration: 0.3 }, false);
+async function arrive(g: SVGGElement, instant: boolean) {
+  await to(g, { opacity: 0, duration: 0.3 }, instant);
   g.remove();
 }
 
-async function redirect(world: World, browser: Browser, g: SVGGElement | undefined, url: typeof AUTHORIZE_URL) {
-  browser.page.replaceChildren();
-  if (!g) {
+async function redirect(world: World, browser: Browser, url: typeof AUTHORIZE_URL, instant: boolean) {
+  const g = world.get("in-flight");
+  if (instant) {
+    browser.page.replaceChildren();
     browser.setUrl(url);
+    g.remove();
     return;
   }
   await to(g, { ...AT_ADDRESS_BAR, duration: 0.6, ease: "power2.inOut" }, false);
+  browser.page.replaceChildren();
   browser.setUrl(url);
   await Promise.all([bumpHost(world, browser), to(g, { opacity: 0, duration: 0.4, delay: 0.2 }, false)]);
   g.remove();
@@ -259,14 +264,20 @@ export const channelsBeats: Beat<CoreCtx>[] = [
       await fadeIn(browser.page, instant, { duration: 0.4 });
       await settle(instant);
       await pressButton(browser, instant);
-      await redirect(world, browser, await trip(world, "botify", "GET", "302", instant), AUTHORIZE_URL);
+      await trip(world, "botify", "GET", "302", instant);
+    },
+  },
+  {
+    id: "follow-authorize",
+    async run({ world, browser }, instant) {
+      if (browser) await redirect(world, browser, AUTHORIZE_URL, instant);
     },
   },
   {
     id: "consent-page",
     async run({ world, browser }, instant) {
       if (!browser) return;
-      await arrive(await trip(world, "visitstats", "GET", "HTML", instant));
+      await arrive(await trip(world, "visitstats", "GET", "HTML", instant), instant);
       consentPage(browser.page);
       await fadeIn(browser.page, instant, { duration: 0.4 });
     },
@@ -277,14 +288,20 @@ export const channelsBeats: Beat<CoreCtx>[] = [
       if (!browser) return;
       await settle(instant);
       await pressButton(browser, instant);
-      await redirect(world, browser, await trip(world, "visitstats", "POST", "302", instant), CALLBACK_URL);
+      await trip(world, "visitstats", "POST", "302", instant);
+    },
+  },
+  {
+    id: "follow-callback",
+    async run({ world, browser }, instant) {
+      if (browser) await redirect(world, browser, CALLBACK_URL, instant);
     },
   },
   {
     id: "code-delivered",
     async run({ world, browser }, instant) {
       if (!browser) return;
-      await arrive(await trip(world, "botify", "GET", "HTML", instant));
+      await arrive(await trip(world, "botify", "GET", "HTML", instant), instant);
       botifyPage(browser.page, "connected");
       await fadeIn(browser.page, instant, { duration: 0.4 });
     },

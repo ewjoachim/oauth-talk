@@ -240,7 +240,7 @@ export const pkceBeats: Beat<CoreCtx>[] = [
   {
     id: "forged-callback",
     async run({ world }, instant) {
-      await fadeAway(world, ["out-state", "state-ok", "code", "sent-verifier", "vs-hash", "vs-pkce", "challenge-ok", "issued-code", "code-ok"], instant);
+      await fadeAway(world, ["out-state", "state-ok", "code", "sent-verifier", "vs-hash", "vs-pkce", "challenge-ok", "code-ok"], instant);
       const start = { x: MALLORY.x - 150, y: MALLORY.y - 30 };
       const path = el("path", { class: "attack-path", d: `M${start.x} ${start.y - 30} L${BROWSER_LEFT.x + 60} 400` }, world.layers.lanes);
       world.add("csrf-path", path as unknown as SVGGElement);

@@ -71,7 +71,7 @@ password into Botify. How the token got there is section 3.
 
 ---
 layout: full
-clicks: 8
+clicks: 10
 ---
 
 <SlideTitle kicker="Channels" title="The two roads" />
@@ -96,12 +96,15 @@ a firewall. Calls going out are fine, so Botify can call VisitStats, and VisitSt
 VisitStats can never call Botify first. Bob's browser is inside too: it can reach Botify.
 
 [click] So how does anything get across? The browser makes every call. Bob clicks Connect: the
-browser asks Botify, which answers with a 302 redirect to VisitStats' authorization page.
+browser asks Botify, which answers with a 302 redirect.
 
-[click] The browser follows it. VisitStats answers with a page: the consent screen.
+[click] The redirect lands in the address bar: we're on VisitStats' authorization page now.
 
-[click] Bob clicks Allow: the browser posts it to VisitStats, which answers with another 302, back
-to Botify, with the code in the URL.
+[click] The browser loads it. VisitStats answers with a page: the consent screen.
+
+[click] Bob clicks Allow: the browser posts it to VisitStats, which answers with another 302.
+
+[click] Back to Botify, with the code in the URL.
 
 [click] The browser follows it, and Botify gets the code. That's why the flow goes through the
 browser at all. Rule: only short-lived, single-use, useless-on-their-own things in the front
