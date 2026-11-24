@@ -192,7 +192,7 @@ layout: full
 clicks: 6
 ---
 
-<SlideTitle kicker="state & PKCE" title="Who started it?" />
+<SlideTitle kicker="state & PKCE" title="Protecting against attacks" />
 <StageScene scene="pkce" />
 <ConceptTrack current="pkce" />
 
