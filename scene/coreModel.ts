@@ -289,10 +289,15 @@ function clientChip(world: World, id: string, label: string, left: number, y: nu
   return world.add(id, g);
 }
 
-async function revealDoor(world: World, lane: string, node: SVGGElement, instant: boolean) {
-  gsap.set(node, { opacity: 0 });
+async function revealDoor(world: World, lane: string, node: SVGGElement, trait: SVGGElement, instant: boolean) {
+  gsap.set([node, trait], { opacity: 0 });
   await revealLane(world, lane, DOOR_LANES[lane], instant);
   await to(node, { opacity: 1, duration: 0.5 }, instant);
+  await to(trait, { opacity: 1, duration: 0.4 }, instant);
+}
+
+function doorTrait(world: World, id: string, label: string, y: number, cls: string) {
+  return chip(world, id, label, DOORS_BOX.left, y + DOOR.height / 2 + 38, cls);
 }
 
 export const endpointsBeats: Beat<CoreCtx>[] = [
@@ -318,7 +323,8 @@ export const endpointsBeats: Beat<CoreCtx>[] = [
   {
     id: "authorization-endpoint",
     async run({ world }, instant) {
-      await revealDoor(world, "front", door(world, "door-authorization", "authorization endpoint", "/authorize", DOOR_Y.authorization), instant);
+      const y = DOOR_Y.authorization;
+      await revealDoor(world, "front", door(world, "door-authorization", "authorization endpoint", "/authorize", y), doorTrait(world, "authorization-trait", "HTML page, then 302", y, "leak"), instant);
     },
   },
   {
@@ -333,7 +339,8 @@ export const endpointsBeats: Beat<CoreCtx>[] = [
   {
     id: "token-endpoint",
     async run({ world }, instant) {
-      await revealDoor(world, "back", door(world, "door-token", "token endpoint", "/token", DOOR_Y.token), instant);
+      const y = DOOR_Y.token;
+      await revealDoor(world, "back", door(world, "door-token", "token endpoint", "/token", y), doorTrait(world, "token-trait", "JSON API", y, "secret"), instant);
     },
   },
   {
