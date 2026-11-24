@@ -25,7 +25,7 @@ export const JWT = {
   "segments": {
     "header": "eyJhbGciOiJSUzI1NiIsInR5cCI6ImF0K2p3dCIsImtpZCI6InZzLTIwMjYtMTEifQ",
     "payload": "eyJpc3MiOiJodHRwczovL3Zpc2l0c3RhdHMuZXhhbXBsZSIsInN1YiI6ImJvYiIsImF1ZCI6Imh0dHBzOi8vYXBpLnZpc2l0c3RhdHMuZXhhbXBsZSIsImNsaWVudF9pZCI6ImJvdGlmeSIsInNjb3BlIjoidmlzaXRzOnJlYWQiLCJpYXQiOjE3OTYxMTIwMDAsImV4cCI6MTc5NjExNTYwMH0",
-    "signature": "UUfUijWKILpvT-9HY6I5DytcQc52tmtddQgYxFvGTqFciOixHWOFu9q1I_gMDOrwQKsEOFH9-bjBhW69mx9seyNTIWaobW6JM2awlt5wo25dzzZQ-SISHwAEZgskAfl90ss6iU52RIXccpxqvwi6ynTFhgKMvqTqtYQnC610fuM2zj40vGnXFWWXKxV9Us3OESlM4Dj9RLN9D31pB1ccxaRUmSWgePyBWGCq5GK2rAYl6GAdo6EGzmPkTYnRDjA4C82BsUt4OV1AphWrW8iTlB_Uv1_i4Dt2tVT8tsu6Q6iT2krvs4NnI-Nz2-clpcfdWRX8T2GQijYclY7PcIY0Xg",
+    "signature": "aA-Htfuuxk-EDgxclYLzW0pNdbYBEgxG3Y2OUAVAhou0opl9Xs3HZ3Rs_QRrn6FBW4p-C4WZGSxfSNQewzo83c3OXN7sN5lgN8Ji3hL18hxD_sKZBiyOhRg8mxK_AR_cLK9iEFr6Nt6FFgiIVzpJULATlZr1Lpv48uA1czJUq1MIAPgJeIHgrscV6re4i6GlMtNDuHeOADUne77uWDNrDFvUxi6tyxFQ5-FKyVe-k7HzafsYcLW621BGlqqkY5I5tuekb98c8UCElCbYTSpEspheygtB-TUUxZrplLBnpayh_MQ4tvKwdDrdhKyBuy2VzJlqvS_sT3iuh5q0kgieZw",
     "tamperedPayload": "eyJpc3MiOiJodHRwczovL3Zpc2l0c3RhdHMuZXhhbXBsZSIsInN1YiI6ImJvYiIsImF1ZCI6Imh0dHBzOi8vYXBpLnZpc2l0c3RhdHMuZXhhbXBsZSIsImNsaWVudF9pZCI6ImJvdGlmeSIsInNjb3BlIjoidmlzaXRzOmFkbWluIiwiaWF0IjoxNzk2MTEyMDAwLCJleHAiOjE3OTYxMTU2MDB9"
   },
   "jwks": {
@@ -35,7 +35,7 @@ export const JWT = {
         "kid": "vs-2026-11",
         "use": "sig",
         "alg": "RS256",
-        "n": "qXF1zIqbUbJWefIWhNpl5aNB27hKkAWtOFA4ezh8y_lmAoq1dPA_qRbKFg1ajBBFK2dBbakCoRdxuhPana41VFn48uA8HG2LCNNqQokLuXaU-BkakNmITXRcYEzUVPg4SGvXtuuIgIRQ1GuFh2IuIkR349CDMFD2k-PbAdsUmtV9B3-GKm9MB2Zkd9lRDMLKpjqGtbLHjLA63oJrZjacAo3gqywRVDxKyXnVm4ZRX7k9YG-WBfAeTPNQkpeWCFK025m8rEx_z7UjTnwMB_IcurdGueYJd_OveHxWPICZsn9Cy6UEgusBjXx5-Pha8ylk1p5p_sRp7GJD_hgSj3eB6w",
+        "n": "p5Dx0Z2McjCA-OTVR_OtdMWz8Xz5rLaxj0RA85SJk5uGIXncwvvknce1qWEemLH3hV9qGACAYoTT7_8iL9mE_Ix3Xf-mDXq5huNkUpHxWBzQuC-dJNQYf_0TlgZnl2do7p21gmFdOetJQfi38dcsz1JsDIwFA6Fj_cPtOMeY98ojP0YQVC0cnyY9HKeavP_ZsVln6eT6_kKb2NF1EG6o9e7i4iKdFi8xODEq_DI4btTUwkeMe1BWFc98PhDLqJgqnXawbgTOawDAYhf7rEgxTNJ5OFBEyc9uW_YEuhAynA0e0qQd9RrB3IEPEjbzeRKwdy51dw9Z1Crqwzd1Ne8mHQ",
         "e": "AQAB"
       },
       {
@@ -43,9 +43,34 @@ export const JWT = {
         "kid": "vs-2026-05",
         "use": "sig",
         "alg": "RS256",
-        "n": "xVSxrARQ6P6BUvYFIkpxeFheyuoMpXxOKRoH86ajiHzwPhvzC-1GtDZxVj07dOLIw2ti3yUoIE5Eg34HYX4UxLfc2Vb_huzF1Nvp6Vek2tAFoGp_9Vik5dZyq6kqgE73CI7zCHfCThTVvhbgruHnL9o_PE-UdyR911nLRGKsJD7Tk_vUVU5oCxy9UGUrYoPcRzsMjwGb0EFOBfyYVl5U76oSJrzaoKSULl87yJK0C_sNoMuoqPQJ0kiXZrdqbymrHwHG1JY6SRQvHOh3jacxARR7_79osDTQMywdkiIFlCm6JDkKSQsoSVmU6UYWyIMwupWvEU49hOudreOpiMvflQ",
+        "n": "8FzonLtxzHv-p8JxN9v_tz21kdt0UOcaou4wrc_ptxpwazHojvZ5fH70_rFGogZGVnWvJp0wsARXjA_QybUE7U0G6wztYe6NGYAwrWMYwaVcTi0hnN4_-K_jfh1qot09WHKc6jyPc6cpX-wodBPGoyYW-1umRgpHh-g5tEdTmpP80-l7Yfq3UXc_pPB4CXazEhpN6NXmpAU8HyRl9F0gnuepRUwIWIDz5Aifh5VCQjzbr799obUNyDWd7DK5iH3CjaeG_HwELRrqFC05LnbSvPgzKLb8PaGsZt8bf1a6xXS9Q8G_L0I-SD22EBP7aZF1RYfPckiHvMYQ9WRt8BLiew",
         "e": "AQAB"
       }
     ]
+  },
+  "idToken": {
+    "header": {
+      "alg": "RS256",
+      "typ": "JWT",
+      "kid": "vs-2026-11"
+    },
+    "payload": {
+      "iss": "https://visitstats.example",
+      "sub": "bob",
+      "aud": "botify",
+      "iat": 1796112000,
+      "exp": 1796112300,
+      "auth_time": 1796111940,
+      "amr": [
+        "pwd",
+        "otp"
+      ],
+      "email": "bob@acme.com"
+    },
+    "segments": {
+      "header": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InZzLTIwMjYtMTEifQ",
+      "payload": "eyJpc3MiOiJodHRwczovL3Zpc2l0c3RhdHMuZXhhbXBsZSIsInN1YiI6ImJvYiIsImF1ZCI6ImJvdGlmeSIsImlhdCI6MTc5NjExMjAwMCwiZXhwIjoxNzk2MTEyMzAwLCJhdXRoX3RpbWUiOjE3OTYxMTE5NDAsImFtciI6WyJwd2QiLCJvdHAiXSwiZW1haWwiOiJib2JAYWNtZS5jb20ifQ",
+      "signature": "iBt4xFkJ4RmrXR8wjYqP3pwBN0s72twLNgP4C-PhTzVTNvJsXVCJVnHEKzziNOmbeA53FRfnxLdXnCJZhw6L_YZ7okte4A0-CXVqrCaHbs2SKG0y1LhqsIZfTyqGAdfGxBncTTABaAhlxB9qZfvpOiMHCDNRX0ONLqiK9LIFVGYuWkerXth65k596dffurrtD3jblgjTsp0y4KlfkkKmJYYUQt8Z--HaiW9wLmWrkJDkl7medBK8phLcveXs_4IUZpSTO4uq5j293tOnaTrgRA3lubQNxS3rh9rh47SdgwbmVeLhMNLtfoTUK2R5HZsKxqoCMzmcwezjO2F6BIGdHw"
+    }
   }
 } as const;

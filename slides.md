@@ -34,6 +34,10 @@ src: ./pages/03-jwt.md
 ---
 
 ---
+src: ./pages/04-oidc.md
+---
+
+---
 clicks: 49
 ---
 
