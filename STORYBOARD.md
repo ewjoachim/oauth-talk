@@ -98,7 +98,7 @@ Every slide carries the concept tracker (top right): servers, client, user & sco
 earlier ones are ticked. Slide 1.3 shows the same list ("and brought"), minus state & PKCE,
 which came in 2015.
 
-**2.1 — Two parts of VisitStats**
+**2.1 — The two parts of VisitStats**
 - Screen: VisitStats' dashboard (Bob's visits) in a browser, next to the VisitStats box. The
   API (resource server) appears first, then the authorization server, then their two separate
   jobs: the AS turns a password into a token, the API only checks tokens.
@@ -122,7 +122,7 @@ which came in 2015.
   The user can only delegate what they themselves have. Scope names are free-form strings
   defined by each API; OAuth doesn't standardise them.
 
-**2.4 — Two roads: front channel vs back channel**
+**2.4 — The two roads: front channel vs back channel**
 - Screen: the Stage with Bob, his browser, Botify, VisitStats. Front-channel arrows go from the
   browser to each server; chips: URLs leak, Bob is there, 302 & HTML. Back channel, Botify →
   VisitStats; chips: leak-proof, JSON APIs. Then a NAT/firewall line around Botify, the
@@ -139,7 +139,7 @@ which came in 2015.
   makes every front-channel call and can reach both, so anything the AS sends *to* the client
   rides back as a redirect. That's why the flow has to bounce through the browser at all.
 
-**2.5 — Two doors: the endpoints**
+**2.5 — The two doors: the endpoints**
 - Screen: VisitStats alone, with one door per road. *Authorization endpoint* (`/authorize`,
   "HTML page, then 302") on the front channel: ● Allow → code. *Token endpoint* (`/token`,
   "JSON API") on the back channel: code + ■ client secret → access token + refresh token.
@@ -148,7 +148,7 @@ which came in 2015.
   endpoint is an API the *client* calls: Botify authenticates there. Front channel =
   user-authenticated, back channel = client-authenticated.
 
-**2.6 — Two types of token**
+**2.6 — The two types of token**
 - Screen: refresh token, then access token; using the refresh token (`POST /token` with the
   refresh token and the client's id and secret) → 200 with a new access token and a new
   refresh token; then `Authorization: Bearer …` on an API call.
@@ -174,7 +174,7 @@ which came in 2015.
   the list is extensible, later RFCs add grants named with URNs (JWT bearer, device code, token
   exchange).
 
-**2.8 — Two attack scenarios: `state` and PKCE** *(~2')*
+**2.8 — The two attack scenarios: `state` and PKCE** *(~2')*
 - Screen: one slide. When Bob clicks Connect, Botify mints two random values. `state` comes
   back on the callback and Botify checks it; the PKCE verifier's hash goes to `/authorize`, the
   verifier itself to `/token`, and VisitStats checks they match. Mallory tries both attacks.

@@ -3,7 +3,7 @@ layout: full
 clicks: 2
 ---
 
-<SlideTitle kicker="Servers" title="Two parts of VisitStats" />
+<SlideTitle kicker="Servers" title="The two parts of VisitStats" />
 <StageScene scene="roles" />
 <VisitStatsSite class="absolute left-[120px] top-[250px] w-[900px] h-[755px]" />
 <ConceptTrack current="servers" />
@@ -74,7 +74,7 @@ layout: full
 clicks: 7
 ---
 
-<SlideTitle kicker="Channels" title="Two roads" />
+<SlideTitle kicker="Channels" title="The two roads" />
 <StageScene scene="channels" />
 <ConceptTrack current="channels" />
 
@@ -109,7 +109,7 @@ layout: full
 clicks: 4
 ---
 
-<SlideTitle kicker="Endpoints" title="Two doors" />
+<SlideTitle kicker="Endpoints" title="The two doors" />
 <StageScene scene="endpoints" />
 <ConceptTrack current="endpoints" />
 
@@ -182,7 +182,7 @@ layout: full
 clicks: 6
 ---
 
-<SlideTitle kicker="state & PKCE" title="Two attack scenarios" />
+<SlideTitle kicker="state & PKCE" title="The two attack scenarios" />
 <StageScene scene="pkce" />
 <ConceptTrack current="pkce" />
 
