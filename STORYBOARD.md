@@ -316,9 +316,9 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
 
 ## 6 · OAuth 2.1 — 1'
 
-**6.1 — Ten years of patches, consolidated**
-- Screen: RFC cards pile up: 6749, 6750, 6819, 7636, 8252, 8628, browser-apps BCP, 9700. They
-  collapse into a diff table 2.0 → 2.1. Footer: "+ OIDC on top · RFC 8414 AS metadata".
+**6.1 — Ten years of patches, folded in**
+- Screen: RFC cards: 6749, 6750, 6819, 7636, 8252, browser-apps BCP, 9700 (8628, device flow,
+  left out: 2.1 doesn't fold it in). They pile up under an "OAuth 2.1" card, then a diff table 2.0 → 2.1. Footer: "+ OIDC on top · RFC 8414 AS metadata".
 - Explain: to implement 2.0 correctly, you had to read the core spec plus a stack of security
   documents that contradicted its original advice. 2.1 is not a new protocol, it's that stack
   folded in: PKCE required, implicit and password grants removed, exact redirect URI matching,
@@ -326,6 +326,8 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
   IETF draft (-16, Sept 2026), widely implemented already. It doesn't compete with OIDC, which
   works on 2.1 with the code flow. And OIDC discovery was generalised as RFC 8414 (AS metadata,
   `/.well-known/oauth-authorization-server`) for non-OIDC servers: we'll need it in 7.
+
+**6.2 — The road ahead**: BCP · OAuth 2.1 lights up.
 
 ## 7 · Clients in an open world — 3.5'
 

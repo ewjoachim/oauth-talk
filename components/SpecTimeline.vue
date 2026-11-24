@@ -101,6 +101,7 @@ function state(i: number) {
   font-size: 30px;
   line-height: 1.15;
   color: var(--text);
+  text-wrap: balance;
 }
 
 .question {
