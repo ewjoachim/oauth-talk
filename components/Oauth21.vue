@@ -15,7 +15,7 @@ const STACK = [
 
 const CHANGES = [
   { what: "PKCE", before: "optional", after: "required" },
-  { what: "2 insecure grants", before: "allowed", after: "removed" },
+  { what: "insecure grants", before: "allowed", after: "removed" },
   { what: "redirect URI", before: "pattern match", after: "exact match" },
   { what: "token in query string", before: "allowed", after: "forbidden" },
   { what: "public client refresh", before: "anything", after: "rotated or bound" },
