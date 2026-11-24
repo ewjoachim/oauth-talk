@@ -84,9 +84,7 @@ function verdict(world: World, id: string, ok: boolean, at: Point) {
 
 function face(world: World, who: string, mood: "happy" | "sad") {
   const g = el("g", { class: "face" }, world.get(who));
-  el("circle", { cx: -6, cy: -38, r: 2.2 }, g);
-  el("circle", { cx: 6, cy: -38, r: 2.2 }, g);
-  el("path", { d: mood === "happy" ? "M-7 -31 Q0 -24 7 -31" : "M-7 -25 Q0 -32 7 -25" }, g);
+  el("path", { d: mood === "happy" ? "M-9 -32 Q0 -19 9 -32" : "M-9 -27 Q0 -40 9 -27" }, g);
   return world.add(`${who}-face`, g);
 }
 
