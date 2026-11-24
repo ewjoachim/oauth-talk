@@ -98,7 +98,7 @@ Every slide carries the concept tracker (top right): servers, client, user & sco
 earlier ones are ticked. Slide 1.3 shows the same list ("and brought"), minus state & PKCE,
 which came in 2015.
 
-**2.1 — Enter VisitStats**
+**2.1 — Two parts of VisitStats**
 - Screen: VisitStats' dashboard (Bob's visits) in a browser, next to the VisitStats box. The
   API (resource server) appears first, then the authorization server, then their two separate
   jobs: the AS turns a password into a token, the API only checks tokens.
