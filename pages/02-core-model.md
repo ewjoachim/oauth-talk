@@ -158,7 +158,7 @@ layout: full
 clicks: 3
 ---
 
-<SlideTitle kicker="Grant types" title="One endpoint, many proofs" />
+<SlideTitle kicker="Grant types" title="Handling grants from the token endpoint" />
 <StageScene scene="grants" />
 <ConceptTrack current="grant-types" />
 

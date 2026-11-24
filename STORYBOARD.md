@@ -148,7 +148,7 @@ which came in 2015.
   endpoint is an API the *client* calls: Botify authenticates there. Front channel =
   user-authenticated, back channel = client-authenticated.
 
-**2.6 — Two tokens, both bearer**
+**2.6 — Two types of token**
 - Screen: refresh token, then access token; using the refresh token (`POST /token` with the
   refresh token and the client's id and secret) → 200 with a new access token and a new
   refresh token; then `Authorization: Bearer …` on an API call.
@@ -163,7 +163,7 @@ which came in 2015.
   `visits:read`, and VisitStats can revoke everything issued to Botify at once. Bounded damage
   instead of whole accounts.
 
-**2.7 — One endpoint, many proofs: grant types**
+**2.7 — Handling grants from the token endpoint**
 - Screen: the token endpoint alone. One box per `grant_type`, each copied from the one above:
   `authorization_code` (code + secret → access + refresh), `refresh_token` (refresh token +
   secret → access + refresh), `client_credentials` (secret alone → access token), then
