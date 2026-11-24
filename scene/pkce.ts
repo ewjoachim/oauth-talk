@@ -13,8 +13,9 @@ const STACK = 56;
 
 const KEPT = { x: 130, state: 715, verifier: 815, challenge: 915 };
 const COMPARED = 340;
-const RETURNED_CODE = { x: 380, y: 785 };
-const VS = { x: 1610, verifier: 815, challenge: 915, code: 1840 };
+const LIFT = 50;
+const RETURNED_CODE = { x: 410, y: 935 };
+const VS = { x: 1610, verifier: KEPT.verifier - LIFT, challenge: KEPT.challenge - LIFT, code: 1840 };
 const MALLORY = { x: 960, y: 640 };
 const SNATCHED = { x: MALLORY.x + 190, y: MALLORY.y - 30 };
 const SNATCHED_CODE = { x: SNATCHED.x, y: SNATCHED.y + STACK * 1.5 };
@@ -108,6 +109,7 @@ export const pkceBeats: Beat<CoreCtx>[] = [
         docks: [],
       });
       for (const id of ["frontIn", "frontOut", "back"]) await revealLane(world, id, LANES[id], true);
+      person(world, "mallory", { label: "Mallory", role: "attacker", ...MALLORY }).classList.add("mallory");
       await fadeIn([world.layers.actors, world.layers.lanes], instant);
     },
   },
@@ -141,10 +143,7 @@ export const pkceBeats: Beat<CoreCtx>[] = [
         { id: "out-state", label: "state", cls: "leak" },
         { id: "out-challenge", label: "challenge", cls: "challenge" },
       ], AT_BOTIFY);
-      const mallory = person(world, "mallory", { label: "Mallory", role: "attacker", ...MALLORY });
-      mallory.classList.add("mallory");
-      gsap.set([out, mallory], { opacity: 0 });
-      await to(mallory, { opacity: 1, duration: 0.4 }, instant);
+      gsap.set(out, { opacity: 0 });
       await to(out, { opacity: 1, duration: 0.3 }, instant);
       await settle(instant);
       const copy = carrier(world, "snatched", [
@@ -203,13 +202,15 @@ export const pkceBeats: Beat<CoreCtx>[] = [
       await pop(verdict(world, "state-ok", true, { x: (KEPT.x + COMPARED) / 2 + 8, y: KEPT.state }), instant);
       await settle(instant);
       await to([world.get("state"), world.get("state-value"), state, world.get("state-ok")], { opacity: 0, duration: 0.6 }, instant);
+      const pkce = ["verifier", "verifier-value", "botify-hash", "challenge", "botify-pkce"].map((id) => world.get(id));
+      await to(pkce, { y: `-=${LIFT}`, duration: 0.8, ease: "power2.inOut" }, instant);
     },
   },
   {
     id: "token",
     async run({ world }, instant) {
       const code = world.get("code");
-      const verifier = chip(world, "sent-verifier", "verifier", KEPT.x, KEPT.verifier, "secret");
+      const verifier = chip(world, "sent-verifier", "verifier", KEPT.x, KEPT.verifier - LIFT, "secret");
       const lane = { x: 560, y: 800 };
       await Promise.all([
         to(code, { x: lane.x, y: lane.y - STACK / 2, duration: 0.5 }, instant),

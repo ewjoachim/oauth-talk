@@ -191,7 +191,7 @@ clicks: 7
 <ConceptTrack current="pkce" />
 
 <!--
-Same picture. When Bob clicks Connect, before anything leaves, Botify makes up two random values.
+Same picture, plus Mallory, who would love a way in. When Bob clicks Connect, before anything leaves, Botify makes up two random values.
 
 [click] state, and a verifier: two random strings, new for every attempt.
 
