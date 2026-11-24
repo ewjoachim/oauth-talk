@@ -51,7 +51,7 @@ onUnmounted(() => clearInterval(wsTimer));
 <template>
   <div class="origins">
     <div class="content">
-      <Transition name="swap" mode="out-in">
+      <Transition name="swap" mode="out-in" :duration="{ enter: 350, leave: stage === 4 ? 750 : 350 }">
         <section v-if="stage === 0" key="before">
           <div class="kicker">2006</div>
           <h2>To each their own</h2>
@@ -137,7 +137,7 @@ Authorization: OAuth oauth_token="ad180jjd733klru7",
           </div>
         </section>
 
-        <section v-else-if="stage === 3" key="oauth2">
+        <section v-else-if="stage === 3" key="oauth2" class="oauth2">
           <div class="kicker">2012 · RFC 6749 + RFC 6750</div>
           <h2>OAuth 2.0: simpler, so it won</h2>
           <div class="diff">
@@ -153,7 +153,7 @@ Authorization: OAuth oauth_token="ad180jjd733klru7",
             </div>
             <div class="brought">
               <div class="box-kicker">and brought</div>
-              <ConceptTrack current="none" big :until="2012" />
+              <ConceptTrack current="none" big />
             </div>
           </div>
         </section>
@@ -173,6 +173,9 @@ Authorization: OAuth oauth_token="ad180jjd733klru7",
       </Transition>
     </div>
 
+    <Transition name="strip">
+      <ConceptTrack v-if="stage >= 4" current="none" />
+    </Transition>
     <div class="timeline-dock" :class="{ focus: stage === 5 }">
       <SpecTimeline :reached="reached" :future="stage === 5" />
     </div>
@@ -842,5 +845,41 @@ blockquote {
 .swap-leave-to {
   opacity: 0;
   translate: 0 -24px;
+}
+
+.oauth2.swap-leave-to {
+  opacity: 1;
+  translate: none;
+}
+
+.oauth2.swap-leave-active > :not(.diff),
+.oauth2.swap-leave-active .swap {
+  transition: opacity 0.35s ease;
+}
+
+.oauth2.swap-leave-to > :not(.diff),
+.oauth2.swap-leave-to .swap {
+  opacity: 0;
+}
+
+.oauth2.swap-leave-active .brought {
+  transition:
+    translate 0.7s cubic-bezier(0.65, 0, 0.35, 1),
+    scale 0.7s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0.7s ease-in;
+}
+
+.oauth2.swap-leave-to .brought {
+  translate: 347px -561px;
+  scale: 0.2;
+  opacity: 0;
+}
+
+.strip-enter-active {
+  transition: opacity 0.4s 0.5s ease;
+}
+
+.strip-enter-from {
+  opacity: 0;
 }
 </style>
