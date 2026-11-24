@@ -1,20 +1,14 @@
 <script setup lang="ts">
 import { useSlideContext } from "@slidev/client";
-import { JWT } from "../data/jwt";
-
 const { $clicks } = useSlideContext();
-const OPAQUE = "vs_at_8f3a9c2e71b4d05a";
-const short = (segment: string) => `${segment.slice(0, 10)}…`;
 </script>
 
 <template>
   <div class="opaque-vs-jwt">
     <section v-for="kind in ['opaque', 'jwt']" :key="kind" :class="kind">
       <div class="token">
-        <template v-if="kind === 'opaque'">{{ OPAQUE }}</template>
-        <template v-else>
-          <span class="jwt-header">{{ short(JWT.segments.header) }}</span>.<span class="jwt-payload">{{ short(JWT.segments.payload) }}</span>.<span class="jwt-signature">{{ short(JWT.segments.signature) }}</span>
-        </template>
+        <template v-if="kind === 'opaque'">&lt;random string&gt;</template>
+        <template v-else><span class="jwt-payload">&lt;data&gt;</span> + <span class="jwt-signature">&lt;signature&gt;</span></template>
       </div>
       <div class="link bearer" />
       <RoleChip role="api" class="party">VisitStats API</RoleChip>
@@ -87,10 +81,6 @@ section + section {
   background: var(--surface);
   border: 2px solid var(--border);
   box-shadow: none;
-}
-
-.jwt-header {
-  color: var(--jwt-header);
 }
 
 .jwt-payload {

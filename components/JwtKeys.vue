@@ -1,0 +1,183 @@
+<script setup lang="ts">
+import { useSlideContext } from "@slidev/client";
+import { JWT } from "../data/jwt";
+
+const { $clicks } = useSlideContext();
+
+const [current, previous] = JWT.jwks.keys;
+const short = (n: string) => `${n.slice(0, 8)}…`;
+const NEXT = { kid: "vs-2027-05", n: "mT4wQb9Z…" };
+</script>
+
+<template>
+  <div class="keys">
+    <div class="row">
+      <span class="alg">HS256</span>
+      <div class="holder">
+        <RoleChip role="as">VisitStats</RoleChip>
+        <span class="key secret">🔑 secret</span>
+        <span class="can">signs</span>
+      </div>
+      <div v-for="api in ['VisitStats API', 'Partner API']" :key="api" class="holder">
+        <RoleChip role="api">{{ api }}</RoleChip>
+        <span class="key secret">🔑 secret</span>
+        <span class="can">verifies · <span class="forge fade" :class="{ on: $clicks >= 1 }">can sign too</span></span>
+      </div>
+    </div>
+
+    <div class="row fade" :class="{ on: $clicks >= 2 }">
+      <span class="alg">RS256</span>
+      <div class="holder">
+        <RoleChip role="as">VisitStats</RoleChip>
+        <span class="key private">🔒 private key</span>
+        <span class="can">signs</span>
+      </div>
+      <div v-for="api in ['VisitStats API', 'Partner API']" :key="api" class="holder">
+        <RoleChip role="api">{{ api }}</RoleChip>
+        <span class="key public">🔑 public key</span>
+        <span class="can">verifies</span>
+      </div>
+    </div>
+
+    <div class="jwks fade" :class="{ on: $clicks >= 3 }">
+      <pre class="header-snippet">{ "alg": "RS256",
+  "kid": <mark>"{{ current.kid }}"</mark> }</pre>
+      <span class="match" aria-hidden="true">→</span>
+      <div class="doc">
+        <div class="url"><span class="method">GET</span> https://visitstats.example/.well-known/jwks.json</div>
+        <pre>{ "keys": [
+<span class="fade" :class="{ on: $clicks >= 4 }">  { "kid": "{{ NEXT.kid }}", "kty": "RSA", "n": "{{ NEXT.n }}" },
+</span>  { "kid": <mark>"{{ current.kid }}"</mark>, "kty": "RSA", "n": "{{ short(current.n) }}" },
+<span class="old" :class="{ gone: $clicks >= 4 }">  { "kid": "{{ previous.kid }}", "kty": "RSA", "n": "{{ short(previous.n) }}" }</span>
+] }</pre>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.keys {
+  position: absolute;
+  inset: 250px 120px 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 160px repeat(3, 1fr);
+  align-items: start;
+  gap: 32px;
+}
+
+.alg {
+  padding-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--jwt-signature);
+}
+
+.holder {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.key {
+  padding: 4px 16px;
+  border-radius: 999px;
+  border: 2px solid;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.key.secret {
+  color: var(--front);
+}
+
+.key.private {
+  color: var(--role-as);
+}
+
+.key.public {
+  color: var(--accent-pale);
+}
+
+.can {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.forge {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.jwks {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.match {
+  font-size: 40px;
+  color: var(--muted);
+}
+
+.url {
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  color: var(--text);
+}
+
+.method {
+  font-weight: 700;
+}
+
+pre {
+  margin: 0;
+  padding: 18px 24px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 2px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 24px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+mark {
+  padding: 0 4px;
+  border-radius: 6px;
+  background: rgba(255, 184, 107, 0.22);
+  color: var(--jwt-signature);
+}
+
+.old {
+  transition: opacity 0.5s ease;
+}
+
+.old.gone {
+  opacity: 0.3;
+  text-decoration: line-through;
+}
+
+.fade {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.fade.on {
+  opacity: 1;
+}
+</style>

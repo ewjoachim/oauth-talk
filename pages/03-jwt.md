@@ -50,3 +50,28 @@ checks it with the public key.
 But the signature was made over the old bytes, and she can't make a new one without the private
 key. Rejected.
 -->
+
+---
+layout: full
+clicks: 4
+---
+
+<SlideTitle kicker="JWKS" title="One secret, or a key pair" />
+<JwtKeys />
+
+<!--
+Who can sign? With HS256, one shared secret: VisitStats signs with it, and every API that
+verifies needs the same secret.
+
+[click] So every API that can verify can also sign: forge a token for anyone. Fine with one
+party, doesn't scale past it.
+
+[click] RS256, or ES256: a key pair. Only VisitStats holds the private key and signs. The APIs only
+get the public key: they can verify, they can't forge. Anyone can read, nobody can forge.
+
+[click] Where do the APIs get the public key? VisitStats publishes its keys at a URL, the JWKS:
+a JSON Web Key Set. The token's header says which key signed it: kid. APIs cache the set.
+
+[click] Rotation: publish the new key first, start signing with it, drop the old one later. An API
+that sees an unknown kid refetches the set.
+-->
