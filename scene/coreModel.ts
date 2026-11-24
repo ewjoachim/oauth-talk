@@ -58,7 +58,7 @@ export const rolesBeats: Beat<CoreCtx>[] = [
     async run({ world }, instant) {
       const jobs = el("g", { class: "jobs" }, world.layers.objects);
       world.add("jobs", jobs);
-      const asSide = [miniPassword(jobs, 1600, 770), el("path", { class: "jobs-arrow", d: "M1690 770 L1740 770", "marker-end": world.url("arrow-api") }, jobs), miniToken(jobs, 1800, 770)];
+      const asSide = [miniPassword(jobs, 1600, 770), el("path", { class: "jobs-arrow", d: "M1690 770 L1740 770", "marker-end": world.url("arrow-muted") }, jobs), miniToken(jobs, 1800, 770)];
       const apiSide = [miniToken(jobs, 1710, 1030), text(jobs, "✓", { class: "jobs-check", x: 1790, y: 1046 })];
       gsap.set([...asSide, ...apiSide], { opacity: 0 });
       await to(asSide, { opacity: 1, duration: 0.5, stagger: 0.25 }, instant);
@@ -78,7 +78,6 @@ type Trait = { id: string; label: string };
 const FRONT_TRAITS: Trait[][] = [
   [
     { id: "trait-leaks", label: "URLs leak" },
-    { id: "trait-two-way", label: "either side dials" },
     { id: "trait-network", label: "works with VPN" },
   ],
   [
@@ -90,7 +89,6 @@ const FRONT_TRAITS: Trait[][] = [
 const BACK_TRAITS: Trait[][] = [
   [
     { id: "trait-sealed", label: "leak-proof" },
-    { id: "trait-one-way", label: "Botify dials" },
     { id: "trait-json", label: "JSON APIs" },
   ],
 ];
@@ -189,7 +187,7 @@ export const channelsBeats: Beat<CoreCtx>[] = [
       gsap.set(cross, { scale: 0, transformOrigin: "50% 50%" });
       await to(g, { opacity: 1, duration: 0.5 }, instant);
       await to(cross, { scale: 1, duration: 0.4, ease: "back.out(2)" }, instant);
-      const pill = chip(world, "cant-dial", "VisitStats can't dial", 960, 636, "danger");
+      const pill = chip(world, "cant-call", "VisitStats can't call Botify", 960, 636, "danger");
       gsap.set(pill, { opacity: 0 });
       await to(pill, { opacity: 1, duration: 0.4 }, instant);
     },
@@ -268,7 +266,7 @@ function leftChip(world: World, id: string, label: string, left: number, y: numb
 }
 
 function exchangeArrow(world: World, y: number) {
-  return el("path", { class: "jobs-arrow", d: `M1370 ${y} L${OUT_LEFT - 30} ${y}`, "marker-end": world.url("arrow-api") }, world.layers.objects);
+  return el("path", { class: "jobs-arrow", d: `M1370 ${y} L${OUT_LEFT - 30} ${y}`, "marker-end": world.url("arrow-muted") }, world.layers.objects);
 }
 
 function allowButton(world: World, left: number, y: number) {
@@ -356,11 +354,131 @@ export const endpointsBeats: Beat<CoreCtx>[] = [
   },
 ];
 
+type RowItem = { kind: "label" | "chip" | "client" | "arrow"; text?: string; cls?: string; x: number; y: number };
+type RowSpec = Record<string, RowItem>;
+
+const GRANTS_BOX = { left: DOORS_BOX.left, right: DOORS_BOX.right, top: 270, bottom: 1040 };
+const GRANT_DOOR_Y = 640;
+const GRANT_ROW_Y = [450, 640, 800];
+
+const grantLabel = (text: string, y = -70): RowItem => ({ kind: "label", text, x: IN_LEFT, y });
+const secretInput = (y: number): RowItem => ({ kind: "client", text: "client secret", x: IN_LEFT, y });
+const rowArrow = (y: number): RowItem => ({ kind: "arrow", x: 1370, y });
+const accessOut = (y: number): RowItem => ({ kind: "chip", text: "access token", cls: "access", x: OUT_LEFT, y });
+const refreshOut: RowItem = { kind: "chip", text: "refresh token", cls: "refresh", x: OUT_LEFT, y: 30 };
+
+const GRANT_ROWS: RowSpec[] = [
+  {
+    label: grantLabel("authorization_code"),
+    input: { kind: "chip", text: "code", cls: "leak", x: IN_LEFT, y: -30 },
+    secret: secretInput(30),
+    arrow: rowArrow(0),
+    access: accessOut(-30),
+    refresh: refreshOut,
+  },
+  {
+    label: grantLabel("refresh_token"),
+    input: { kind: "chip", text: "refresh token", cls: "refresh", x: IN_LEFT, y: -30 },
+    secret: secretInput(30),
+    arrow: rowArrow(0),
+    access: accessOut(-30),
+    refresh: refreshOut,
+  },
+  {
+    label: grantLabel("client_credentials", -40),
+    secret: secretInput(0),
+    arrow: rowArrow(0),
+    access: accessOut(0),
+  },
+];
+
+const EXTENSIONS = ["jwt-bearer", "device_code", "token-exchange"];
+
+function renderItem(parent: SVGGElement, world: World, item: RowItem) {
+  const g = el("g", {}, parent);
+  gsap.set(g, { x: item.x, y: item.y });
+  const content = item.text ?? "";
+  if (item.kind === "label") {
+    const label = el("text", { class: "grant-label" }, g);
+    el("tspan", { class: "grant-key" }, label).textContent = "grant_type=";
+    el("tspan", { class: "grant-value" }, label).textContent = content;
+  } else if (item.kind === "arrow") {
+    el("path", { class: "jobs-arrow", d: `M0 0 L${OUT_LEFT - 30 - item.x} 0`, "marker-end": world.url("arrow-muted") }, g);
+  } else {
+    const client = item.kind === "client";
+    const width = monoWidth(content, 22) + (client ? 66 : 36);
+    g.setAttribute("class", `stage-chip ${client ? "client" : item.cls}`);
+    el("rect", { x: 0, y: -24, width, height: 48, rx: 24 }, g);
+    if (client) roleShape(g, "client", 28, 0);
+    text(g, content, client ? { x: 48, y: 8 } : { x: width / 2, y: 8, "text-anchor": "middle" });
+  }
+  return g;
+}
+
+function renderRow(world: World, spec: RowSpec, y: number) {
+  const g = el("g", { class: "grant-row" }, world.layers.objects);
+  gsap.set(g, { y });
+  const nodes = Object.fromEntries(Object.entries(spec).map(([key, item]) => [key, renderItem(g, world, item)]));
+  return { g, nodes };
+}
+
+async function duplicateRow(world: World, index: number, instant: boolean) {
+  const [from, into] = [GRANT_ROWS[index - 1], GRANT_ROWS[index]];
+  if (instant) {
+    renderRow(world, into, GRANT_ROW_Y[index]);
+    return;
+  }
+  const { g, nodes } = renderRow(world, from, GRANT_ROW_Y[index - 1]);
+  await to(g, { y: GRANT_ROW_Y[index], duration: 0.8, ease: "power2.inOut" }, false);
+  const changed = (key: string) => !into[key] || into[key].text !== from[key].text;
+  const leaving = Object.keys(from).filter(changed).map((key) => nodes[key]);
+  const moving = Object.keys(from).filter((key) => !changed(key));
+  const arriving = Object.keys(into)
+    .filter((key) => !from[key] || into[key].text !== from[key].text)
+    .map((key) => renderItem(g, world, into[key]));
+  gsap.set(arriving, { opacity: 0 });
+  await Promise.all([
+    to(leaving, { opacity: 0, duration: 0.3 }, false),
+    ...moving.map((key) => to(nodes[key], { x: into[key].x, y: into[key].y, duration: 0.5 }, false)),
+  ]);
+  leaving.forEach((node) => node.remove());
+  await to(arriving, { opacity: 1, duration: 0.4, stagger: 0.15 }, false);
+}
+
 export const grantsBeats: Beat<CoreCtx>[] = [
   {
-    id: "endpoints",
-    async run(ctx) {
-      for (const beat of endpointsBeats) await beat.run(ctx, true);
+    id: "token-endpoint",
+    async run({ world }, instant) {
+      await world.look({ x: 960, y: 540, zoom: 1 }, true);
+      provider(world, "visitstats", {
+        label: "VisitStats",
+        frame: GRANTS_BOX,
+        roles: [{ text: "authorization server", x: (GRANTS_BOX.left + GRANTS_BOX.right) / 2, y: GRANTS_BOX.bottom - 20, kind: "as" }],
+        endpoints: [],
+        docks: [],
+      });
+      const y = GRANT_DOOR_Y;
+      await revealLane(world, "back", { ...DOOR_LANES.back, d: `M-20 ${y} L${DOORS_BOX.left - DOOR.width / 2 - 4} ${y}`, label: { lines: ["back channel"], x: 340, y: y + 46 } }, true);
+      door(world, "door-token", "token endpoint", "/token", y);
+      renderRow(world, GRANT_ROWS[0], GRANT_ROW_Y[0]);
+      await fadeIn([world.root], instant);
+    },
+  },
+  { id: "refresh-token", run: ({ world }, instant) => duplicateRow(world, 1, instant) },
+  { id: "client-credentials", run: ({ world }, instant) => duplicateRow(world, 2, instant) },
+  {
+    id: "extensions",
+    async run({ world }, instant) {
+      const g = el("g", { class: "grant-extensions" }, world.layers.objects);
+      el("line", { class: "grant-separator", x1: IN_LEFT, x2: GRANTS_BOX.right - 40, y1: 850, y2: 850 }, g);
+      EXTENSIONS.forEach((name, i) => {
+        const label = el("text", { class: "grant-label grant-ext", x: IN_LEFT, y: 888 + i * 32 }, g);
+        el("tspan", { class: "grant-key" }, label).textContent = "grant_type=";
+        el("tspan", { class: "grant-urn" }, label).textContent = "urn:ietf:params:oauth:grant-type:";
+        el("tspan", { class: "grant-value" }, label).textContent = name;
+      });
+      gsap.set(g, { opacity: 0 });
+      await to(g, { opacity: 1, duration: 0.6 }, instant);
     },
   },
 ];

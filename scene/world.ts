@@ -131,6 +131,7 @@ export class World {
       ["back", "var(--back)"],
       ["api", "var(--info)"],
       ["blocked", "var(--danger)"],
+      ["muted", "var(--muted)"],
     ]) {
       const marker = el(
         "marker",

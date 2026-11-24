@@ -85,13 +85,13 @@ Same picture, plus the browser. The most useful idea of the talk.
 
 [click] What it's like there. URLs leak: browser history, server logs, the Referer header,
 extensions. It works with Bob's VPN: the browser reaches private networks, the intranet. Bob is there, and can
-act: log in, consent. And it speaks 302 redirects and HTML pages, made for a person, not JSON for a program. Either side can start an exchange. It can also be tampered
+act: log in, consent. And it speaks 302 redirects and HTML pages, made for a person, not JSON for a program. It can also be tampered
 with, and Botify can't prove who it is there.
 
 [click] The back channel: a direct TLS call from Botify to VisitStats, where Botify proves who it
 is. Leak-proof, and JSON, for programs. Real secrets only ever travel here.
 
-[click] Only Botify dials. VisitStats answers, of course, but it can never call Botify first: Botify
+[click] Only Botify calls. VisitStats answers, of course, but it can never call Botify first: Botify
 may be a CLI on a laptop, behind NAT, on an internal network.
 
 [click] So anything VisitStats sends to Botify has to bounce through the browser. VisitStats answers
@@ -154,18 +154,21 @@ one is then dead. That's rotation. Look at the access token: it's the one we'll 
 
 ---
 layout: full
-clicks: 2
+clicks: 3
 ---
 
-<GrantTypes />
+<SlideTitle kicker="Grant types" title="One endpoint, many proofs" />
+<StageScene scene="grants" />
 <ConceptTrack current="grant-types" />
 
 <!--
-Back to the two doors. Botify brought a code to the token endpoint. That's one way in.
+Back to the token endpoint. One endpoint, and grant_type says what Botify brings as proof. A code
+that Bob approved, plus Botify's own secret: that's the flow of the next section.
 
-[click] POST /token is one endpoint. grant_type says what Botify brings as proof, in exchange for
-tokens. A code that Bob approved: that's the flow of the next section. A refresh token, as we
-saw. Or Botify's own credentials, when there's no Bob at all.
+[click] A refresh token, plus the secret, as we saw: same tokens back.
+
+[click] Or Botify's own credentials alone, when there's no Bob at all. No Bob, so no refresh
+token: Botify can always ask again.
 
 [click] And the list is extensible: later RFCs add their own, with these URN names. A signed
 assertion, a code typed on another device, another token. Same endpoint, different proof: that's

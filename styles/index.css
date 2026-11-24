@@ -573,3 +573,35 @@
 .stage-chip.client text {
   fill: var(--role-client);
 }
+
+.grant-label {
+  font-family: var(--font-mono);
+  font-size: 20px;
+}
+
+.grant-key {
+  fill: var(--muted);
+}
+
+.grant-value {
+  fill: var(--text);
+}
+
+.grant-ext {
+  font-size: 18px;
+}
+
+.grant-ext .grant-value {
+  fill: var(--muted);
+}
+
+.grant-urn {
+  fill: var(--muted);
+  fill-opacity: 0.55;
+}
+
+.grant-separator {
+  stroke: var(--border);
+  stroke-width: 2;
+  stroke-dasharray: 8 8;
+}
