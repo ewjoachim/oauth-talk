@@ -2,11 +2,11 @@
 
 Audience: Botify engineers. Goal: everyone comfortable with the concepts we use daily.
 Length: 45 min slot = ~43 min of talk + 2 min Q&A. Delivered in English.
-Section times below are at storyboard pace and add up to ~37 min, leaving room for a slower
+Section times below are at storyboard pace and add up to ~33 min, leaving room for a slower
 delivery in English.
 
 Priority: the base of the protocol (§0–§4) must be crystal clear, so it keeps its time. If
-rehearsal runs long, trim from §5 onwards, never from §2–§3.
+rehearsal runs long, trim from §5 onwards, never from §2.
 
 ## Cast
 
@@ -91,132 +91,118 @@ Each beat = one clicker press. **Screen** is what's shown; **Explain** is the po
 - Screen: future slots in grey (2014, 2015, … 2025).
 - Explain: we'll fill these in as we go.
 
-## 2 · Core model — 6.5'
+## 2 · Core concepts — 9'
 
-**2.1 — Four roles**
-- Screen: the Stage with Bob, Botify (client), VisitStats AS, VisitStats API (RS).
+Every slide carries the concept tracker (top right): servers, client, user & scopes,
+2 channels, 2 endpoints, tokens, grant types, state & PKCE. The current one is highlighted,
+earlier ones are ticked. Slide 1.3 shows the same list ("and brought"), minus state & PKCE,
+which came in 2015.
+
+**2.1 — Enter VisitStats**
+- Screen: VisitStats' dashboard (Bob's visits) in a browser, next to the VisitStats box. The
+  API (resource server) appears first, then the authorization server, then their two separate
+  jobs: the AS turns a password into a token, the API only checks tokens.
 - Explain: resource owner = whoever can grant access. Client = the app wanting access (an app,
   not a user). Authorization server = issues tokens. Resource server = the API that accepts
   them. AS and RS are often the same company but are separate *jobs*: the RS only needs to
   validate tokens, never to see passwords.
 
 **2.2 — Client registration**
-- Screen: Botify fills a VisitStats developer portal form → gets `client_id`, `client_secret`, declares `redirect_uri`.
+- Screen: a Botify developer fills VisitStats' developer portal form, clicks Register → gets
+  `client_id`, `client_secret`, declares `redirect_uri`.
 - Explain: before any flow, the AS knows the client. `client_id` is public. The secret proves
   the client is who it claims on the back channel. The registered `redirect_uri` is where codes
   may be sent: it's what stops an attacker from asking for codes to be delivered to *their*
   site. Keep in mind "registered beforehand, manually": section 7 is about breaking that.
 
 **2.3 — Scopes and consent**
-- Screen: consent screen "Botify wants to: read your visit statistics".
+- Screen: Bob on Botify clicks "Connect with VisitStats" → VisitStats' consent screen
+  ("Botify wants to: read your visit statistics") → Allow → back on Botify, connected.
 - Explain: scopes limit *what* the token allows, independently of the user's own permissions.
   The user can only delegate what they themselves have. Scope names are free-form strings
   defined by each API; OAuth doesn't standardise them.
 
-**2.4 — Two tokens, both bearer**
-- Screen: access token (short-lived, goes to the API) and refresh token (long-lived, goes back
-  to the AS only); then `Authorization: Bearer eyJ…`.
-- Explain: the access token travels a lot (every API call), so it's short-lived to limit damage
-  if leaked. The refresh token only ever goes to the AS, over the back channel, so it can live
-  longer and gets new access tokens without bothering the user. Revocation mostly happens on
-  the refresh token. Both are *bearer* tokens (RFC 6750): whoever holds one can use it, no
-  proof required, like cash. That's why TLS is mandatory and lifetimes are short.
-
-**2.5 — Front channel vs back channel**
-- Screen: lanes split: browser lane (redirects, URLs) vs direct server-to-server lane.
+**2.4 — Two roads: front channel vs back channel**
+- Screen: the Stage with Bob, his browser, Botify, VisitStats. Front-channel arrows go from the
+  browser to each server; chips: URLs leak, Bob is there, 302 & HTML. Back channel, Botify →
+  VisitStats; chips: leak-proof, JSON APIs. Then a NAT/firewall line around Botify, the
+  browser and Bob: VisitStats' red arrow towards Botify stops at it ("VisitStats can't call
+  Botify"). Then a 302 envelope bounces from VisitStats to the browser, bumps the address bar
+  to Botify's host, and rides on to Botify.
 - Explain: the most useful idea in the talk. The front channel goes *through the browser*
   (redirects, query strings): it ends up in history, logs and referrer headers, can be read by
   extensions, and can be tampered with. The client can't authenticate there. The back channel
   is a direct TLS call where the client proves its identity. Rule: only short-lived, single-use,
   useless-on-their-own things travel in the front channel. Real secrets stay in the back channel.
   Second asymmetry, direction: the back channel only goes client → AS. The AS can't call the
-  client, which may be a CLI on a laptop, behind NAT, or on an internal network. The browser is
-  the only party that can reach both, so anything the AS sends *to* the client has to go through
-  a front-channel redirect. That's why the flow has to bounce through the browser at all.
+  client, which may be a CLI on a laptop, behind NAT, or on an internal network. The browser
+  makes every front-channel call and can reach both, so anything the AS sends *to* the client
+  rides back as a redirect. That's why the flow has to bounce through the browser at all.
 
-**2.6 — Two endpoints, and `grant_type`**
-- Screen: `/authorize` on the front lane, `/token` on the back lane with `grant_type=` under
-  it, API on the side.
-- Explain: one endpoint per lane. `/authorize` is a web page the *user* visits (login,
-  consent). `/token` is an API the *client* calls. Its `grant_type` says what proof the client
-  presents in exchange for a token. That proof is the *grant*: a code, a refresh token, the
-  client's own credentials, a JWT… The list is extensible (URNs), which is how later RFCs keep
-  adding grants. Only one grant goes through `/authorize` at all; the others are pure `/token`
-  calls with a different `grant_type`. Same endpoint, different proof: that's the pattern of
-  section 3.
+**2.5 — Two doors: the endpoints**
+- Screen: VisitStats alone, with one door per road. *Authorization endpoint* (`/authorize`,
+  "HTML page, then 302") on the front channel: ● Allow → code. *Token endpoint* (`/token`,
+  "JSON API") on the back channel: code + ■ client secret → access token + refresh token.
+- Explain: the spec names the endpoints; the URLs are whatever the AS picks. The authorization
+  endpoint is a web page the *user* visits: Bob authenticates there and consents. The token
+  endpoint is an API the *client* calls: Botify authenticates there. Front channel =
+  user-authenticated, back channel = client-authenticated.
 
-## 3 · Grants — 8'
+**2.6 — Two tokens, both bearer**
+- Screen: refresh token, then access token; using the refresh token (`POST /token` with the
+  refresh token and the client's id and secret) → 200 with a new access token and a new
+  refresh token; then `Authorization: Bearer …` on an API call.
+- Explain: the access token travels a lot (every API call), so it's short-lived to limit damage
+  if leaked. The refresh token only ever goes to the AS, over the back channel, so it can live
+  longer and gets new access tokens without bothering the user. Using it requires the client's
+  credentials, so a leaked refresh token alone is useless. Rotation: each use returns a new one
+  and kills the old. Revocation mostly happens on the refresh token. Both are *bearer* tokens
+  (RFC 6750): whoever holds one can use it, no proof required. That's why TLS is mandatory and
+  lifetimes are short. Back to 0.2: Botify stores refresh tokens, so a breach leaks them, but
+  each one is useless without Botify's client credentials (kept elsewhere), only carries
+  `visits:read`, and VisitStats can revoke everything issued to Botify at once. Bounded damage
+  instead of whole accounts.
 
-**3.1 — Auth code ①: redirect to /authorize**
-- Screen: Bob clicks "Connect", 302 → `/authorize?response_type=code&client_id&redirect_uri&scope&state`.
-- Explain: the client doesn't collect anything. It sends the user to the AS with a description
-  of what it wants.
+**2.7 — One endpoint, many proofs: grant types**
+- Screen: the token endpoint alone. One box per `grant_type`, each copied from the one above:
+  `authorization_code` (code + secret → access + refresh), `refresh_token` (refresh token +
+  secret → access + refresh), `client_credentials` (secret alone → access token), then
+  `grant_type=...`.
+- Explain: `grant_type` says what proof the client brings in exchange for tokens. Client
+  credentials: no user, the client acts for itself (cron job, service-to-service), and no
+  refresh token since it can always ask again. `grant_type=...` is the cue, said aloud only:
+  the list is extensible, later RFCs add grants named with URNs (JWT bearer, device code, token
+  exchange).
 
-**3.2 — ② Login + consent**
-- Screen: VisitStats' own login and consent pages.
-- Explain: the password is typed on VisitStats' domain only. Botify never sees it, and
-  VisitStats can use whatever login it likes (SSO, 2FA, passkeys) without Botify knowing.
+**2.8 — `state` and PKCE** *(to build, ~2')*
+- Screen: one slide. When Bob clicks Connect, Botify mints two random values. `state` comes
+  back on the callback and Botify checks it; the PKCE verifier's hash goes to `/authorize`, the
+  verifier itself to `/token`, and VisitStats checks they match. Mallory tries both attacks.
+- Explain: both bind the end of the flow to its start, like 1.0a's verifier. `state`: CSRF on
+  the callback; without it, Mallory can land *her* code in Bob's session, and Bob's Botify
+  account ends up connected to her VisitStats. PKCE (RFC 7636, 2015): code interception;
+  apps that can't keep a secret (mobile, SPA, CLI) are *public clients*, and a malicious app
+  registered for the same custom URL scheme can grab the code. Only the hash travels in the
+  front channel; the hash doesn't let you work back to the verifier. Built for mobile, now
+  required for everyone (security BCP, OAuth 2.1), because it also stops code *injection*.
+  When the AS supports PKCE, current guidance lets PKCE cover CSRF too.
 
-**3.3 — ③ Code back via redirect**
-- Screen: 302 → `redirect_uri?code=…&state=…`.
-- Explain: the result travels on the front channel, so it is *not* a token: a code that lives
-  ~1 minute, works once, and is useless without the client's credentials.
+**2.9 — No secret needed** *(to build)*
+- Screen: back to 2.7's boxes. `authorization_code` gains the PKCE verifier; drop
+  `client_credentials`, and the client secret can go: code + verifier → tokens; refresh with
+  rotation.
+- Explain: a public client can still do the whole flow. Without a secret, a stolen refresh
+  token works for anyone, so public clients need rotation (or tokens bound to the client's
+  key). Sets up MCP: agents are public clients.
 
-**3.4 — ④ Code → token on the back channel**
-- Screen: `POST https://app.botify.com/oauth/token/` with `grant_type=authorization_code`, code, redirect_uri, client auth → JSON with `access_token`, `refresh_token`, `expires_in`, `scope`.
-- Explain: Botify authenticates itself and redeems the code. The tokens never touch the browser.
+**2.10 — Recap**
+- Screen: the concept tracker, big, every item ticked.
 
-**3.5 — ⑤ Calling the API**
-- Screen: GET with bearer, response, recap overlay.
-- Explain: recap of the whole flow: the front channel carries a code, the back channel turns
-  it into tokens.
+## 3 · Grants — folded into §2
 
-**3.6 — `state`**
-- Screen: Mallory gets Bob's browser to land on Botify's callback with *her own* code; state check rejects it.
-- Explain: CSRF on the callback. Without `state`, Bob's Botify account could end up
-  connected to Mallory's VisitStats, so Bob's data might be sent to her. `state` is a
-  random value tied to the user's session that must come back unchanged.
-
-**3.7 — Public clients**
-- Screen: SPA, mobile app, CLI. "Where would the secret go?"
-- Explain: anything shipped to the user's device can be decompiled; a secret in it is not a
-  secret. These are *public clients*: they authenticate nothing on the back channel. Step ④ is
-  then "whoever has the code gets the token".
-
-**3.8 — ⌨ Code interception, then PKCE**
-- Screen: toggle Mallory on: a malicious app registered for the same custom URL scheme grabs
-  the code and redeems it. Then the PKCE box: generate/type a `code_verifier`, live
-  `code_challenge = BASE64URL(SHA256(verifier))` (real WebCrypto). Replay: Mallory has the
-  code, calls `/token` without the verifier → `invalid_grant`.
-- Explain: a real attack on mobile (two apps claiming `myapp://`); with no client secret,
-  nothing stops it. PKCE (RFC 7636, 2015): the client invents a one-time secret per flow. It
-  sends only the hash at the start (front channel, visible) and reveals the original at
-  `/token` (back channel). The AS checks they match; the hash doesn't let you work back to the
-  verifier. Like 1.0a's verifier: bind the end to the start. Built for mobile, now required
-  for everyone in 2.1, because it also stops code *injection* against confidential clients.
-
-**3.9 — Client credentials**
-- Screen: Botify backend → VisitStats bulk export, no Bob.
-- Explain: no user; the client acts for itself (cron job, service-to-service). Just `/token`
-  with client auth.
-
-**3.10 — Refresh**
-- Screen: API returns 401 expired → `grant_type=refresh_token` → new access token.
-- Explain: the user isn't involved. Note the client authenticates here too. Back to 0.2: Botify
-  stores refresh tokens, so a breach leaks them, but each one is useless without Botify's client
-  credentials (kept elsewhere, e.g. a vault), only carries `visits:read`, and VisitStats can
-  revoke everything issued to Botify at once. Bounded damage instead of whole accounts. Teaser: for public clients the refresh token is itself
-  stealable, hence *rotation* (each use issues a new one and invalidates the old; reuse
-  detection kills the family). Covered in 2.1.
-
-**3.11 — Graveyard**
-- Screen: two tombstones: *Implicit* (`response_type=token`, token in the URL) and *Password*
-  (`grant_type=password`, the 0.1 form behind it).
-- Explain: two grants from 2012, deprecated by the security BCP and removed in OAuth 2.1.
-  Implicit put the access token straight in the redirect URL, because browsers couldn't call
-  `/token` cross-origin before CORS; tokens in URLs leak. Password had the client collect the
-  user's password and send it to `/token`: the cold-open anti-pattern with a standard label.
-  Both are replaced by code + PKCE. Worth recognising in old code and docs, nothing more.
+The end-to-end authorization-code pass moved to the MCP finale (§8), the first time the whole
+flow is seen at once. Client credentials and refresh are covered by 2.6 and 2.7, `state` and
+PKCE by 2.8. The graveyard is cut (see Reserve beats).
 
 ## 4 · Interlude: JWT & JWKS — 3.5'
 
@@ -335,7 +321,7 @@ rely on most at Botify.
 - Screen: Botify moves to the AS + RS side. Acme's dashboard (confidential) and CLI (public),
   an AI agent appear as clients.
 - Explain: everything so far was Botify as a client. Now customers build on Botify data, and
-  we're the ones issuing tokens. Same rules as section 3: confidential clients authenticate at
+  we're the ones issuing tokens. Same rules as section 2: confidential clients authenticate at
   `/token` (a secret, or better a key: `private_key_jwt`), public clients rely on PKCE and
   exact redirect URIs.
 
@@ -388,9 +374,9 @@ rely on most at Botify.
   but already supported by real servers. Rule of thumb: pre-registration for known partners,
   CIMD for open ecosystems, DCR as fallback for servers that don't support CIMD yet.
 
-## 8 · MCP: the live demo — 5.5'
+## 8 · MCP: the live demo — 6.5'
 
-One continuous, scripted demo: no step skipped, but no real servers. Each request and
+The first time the whole authorization-code flow is seen end to end. One continuous, scripted demo: no step skipped, but no real servers. Each request and
 response is abridged to the parameters and headers that matter, the new one highlighted;
 PKCE values and JWT signatures are computed for real (WebCrypto). Each clicker press sends
 the next message. Layout: the Stage
@@ -434,18 +420,18 @@ tool call, not an LLM.
 **8.5 — The agent prepares**
 - Screen: agent's local state: `code_verifier`, `code_challenge`, `state`; its `client_id` is
   `https://agent.example/oauth/client.json`.
-- Explain: PKCE (3.8) and `state` (3.6), generated per attempt. Nothing has left the agent yet.
+- Explain: PKCE and `state` (2.8), generated per attempt. Nothing has left the agent yet.
 
 **8.6 — To `/authorize`, through the browser**
 - Screen: browser opens `https://app.botify.com/oauth/authorize?response_type=code&client_id=https://agent.example/oauth/client.json&redirect_uri=…&code_challenge=…&code_challenge_method=S256&state=…&scope=read_write&resource=https://mcp.botify.com/`.
-- Explain: the front channel (2.5). New here: `resource` (RFC 8707) names the server the token
+- Explain: the front channel (2.4). New here: `resource` (RFC 8707) names the server the token
   is for, so its `aud` will be the MCP server.
 
 **8.7 — The AS fetches the client's identity**
 - Screen: AS → `GET https://agent.example/oauth/client.json` → `client_id`, `client_name`,
   `redirect_uris`, `logo_uri`. Checks light up: `client_id` in the document equals the URL;
   requested `redirect_uri` is listed.
-- Explain: CIMD (7.5). The only time the AS calls out (2.5), and to a public document, not to
+- Explain: CIMD (7.5). The only time the AS calls out (2.4), and to a public document, not to
   the agent. Trust is anchored in whoever controls `agent.example`. The MCP spec prefers CIMD
   and now marks DCR as deprecated, kept only for older servers.
 
@@ -458,13 +444,13 @@ tool call, not an LLM.
 
 **8.9 — Code back, `state` checked**
 - Screen: `302` → `redirect_uri?code=…&state=…`; agent compares `state` ✓.
-- Explain: same as 3.3 and 3.6.
+- Explain: the code comes back through the browser (2.4), and `state` is checked (2.8).
 
 **8.10 — Code → token**
 - Screen: `POST https://app.botify.com/oauth/token/` with `grant_type=authorization_code`, `code`, `code_verifier`,
   `redirect_uri`, `client_id` (URL), `resource`; no client secret. Response: `access_token`,
   `refresh_token`, `expires_in`.
-- Explain: public client (7.1): no secret, PKCE carries the proof (3.8).
+- Explain: public client (7.1): no secret, PKCE carries the proof (2.8, 2.9).
 
 **8.11 — ⌨ Decode the access token, the MCP server validates it**
 - Screen: JWT decoder: header `alg: HS256`; claims `iss = https://app.botify.com/`, `sub`,
@@ -548,6 +534,15 @@ tool call, not an LLM.
 
 ## Reserve beats (cut for time)
 
+**Graveyard** *(was 3.11; no time for dead grants)*
+- Screen: two tombstones: *Implicit* (`response_type=token`, token in the URL) and *Password*
+  (`grant_type=password`, the 0.1 form behind it).
+- Explain: two grants from 2012, deprecated by the security BCP and removed in OAuth 2.1.
+  Implicit put the access token straight in the redirect URL, because browsers couldn't call
+  `/token` cross-origin before CORS; tokens in URLs leak. Password had the client collect the
+  user's password and send it to `/token`: the cold-open anti-pattern with a standard label.
+  Both are replaced by code + PKCE. Worth recognising in old code and docs, nothing more.
+
 **Token exchange ①: the downstream problem** *(was 8.1)*
 - Screen: Acme's dashboard calls Botify's *reports* API with Bob's token (`aud =
   reports`). To build the report, the reports API needs data from Botify's *crawl* API, a
@@ -566,7 +561,7 @@ tool call, not an LLM.
   `act: {sub: reports-api}`.
 - Explain: instead of forwarding, the reports API goes back to the AS and asks: "here is the
   token I received; give me one for the crawl API, with only this scope". It's just another
-  `grant_type` on `/token` (2.6). The AS decides what's allowed. The new token has a different
+  `grant_type` on `/token` (2.7). The AS decides what's allowed. The new token has a different
   audience, fewer scopes, a shorter life, and each API keeps its strict `aud` check. The `act`
   (actor) claim records "the reports API, acting for Bob" (delegation), rather than just
   "Bob" (impersonation): better for audit and for policies. We've already seen one in
