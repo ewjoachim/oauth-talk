@@ -16,6 +16,8 @@ const COMPARED = 340;
 const VS = { x: 1610, verifier: 805, challenge: 905, code: 1840 };
 const MALLORY = { x: 960, y: 640 };
 const SNATCHED = { x: MALLORY.x + 190, y: MALLORY.y - 30 };
+const SNATCHED_CODE = { x: SNATCHED.x, y: SNATCHED.y + STACK * 1.5 };
+const BROWSER_MIDDLE = { x: 960, y: 300 };
 
 type Item = { id: string; label: string; cls: string };
 
@@ -57,20 +59,6 @@ function verdict(world: World, id: string, ok: boolean, at: Point) {
 async function pop(node: SVGGElement, instant: boolean) {
   gsap.set(node, { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" });
   await to(node, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, instant);
-}
-
-async function frontToVisitStats(world: World, node: SVGGElement, instant: boolean) {
-  if (instant) return gsap.set(node, AT_VISITSTATS);
-  await along(node, pathOf(world, "frontIn"), true, BROWSER_LEFT, false, 0.9);
-  await to(node, { ...BROWSER_RIGHT, duration: 0.5, ease: "none" }, false);
-  await along(node, pathOf(world, "frontOut"), false, AT_VISITSTATS, false, 0.9);
-}
-
-async function frontToBotify(world: World, node: SVGGElement, instant: boolean) {
-  if (instant) return gsap.set(node, AT_BOTIFY);
-  await along(node, pathOf(world, "frontOut"), true, BROWSER_RIGHT, false, 0.9);
-  await to(node, { ...BROWSER_LEFT, duration: 0.5, ease: "none" }, false);
-  await along(node, pathOf(world, "frontIn"), false, AT_BOTIFY, false, 0.9);
 }
 
 function settle(instant: boolean) {
@@ -170,7 +158,20 @@ export const pkceBeats: Beat<CoreCtx>[] = [
       gsap.set(code, { x: 0, y: STACK / 2, opacity: 0 });
       await to(code, { opacity: 1, duration: 0.4 }, instant);
       await settle(instant);
-      await frontToBotify(world, back, instant);
+      const copy = carrier(world, "snatched-code", [{ id: "snatched-code-chip", label: "code", cls: "leak" }], { x: BROWSER_MIDDLE.x, y: BROWSER_MIDDLE.y + STACK / 2 });
+      if (instant) {
+        gsap.set(back, AT_BOTIFY);
+        gsap.set(copy, SNATCHED_CODE);
+      } else {
+        gsap.set(copy, { opacity: 0 });
+        await along(back, pathOf(world, "frontOut"), true, BROWSER_RIGHT, false, 0.9);
+        await to(back, { ...BROWSER_MIDDLE, duration: 0.3, ease: "none" }, false);
+        gsap.set(copy, { opacity: 1 });
+        await to(copy, { ...SNATCHED_CODE, duration: 0.9, ease: "power2.inOut" }, false);
+        await settle(false);
+        await to(back, { ...BROWSER_LEFT, duration: 0.3, ease: "none" }, false);
+        await along(back, pathOf(world, "frontIn"), false, AT_BOTIFY, false, 0.9);
+      }
       const state = drop(world, "out-state", back);
       const kept = drop(world, "code", back);
       await Promise.all([
@@ -204,7 +205,7 @@ export const pkceBeats: Beat<CoreCtx>[] = [
   {
     id: "forged-callback",
     async run({ world }, instant) {
-      await fadeAway(world, ["out-state", "state-ok", "code", "sent-verifier", "vs-hash", "challenge-ok", "snatched", "leak-pill"], instant);
+      await fadeAway(world, ["out-state", "state-ok", "code", "sent-verifier", "vs-hash", "challenge-ok"], instant);
       const start = { x: MALLORY.x - 150, y: MALLORY.y - 30 };
       const path = el("path", { class: "attack-path", d: `M${start.x} ${start.y - 30} L${BROWSER_LEFT.x + 60} 400` }, world.layers.lanes);
       world.add("csrf-path", path as unknown as SVGGElement);
@@ -228,19 +229,16 @@ export const pkceBeats: Beat<CoreCtx>[] = [
   {
     id: "stolen-code",
     async run({ world }, instant) {
-      await fadeAway(world, ["forged", "csrf-no", "csrf-pill", "csrf-path"], instant);
-      const stolen = carrier(world, "stolen", [{ id: "stolen-code", label: "code", cls: "leak" }], { x: 300, y: 340 });
-      const path = el("path", { class: "attack-path", d: `M${MALLORY.x + 90} ${MALLORY.y + 60} L${VISITSTATS_SHORT.left - 4} ${MALLORY.y + 60}`, "marker-end": world.url("arrow-blocked") }, world.layers.lanes);
+      const stolen = world.get("snatched-code");
+      const y = MALLORY.y + 60;
+      const path = el("path", { class: "attack-path", d: `M${MALLORY.x + 90} ${y} L${VISITSTATS_SHORT.left - 4} ${y}`, "marker-end": world.url("arrow-blocked") }, world.layers.lanes);
       world.add("steal-path", path as unknown as SVGGElement);
       gsap.set(path, { opacity: 0 });
-      await pop(stolen, instant);
-      await settle(instant);
-      await to(stolen, { ...SNATCHED, duration: 1, ease: "power2.inOut" }, instant);
-      world.get("stolen-code").setAttribute("class", "stage-chip danger");
+      world.get("snatched-code-chip").setAttribute("class", "stage-chip danger");
       await to(path, { opacity: 1, duration: 0.4 }, instant);
-      await to(stolen, { x: VISITSTATS_SHORT.left - 90, y: MALLORY.y + 60, duration: 1.1, ease: "power1.inOut" }, instant);
-      await pop(verdict(world, "steal-no", false, { x: VISITSTATS_SHORT.left - 4, y: MALLORY.y + 60 }), instant);
-      const pill = chip(world, "steal-pill", "no verifier: invalid_grant", 1230, MALLORY.y - 30, "danger");
+      await to(stolen, { x: VISITSTATS_SHORT.left - 90, y, duration: 1.1, ease: "power1.inOut" }, instant);
+      await pop(verdict(world, "steal-no", false, { x: VISITSTATS_SHORT.left - 4, y }), instant);
+      const pill = chip(world, "steal-pill", "no verifier: invalid_grant", 1240, y + 56, "danger");
       gsap.set(pill, { opacity: 0 });
       await to(pill, { opacity: 1, duration: 0.4 }, instant);
     },
