@@ -8,8 +8,6 @@ const OURS = "repo:acme/infra:ref:refs/heads/main";
 const THEIRS = "repo:mallory/evil:ref:refs/heads/main";
 
 const mallory = computed(() => $clicks.value >= 3);
-const loose = computed(() => $clicks.value >= 4);
-const granted = computed(() => !mallory.value || loose.value);
 
 const CHECKS = [
   { key: "signature", expect: "GitHub's JWKS" },
@@ -19,9 +17,7 @@ const CHECKS = [
 ];
 
 function status(key: string) {
-  if (key !== "sub") return "pass";
-  if (loose.value) return "skipped";
-  return mallory.value ? "fail" : "pass";
+  return key === "sub" && mallory.value ? "fail" : "pass";
 }
 </script>
 
@@ -44,12 +40,12 @@ function status(key: string) {
       <div class="aws fade" :class="{ on: $clicks >= 2 }">
         <RoleChip role="api" class="who">AWS checks</RoleChip>
         <div v-for="check in CHECKS" :key="check.key" class="check" :class="status(check.key)">
-          <span class="box">{{ { pass: "✓", fail: "✕", skipped: "" }[status(check.key)] }}</span>
+          <span class="box">{{ status(check.key) === "fail" ? "✕" : "✓" }}</span>
           <span class="claim">{{ check.key }}</span>
           <span class="expect"><span :class="{ issuer: check.issuer }">{{ check.expect }}</span></span>
         </div>
-        <span class="outcome" :class="granted ? (mallory ? 'leak' : 'ok') : 'no'">
-          {{ granted ? "✓ temporary credentials, 1 h" : "✕ sub doesn't match" }}
+        <span class="outcome" :class="mallory ? 'no' : 'ok'">
+          {{ mallory ? "✕ sub doesn't match" : "✓ temporary credentials, 1 h" }}
         </span>
       </div>
     </div>
@@ -171,19 +167,6 @@ pre {
   color: var(--danger);
 }
 
-.check.skipped {
-  opacity: 0.35;
-}
-
-.check.skipped .box {
-  border-color: var(--muted);
-}
-
-.check.skipped .claim,
-.check.skipped .expect {
-  text-decoration: line-through;
-}
-
 .outcome {
   margin-top: 10px;
 }
@@ -200,8 +183,7 @@ pre {
   color: var(--back);
 }
 
-.outcome.no,
-.outcome.leak {
+.outcome.no {
   color: var(--danger);
 }
 

@@ -93,7 +93,7 @@ access token, for extra or fresh claims. Its sub must match the ID token's.
 
 ---
 layout: full
-clicks: 4
+clicks: 3
 ---
 
 <SlideTitle kicker="Workload identity" title="No user at all" />
@@ -113,10 +113,8 @@ AWS's own syntax, a trust policy; the spec doesn't say.) Out come credentials va
 long-lived cloud keys at all. (Trading one token for another is called token exchange, RFC 8693.)
 
 [click] Mallory runs a job in her own repository. GitHub signs her token too: it's genuine. But
-sub says mallory/evil: rejected.
-
-[click] Unless someone forgot to check sub. Then any repository on GitHub gets in, with a
-perfectly valid token. Verifying a token proves who signed it; authorization is checking what
+sub says mallory/evil: rejected. Forget to check sub, and any repository on GitHub gets in with
+a perfectly valid token. Verifying a token proves who signed it; authorization is checking what
 it says.
 -->
 
