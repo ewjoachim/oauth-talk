@@ -27,7 +27,7 @@ layout: full
 clicks: 6
 ---
 
-<SlideTitle kicker="JWT" title="Three parts, two dots" />
+<SlideTitle kicker="JWT" title="JWT anatomy" />
 <JwtDecoder />
 
 <!--

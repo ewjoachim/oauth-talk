@@ -217,7 +217,7 @@ signed by a real key (`data/jwt.ts`): it decodes and verifies on jwt.io.
 - Explain: OAuth doesn't define the token format. Opaque: revocation is instant, but each check
   costs a call. Self-contained: no call, but valid until it expires. Hence short lifetimes.
 
-**4.2 — Three parts, two dots**
+**4.2 — JWT anatomy**
 - Screen: the full access token, then split into header / payload / signature and decoded.
   Claims annotated with role chips and tinted values (`iss` ▲, `sub` ●, `aud` ◆, `client_id` ■,
   readable dates for `iat`/`exp`). The signature: RS256 over header.payload with the private
