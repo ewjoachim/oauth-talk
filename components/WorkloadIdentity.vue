@@ -10,6 +10,19 @@ const THEIRS = "repo:mallory/evil:ref:refs/heads/main";
 const mallory = computed(() => $clicks.value >= 3);
 const loose = computed(() => $clicks.value >= 4);
 const granted = computed(() => !mallory.value || loose.value);
+
+const CHECKS = [
+  { key: "signature", expect: "GitHub's JWKS" },
+  { key: "iss", expect: "token.actions.githubusercontent.com", issuer: true },
+  { key: "aud", expect: "sts.amazonaws.com" },
+  { key: "sub", expect: OURS },
+];
+
+function status(key: string) {
+  if (key !== "sub") return "pass";
+  if (loose.value) return "skipped";
+  return mallory.value ? "fail" : "pass";
+}
 </script>
 
 <template>
@@ -29,10 +42,12 @@ const granted = computed(() => !mallory.value || loose.value);
   <span class="key">"exp"</span>: 1796112300, … }</pre>
 
       <div class="aws fade" :class="{ on: $clicks >= 2 }">
-        <pre>"Federated": "<span class="issuer">token.actions.githubusercontent.com</span>",
-"Condition": { "StringEquals": {
-  "…:aud": "sts.amazonaws.com",
-  <span class="sub" :class="{ gone: loose }">"…:sub": "{{ OURS }}"</span> } }</pre>
+        <RoleChip role="api" class="who">AWS checks</RoleChip>
+        <div v-for="check in CHECKS" :key="check.key" class="check" :class="status(check.key)">
+          <span class="box">{{ { pass: "✓", fail: "✕", skipped: "" }[status(check.key)] }}</span>
+          <span class="claim">{{ check.key }}</span>
+          <span class="expect"><span :class="{ issuer: check.issuer }">{{ check.expect }}</span></span>
+        </div>
         <span class="outcome" :class="granted ? (mallory ? 'leak' : 'ok') : 'no'">
           {{ granted ? "✓ temporary credentials, 1 h" : "✕ sub doesn't match" }}
         </span>
@@ -108,19 +123,69 @@ pre {
   box-shadow: 0 0 0 4px rgba(255, 143, 171, 0.2);
 }
 
-.sub {
+.aws {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+
+.who {
+  margin-bottom: 6px;
+  font-size: 26px;
+  font-weight: 600;
+  padding: 6px 20px 6px 14px;
+}
+
+.check {
+  display: grid;
+  grid-template-columns: 44px 130px auto;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--font-mono);
+  font-size: 22px;
   transition: opacity 0.4s ease;
 }
 
-.sub.gone {
-  opacity: 0.3;
+.box {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  border: 3px solid #7fc79a;
+  color: #8fe3a8;
+  font-size: 22px;
+}
+
+.claim {
+  font-weight: 700;
+}
+
+.expect {
+  color: var(--muted);
+}
+
+.check.fail .box,
+.check.fail .claim {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.check.skipped {
+  opacity: 0.35;
+}
+
+.check.skipped .box {
+  border-color: var(--muted);
+}
+
+.check.skipped .claim,
+.check.skipped .expect {
   text-decoration: line-through;
 }
 
-.aws {
-  display: grid;
-  gap: 24px;
-  justify-items: start;
+.outcome {
+  margin-top: 10px;
 }
 
 .outcome {
