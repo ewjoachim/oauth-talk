@@ -93,7 +93,7 @@ const NEXT = { kid: "vs-2027-05", n: "mT4wQb9Z…" };
   border-radius: 999px;
   border: 2px solid;
   font-family: var(--font-mono);
-  font-size: 22px;
+  font-size: 26px;
   font-weight: 400;
 }
 
@@ -111,9 +111,9 @@ const NEXT = { kid: "vs-2027-05", n: "mT4wQb9Z…" };
 
 .can {
   font-family: var(--font-mono);
-  font-size: 22px;
+  font-size: 28px;
   font-weight: 400;
-  color: var(--muted);
+  color: var(--text);
 }
 
 .forge {
