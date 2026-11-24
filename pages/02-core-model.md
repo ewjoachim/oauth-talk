@@ -181,6 +181,16 @@ the pattern of the next section.
 layout: full
 ---
 
+<RoadAhead arriving="PKCE" />
+
+<!--
+Demo: the timeline comes back before each new spec, and its slot lights up. Next: state and PKCE.
+-->
+
+---
+layout: full
+---
+
 <div class="absolute inset-0 grid place-items-center">
   <ConceptTrack current="done" big />
 </div>

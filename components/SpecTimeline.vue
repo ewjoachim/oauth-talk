@@ -2,7 +2,7 @@
 import { computed } from "vue";
 import { TIMELINE } from "../data/timeline";
 
-const props = defineProps<{ reached: number; future?: boolean; questions?: boolean }>();
+const props = defineProps<{ reached: number; future?: boolean; questions?: boolean; arriving?: number; play?: boolean }>();
 
 const progress = computed(() => {
   if (props.reached <= 1) return 0;
@@ -10,6 +10,7 @@ const progress = computed(() => {
 });
 
 function state(i: number) {
+  if (i === props.arriving) return "arriving";
   if (i < props.reached) return "lit";
   return props.future ? "ghost" : "hidden";
 }
@@ -19,11 +20,12 @@ function state(i: number) {
   <div class="timeline" :style="{ '--progress': progress }">
     <div class="rail" />
     <div class="rail-fill" />
-    <div v-for="(entry, i) in TIMELINE" :key="entry.name" class="entry" :class="state(i)">
+    <div v-for="(entry, i) in TIMELINE" :key="entry.name" class="entry" :class="[state(i), { play }]">
       <span class="year">{{ entry.year }}</span>
       <span class="dot" />
-      <span class="name">{{ state(i) === "ghost" ? "?" : entry.name }}</span>
-      <span v-if="questions" class="question">{{ entry.question }}</span>
+      <span v-if="state(i) === 'arriving'" class="name"><span class="unknown">?</span><span class="known">{{ entry.name }}</span></span>
+      <span v-else class="name">{{ state(i) === "ghost" ? "?" : entry.name }}</span>
+      <span v-if="questions || state(i) === 'arriving'" class="question">{{ entry.question }}</span>
     </div>
   </div>
 </template>
@@ -125,5 +127,76 @@ function state(i: number) {
 
 .hidden {
   opacity: 0;
+}
+
+.arriving .dot {
+  border-color: var(--border);
+  border-style: dashed;
+}
+
+.arriving .name {
+  display: grid;
+}
+
+.arriving .name > * {
+  grid-area: 1 / 1;
+}
+
+.arriving .unknown {
+  color: var(--border);
+}
+
+.arriving .known,
+.arriving .question {
+  opacity: 0;
+}
+
+.arriving.play .dot {
+  animation: light-up 0.9s 0.5s ease both;
+}
+
+.arriving.play .unknown {
+  animation: fade-out 0.3s 0.9s ease both;
+}
+
+.arriving.play .known {
+  animation: fade-in 0.5s 1.1s ease both;
+}
+
+.arriving.play .question {
+  animation: fade-in 0.6s 1.6s ease both;
+}
+
+@keyframes light-up {
+  50% {
+    scale: 1.35;
+  }
+  to {
+    border-style: solid;
+    border-color: var(--accent);
+    background: var(--accent);
+    box-shadow: 0 0 22px rgba(169, 115, 255, 0.7);
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arriving.play .dot,
+  .arriving.play .unknown,
+  .arriving.play .known,
+  .arriving.play .question {
+    animation-duration: 0.01s;
+  }
 }
 </style>
