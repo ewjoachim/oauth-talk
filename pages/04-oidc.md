@@ -39,3 +39,25 @@ the issuer's public keys: it can be handed around.
 [click] Vocabulary: the issuer is the OpenID Provider, the consumer is the Relying Party. Same
 brand as the OpenID of 2007, but a full redesign on top of OAuth.
 -->
+
+---
+layout: full
+clicks: 3
+---
+
+<SlideTitle kicker="OpenID Connect" title="One URL, then everything else" />
+<OidcDiscovery />
+
+<!--
+How does a relying party trust this, with no prior arrangement? It's configured with one thing:
+the issuer URL.
+
+[click] Discovery: a well-known URL under the issuer gives the metadata. Endpoints, supported
+algorithms, and jwks_uri.
+
+[click] The JWKS from section 4: the public keys.
+
+[click] The ID token's kid points at one of them: verified. No shared secret, no prior deal:
+configure an issuer URL, verify anything it signs. Keep this "one URL, then everything else"
+pattern in mind: it comes back with MCP.
+-->
