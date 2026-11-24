@@ -587,19 +587,6 @@
   fill: var(--text);
 }
 
-.grant-ext {
-  font-size: 18px;
-}
-
-.grant-ext .grant-value {
-  fill: var(--muted);
-}
-
-.grant-urn {
-  fill: var(--muted);
-  fill-opacity: 0.55;
-}
-
 .grant-box {
   fill: var(--bg);
   fill-opacity: 0.35;

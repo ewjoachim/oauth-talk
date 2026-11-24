@@ -68,8 +68,8 @@ export const rolesBeats: Beat<CoreCtx>[] = [
 ];
 
 const LANES: Record<string, LaneSpec> = {
-  frontIn: { channel: "front", d: "M656 300 Q170 300 170 592", arrow: "both", label: { lines: ["front", "channel"], x: 360, y: 440 } },
-  frontOut: { channel: "front", d: "M1264 300 Q1840 300 1840 596", arrow: "both", label: { lines: ["front", "channel"], x: 1560, y: 440 } },
+  frontIn: { channel: "front", d: "M656 300 Q170 300 170 592", arrow: "end", label: { lines: ["front", "channel"], x: 360, y: 440 } },
+  frontOut: { channel: "front", d: "M1264 300 Q1840 300 1840 596", arrow: "end", label: { lines: ["front", "channel"], x: 1560, y: 440 } },
   back: { channel: "back", d: "M484 800 L1436 800", arrow: "end", label: { lines: ["back channel"], x: 960, y: 846 } },
 };
 
@@ -365,8 +365,8 @@ type RowItem = { kind: "label" | "chip" | "client" | "arrow"; text?: string; cls
 type RowSpec = Record<string, RowItem>;
 
 const GRANTS_BOX = { left: DOORS_BOX.left, right: DOORS_BOX.right, top: 240, bottom: 1040 };
-const GRANT_DOOR_Y = 718;
-const GRANT_ROW_Y = [458, 718, 948];
+const GRANT_DOOR_Y = 670;
+const GRANT_ROW_Y = [454, 670, 856, 971];
 const ROW_BOX = { left: 1090, right: 1712 };
 
 const grantLabel = (text: string, y = -70): RowItem => ({ kind: "label", text, x: IN_LEFT, y });
@@ -398,9 +398,8 @@ const GRANT_ROWS: RowSpec[] = [
     arrow: rowArrow(0),
     access: accessOut(0),
   },
+  { label: grantLabel("...", 0) },
 ];
-
-const EXTENSIONS = ["jwt-bearer", "device_code", "token-exchange"];
 
 function renderItem(parent: SVGGElement, world: World, item: RowItem) {
   const g = el("g", {}, parent);
@@ -424,8 +423,9 @@ function renderItem(parent: SVGGElement, world: World, item: RowItem) {
 }
 
 function rowBox(spec: RowSpec) {
-  const top = spec.label.y - 44;
-  const bottom = Math.max(...Object.values(spec).map((item) => item.y)) + 52;
+  const top = spec.label.y - 40;
+  const items = Object.values(spec).filter((item) => item.kind !== "label");
+  const bottom = items.length ? Math.max(...items.map((item) => item.y)) + 48 : spec.label.y + 29;
   return { x: ROW_BOX.left, y: top, width: ROW_BOX.right - ROW_BOX.left, height: bottom - top };
 }
 
@@ -476,18 +476,5 @@ export const grantsBeats: Beat<CoreCtx>[] = [
   },
   { id: "refresh-token", run: ({ world }, instant) => duplicateRow(world, 1, instant) },
   { id: "client-credentials", run: ({ world }, instant) => duplicateRow(world, 2, instant) },
-  {
-    id: "extensions",
-    async run({ world }, instant) {
-      const g = el("g", { class: "grant-extensions" }, world.layers.objects);
-      EXTENSIONS.forEach((name, i) => {
-        const label = el("text", { class: "grant-label grant-ext", x: 120, y: 900 + i * 32 }, g);
-        el("tspan", { class: "grant-key" }, label).textContent = "grant_type=";
-        el("tspan", { class: "grant-urn" }, label).textContent = "urn:ietf:params:oauth:grant-type:";
-        el("tspan", { class: "grant-value" }, label).textContent = name;
-      });
-      gsap.set(g, { opacity: 0 });
-      await to(g, { opacity: 1, duration: 0.6 }, instant);
-    },
-  },
+  { id: "more", run: ({ world }, instant) => duplicateRow(world, 3, instant) },
 ];

@@ -171,7 +171,8 @@ that Bob approved, plus Botify's own secret: that's the flow of the next section
 [click] Or Botify's own credentials alone, when there's no Bob at all. No Bob, so no refresh
 token: Botify can always ask again.
 
-[click] And the list is extensible: later RFCs add their own, with these URN names. A signed
+[click] And the list is extensible: later RFCs add their own, named with URNs like
+urn:ietf:params:oauth:grant-type:jwt-bearer. A signed
 assertion, a code typed on another device, another token. Same endpoint, different proof: that's
 the pattern of the next section.
 -->
