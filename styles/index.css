@@ -25,6 +25,10 @@
   --role-as: #ff8fab;
   --role-api: #7ee0ff;
 
+  --jwt-header: #c9c4d6;
+  --jwt-payload: var(--accent-pale);
+  --jwt-signature: var(--role-as);
+
   --font-display: "Space Grotesk", Arial, sans-serif;
   --font-body: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
