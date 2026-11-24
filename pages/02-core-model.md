@@ -202,12 +202,12 @@ Same picture, plus Mallory, who would love a way in. When Bob clicks Connect, be
 watching: URLs leak, so she gets a copy of both. Neither helps her: the challenge is a hash.
 VisitStats keeps the challenge next to the code it's about to issue.
 
-[click] The code comes back with state, untouched. Mallory copies the code on its way: it's in
+[click] VisitStats issues a code, keeps a copy, and sends it back with state, untouched. Mallory copies the code on its way: it's in
 the URL. Botify checks the state is the one it made: this callback belongs to a flow Botify
 started. Then it forgets it: a state is good for one callback only.
 
 [click] At the token endpoint, Botify sends the code and, for the first time, the verifier,
-on the back channel. VisitStats hashes it: same challenge, that's the PKCE check. Whoever redeems the code is whoever
+on the back channel. VisitStats checks the code is one it issued, then hashes the verifier: same challenge, that's the PKCE check. Whoever redeems the code is whoever
 started the flow.
 
 [click] Mallory. She gets Bob's browser to land on Botify's callback with her own code: a link,

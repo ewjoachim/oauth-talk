@@ -15,7 +15,9 @@ const KEPT = { x: 130, state: 715, verifier: 815, challenge: 915 };
 const COMPARED = 340;
 const LIFT = 50;
 const RETURNED_CODE = { x: 410, y: 935 };
-const VS = { x: 1610, verifier: KEPT.verifier - LIFT, challenge: KEPT.challenge - LIFT, code: 1840 };
+const VS = { x: 1610, verifier: KEPT.verifier - LIFT, challenge: KEPT.challenge - LIFT };
+const ISSUED = { x: 1820, y: 655 };
+const REDEEMED = { x: ISSUED.x, y: 740 };
 const MALLORY = { x: 960, y: 640 };
 const SNATCHED = { x: MALLORY.x + 190, y: MALLORY.y - 30 };
 const SNATCHED_CODE = { x: SNATCHED.x, y: SNATCHED.y + STACK * 1.5 };
@@ -173,11 +175,15 @@ export const pkceBeats: Beat<CoreCtx>[] = [
     id: "callback",
     async run({ world }, instant) {
       const back = world.get("out");
+      const issued = chip(world, "issued-code", "code", ISSUED.x, ISSUED.y, "leak");
+      gsap.set(issued, { opacity: 0 });
+      await to(issued, { opacity: 1, duration: 0.4 }, instant);
+      await settle(instant);
       const code = chip(world, "code", "code", 0, 0, "leak");
       back.append(code);
       gsap.set(world.get("out-state"), { y: -STACK / 2 });
-      gsap.set(code, { x: 0, y: STACK / 2, opacity: 0 });
-      await to(code, { opacity: 1, duration: 0.4 }, instant);
+      gsap.set(code, { x: ISSUED.x - AT_VISITSTATS.x, y: ISSUED.y - AT_VISITSTATS.y });
+      await to(code, { x: 0, y: STACK / 2, duration: 0.6 }, instant);
       await settle(instant);
       const copy = carrier(world, "snatched-code", [{ id: "snatched-code-chip", label: "code", cls: "leak" }], { x: BROWSER_MIDDLE.x, y: BROWSER_MIDDLE.y + STACK / 2 });
       if (instant) {
@@ -218,9 +224,11 @@ export const pkceBeats: Beat<CoreCtx>[] = [
       ]);
       await to([code, verifier], { x: 1340, duration: 1.2, ease: "power1.inOut" }, instant);
       await Promise.all([
-        to(code, { x: VS.code, y: 720, duration: 0.5 }, instant),
+        to(code, { ...REDEEMED, duration: 0.5 }, instant),
         to(verifier, { x: VS.x, y: VS.verifier, duration: 0.5 }, instant),
       ]);
+      await pop(verdict(world, "code-ok", true, { x: ISSUED.x + 95, y: (ISSUED.y + REDEEMED.y) / 2 }), instant);
+      await settle(instant);
       const arrow = hashArrow(world, "vs-hash", VS.x, VS.verifier, VS.challenge);
       const brace = pkceBrace(world, "vs-pkce", VS.x, VS.verifier, VS.challenge);
       gsap.set([arrow, brace], { opacity: 0 });
@@ -232,7 +240,7 @@ export const pkceBeats: Beat<CoreCtx>[] = [
   {
     id: "forged-callback",
     async run({ world }, instant) {
-      await fadeAway(world, ["out-state", "state-ok", "code", "sent-verifier", "vs-hash", "vs-pkce", "challenge-ok"], instant);
+      await fadeAway(world, ["out-state", "state-ok", "code", "sent-verifier", "vs-hash", "vs-pkce", "challenge-ok", "issued-code", "code-ok"], instant);
       const start = { x: MALLORY.x - 150, y: MALLORY.y - 30 };
       const path = el("path", { class: "attack-path", d: `M${start.x} ${start.y - 30} L${BROWSER_LEFT.x + 60} 400` }, world.layers.lanes);
       world.add("csrf-path", path as unknown as SVGGElement);
