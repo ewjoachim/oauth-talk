@@ -247,7 +247,7 @@ says subject Y, for audience Z, until T", that anyone can verify knowing only th
 It was created for user login; workloads (CI, pods, cloud) reuse it, and that's the use we
 rely on most at Botify.
 
-**5.1 — "Sign in with X"**
+**5.1 — Sign in with…**
 - Screen: Botify login page gains a "Sign in with VisitStats" button. Behind it: the usual code
   flow, then `GET /me` → `{ "id": 42, … }`. Next to it, three providers' `/me`, `/user`,
   `/userinfo`, all different.
@@ -256,7 +256,7 @@ rely on most at Botify.
   endpoint and field names: N buttons, N integrations. And the access token itself says "may
   read visits", not "this is Bob, for you, logged in just now".
 
-**5.2 — OpenID Connect: a signed identity statement**
+**5.2 — A signed identity statement**
 - Screen: the ID token as a sentence: "*VisitStats* (`iss`) says *user 42* (`sub`), *for
   Botify* (`aud`), *until 10:36* (`exp`)", signed. Timeline: 2014.
 - Explain: the OpenID Foundation (not IETF, hence no RFC numbers) standardises identity as a
@@ -267,7 +267,7 @@ rely on most at Botify.
   handed around. Vocabulary: the issuer is the *OpenID Provider* (OP), the consumer the
   *Relying Party* (RP). Same brand as the OpenID of 1.1, but a full redesign on top of OAuth.
 
-**5.3 — Discovery + JWKS: verifiable by anyone**
+**5.3 — One URL, then everything else**
 - Screen: issuer URL → `/.well-known/openid-configuration` → `jwks_uri` → public keys → ✓ on
   the ID token.
 - Explain: the OP publishes its metadata (endpoints, supported algorithms) and its public keys
@@ -277,7 +277,7 @@ rely on most at Botify.
 
 *User identity*
 
-**5.4 — ⌨ Logging in: the ID token for the client**
+**5.4 — Courier or recipient**
 - Screen: `scope=openid` → token response includes `id_token`, decoded: `aud =
   botify-client-id`, `auth_time` (+ `acr`/`amr`), `iss`, `sub`, `exp`. Then the 5.1 providers
   collapse into one `/userinfo`.
@@ -306,6 +306,13 @@ rely on most at Botify.
   token for another like this is called token exchange, RFC 8693.) One warning: forget the
   `sub` condition and *any repository on GitHub* gets in with a perfectly valid token.
   Verifying a token proves who signed it; authorization is checking what it says.
+
+**5.6 — The road ahead**: OpenID Connect lights up; the rail fills through PKCE and JWT · JWKS.
+
+Built notes: VisitStats' `sub` is `bob` everywhere (access token, ID token, `/me`, `/userinfo`).
+The ID token is a real JWT signed with the same key as section 4 (`data/jwt.ts`). The issuer URL
+keeps a pink highlight from 5.3 to 5.5; 5.3 shows the slide-9 endpoint boxes next to the
+discovery document's endpoints. 5.4's token response includes a refresh token.
 
 ## 6 · OAuth 2.1 — 1'
 
