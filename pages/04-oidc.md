@@ -67,7 +67,7 @@ layout: full
 clicks: 5
 ---
 
-<SlideTitle kicker="OpenID Connect" title="Courier or recipient" />
+<SlideTitle kicker="OpenID Connect" title="Identity token" />
 <IdTokenLogin />
 
 <!--

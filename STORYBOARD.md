@@ -277,7 +277,7 @@ rely on most at Botify.
 
 *User identity*
 
-**5.4 — Courier or recipient**
+**5.4 — Identity token**
 - Screen: `scope=openid` → token response includes `id_token`, decoded: `aud =
   botify-client-id`, `auth_time` (+ `acr`/`amr`), `iss`, `sub`, `exp`. Then the 5.1 providers
   collapse into one `/userinfo`.
