@@ -266,12 +266,12 @@ export const pkceBeats: Beat<CoreCtx>[] = [
     async run({ world }, instant) {
       const stolen = world.get("snatched-code");
       const y = MALLORY.y + 60;
-      const path = el("path", { class: "attack-path", d: `M${MALLORY.x + 90} ${y} L${VISITSTATS_SHORT.left - 4} ${y}`, "marker-end": world.url("arrow-blocked") }, world.layers.lanes);
+      const path = el("path", { class: "attack-path", d: `M${MALLORY.x + 90} ${y} L${VISITSTATS_SHORT.left - 50} ${y}`, "marker-end": world.url("arrow-blocked") }, world.layers.lanes);
       world.add("steal-path", path as unknown as SVGGElement);
       gsap.set(path, { opacity: 0 });
       world.get("snatched-code-chip").setAttribute("class", "stage-chip danger");
       await to(path, { opacity: 1, duration: 0.4 }, instant);
-      await to(stolen, { x: VISITSTATS_SHORT.left - 90, y, duration: 1.1, ease: "power1.inOut" }, instant);
+      await to(stolen, { x: VISITSTATS_SHORT.left - 140, y, duration: 1.1, ease: "power1.inOut" }, instant);
       await pop(verdict(world, "steal-no", false, { x: VISITSTATS_SHORT.left - 4, y }), instant);
       const pill = chip(world, "steal-pill", "no verifier: invalid_grant", 1240, y + 56, "danger");
       gsap.set(pill, { opacity: 0 });
