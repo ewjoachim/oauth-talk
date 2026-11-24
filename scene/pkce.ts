@@ -11,9 +11,9 @@ const BROWSER_RIGHT = { x: 1264, y: 300 };
 const AT_VISITSTATS = { x: 1840, y: 556 };
 const STACK = 56;
 
-const KEPT = { x: 130, state: 720, verifier: 815, challenge: 925 };
+const KEPT = { x: 130, state: 715, verifier: 805, challenge: 905 };
 const COMPARED = 340;
-const VS = { x: 1610, verifier: 815, challenge: 925, code: 1840 };
+const VS = { x: 1610, verifier: 805, challenge: 905, code: 1840 };
 const MALLORY = { x: 960, y: 640 };
 const SNATCHED = { x: MALLORY.x + 190, y: MALLORY.y - 30 };
 
