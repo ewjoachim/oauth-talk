@@ -64,15 +64,17 @@ pattern in mind: it comes back with MCP.
 
 ---
 layout: full
-clicks: 4
+clicks: 5
 ---
 
 <SlideTitle kicker="OpenID Connect" title="Courier or recipient" />
 <IdTokenLogin />
 
 <!--
-Logging in is the same code flow, with scope=openid. The token response has one more token: the
-ID token.
+Logging in is the same code flow, with scope=openid. The token response looks like before: an
+access token, a refresh token.
+
+[click] Plus one more: the ID token.
 
 [click] Two tokens, two recipients. The access token is for the API: its aud is the API, and the
 API checks it. Botify is only the courier: it must not open the parcel, the format can change

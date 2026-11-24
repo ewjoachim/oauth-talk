@@ -19,11 +19,11 @@ const show = (value: unknown) => JSON.stringify(value);
     <section class="left">
       <pre><span class="method">200 OK</span>
 { "access_token": <span class="access">"eyJhbGciOiJSUzI1NiIs…"</span>,
-  "id_token": <span class="id">"{{ JWT.idToken.segments.header.slice(0, 18) }}…"</span>,
   "refresh_token": <span class="refresh">"8xLqT0vNw…"</span>,
-  "token_type": "Bearer", "expires_in": 3600 }</pre>
+  "token_type": "Bearer", "expires_in": 3600<template v-if="$clicks >= 1">,
+<span class="arrived">  "id_token": <span class="id">"{{ JWT.idToken.segments.header.slice(0, 18) }}…"</span></span></template> }</pre>
 
-      <div class="decoded fade" :class="{ on: $clicks >= 2 }">
+      <div class="decoded fade" :class="{ on: $clicks >= 3 }">
         <div class="part">id_token payload</div>
         <pre>{
 <template v-for="(value, key, i) in ID" :key="key">  <span class="key">"{{ key }}"</span>: <span :class="TINTS[key]">{{ show(value) }}</span>{{ i < Object.keys(ID).length - 1 ? "," : "" }}<span v-if="NOTES[key]" class="note">  {{ NOTES[key] }}</span>
@@ -32,26 +32,26 @@ const show = (value: unknown) => JSON.stringify(value);
     </section>
 
     <section class="right">
-      <div class="route fade" :class="{ on: $clicks >= 1 }">
+      <div class="route fade" :class="{ on: $clicks >= 2 }">
         <span class="token access">access_token</span>
         <span class="arrow">→</span>
         <RoleChip role="api">VisitStats API</RoleChip>
         <span class="aud">aud: {{ JWT.payload.aud.replace("https://", "") }}</span>
       </div>
-      <div class="route fade" :class="{ on: $clicks >= 1 }">
+      <div class="route fade" :class="{ on: $clicks >= 2 }">
         <span class="token id">id_token</span>
         <span class="arrow">→</span>
         <RoleChip role="client">Botify</RoleChip>
         <span class="aud">aud: {{ ID.aud }}</span>
       </div>
-      <div class="route wrong fade" :class="{ on: $clicks >= 3 }">
+      <div class="route wrong fade" :class="{ on: $clicks >= 4 }">
         <span class="token id">id_token</span>
         <span class="arrow">→</span>
         <RoleChip role="api">VisitStats API</RoleChip>
         <span class="aud">✕ aud: {{ ID.aud }}</span>
       </div>
 
-      <div class="userinfo fade" :class="{ on: $clicks >= 4 }">
+      <div class="userinfo fade" :class="{ on: $clicks >= 5 }">
         <div class="replaced"><s>/me</s> <s>/user</s> <s>verify_credentials</s></div>
         <pre><span class="method">GET</span> {{ ID.iss }}/userinfo
 → { "sub": "bob", "email": "bob@acme.com", "name": "Bob" }</pre>
@@ -186,6 +186,16 @@ pre {
   font-family: var(--font-mono);
   font-size: 22px;
   color: var(--muted);
+}
+
+.arrived {
+  animation: arrive 0.5s ease both;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
 }
 
 .fade {
