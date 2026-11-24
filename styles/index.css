@@ -612,3 +612,28 @@
   font-size: 22px;
   fill: var(--muted);
 }
+
+.hash-label {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  fill: var(--muted);
+}
+
+.verdict.no path {
+  fill: none;
+  stroke: var(--danger);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.attack-path {
+  fill: none;
+  stroke: var(--danger);
+  stroke-width: 4;
+  stroke-dasharray: 12 10;
+}
+
+.world .person.mallory > circle,
+.world .person.mallory > path {
+  stroke: var(--danger);
+}

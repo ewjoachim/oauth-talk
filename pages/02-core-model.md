@@ -189,6 +189,40 @@ Demo: the timeline comes back before each new spec, and its slot lights up. Next
 
 ---
 layout: full
+clicks: 6
+---
+
+<SlideTitle kicker="state & PKCE" title="Who started it?" />
+<StageScene scene="pkce" />
+<ConceptTrack current="pkce" />
+
+<!--
+Same picture. When Bob clicks Connect, before anything leaves, Botify makes up two random values.
+
+[click] state, and a verifier. The verifier stays home; what leaves is its SHA-256 hash, the
+challenge. You can't work back from the hash to the verifier.
+
+[click] state and challenge ride the front channel to the authorization endpoint. VisitStats
+keeps the challenge next to the code it's about to issue.
+
+[click] The code comes back with state, untouched. Botify checks it's the state it made: this
+callback belongs to a flow Botify started.
+
+[click] At the token endpoint, Botify sends the code and, for the first time, the verifier,
+on the back channel. VisitStats hashes it: same challenge. Whoever redeems the code is whoever
+started the flow.
+
+[click] Mallory. She gets Bob's browser to land on Botify's callback with her own code: a link,
+an iframe. Without state, Bob's Botify would get connected to Mallory's VisitStats, and Bob's
+data could flow to her. No matching state: rejected.
+
+[click] Or she grabs Bob's code: a malicious app registered for the same redirect, on a phone.
+Without a client secret, nothing else stops her. With PKCE she has the code but not the
+verifier: invalid_grant. Built for mobile in 2015, required for everyone today.
+-->
+
+---
+layout: full
 ---
 
 <div class="absolute inset-0 grid place-items-center">

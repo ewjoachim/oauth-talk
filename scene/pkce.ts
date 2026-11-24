@@ -1,0 +1,208 @@
+import { gsap } from "gsap";
+import type { Beat } from "./beat";
+import { chip, LANES, type CoreCtx } from "./coreModel";
+import { FULL, VISITSTATS, bobActor, botifyActor, browserActor, revealLane } from "./layout";
+import { pathOf, person, provider } from "./objects";
+import { along, el, fadeIn, text, to, type Point, type World } from "./world";
+
+const VIEW = { ...FULL, y: 596 };
+const AT_BOTIFY = { x: 170, y: 556 };
+const BROWSER_LEFT = { x: 656, y: 300 };
+const BROWSER_RIGHT = { x: 1264, y: 300 };
+const AT_VISITSTATS = { x: 1840, y: 556 };
+const STACK = 56;
+
+const KEPT = { x: 130, state: 720, verifier: 860, challenge: 1010 };
+const COMPARED = 340;
+const VS = { x: 1610, verifier: 860, challenge: 1010, code: 1840 };
+const MALLORY = { x: 760, y: 1010 };
+
+type Item = { id: string; label: string; cls: string };
+
+function carrier(world: World, id: string, items: Item[], at: Point) {
+  const g = el("g", { class: "carrier" }, world.layers.overlay);
+  gsap.set(g, at);
+  items.forEach((item, i) => {
+    const node = chip(world, item.id, item.label, 0, 0, item.cls);
+    g.append(node);
+    gsap.set(node, { x: 0, y: (i - (items.length - 1) / 2) * STACK });
+  });
+  return world.add(id, g);
+}
+
+function drop(world: World, id: string, from: SVGGElement) {
+  const node = world.get(id);
+  const x = Number(gsap.getProperty(from, "x")) + Number(gsap.getProperty(node, "x"));
+  const y = Number(gsap.getProperty(from, "y")) + Number(gsap.getProperty(node, "y"));
+  world.layers.objects.append(node);
+  gsap.set(node, { x, y });
+  return node;
+}
+
+function hashArrow(world: World, id: string, x: number, from: number, until: number) {
+  const g = el("g", { class: "hash" }, world.layers.objects);
+  el("path", { class: "jobs-arrow", d: `M${x} ${from} L${x} ${until}`, "marker-end": world.url("arrow-muted") }, g);
+  text(g, "SHA-256", { class: "hash-label", x: x + 16, y: (from + until) / 2 + 7 });
+  return world.add(id, g);
+}
+
+function verdict(world: World, id: string, ok: boolean, at: Point) {
+  const g = el("g", { class: ok ? "verdict ok" : "verdict no" }, world.layers.overlay);
+  gsap.set(g, at);
+  if (ok) text(g, "✓", { class: "jobs-check", x: 0, y: 16, "text-anchor": "middle" });
+  else el("path", { d: "M-20 -20 L20 20 M20 -20 L-20 20" }, g);
+  return world.add(id, g);
+}
+
+async function pop(node: SVGGElement, instant: boolean) {
+  gsap.set(node, { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" });
+  await to(node, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, instant);
+}
+
+async function frontToVisitStats(world: World, node: SVGGElement, instant: boolean) {
+  if (instant) return gsap.set(node, AT_VISITSTATS);
+  await along(node, pathOf(world, "frontIn"), true, BROWSER_LEFT, false, 0.9);
+  await to(node, { ...BROWSER_RIGHT, duration: 0.5, ease: "none" }, false);
+  await along(node, pathOf(world, "frontOut"), false, AT_VISITSTATS, false, 0.9);
+}
+
+async function frontToBotify(world: World, node: SVGGElement, instant: boolean) {
+  if (instant) return gsap.set(node, AT_BOTIFY);
+  await along(node, pathOf(world, "frontOut"), true, BROWSER_RIGHT, false, 0.9);
+  await to(node, { ...BROWSER_LEFT, duration: 0.5, ease: "none" }, false);
+  await along(node, pathOf(world, "frontIn"), false, AT_BOTIFY, false, 0.9);
+}
+
+function fadeAway(world: World, ids: string[], instant: boolean) {
+  return to(ids.filter((id) => world.has(id)).map((id) => world.get(id)), { opacity: 0, duration: 0.4 }, instant);
+}
+
+export const pkceBeats: Beat<CoreCtx>[] = [
+  {
+    id: "stage",
+    async run({ world }, instant) {
+      await world.look(VIEW, true);
+      bobActor(world);
+      browserActor(world);
+      botifyActor(world);
+      provider(world, "visitstats", {
+        label: "VisitStats",
+        frame: VISITSTATS,
+        roles: [{ text: "authorization server", x: (VISITSTATS.left + VISITSTATS.right) / 2, y: VISITSTATS.bottom - 20, kind: "as" }],
+        endpoints: [],
+        docks: [],
+      });
+      for (const id of ["frontIn", "frontOut", "back"]) await revealLane(world, id, LANES[id], true);
+      await fadeIn([world.layers.actors, world.layers.lanes], instant);
+    },
+  },
+  {
+    id: "mint",
+    async run({ world }, instant) {
+      const state = chip(world, "state", "state", KEPT.x, KEPT.state, "leak");
+      const verifier = chip(world, "verifier", "verifier", KEPT.x, KEPT.verifier, "secret");
+      const arrow = hashArrow(world, "botify-hash", KEPT.x, KEPT.verifier + 30, KEPT.challenge - 32);
+      const challenge = chip(world, "challenge", "challenge", KEPT.x, KEPT.challenge, "leak");
+      gsap.set([state, verifier, arrow, challenge], { opacity: 0 });
+      await to([state, verifier], { opacity: 1, duration: 0.5, stagger: 0.3 }, instant);
+      await to([arrow, challenge], { opacity: 1, duration: 0.5, stagger: 0.3 }, instant);
+    },
+  },
+  {
+    id: "to-authorize",
+    async run({ world }, instant) {
+      const out = carrier(world, "out", [
+        { id: "out-state", label: "state", cls: "leak" },
+        { id: "out-challenge", label: "challenge", cls: "leak" },
+      ], AT_BOTIFY);
+      gsap.set(out, { opacity: 0 });
+      await to(out, { opacity: 1, duration: 0.3 }, instant);
+      await frontToVisitStats(world, out, instant);
+      const kept = drop(world, "out-challenge", out);
+      await to(kept, { x: VS.x, y: VS.challenge, duration: 0.6 }, instant);
+    },
+  },
+  {
+    id: "callback",
+    async run({ world }, instant) {
+      const back = world.get("out");
+      const code = chip(world, "code", "code", 0, 0, "leak");
+      back.append(code);
+      gsap.set(world.get("out-state"), { y: -STACK / 2 });
+      gsap.set(code, { x: 0, y: STACK / 2, opacity: 0 });
+      await to(code, { opacity: 1, duration: 0.4 }, instant);
+      await frontToBotify(world, back, instant);
+      const state = drop(world, "out-state", back);
+      const kept = drop(world, "code", back);
+      await Promise.all([
+        to(state, { x: COMPARED, y: KEPT.state, duration: 0.6 }, instant),
+        to(kept, { x: COMPARED, y: KEPT.verifier, duration: 0.6 }, instant),
+      ]);
+      await pop(verdict(world, "state-ok", true, { x: (KEPT.x + COMPARED) / 2 + 8, y: KEPT.state }), instant);
+    },
+  },
+  {
+    id: "token",
+    async run({ world }, instant) {
+      const code = world.get("code");
+      const verifier = chip(world, "sent-verifier", "verifier", KEPT.x, KEPT.verifier, "secret");
+      const lane = { x: 560, y: 800 };
+      await Promise.all([
+        to(code, { x: lane.x, y: lane.y - STACK / 2, duration: 0.5 }, instant),
+        to(verifier, { x: lane.x, y: lane.y + STACK / 2, duration: 0.5 }, instant),
+      ]);
+      await to([code, verifier], { x: 1340, duration: 1.2, ease: "power1.inOut" }, instant);
+      await Promise.all([
+        to(code, { x: VS.code, y: VS.verifier - 70, duration: 0.5 }, instant),
+        to(verifier, { x: VS.x, y: VS.verifier, duration: 0.5 }, instant),
+      ]);
+      const arrow = hashArrow(world, "vs-hash", VS.x, VS.verifier + 30, VS.challenge - 32);
+      gsap.set(arrow, { opacity: 0 });
+      await to(arrow, { opacity: 1, duration: 0.4 }, instant);
+      await pop(verdict(world, "challenge-ok", true, { x: VS.x + 120, y: VS.challenge }), instant);
+    },
+  },
+  {
+    id: "forged-callback",
+    async run({ world }, instant) {
+      await fadeAway(world, ["out-state", "state-ok", "code", "sent-verifier", "vs-hash", "challenge-ok"], instant);
+      const mallory = person(world, "mallory", { label: "Mallory", role: "attacker", ...MALLORY });
+      mallory.classList.add("mallory");
+      const path = el("path", { class: "attack-path", d: `M${MALLORY.x} ${MALLORY.y - 70} L${MALLORY.x} 420` }, world.layers.lanes);
+      world.add("csrf-path", path as unknown as SVGGElement);
+      gsap.set([mallory, path], { opacity: 0 });
+      await to([mallory, path], { opacity: 1, duration: 0.5 }, instant);
+      const forged = carrier(world, "forged", [{ id: "forged-code", label: "code", cls: "danger" }], { x: MALLORY.x + 110, y: MALLORY.y - 40 });
+      if (instant) gsap.set(forged, AT_BOTIFY);
+      else {
+        await pop(forged, false);
+        await to(forged, { x: MALLORY.x, y: 420, duration: 0.9, ease: "power1.inOut" }, false);
+        await to(forged, { ...BROWSER_LEFT, duration: 0.3 }, false);
+        await along(forged, pathOf(world, "frontIn"), false, AT_BOTIFY, false, 0.9);
+      }
+      await pop(verdict(world, "csrf-no", false, { x: AT_BOTIFY.x + 90, y: AT_BOTIFY.y }), instant);
+      const pill = chip(world, "csrf-pill", "no matching state", 460, 530, "danger");
+      gsap.set(pill, { opacity: 0 });
+      await to(pill, { opacity: 1, duration: 0.4 }, instant);
+    },
+  },
+  {
+    id: "stolen-code",
+    async run({ world }, instant) {
+      await fadeAway(world, ["forged", "csrf-no", "csrf-pill", "csrf-path"], instant);
+      const stolen = carrier(world, "stolen", [{ id: "stolen-code", label: "code", cls: "leak" }], { x: 300, y: 340 });
+      const path = el("path", { class: "attack-path", d: `M${MALLORY.x + 90} ${MALLORY.y + 40} L${VISITSTATS.left - 4} ${MALLORY.y + 40}`, "marker-end": world.url("arrow-blocked") }, world.layers.lanes);
+      world.add("steal-path", path as unknown as SVGGElement);
+      gsap.set(path, { opacity: 0 });
+      await pop(stolen, instant);
+      await to(stolen, { x: MALLORY.x + 110, y: MALLORY.y - 40, duration: 1, ease: "power2.inOut" }, instant);
+      world.get("stolen-code").setAttribute("class", "stage-chip danger");
+      await to(path, { opacity: 1, duration: 0.4 }, instant);
+      await to(stolen, { x: VISITSTATS.left - 90, y: MALLORY.y + 40, duration: 1.1, ease: "power1.inOut" }, instant);
+      await pop(verdict(world, "steal-no", false, { x: VISITSTATS.left - 4, y: MALLORY.y + 40 }), instant);
+      const pill = chip(world, "steal-pill", "no verifier: invalid_grant", 1130, MALLORY.y - 30, "danger");
+      gsap.set(pill, { opacity: 0 });
+      await to(pill, { opacity: 1, duration: 0.4 }, instant);
+    },
+  },
+];

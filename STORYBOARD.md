@@ -174,7 +174,7 @@ which came in 2015.
   the list is extensible, later RFCs add grants named with URNs (JWT bearer, device code, token
   exchange).
 
-**2.8 — `state` and PKCE** *(to build, ~2')*
+**2.8 — Who started it? `state` and PKCE** *(~2')*
 - Screen: one slide. When Bob clicks Connect, Botify mints two random values. `state` comes
   back on the callback and Botify checks it; the PKCE verifier's hash goes to `/authorize`, the
   verifier itself to `/token`, and VisitStats checks they match. Mallory tries both attacks.

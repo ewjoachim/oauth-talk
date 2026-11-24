@@ -6,7 +6,7 @@ import { along, el, fadeIn, text, to, type World } from "./world";
 
 export type CoreCtx = { world: World; browser?: Browser };
 
-function chip(world: World, id: string, label: string, x: number, y: number, cls: string) {
+export function chip(world: World, id: string, label: string, x: number, y: number, cls: string) {
   const width = monoWidth(label, 22) + 36;
   const g = el("g", { class: `stage-chip ${cls}` }, world.layers.objects);
   gsap.set(g, { x, y });
@@ -67,7 +67,7 @@ export const rolesBeats: Beat<CoreCtx>[] = [
   },
 ];
 
-const LANES: Record<string, LaneSpec> = {
+export const LANES: Record<string, LaneSpec> = {
   frontIn: { channel: "front", d: "M656 300 Q170 300 170 592", arrow: "end", label: { lines: ["front", "channel"], x: 360, y: 440 } },
   frontOut: { channel: "front", d: "M1264 300 Q1840 300 1840 596", arrow: "end", label: { lines: ["front", "channel"], x: 1560, y: 440 } },
   back: { channel: "back", d: "M484 800 L1436 800", arrow: "end", label: { lines: ["back channel"], x: 960, y: 846 } },
