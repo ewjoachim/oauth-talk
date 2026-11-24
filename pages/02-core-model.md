@@ -221,7 +221,7 @@ stop her: her code is bound to her own challenge, and Botify sends Bob's verifie
 
 [click] Or she uses the code she copied. On a phone, a malicious app registered for the same
 redirect gets it just as easily. Without a client secret, nothing else stops her. With PKCE she has the code but not the
-verifier: invalid_grant. Built for mobile in 2015, required for everyone today.
+verifier: invalid_grant. Built for mobile in 2015, required for everyone today. Mallory leaves empty-handed; Bob's data stays his.
 -->
 
 ---

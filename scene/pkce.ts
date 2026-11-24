@@ -82,6 +82,14 @@ function verdict(world: World, id: string, ok: boolean, at: Point) {
   return world.add(id, g);
 }
 
+function face(world: World, who: string, mood: "happy" | "sad") {
+  const g = el("g", { class: "face" }, world.get(who));
+  el("circle", { cx: -6, cy: -38, r: 2.2 }, g);
+  el("circle", { cx: 6, cy: -38, r: 2.2 }, g);
+  el("path", { d: mood === "happy" ? "M-7 -31 Q0 -24 7 -31" : "M-7 -25 Q0 -32 7 -25" }, g);
+  return world.add(`${who}-face`, g);
+}
+
 async function pop(node: SVGGElement, instant: boolean) {
   gsap.set(node, { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" });
   await to(node, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, instant);
@@ -276,6 +284,10 @@ export const pkceBeats: Beat<CoreCtx>[] = [
       const pill = chip(world, "steal-pill", "no verifier: invalid_grant", 1240, y + 56, "danger");
       gsap.set(pill, { opacity: 0 });
       await to(pill, { opacity: 1, duration: 0.4 }, instant);
+      await settle(instant);
+      const faces = [face(world, "mallory", "sad"), face(world, "bob", "happy")];
+      gsap.set(faces, { opacity: 0 });
+      await to(faces, { opacity: 1, duration: 0.5 }, instant);
     },
   },
 ];

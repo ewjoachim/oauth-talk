@@ -667,6 +667,17 @@
   stroke-dasharray: 12 10;
 }
 
+.face circle {
+  fill: var(--text);
+}
+
+.face path {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
 .world .person.mallory > circle,
 .world .person.mallory > path {
   stroke: var(--danger);
