@@ -84,15 +84,16 @@ Same picture, plus the browser. The most useful idea of the talk.
 [click] The front channel: anything that goes through the browser. Redirects, URLs, query strings.
 
 [click] What it's like there. URLs leak: browser history, server logs, the Referer header,
-extensions. It works with Bob's VPN: the browser reaches private networks, the intranet. Bob is there, and can
+extensions. Bob is there, and can
 act: log in, consent. And it speaks 302 redirects and HTML pages, made for a person, not JSON for a program. It can also be tampered
 with, and Botify can't prove who it is there.
 
 [click] The back channel: a direct TLS call from Botify to VisitStats, where Botify proves who it
 is. Leak-proof, and JSON, for programs. Real secrets only ever travel here.
 
-[click] Only Botify calls. VisitStats answers, of course, but it can never call Botify first: Botify
-may be a CLI on a laptop, behind NAT, on an internal network.
+[click] Botify may be a CLI on Bob's laptop, or installed on his company's network: behind NAT and
+a firewall. Calls going out are fine, so Botify can call VisitStats, and VisitStats answers. But
+VisitStats can never call Botify first. Bob's browser is inside too: it can reach Botify.
 
 [click] So anything VisitStats sends to Botify has to bounce through the browser. VisitStats answers
 Bob's browser with a 302 redirect.

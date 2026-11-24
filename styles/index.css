@@ -606,3 +606,17 @@
   stroke: var(--border);
   stroke-width: 2;
 }
+
+.firewall path {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 3;
+  stroke-dasharray: 6 10;
+  stroke-linecap: round;
+}
+
+.firewall text {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  fill: var(--muted);
+}

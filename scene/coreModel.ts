@@ -78,12 +78,9 @@ type Trait = { id: string; label: string };
 const FRONT_TRAITS: Trait[][] = [
   [
     { id: "trait-leaks", label: "URLs leak" },
-    { id: "trait-network", label: "works with VPN" },
-  ],
-  [
     { id: "trait-visible", label: "Bob is there" },
-    { id: "trait-html", label: "302 & HTML" },
   ],
+  [{ id: "trait-html", label: "302 & HTML" }],
 ];
 
 const BACK_TRAITS: Trait[][] = [
@@ -114,6 +111,9 @@ async function showTraits(world: World, rows: Trait[][], ys: number[], cls: stri
 }
 
 const CHANNELS_VIEW = { ...FULL, y: 596 };
+
+const FIREWALL_X = 1200;
+const FIREWALL_PATH = `M2200 500 L${FIREWALL_X + 30} 500 Q${FIREWALL_X} 500 ${FIREWALL_X} 530 L${FIREWALL_X} 1300`;
 
 const IN_BROWSER = { x: 960, y: 270 };
 const AT_ADDRESS_BAR = 150;
@@ -178,16 +178,22 @@ export const channelsBeats: Beat<CoreCtx>[] = [
     id: "one-way",
     async run({ world }, instant) {
       await to(world.get("secret"), { opacity: 0, duration: 0.3 }, instant);
+      const firewall = el("g", { class: "firewall" }, world.layers.lanes);
+      world.add("firewall", firewall);
+      el("path", { d: FIREWALL_PATH }, firewall);
+      text(firewall, "NAT / firewall", { x: FIREWALL_X - 16, y: 1160, "text-anchor": "end" });
+      gsap.set(firewall, { opacity: 0 });
+      await to(firewall, { opacity: 1, duration: 0.6 }, instant);
       const g = el("g", { class: "one-way" }, world.layers.objects);
       world.add("one-way", g);
-      el("path", { class: "one-way-path", d: "M1436 720 L488 720", "marker-end": world.url("arrow-blocked") }, g);
-      const cross = el("g", { class: "one-way-cross", transform: "translate(960 720)" }, g);
+      el("path", { class: "one-way-path", d: `M1436 720 L${FIREWALL_X + 48} 720`, "marker-end": world.url("arrow-blocked") }, g);
+      const cross = el("g", { class: "one-way-cross", transform: `translate(${FIREWALL_X} 720)` }, g);
       el("path", { d: "M-34 -34 L34 34 M34 -34 L-34 34" }, cross);
       gsap.set(g, { opacity: 0 });
       gsap.set(cross, { scale: 0, transformOrigin: "50% 50%" });
       await to(g, { opacity: 1, duration: 0.5 }, instant);
       await to(cross, { scale: 1, duration: 0.4, ease: "back.out(2)" }, instant);
-      const pill = chip(world, "cant-call", "VisitStats can't call Botify", 960, 636, "danger");
+      const pill = chip(world, "cant-call", "VisitStats can't call Botify", FIREWALL_X, 636, "danger");
       gsap.set(pill, { opacity: 0 });
       await to(pill, { opacity: 1, duration: 0.4 }, instant);
     },
@@ -431,28 +437,21 @@ function renderRow(world: World, spec: RowSpec, y: number) {
 }
 
 async function duplicateRow(world: World, index: number, instant: boolean) {
-  const [from, into] = [GRANT_ROWS[index - 1], GRANT_ROWS[index]];
+  const into = GRANT_ROWS[index];
   if (instant) {
     renderRow(world, into, GRANT_ROW_Y[index]);
     return;
   }
-  const { g, nodes } = renderRow(world, from, GRANT_ROW_Y[index - 1]);
-  const box = g.querySelector(".grant-box")!;
-  await to(g, { y: GRANT_ROW_Y[index], duration: 0.8, ease: "power2.inOut" }, false);
-  const changed = (key: string) => !into[key] || into[key].text !== from[key].text;
-  const leaving = Object.keys(from).filter(changed).map((key) => nodes[key]);
-  const moving = Object.keys(from).filter((key) => !changed(key));
-  const arriving = Object.keys(into)
-    .filter((key) => !from[key] || into[key].text !== from[key].text)
-    .map((key) => renderItem(g, world, into[key]));
-  gsap.set(arriving, { opacity: 0 });
+  const g = el("g", { class: "grant-row" }, world.layers.objects);
+  gsap.set(g, { y: GRANT_ROW_Y[index - 1] });
+  const box = el("rect", { class: "grant-box", rx: 18, ...rowBox(GRANT_ROWS[index - 1]) }, g);
   await Promise.all([
-    to(leaving, { opacity: 0, duration: 0.3 }, false),
-    ...moving.map((key) => to(nodes[key], { x: into[key].x, y: into[key].y, duration: 0.5 }, false)),
-    to(box, { attr: rowBox(into), duration: 0.5 }, false),
+    to(g, { y: GRANT_ROW_Y[index], duration: 0.8, ease: "power2.inOut" }, false),
+    to(box, { attr: rowBox(into), duration: 0.8, ease: "power2.inOut" }, false),
   ]);
-  leaving.forEach((node) => node.remove());
-  await to(arriving, { opacity: 1, duration: 0.4, stagger: 0.15 }, false);
+  const items = Object.values(into).map((item) => renderItem(g, world, item));
+  gsap.set(items, { opacity: 0 });
+  await to(items, { opacity: 1, duration: 0.4, stagger: 0.12 }, false);
 }
 
 export const grantsBeats: Beat<CoreCtx>[] = [
