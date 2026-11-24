@@ -98,12 +98,12 @@ one is then dead. That's rotation. Look at the access token: it's the one we'll 
 
 ---
 layout: full
-clicks: 8
+clicks: 7
 ---
 
 <SlideTitle kicker="Channels" title="Two roads" />
 <StageScene scene="channels" />
-<ConceptTrack :current="$clicks >= 8 ? 'endpoints' : 'channels'" />
+<ConceptTrack current="channels" />
 
 <!--
 Same picture, plus the browser. The most useful idea of the talk.
@@ -128,9 +128,28 @@ Bob's browser with a 302 redirect.
 
 [click] And Botify receives it. That's why the flow goes through the browser at all. Rule: only
 short-lived, single-use, useless-on-their-own things in the front channel.
+-->
 
-[click] One endpoint per lane. /authorize is a web page Bob visits: login, consent. /token is an
-API Botify calls.
+---
+layout: full
+clicks: 4
+---
+
+<SlideTitle kicker="Endpoints" title="Two doors" />
+<StageScene scene="endpoints" />
+<ConceptTrack current="endpoints" />
+
+<!--
+VisitStats opens one door per road. The spec names them; the URLs are whatever VisitStats picks.
+
+[click] The authorization endpoint, on the front channel. A web page Bob's browser visits: login,
+consent.
+
+[click] What goes in is Bob saying yes. What comes out is a code, sent back through the browser.
+
+[click] The token endpoint, on the back channel. An API that only Botify calls.
+
+[click] Botify brings that code, and gets tokens back: an access token and a refresh token.
 -->
 
 ---

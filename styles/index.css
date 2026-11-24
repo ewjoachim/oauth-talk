@@ -519,3 +519,49 @@
 
 
 
+
+.door rect {
+  fill: var(--bg);
+  stroke: var(--accent-soft);
+  stroke-width: 2;
+}
+
+.door-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 28px;
+  fill: var(--text);
+}
+
+.door-url {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  fill: var(--muted);
+}
+
+.mini-allow rect {
+  fill: #7b3fe4;
+}
+
+.mini-allow text {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 24px;
+  fill: #fff;
+}
+
+.stage-chip.access rect {
+  stroke: var(--accent-pale);
+}
+
+.stage-chip.access text {
+  fill: var(--accent-pale);
+}
+
+.stage-chip.refresh rect {
+  stroke: #8fe3a8;
+}
+
+.stage-chip.refresh text {
+  fill: #8fe3a8;
+}

@@ -1,6 +1,6 @@
 import { gsap } from "gsap";
 import type { Beat } from "./beat";
-import { monoWidth, pathOf, type Browser } from "./objects";
+import { monoWidth, pathOf, provider, type Browser } from "./objects";
 import { FULL, bobActor, botifyActor, browserActor, revealLane, visitstatsActor, type LaneSpec } from "./layout";
 import { along, el, fadeIn, text, to, type World } from "./world";
 
@@ -113,17 +113,6 @@ async function showTraits(world: World, rows: Trait[][], ys: number[], cls: stri
   const chips = rows.flat().map((trait, i) => chip(world, trait.id, trait.label, places[i].x, places[i].y, cls));
   chips.forEach((c, i) => gsap.set(c, { opacity: 0, y: places[i].y - 30 }));
   await to(chips, { opacity: 1, y: (i: number) => places[i].y, duration: 0.5, stagger: 0.2 }, instant);
-}
-
-function hideTraits(world: World, rows: Trait[][], instant: boolean) {
-  return to(rows.flat().map((trait) => world.get(trait.id)), { opacity: 0, duration: 0.4 }, instant);
-}
-
-function endpoint(world: World, id: string, label: string, x: number, y: number) {
-  const pill = el("g", { class: "endpoint" }, world.get("visitstats"));
-  el("rect", { x: x - 90, y: y - 24, width: 180, height: 48, rx: 24 }, pill);
-  text(pill, label, { x, y: y + 8, "text-anchor": "middle" });
-  return world.add(id, pill);
 }
 
 const CHANNELS_VIEW = { ...FULL, y: 596 };
@@ -252,18 +241,100 @@ export const channelsBeats: Beat<CoreCtx>[] = [
       await along(envelope, pathOf(world, "frontIn"), false, { x: 170, y: 560 }, false, 1.2);
     },
   },
+];
+
+const DOORS_BOX = { left: 880, right: 1760, top: 300, divider: 840, bottom: 960 };
+const DOOR = { width: 400, height: 96 };
+const DOOR_Y = { authorization: 480, token: 700 };
+const IN_X = 1245;
+const OUT_LEFT = 1460;
+
+const DOOR_LANES: Record<string, LaneSpec> = {
+  front: { channel: "front", d: `M-20 ${DOOR_Y.authorization} L${DOORS_BOX.left - DOOR.width / 2 - 4} ${DOOR_Y.authorization}`, arrow: "end", label: { lines: ["front channel"], x: 340, y: DOOR_Y.authorization + 46 } },
+  back: { channel: "back", d: `M-20 ${DOOR_Y.token} L${DOORS_BOX.left - DOOR.width / 2 - 4} ${DOOR_Y.token}`, arrow: "end", label: { lines: ["back channel"], x: 340, y: DOOR_Y.token + 46 } },
+};
+
+function door(world: World, id: string, name: string, url: string, y: number) {
+  const x = DOORS_BOX.left;
+  const g = el("g", { class: "door" }, world.layers.objects);
+  el("rect", { x: x - DOOR.width / 2, y: y - DOOR.height / 2, ...DOOR, rx: 24 }, g);
+  text(g, name, { class: "door-name", x, y: y - 6, "text-anchor": "middle" });
+  text(g, url, { class: "door-url", x, y: y + 26, "text-anchor": "middle" });
+  return world.add(id, g);
+}
+
+function leftChip(world: World, id: string, label: string, left: number, y: number, cls: string) {
+  return chip(world, id, label, left + (monoWidth(label, 22) + 36) / 2, y, cls);
+}
+
+function exchangeArrow(world: World, y: number) {
+  return el("path", { class: "jobs-arrow", d: `M${IN_X + 105} ${y} L${OUT_LEFT - 30} ${y}`, "marker-end": world.url("arrow-api") }, world.layers.objects);
+}
+
+function allowButton(world: World, x: number, y: number) {
+  const g = el("g", { class: "mini-allow" }, world.layers.objects);
+  el("circle", { class: "role-shape user", cx: x - 90, cy: y, r: 10 }, g);
+  el("rect", { x: x - 65, y: y - 26, width: 130, height: 52, rx: 10 }, g);
+  text(g, "Allow", { x, y: y + 8, "text-anchor": "middle" });
+  return g;
+}
+
+async function revealDoor(world: World, lane: string, node: SVGGElement, instant: boolean) {
+  gsap.set(node, { opacity: 0 });
+  await revealLane(world, lane, DOOR_LANES[lane], instant);
+  await to(node, { opacity: 1, duration: 0.5 }, instant);
+}
+
+export const endpointsBeats: Beat<CoreCtx>[] = [
   {
-    id: "endpoints",
+    id: "stage",
     async run({ world }, instant) {
-      await Promise.all([
-        to([world.get("one-way"), world.get("cant-dial"), world.get("envelope")], { opacity: 0, duration: 0.4 }, instant),
-        hideTraits(world, [...FRONT_TRAITS, ...BACK_TRAITS], instant),
-      ]);
-      const authorize = endpoint(world, "ep-authorize", "/authorize", 1840, 652);
-      const token = endpoint(world, "ep-token", "/token", 1540, 800);
-      gsap.set([authorize, token], { opacity: 0 });
-      await to(authorize, { opacity: 1, duration: 0.5 }, instant);
-      await to(token, { opacity: 1, duration: 0.5 }, instant);
+      await world.look({ x: 960, y: 540, zoom: 1 }, true);
+      const center = (DOORS_BOX.left + DOORS_BOX.right) / 2;
+      provider(world, "visitstats", {
+        label: "VisitStats",
+        frame: DOORS_BOX,
+        divider: DOORS_BOX.divider,
+        roles: [
+          { text: "authorization server", x: center, y: DOORS_BOX.divider - 20, kind: "as" },
+          { text: "API · resource server", x: center, y: DOORS_BOX.bottom - 20, kind: "api" },
+        ],
+        endpoints: [],
+        docks: [],
+      });
+      await fadeIn([world.layers.actors], instant);
+    },
+  },
+  {
+    id: "authorization-endpoint",
+    async run({ world }, instant) {
+      await revealDoor(world, "front", door(world, "door-authorization", "authorization endpoint", "/authorize", DOOR_Y.authorization), instant);
+    },
+  },
+  {
+    id: "consent-for-code",
+    async run({ world }, instant) {
+      const y = DOOR_Y.authorization;
+      const parts = [allowButton(world, IN_X, y), exchangeArrow(world, y), leftChip(world, "auth-code", "code", OUT_LEFT, y, "leak")];
+      gsap.set(parts, { opacity: 0 });
+      await to(parts, { opacity: 1, duration: 0.5, stagger: 0.3 }, instant);
+    },
+  },
+  {
+    id: "token-endpoint",
+    async run({ world }, instant) {
+      await revealDoor(world, "back", door(world, "door-token", "token endpoint", "/token", DOOR_Y.token), instant);
+    },
+  },
+  {
+    id: "code-for-tokens",
+    async run({ world }, instant) {
+      const y = DOOR_Y.token;
+      const input = chip(world, "token-code", "code", IN_X, y, "leak");
+      const tokens = [leftChip(world, "access", "access token", OUT_LEFT, y - 30, "access"), leftChip(world, "refresh", "refresh token", OUT_LEFT, y + 30, "refresh")];
+      const parts = [input, exchangeArrow(world, y), tokens];
+      gsap.set(parts.flat(), { opacity: 0 });
+      await to(parts, { opacity: 1, duration: 0.5, stagger: 0.3 }, instant);
     },
   },
 ];
