@@ -3,7 +3,7 @@ import { computed } from "vue";
 
 type Role = "user" | "client" | "as" | "api";
 
-const CONCEPTS: { key: string; label: string; roles?: Role[] }[] = [
+const CONCEPTS: { key: string; label: string; roles?: Role[]; year?: number }[] = [
   { key: "servers", label: "servers", roles: ["as", "api"] },
   { key: "registration", label: "client", roles: ["client"] },
   { key: "consent", label: "user & scopes", roles: ["user"] },
@@ -11,17 +11,20 @@ const CONCEPTS: { key: string; label: string; roles?: Role[] }[] = [
   { key: "endpoints", label: "2 endpoints" },
   { key: "tokens", label: "tokens" },
   { key: "grant-types", label: "grant types" },
+  { key: "pkce", label: "state & PKCE", year: 2015 },
 ];
 
-const props = defineProps<{ current: string; big?: boolean }>();
+const props = defineProps<{ current: string; big?: boolean; until?: number }>();
 
-const at = computed(() => (props.current === "done" ? CONCEPTS.length : CONCEPTS.findIndex((c) => c.key === props.current)));
+const shown = computed(() => CONCEPTS.filter((c) => !props.until || (c.year ?? 2012) <= props.until));
+
+const at = computed(() => (props.current === "done" ? shown.value.length : shown.value.findIndex((c) => c.key === props.current)));
 </script>
 
 <template>
   <ol class="concept-track" :class="{ big }">
     <li
-      v-for="(concept, i) in CONCEPTS"
+      v-for="(concept, i) in shown"
       :key="concept.key"
       :class="{ done: i < at, current: i === at }"
       :style="{ '--i': i }"
