@@ -364,8 +364,8 @@ type RowItem = { kind: "label" | "chip" | "client" | "arrow"; text?: string; cls
 type RowSpec = Record<string, RowItem>;
 
 const GRANTS_BOX = { left: DOORS_BOX.left, right: DOORS_BOX.right, top: 240, bottom: 1040 };
-const GRANT_DOOR_Y = 658;
-const GRANT_ROW_Y = [450, 658, 836];
+const GRANT_DOOR_Y = 718;
+const GRANT_ROW_Y = [458, 718, 948];
 const ROW_BOX = { left: 1090, right: 1712 };
 
 const grantLabel = (text: string, y = -70): RowItem => ({ kind: "label", text, x: IN_LEFT, y });
@@ -423,8 +423,8 @@ function renderItem(parent: SVGGElement, world: World, item: RowItem) {
 }
 
 function rowBox(spec: RowSpec) {
-  const top = spec.label.y - 36;
-  const bottom = Math.max(...Object.values(spec).map((item) => item.y)) + 44;
+  const top = spec.label.y - 44;
+  const bottom = Math.max(...Object.values(spec).map((item) => item.y)) + 52;
   return { x: ROW_BOX.left, y: top, width: ROW_BOX.right - ROW_BOX.left, height: bottom - top };
 }
 
@@ -480,7 +480,7 @@ export const grantsBeats: Beat<CoreCtx>[] = [
     async run({ world }, instant) {
       const g = el("g", { class: "grant-extensions" }, world.layers.objects);
       EXTENSIONS.forEach((name, i) => {
-        const label = el("text", { class: "grant-label grant-ext", x: IN_LEFT, y: 940 + i * 32 }, g);
+        const label = el("text", { class: "grant-label grant-ext", x: 120, y: 900 + i * 32 }, g);
         el("tspan", { class: "grant-key" }, label).textContent = "grant_type=";
         el("tspan", { class: "grant-urn" }, label).textContent = "urn:ietf:params:oauth:grant-type:";
         el("tspan", { class: "grant-value" }, label).textContent = name;
