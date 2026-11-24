@@ -225,38 +225,39 @@ pre,
   font-size: 24px;
 }
 
-.tint {
-  padding: 0 4px;
-  border-radius: 6px;
-  transition: background-color 0.5s ease;
+.tint,
+.kid {
+  border-radius: 4px;
+  box-shadow: 0 0 0 4px var(--highlight);
+  background: var(--highlight);
+  transition:
+    background-color 0.5s ease,
+    box-shadow 0.5s ease;
 }
 
 .tint.as {
-  background: rgba(255, 143, 171, 0.2);
+  --highlight: rgba(255, 143, 171, 0.2);
   color: var(--role-as);
 }
 
 .tint.user {
-  background: rgba(255, 209, 102, 0.2);
+  --highlight: rgba(255, 209, 102, 0.2);
   color: var(--role-user);
 }
 
 .tint.api {
-  background: rgba(126, 224, 255, 0.2);
+  --highlight: rgba(126, 224, 255, 0.2);
   color: var(--role-api);
 }
 
 .tint.client {
-  background: rgba(169, 115, 255, 0.25);
+  --highlight: rgba(169, 115, 255, 0.25);
   color: var(--accent-pale);
 }
 
 .kid {
-  padding: 0 4px;
-  border-radius: 6px;
-  background: rgba(255, 184, 107, 0.22);
+  --highlight: rgba(255, 184, 107, 0.22);
   color: var(--jwt-signature);
-  transition: background-color 0.5s ease;
 }
 
 .verdict.ok {
