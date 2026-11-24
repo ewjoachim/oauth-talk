@@ -206,34 +206,39 @@ PKCE by 2.8. The graveyard is cut (see Reserve beats).
 
 ## 4 · Interlude: JWT & JWKS — 3.5'
 
-**4.1 — Opaque vs self-contained tokens**
-- Screen: opaque string + API calling `/introspect` (RFC 7662) vs JWT verified locally.
-- Explain: OAuth doesn't define the token format. An opaque token is a random reference: the
-  API asks the AS what it means on every check (or caches). That costs a call, but revocation
-  is instant. A self-contained token carries its own claims, signed: no call, but it stays
-  valid until it expires. Hence short lifetimes. A real design trade-off we make.
+Driven by clicks like the rest of the deck (no live typing). The token is a real RS256 JWT
+signed by a real key (`data/jwt.ts`): it decodes and verifies on jwt.io.
 
-**4.2 — ⌨ JWT anatomy**
-- Screen: live decoder, `header.payload.signature`, claims `iss sub aud exp iat scope`.
-- Explain: three base64url segments. Base64 is *encoding*, not encryption: anyone holding the
-  token can read it. `iss` = who issued it, `sub` = who it's about, `aud` = who it's for,
-  `exp` = expiry.
+**4.1 — Opaque or self-contained**
+- Screen: two columns, same parties. Left, `<random string>`: the API calls `POST /introspect`
+  (RFC 7662) on every check. Right, `<data> + <signature>`: the API reads the claims itself,
+  with the AS's public key fetched once. Traits: a call per check / revoked instantly vs no
+  call / valid until `exp`.
+- Explain: OAuth doesn't define the token format. Opaque: revocation is instant, but each check
+  costs a call. Self-contained: no call, but valid until it expires. Hence short lifetimes.
 
-**4.3 — ⌨ Signatures and JWKS**
-- Screen: edit a claim → signature turns red. HS256 vs RS256/ES256. Then JSON at `jwks_uri`,
-  the header's `kid` pointing to a key.
-- Explain: HS256 uses a shared secret, so whoever can verify can also forge, which doesn't scale
-  past one party. Asymmetric: the AS signs with its private key, any API verifies with the
-  public key. Anyone can read, nobody can forge. The AS publishes its public keys at a URL (the
-  JWKS); `kid` says which key signed. Rotation: publish the new key, sign with it, drop the old
-  one later. APIs cache the JWKS and refetch on unknown `kid`.
+**4.2 — Three parts, two dots**
+- Screen: the full access token, then split into header / payload / signature and decoded.
+  Claims annotated with role chips and tinted values (`iss` ▲, `sub` ●, `aud` ◆, `client_id` ■,
+  readable dates for `iat`/`exp`). The signature: RS256 over header.payload with the private
+  key, checked with the public key `kid`. Last click: Mallory edits `scope` to `visits:admin`,
+  the payload re-encodes, the signature no longer matches.
+- Explain: base64url is encoding, not encryption: anyone can read it. Re-encoding is easy;
+  re-signing needs the private key.
 
-**4.4 — Validation checklist**
-- Screen: checklist; `alg: none` story.
-- Explain: verify signature with an algorithm *you* choose (not the one the token claims; old
-  libraries accepted `alg: none` or confused RS/HS). Check `iss`, `exp`, and **`aud`**: a
-  valid token from the right issuer but meant for another API must be rejected. RFC 9068
-  standardises JWT access tokens.
+**4.3 — One secret, or a key pair**
+- Screen: HS256, the shared secret at the AS and every API ("can sign too"); RS256, private key
+  at the AS, public keys at the APIs. Then the header's `kid` matching a key in
+  `/.well-known/jwks.json`; rotation adds a new key and retires the old one.
+- Explain: anyone can read, nobody can forge. APIs cache the JWKS and refetch on unknown `kid`.
+
+**4.4 — Before you trust it**
+- Screen: the API's checklist (signature with RS256 pinned, `iss`, `exp`, `aud`) run against
+  three tokens: Bob's (all ✓), Mallory's `alg: none` (signature ✕), a real token meant for
+  another API (`aud` ✕).
+- Explain: pick the algorithm yourself; check the audience. RFC 9068 for JWT access tokens.
+
+**4.5 — The road ahead**: JWT · JWKS lights up on the timeline.
 
 ## 5 · OIDC: verifiable identity — 4'
 

@@ -2,16 +2,18 @@
 import { useIsSlideActive } from "@slidev/client";
 import { TIMELINE } from "../data/timeline";
 
-const props = defineProps<{ arriving: string }>();
+const props = defineProps<{ arriving: string; lit?: string[] }>();
 
 const active = useIsSlideActive();
-const index = TIMELINE.findIndex((entry) => entry.name === props.arriving);
+const position = (name: string) => TIMELINE.findIndex((entry) => entry.name === name);
+const index = position(props.arriving);
+const lit = (props.lit ?? []).map(position);
 </script>
 
 <template>
   <SlideTitle kicker="2012 → today" title="The road ahead" />
   <div class="timeline-dock">
-    <SpecTimeline :reached="3" future :arriving="index" :play="active" />
+    <SpecTimeline :reached="3" :lit="lit" future :arriving="index" :play="active" />
   </div>
 </template>
 

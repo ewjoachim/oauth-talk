@@ -97,3 +97,13 @@ checking an RS256 token as HS256, with the public key as the secret.
 issuer, expiry: all fine. Only aud stops it. Without that check, any API that receives tokens can
 replay them against yours. RFC 9068 pins all of this down for JWT access tokens.
 -->
+
+---
+layout: full
+---
+
+<RoadAhead arriving="JWT · JWKS" :lit="['PKCE']" />
+
+<!--
+That was JWT and JWKS, 2015: tokens anyone can read and check, nobody can forge.
+-->
