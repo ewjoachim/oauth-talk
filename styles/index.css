@@ -258,8 +258,42 @@
   stroke-linecap: round;
 }
 
-.page-button.accent rect {
+.page-brand.botify {
   fill: var(--accent);
+}
+
+.page-button.connect rect {
+  fill: var(--role-as);
+}
+
+.page-button.connect text {
+  font-family: var(--font-body);
+  font-weight: 600;
+  fill: #1d1b2e;
+}
+
+.page-sheet {
+  fill: #fff;
+}
+
+.page-brand.visitstats {
+  fill: #d9466f;
+}
+
+.page-text.on-light {
+  fill: #1d1b2e;
+}
+
+.page-muted.on-light {
+  fill: #8f8ca3;
+}
+
+.page-button.allow rect {
+  fill: #7b3fe4;
+}
+
+.page-button.allow text {
+  fill: #fff;
 }
 
 .page-success {

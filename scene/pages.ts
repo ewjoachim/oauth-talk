@@ -25,24 +25,25 @@ export function botifyPage(page: SVGGElement, state: "connect" | "loading" | "co
     text(page, "Loading…", { class: "page-muted", x: -250, y: -40 });
     return;
   }
-  text(page, "Botify", { class: "page-brand", x: -250, y: -58 });
+  text(page, "botify", { class: "page-brand botify", x: -250, y: -58 });
   text(page, "Settings › Integrations", { class: "page-muted", x: -250, y: -28 });
   if (state === "connected") {
     text(page, "VisitStats connected ✓", { class: "page-text page-success", x: -250, y: 22 });
     return;
   }
   text(page, "VisitStats analytics", { class: "page-text", x: -250, y: 18 });
-  const button = el("g", { class: "page-button accent" }, page);
-  el("rect", { x: -250, y: 38, width: 250, height: 46, rx: 10 }, button);
-  text(button, "Connect VisitStats", { x: -125, y: 68, "text-anchor": "middle" });
+  const button = el("g", { class: "page-button connect" }, page);
+  el("rect", { x: -250, y: 38, width: 300, height: 46, rx: 10 }, button);
+  text(button, "Connect with VisitStats", { x: -100, y: 68, "text-anchor": "middle" });
 }
 
 export function consentPage(page: SVGGElement) {
   page.replaceChildren();
-  text(page, "VisitStats", { class: "page-brand", x: -250, y: -58 });
-  text(page, "Signed in as bob@acme.com", { class: "page-muted", x: -250, y: -28 });
-  text(page, "Botify wants to read your visits", { class: "page-text", x: -250, y: 18 });
-  const button = el("g", { class: "page-button" }, page);
+  el("path", { class: "page-sheet", d: "M-298 -97 H298 V132 Q298 148 282 148 H-282 Q-298 148 -298 132 Z" }, page);
+  text(page, "VisitStats", { class: "page-brand visitstats", x: -250, y: -58 });
+  text(page, "Signed in as bob@acme.com", { class: "page-muted on-light", x: -250, y: -28 });
+  text(page, "Botify wants to read your visits", { class: "page-text on-light", x: -250, y: 18 });
+  const button = el("g", { class: "page-button allow" }, page);
   el("rect", { x: -250, y: 38, width: 120, height: 46, rx: 10 }, button);
   text(button, "Allow", { x: -190, y: 68, "text-anchor": "middle" });
 }

@@ -229,11 +229,13 @@ export const channelsBeats: Beat<CoreCtx>[] = [
       await to(world.get("secret"), { opacity: 0, duration: 0.3 }, instant);
       const firewall = el("g", { class: "firewall" }, world.layers.lanes);
       world.add("firewall", firewall);
-      el("path", { class: "firewall-inside", d: `${FIREWALL_PATH} L-400 1300 L-400 -200 L2200 -200 Z` }, firewall);
+      const inside = el("path", { class: "firewall-inside", d: `${FIREWALL_PATH} L-400 1300 L-400 -200 L2200 -200 Z` }, world.root);
+      world.root.prepend(inside);
+      world.add("firewall-inside", inside as unknown as SVGGElement);
       el("path", { class: "firewall-line", d: FIREWALL_PATH }, firewall);
       text(firewall, "NAT / firewall", { x: FIREWALL_X - 16, y: 1030, "text-anchor": "end" });
-      gsap.set(firewall, { opacity: 0 });
-      await to(firewall, { opacity: 1, duration: 0.6 }, instant);
+      gsap.set([firewall, inside], { opacity: 0 });
+      await to([firewall, inside], { opacity: 1, duration: 0.6 }, instant);
       const g = el("g", { class: "one-way" }, world.layers.objects);
       world.add("one-way", g);
       el("path", { class: "one-way-path", d: `M1436 720 L${FIREWALL_X + 48} 720`, "marker-end": world.url("arrow-blocked") }, g);
