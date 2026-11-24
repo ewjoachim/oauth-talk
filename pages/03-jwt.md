@@ -75,3 +75,25 @@ a JSON Web Key Set. The token's header says which key signed it: kid. APIs cache
 [click] Rotation: publish the new key first, start signing with it, drop the old one later. An API
 that sees an unknown kid refetches the set.
 -->
+
+---
+layout: full
+clicks: 2
+---
+
+<SlideTitle kicker="JWT" title="Before you trust it" />
+<JwtChecklist />
+
+<!--
+What an API checks before trusting a JWT. The signature, with an algorithm you chose. The issuer.
+The expiry. And the audience: is this token for me? Bob's token passes all four.
+
+[click] Mallory sends a token with alg "none" and no signature at all. The spec allows "none" for
+already-protected contexts, and old libraries believed the header and skipped the check. If you
+pin the algorithm yourself, RS256, it fails right there. Same family: libraries tricked into
+checking an RS256 token as HS256, with the public key as the secret.
+
+[click] A real token, signed by VisitStats, not expired, but issued for the Partner API. Signature,
+issuer, expiry: all fine. Only aud stops it. Without that check, any API that receives tokens can
+replay them against yours. RFC 9068 pins all of this down for JWT access tokens.
+-->

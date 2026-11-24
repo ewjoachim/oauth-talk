@@ -15,10 +15,16 @@ const ANNOTATIONS: Record<string, { role?: Role; label: string }> = {
   sub: { role: "user", label: "Bob" },
   aud: { role: "api", label: "VisitStats API" },
   client_id: { role: "client", label: "Botify" },
-  exp: { label: "iat + 1 h" },
+  iat: { label: "1 Dec 2026, 08:00 UTC" },
+  exp: { label: "09:00, an hour later" },
 };
 
 const show = (value: string | number) => JSON.stringify(value);
+
+function tint(key: string) {
+  const role = ANNOTATIONS[key]?.role;
+  return role && $clicks.value >= 4 ? `tint ${role}` : "";
+}
 
 const payloadLines = computed(() =>
   Object.entries(tampered.value ? JWT.tamperedPayload : JWT.payload).map(([key, value]) => ({
@@ -39,7 +45,7 @@ const payloadLines = computed(() =>
       <section class="header">
         <div class="part">header</div>
         <pre class="fade" :class="{ on: $clicks >= 2 }">{
-<template v-for="(value, key, i) in JWT.header" :key="key">  <span class="key">"{{ key }}"</span>: {{ show(value) }}{{ i < 2 ? "," : "" }}
+<template v-for="(value, key, i) in JWT.header" :key="key">  <span class="key">"{{ key }}"</span>: <span :class="{ kid: key === 'kid' && $clicks >= 5 }">{{ show(value) }}</span>{{ i < 2 ? "," : "" }}
 </template>}</pre>
       </section>
 
@@ -48,7 +54,7 @@ const payloadLines = computed(() =>
         <div class="fade" :class="{ on: $clicks >= 3 }">
           <div class="json">{</div>
           <div v-for="(line, i) in payloadLines" :key="line.key" class="json line" :class="{ edited: line.edited }">
-            <span>  <span class="key">"{{ line.key }}"</span>: {{ line.value }}{{ i < payloadLines.length - 1 ? "," : "" }}</span>
+            <span>  <span class="key">"{{ line.key }}"</span>: <span :class="tint(line.key)">{{ line.value }}</span>{{ i < payloadLines.length - 1 ? "," : "" }}</span>
             <span v-if="ANNOTATIONS[line.key]" class="note fade" :class="{ on: $clicks >= 4 }">
               <RoleChip v-if="ANNOTATIONS[line.key].role" :role="ANNOTATIONS[line.key].role!">{{ ANNOTATIONS[line.key].label }}</RoleChip>
               <span v-else class="plain">{{ ANNOTATIONS[line.key].label }}</span>
@@ -69,7 +75,7 @@ const payloadLines = computed(() =>
           </div>
           <div class="verdict" :class="tampered ? 'no' : 'ok'">
             <template v-if="tampered">✕ doesn't match</template>
-            <template v-else>✓ checked with <RoleChip role="as">public key</RoleChip></template>
+            <template v-else>✓ <RoleChip role="as">public key</RoleChip> <span class="kid">{{ JWT.header.kid }}</span></template>
           </div>
         </div>
       </section>
@@ -207,6 +213,7 @@ pre,
 }
 
 .verdict {
+  white-space: nowrap;
   margin-top: 24px;
   display: inline-flex;
   align-items: center;
@@ -216,6 +223,40 @@ pre,
   border: 2px solid;
   font-family: var(--font-mono);
   font-size: 24px;
+}
+
+.tint {
+  padding: 0 4px;
+  border-radius: 6px;
+  transition: background-color 0.5s ease;
+}
+
+.tint.as {
+  background: rgba(255, 143, 171, 0.2);
+  color: var(--role-as);
+}
+
+.tint.user {
+  background: rgba(255, 209, 102, 0.2);
+  color: var(--role-user);
+}
+
+.tint.api {
+  background: rgba(126, 224, 255, 0.2);
+  color: var(--role-api);
+}
+
+.tint.client {
+  background: rgba(169, 115, 255, 0.25);
+  color: var(--accent-pale);
+}
+
+.kid {
+  padding: 0 4px;
+  border-radius: 6px;
+  background: rgba(255, 184, 107, 0.22);
+  color: var(--jwt-signature);
+  transition: background-color 0.5s ease;
 }
 
 .verdict.ok {
