@@ -72,6 +72,10 @@ async function frontToBotify(world: World, node: SVGGElement, instant: boolean) 
   await along(node, pathOf(world, "frontIn"), false, AT_BOTIFY, false, 0.9);
 }
 
+function settle(instant: boolean) {
+  return instant ? Promise.resolve() : new Promise<void>((resolve) => gsap.delayedCall(0.5, resolve));
+}
+
 function fadeAway(world: World, ids: string[], instant: boolean) {
   return to(ids.filter((id) => world.has(id)).map((id) => world.get(id)), { opacity: 0, duration: 0.4 }, instant);
 }
@@ -101,7 +105,7 @@ export const pkceBeats: Beat<CoreCtx>[] = [
       const state = chip(world, "state", "state", KEPT.x, KEPT.state, "leak");
       const verifier = chip(world, "verifier", "verifier", KEPT.x, KEPT.verifier, "secret");
       const arrow = hashArrow(world, "botify-hash", KEPT.x, KEPT.verifier + 30, KEPT.challenge - 32);
-      const challenge = chip(world, "challenge", "challenge", KEPT.x, KEPT.challenge, "leak");
+      const challenge = chip(world, "challenge", "challenge", KEPT.x, KEPT.challenge, "challenge");
       gsap.set([state, verifier, arrow, challenge], { opacity: 0 });
       await to([state, verifier], { opacity: 1, duration: 0.5, stagger: 0.3 }, instant);
       await to([arrow, challenge], { opacity: 1, duration: 0.5, stagger: 0.3 }, instant);
@@ -112,10 +116,11 @@ export const pkceBeats: Beat<CoreCtx>[] = [
     async run({ world }, instant) {
       const out = carrier(world, "out", [
         { id: "out-state", label: "state", cls: "leak" },
-        { id: "out-challenge", label: "challenge", cls: "leak" },
+        { id: "out-challenge", label: "challenge", cls: "challenge" },
       ], AT_BOTIFY);
       gsap.set(out, { opacity: 0 });
       await to(out, { opacity: 1, duration: 0.3 }, instant);
+      await settle(instant);
       await frontToVisitStats(world, out, instant);
       const kept = drop(world, "out-challenge", out);
       await to(kept, { x: VS.x, y: VS.challenge, duration: 0.6 }, instant);
@@ -130,6 +135,7 @@ export const pkceBeats: Beat<CoreCtx>[] = [
       gsap.set(world.get("out-state"), { y: -STACK / 2 });
       gsap.set(code, { x: 0, y: STACK / 2, opacity: 0 });
       await to(code, { opacity: 1, duration: 0.4 }, instant);
+      await settle(instant);
       await frontToBotify(world, back, instant);
       const state = drop(world, "out-state", back);
       const kept = drop(world, "code", back);
@@ -175,6 +181,7 @@ export const pkceBeats: Beat<CoreCtx>[] = [
       if (instant) gsap.set(forged, AT_BOTIFY);
       else {
         await pop(forged, false);
+        await settle(false);
         await to(forged, { x: MALLORY.x, y: 420, duration: 0.9, ease: "power1.inOut" }, false);
         await to(forged, { ...BROWSER_LEFT, duration: 0.3 }, false);
         await along(forged, pathOf(world, "frontIn"), false, AT_BOTIFY, false, 0.9);
@@ -194,6 +201,7 @@ export const pkceBeats: Beat<CoreCtx>[] = [
       world.add("steal-path", path as unknown as SVGGElement);
       gsap.set(path, { opacity: 0 });
       await pop(stolen, instant);
+      await settle(instant);
       await to(stolen, { x: MALLORY.x + 110, y: MALLORY.y - 40, duration: 1, ease: "power2.inOut" }, instant);
       world.get("stolen-code").setAttribute("class", "stage-chip danger");
       await to(path, { opacity: 1, duration: 0.4 }, instant);

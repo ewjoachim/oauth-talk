@@ -637,3 +637,11 @@
 .world .person.mallory > path {
   stroke: var(--danger);
 }
+
+.stage-chip.challenge rect {
+  stroke: var(--info);
+}
+
+.stage-chip.challenge text {
+  fill: var(--info);
+}
