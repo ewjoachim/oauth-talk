@@ -27,7 +27,7 @@
 
   --jwt-header: #c9c4d6;
   --jwt-payload: var(--accent-pale);
-  --jwt-signature: var(--role-as);
+  --jwt-signature: #ffb86b;
 
   --font-display: "Space Grotesk", Arial, sans-serif;
   --font-body: "Inter", sans-serif;

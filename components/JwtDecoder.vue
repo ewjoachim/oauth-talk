@@ -1,0 +1,237 @@
+<script setup lang="ts">
+import { useSlideContext } from "@slidev/client";
+import { computed } from "vue";
+import { JWT } from "../data/jwt";
+
+type Role = "user" | "client" | "as" | "api";
+
+const { $clicks } = useSlideContext();
+
+const split = computed(() => $clicks.value >= 1);
+const tampered = computed(() => $clicks.value >= 6);
+
+const ANNOTATIONS: Record<string, { role?: Role; label: string }> = {
+  iss: { role: "as", label: "VisitStats" },
+  sub: { role: "user", label: "Bob" },
+  aud: { role: "api", label: "VisitStats API" },
+  client_id: { role: "client", label: "Botify" },
+  exp: { label: "iat + 1 h" },
+};
+
+const show = (value: string | number) => JSON.stringify(value);
+
+const payloadLines = computed(() =>
+  Object.entries(tampered.value ? JWT.tamperedPayload : JWT.payload).map(([key, value]) => ({
+    key,
+    value: show(value),
+    edited: tampered.value && value !== JWT.payload[key as keyof typeof JWT.payload],
+  })),
+);
+</script>
+
+<template>
+  <div class="decoder">
+    <p class="token" :class="{ split }">
+      <span class="jwt-header">{{ JWT.segments.header }}</span><span class="dot">.</span><span class="jwt-payload" :class="{ tampered }">{{ tampered ? JWT.segments.tamperedPayload : JWT.segments.payload }}</span><span class="dot">.</span><span class="jwt-signature">{{ JWT.segments.signature }}</span>
+    </p>
+
+    <div class="panels fade" :class="{ on: split }">
+      <section class="header">
+        <div class="part">header</div>
+        <pre class="fade" :class="{ on: $clicks >= 2 }">{
+<template v-for="(value, key, i) in JWT.header" :key="key">  <span class="key">"{{ key }}"</span>: {{ show(value) }}{{ i < 2 ? "," : "" }}
+</template>}</pre>
+      </section>
+
+      <section class="payload">
+        <div class="part">payload</div>
+        <div class="fade" :class="{ on: $clicks >= 3 }">
+          <div class="json">{</div>
+          <div v-for="(line, i) in payloadLines" :key="line.key" class="json line" :class="{ edited: line.edited }">
+            <span>  <span class="key">"{{ line.key }}"</span>: {{ line.value }}{{ i < payloadLines.length - 1 ? "," : "" }}</span>
+            <span v-if="ANNOTATIONS[line.key]" class="note fade" :class="{ on: $clicks >= 4 }">
+              <RoleChip v-if="ANNOTATIONS[line.key].role" :role="ANNOTATIONS[line.key].role!">{{ ANNOTATIONS[line.key].label }}</RoleChip>
+              <span v-else class="plain">{{ ANNOTATIONS[line.key].label }}</span>
+            </span>
+          </div>
+          <div class="json">}</div>
+        </div>
+      </section>
+
+      <section class="signature">
+        <div class="part">signature</div>
+        <div class="fade" :class="{ on: $clicks >= 5 }">
+          <div class="formula">
+            <div>RS256(</div>
+            <div class="arg"><span class="jwt-header">header</span>.<span class="jwt-payload">payload</span>,</div>
+            <div class="arg"><RoleChip role="as">private key</RoleChip></div>
+            <div>)</div>
+          </div>
+          <div class="verdict" :class="tampered ? 'no' : 'ok'">
+            <template v-if="tampered">✕ doesn't match</template>
+            <template v-else>✓ checked with <RoleChip role="as">public key</RoleChip></template>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.decoder {
+  position: absolute;
+  inset: 230px 120px 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.token {
+  margin: 0;
+  padding: 22px 28px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 22px;
+  line-height: 1.5;
+  word-break: break-all;
+  color: var(--accent-pale);
+}
+
+.token span {
+  transition: color 0.5s ease;
+}
+
+.token:not(.split) span {
+  color: var(--accent-pale);
+}
+
+.split .dot {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.jwt-header {
+  color: var(--jwt-header);
+}
+
+.jwt-payload {
+  color: var(--jwt-payload);
+}
+
+.jwt-signature {
+  color: var(--jwt-signature);
+}
+
+.token .jwt-payload.tampered {
+  color: var(--danger);
+  background: rgba(255, 92, 122, 0.14);
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 48px;
+}
+
+.part {
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.header .part {
+  color: var(--jwt-header);
+}
+
+.payload .part {
+  color: var(--jwt-payload);
+}
+
+.signature .part {
+  color: var(--jwt-signature);
+}
+
+pre,
+.json {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  line-height: 1.5;
+  white-space: pre;
+  color: var(--text);
+}
+
+.key {
+  color: var(--muted);
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.line.edited {
+  color: var(--danger);
+}
+
+.note {
+  font-family: var(--font-body);
+  font-size: 22px;
+}
+
+.plain {
+  padding: 2px 14px;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.formula {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  line-height: 1.8;
+}
+
+.arg {
+  padding-left: 1.2em;
+}
+
+.formula :deep(.role-chip),
+.verdict :deep(.role-chip) {
+  font-family: var(--font-body);
+  font-size: 22px;
+}
+
+.verdict {
+  margin-top: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 2px solid;
+  font-family: var(--font-mono);
+  font-size: 24px;
+}
+
+.verdict.ok {
+  color: var(--back);
+}
+
+.verdict.no {
+  color: var(--danger);
+}
+
+.fade {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.fade.on {
+  opacity: 1;
+}
+</style>
