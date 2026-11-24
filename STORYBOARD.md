@@ -163,7 +163,7 @@ which came in 2015.
   `visits:read`, and VisitStats can revoke everything issued to Botify at once. Bounded damage
   instead of whole accounts.
 
-**2.7 — “Two” grants and plenty more**
+**2.7 — The two grants (and the many other grants)**
 - Screen: the token endpoint alone. One box per `grant_type`, each copied from the one above:
   `authorization_code` (code + secret → access + refresh), `refresh_token` (refresh token +
   secret → access + refresh), `client_credentials` (secret alone → access token), then
