@@ -35,7 +35,7 @@ const ELSEWHERE = [
 <template>
   <div class="scopes">
     <div class="kicker">Consent</div>
-    <h2>What Bob sees</h2>
+    <h2>Two websites Bob visits</h2>
 
     <BobFigure class="bob" :class="{ away: $clicks === 3 || $clicks === 4 }" />
 
