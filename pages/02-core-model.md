@@ -162,7 +162,7 @@ layout: full
 clicks: 3
 ---
 
-<SlideTitle kicker="Grant types" title="The two grants (and the many other grants)" />
+<SlideTitle kicker="Grant types" title="The many grants" />
 <StageScene scene="grants" />
 <ConceptTrack current="grant-types" />
 
