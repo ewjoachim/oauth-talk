@@ -180,7 +180,8 @@ export const channelsBeats: Beat<CoreCtx>[] = [
       await to(world.get("secret"), { opacity: 0, duration: 0.3 }, instant);
       const firewall = el("g", { class: "firewall" }, world.layers.lanes);
       world.add("firewall", firewall);
-      el("path", { d: FIREWALL_PATH }, firewall);
+      el("path", { class: "firewall-inside", d: `${FIREWALL_PATH} L-400 1300 L-400 -200 L2200 -200 Z` }, firewall);
+      el("path", { class: "firewall-line", d: FIREWALL_PATH }, firewall);
       text(firewall, "NAT / firewall", { x: FIREWALL_X - 16, y: 1160, "text-anchor": "end" });
       gsap.set(firewall, { opacity: 0 });
       await to(firewall, { opacity: 1, duration: 0.6 }, instant);
