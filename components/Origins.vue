@@ -106,7 +106,7 @@ onUnmounted(() => clearInterval(wsTimer));
 
         <section v-else-if="stage === 2" key="oauth1">
           <div class="kicker">OAuth 1.0 · 2007</div>
-          <h2>Today's dance, with signed calls</h2>
+          <h2>A dance, with signed calls</h2>
           <div class="legs" :class="{ broken: $clicks === 7 }">
             <div class="leg"><span class="num">1</span><strong>request token</strong><div class="sub"><RoleChip role="client">Botify</RoleChip>asks<RoleChip role="as">VisitStats</RoleChip></div></div>
             <span class="leg-arrow">→</span>
