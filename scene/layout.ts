@@ -6,34 +6,39 @@ export const FULL: View = { x: 960, y: 620, zoom: 0.88 };
 
 export const BOTIFY = { left: -60, right: 480, top: 600, bottom: 1180 };
 export const VISITSTATS = { left: 1440, right: 1980, top: 600, divider: 900, bottom: 1180 };
+export const BOTIFY_SHORT = { ...BOTIFY, bottom: 1000 };
+export const VISITSTATS_SHORT = { ...VISITSTATS, divider: 860, bottom: 1000 };
+export const SHORT_VIEW: View = { ...FULL, y: 450 };
 export const BOB_AT = { x: 1425, y: 137 };
 export const BROWSER_AT = { x: 960, y: 240 };
 
 type Endpoint = { id: string; label: string; x: number; y: number };
 type Dock = { id: string; x: number; y: number };
-type Extras = { endpoints?: Endpoint[]; docks?: Dock[] };
+type Extras = { endpoints?: Endpoint[]; docks?: Dock[]; short?: boolean };
 
 export function botifyActor(world: World, extras: Extras = {}) {
+  const frame = extras.short ? BOTIFY_SHORT : BOTIFY;
   return provider(world, "botify", {
     label: "Botify",
-    frame: BOTIFY,
+    frame,
     accent: true,
     headerRight: true,
-    roles: [{ text: "client", x: (BOTIFY.left + BOTIFY.right) / 2, y: BOTIFY.bottom - 20, kind: "client" }],
+    roles: [{ text: "client", x: (frame.left + frame.right) / 2, y: frame.bottom - 20, kind: "client" }],
     endpoints: extras.endpoints ?? [],
     docks: extras.docks ?? [],
   });
 }
 
 export function visitstatsActor(world: World, extras: Extras = {}) {
-  const center = (VISITSTATS.left + VISITSTATS.right) / 2;
+  const frame = extras.short ? VISITSTATS_SHORT : VISITSTATS;
+  const center = (frame.left + frame.right) / 2;
   return provider(world, "visitstats", {
     label: "VisitStats",
-    frame: VISITSTATS,
-    divider: VISITSTATS.divider,
+    frame,
+    divider: frame.divider,
     roles: [
-      { text: "authorization server", x: center, y: VISITSTATS.divider - 20, kind: "as" },
-      { text: "API · resource server", x: center, y: VISITSTATS.bottom - 20, kind: "api" },
+      { text: "authorization server", x: center, y: frame.divider - 20, kind: "as" },
+      { text: "API · resource server", x: center, y: frame.bottom - 20, kind: "api" },
     ],
     endpoints: extras.endpoints ?? [],
     docks: extras.docks ?? [],

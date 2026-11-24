@@ -1,7 +1,7 @@
 import { gsap } from "gsap";
 import type { Beat } from "./beat";
 import { monoWidth, pathOf, provider, roleShape, type Browser } from "./objects";
-import { FULL, bobActor, botifyActor, browserActor, revealLane, visitstatsActor, type LaneSpec } from "./layout";
+import { FULL, SHORT_VIEW, bobActor, botifyActor, browserActor, revealLane, visitstatsActor, type LaneSpec } from "./layout";
 import { along, el, fadeIn, text, to, type World } from "./world";
 
 export type CoreCtx = { world: World; browser?: Browser };
@@ -110,7 +110,6 @@ async function showTraits(world: World, rows: Trait[][], ys: number[], cls: stri
   await to(chips, { opacity: 1, y: (i: number) => places[i].y, duration: 0.5, stagger: 0.2 }, instant);
 }
 
-const CHANNELS_VIEW = { ...FULL, y: 596 };
 
 const FIREWALL_X = 1200;
 const FIREWALL_PATH = `M2200 500 L${FIREWALL_X + 30} 500 Q${FIREWALL_X} 500 ${FIREWALL_X} 530 L${FIREWALL_X} 1300`;
@@ -140,11 +139,11 @@ export const channelsBeats: Beat<CoreCtx>[] = [
     id: "stage",
     async run(ctx, instant) {
       const { world } = ctx;
-      await world.look(CHANNELS_VIEW, true);
+      await world.look(SHORT_VIEW, true);
       bobActor(world);
       ctx.browser = browserActor(world);
-      botifyActor(world);
-      visitstatsActor(world);
+      botifyActor(world, { short: true });
+      visitstatsActor(world, { short: true });
       await fadeIn([world.layers.actors], instant);
     },
   },
@@ -182,7 +181,7 @@ export const channelsBeats: Beat<CoreCtx>[] = [
       world.add("firewall", firewall);
       el("path", { class: "firewall-inside", d: `${FIREWALL_PATH} L-400 1300 L-400 -200 L2200 -200 Z` }, firewall);
       el("path", { class: "firewall-line", d: FIREWALL_PATH }, firewall);
-      text(firewall, "NAT / firewall", { x: FIREWALL_X - 16, y: 1160, "text-anchor": "end" });
+      text(firewall, "NAT / firewall", { x: FIREWALL_X - 16, y: 1030, "text-anchor": "end" });
       gsap.set(firewall, { opacity: 0 });
       await to(firewall, { opacity: 1, duration: 0.6 }, instant);
       const g = el("g", { class: "one-way" }, world.layers.objects);

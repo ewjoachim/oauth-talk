@@ -1,21 +1,20 @@
 import { gsap } from "gsap";
 import type { Beat } from "./beat";
 import { chip, LANES, type CoreCtx } from "./coreModel";
-import { FULL, VISITSTATS, bobActor, botifyActor, browserActor, revealLane } from "./layout";
+import { SHORT_VIEW, VISITSTATS_SHORT, bobActor, botifyActor, browserActor, revealLane } from "./layout";
 import { pathOf, person, provider } from "./objects";
 import { along, el, fadeIn, text, to, type Point, type World } from "./world";
 
-const VIEW = { ...FULL, y: 596 };
 const AT_BOTIFY = { x: 170, y: 556 };
 const BROWSER_LEFT = { x: 656, y: 300 };
 const BROWSER_RIGHT = { x: 1264, y: 300 };
 const AT_VISITSTATS = { x: 1840, y: 556 };
 const STACK = 56;
 
-const KEPT = { x: 130, state: 720, verifier: 860, challenge: 1010 };
+const KEPT = { x: 130, state: 720, verifier: 815, challenge: 925 };
 const COMPARED = 340;
-const VS = { x: 1610, verifier: 860, challenge: 1010, code: 1840 };
-const MALLORY = { x: 760, y: 1010 };
+const VS = { x: 1610, verifier: 815, challenge: 925, code: 1840 };
+const MALLORY = { x: 760, y: 930 };
 
 type Item = { id: string; label: string; cls: string };
 
@@ -81,14 +80,14 @@ export const pkceBeats: Beat<CoreCtx>[] = [
   {
     id: "stage",
     async run({ world }, instant) {
-      await world.look(VIEW, true);
+      await world.look(SHORT_VIEW, true);
       bobActor(world);
       browserActor(world);
-      botifyActor(world);
+      botifyActor(world, { short: true });
       provider(world, "visitstats", {
         label: "VisitStats",
-        frame: VISITSTATS,
-        roles: [{ text: "authorization server", x: (VISITSTATS.left + VISITSTATS.right) / 2, y: VISITSTATS.bottom - 20, kind: "as" }],
+        frame: VISITSTATS_SHORT,
+        roles: [{ text: "authorization server", x: (VISITSTATS_SHORT.left + VISITSTATS_SHORT.right) / 2, y: VISITSTATS_SHORT.bottom - 20, kind: "as" }],
         endpoints: [],
         docks: [],
       });
@@ -153,7 +152,7 @@ export const pkceBeats: Beat<CoreCtx>[] = [
       ]);
       await to([code, verifier], { x: 1340, duration: 1.2, ease: "power1.inOut" }, instant);
       await Promise.all([
-        to(code, { x: VS.code, y: VS.verifier - 70, duration: 0.5 }, instant),
+        to(code, { x: VS.code, y: 720, duration: 0.5 }, instant),
         to(verifier, { x: VS.x, y: VS.verifier, duration: 0.5 }, instant),
       ]);
       const arrow = hashArrow(world, "vs-hash", VS.x, VS.verifier + 30, VS.challenge - 32);
@@ -191,15 +190,15 @@ export const pkceBeats: Beat<CoreCtx>[] = [
     async run({ world }, instant) {
       await fadeAway(world, ["forged", "csrf-no", "csrf-pill", "csrf-path"], instant);
       const stolen = carrier(world, "stolen", [{ id: "stolen-code", label: "code", cls: "leak" }], { x: 300, y: 340 });
-      const path = el("path", { class: "attack-path", d: `M${MALLORY.x + 90} ${MALLORY.y + 40} L${VISITSTATS.left - 4} ${MALLORY.y + 40}`, "marker-end": world.url("arrow-blocked") }, world.layers.lanes);
+      const path = el("path", { class: "attack-path", d: `M${MALLORY.x + 90} ${MALLORY.y + 40} L${VISITSTATS_SHORT.left - 4} ${MALLORY.y + 40}`, "marker-end": world.url("arrow-blocked") }, world.layers.lanes);
       world.add("steal-path", path as unknown as SVGGElement);
       gsap.set(path, { opacity: 0 });
       await pop(stolen, instant);
       await to(stolen, { x: MALLORY.x + 110, y: MALLORY.y - 40, duration: 1, ease: "power2.inOut" }, instant);
       world.get("stolen-code").setAttribute("class", "stage-chip danger");
       await to(path, { opacity: 1, duration: 0.4 }, instant);
-      await to(stolen, { x: VISITSTATS.left - 90, y: MALLORY.y + 40, duration: 1.1, ease: "power1.inOut" }, instant);
-      await pop(verdict(world, "steal-no", false, { x: VISITSTATS.left - 4, y: MALLORY.y + 40 }), instant);
+      await to(stolen, { x: VISITSTATS_SHORT.left - 90, y: MALLORY.y + 40, duration: 1.1, ease: "power1.inOut" }, instant);
+      await pop(verdict(world, "steal-no", false, { x: VISITSTATS_SHORT.left - 4, y: MALLORY.y + 40 }), instant);
       const pill = chip(world, "steal-pill", "no verifier: invalid_grant", 1130, MALLORY.y - 30, "danger");
       gsap.set(pill, { opacity: 0 });
       await to(pill, { opacity: 1, duration: 0.4 }, instant);
