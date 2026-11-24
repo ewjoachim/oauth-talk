@@ -192,7 +192,7 @@ layout: full
 clicks: 6
 ---
 
-<SlideTitle kicker="state & PKCE" title="Protecting against attacks" />
+<SlideTitle kicker="state & PKCE" title="Two attack scenarios" />
 <StageScene scene="pkce" />
 <ConceptTrack current="pkce" />
 
