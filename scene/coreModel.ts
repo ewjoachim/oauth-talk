@@ -357,9 +357,10 @@ export const endpointsBeats: Beat<CoreCtx>[] = [
 type RowItem = { kind: "label" | "chip" | "client" | "arrow"; text?: string; cls?: string; x: number; y: number };
 type RowSpec = Record<string, RowItem>;
 
-const GRANTS_BOX = { left: DOORS_BOX.left, right: DOORS_BOX.right, top: 270, bottom: 1040 };
-const GRANT_DOOR_Y = 640;
-const GRANT_ROW_Y = [450, 640, 800];
+const GRANTS_BOX = { left: DOORS_BOX.left, right: DOORS_BOX.right, top: 240, bottom: 1040 };
+const GRANT_DOOR_Y = 658;
+const GRANT_ROW_Y = [450, 658, 836];
+const ROW_BOX = { left: 1090, right: 1712 };
 
 const grantLabel = (text: string, y = -70): RowItem => ({ kind: "label", text, x: IN_LEFT, y });
 const secretInput = (y: number): RowItem => ({ kind: "client", text: "client secret", x: IN_LEFT, y });
@@ -415,9 +416,16 @@ function renderItem(parent: SVGGElement, world: World, item: RowItem) {
   return g;
 }
 
+function rowBox(spec: RowSpec) {
+  const top = spec.label.y - 36;
+  const bottom = Math.max(...Object.values(spec).map((item) => item.y)) + 44;
+  return { x: ROW_BOX.left, y: top, width: ROW_BOX.right - ROW_BOX.left, height: bottom - top };
+}
+
 function renderRow(world: World, spec: RowSpec, y: number) {
   const g = el("g", { class: "grant-row" }, world.layers.objects);
   gsap.set(g, { y });
+  el("rect", { class: "grant-box", rx: 18, ...rowBox(spec) }, g);
   const nodes = Object.fromEntries(Object.entries(spec).map(([key, item]) => [key, renderItem(g, world, item)]));
   return { g, nodes };
 }
@@ -429,6 +437,7 @@ async function duplicateRow(world: World, index: number, instant: boolean) {
     return;
   }
   const { g, nodes } = renderRow(world, from, GRANT_ROW_Y[index - 1]);
+  const box = g.querySelector(".grant-box")!;
   await to(g, { y: GRANT_ROW_Y[index], duration: 0.8, ease: "power2.inOut" }, false);
   const changed = (key: string) => !into[key] || into[key].text !== from[key].text;
   const leaving = Object.keys(from).filter(changed).map((key) => nodes[key]);
@@ -440,6 +449,7 @@ async function duplicateRow(world: World, index: number, instant: boolean) {
   await Promise.all([
     to(leaving, { opacity: 0, duration: 0.3 }, false),
     ...moving.map((key) => to(nodes[key], { x: into[key].x, y: into[key].y, duration: 0.5 }, false)),
+    to(box, { attr: rowBox(into), duration: 0.5 }, false),
   ]);
   leaving.forEach((node) => node.remove());
   await to(arriving, { opacity: 1, duration: 0.4, stagger: 0.15 }, false);
@@ -453,7 +463,7 @@ export const grantsBeats: Beat<CoreCtx>[] = [
       provider(world, "visitstats", {
         label: "VisitStats",
         frame: GRANTS_BOX,
-        roles: [{ text: "authorization server", x: (GRANTS_BOX.left + GRANTS_BOX.right) / 2, y: GRANTS_BOX.bottom - 20, kind: "as" }],
+        roles: [],
         endpoints: [],
         docks: [],
       });
@@ -470,9 +480,8 @@ export const grantsBeats: Beat<CoreCtx>[] = [
     id: "extensions",
     async run({ world }, instant) {
       const g = el("g", { class: "grant-extensions" }, world.layers.objects);
-      el("line", { class: "grant-separator", x1: IN_LEFT, x2: GRANTS_BOX.right - 40, y1: 850, y2: 850 }, g);
       EXTENSIONS.forEach((name, i) => {
-        const label = el("text", { class: "grant-label grant-ext", x: IN_LEFT, y: 888 + i * 32 }, g);
+        const label = el("text", { class: "grant-label grant-ext", x: IN_LEFT, y: 940 + i * 32 }, g);
         el("tspan", { class: "grant-key" }, label).textContent = "grant_type=";
         el("tspan", { class: "grant-urn" }, label).textContent = "urn:ietf:params:oauth:grant-type:";
         el("tspan", { class: "grant-value" }, label).textContent = name;

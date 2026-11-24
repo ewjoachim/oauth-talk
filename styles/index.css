@@ -600,8 +600,9 @@
   fill-opacity: 0.55;
 }
 
-.grant-separator {
+.grant-box {
+  fill: var(--bg);
+  fill-opacity: 0.35;
   stroke: var(--border);
   stroke-width: 2;
-  stroke-dasharray: 8 8;
 }
