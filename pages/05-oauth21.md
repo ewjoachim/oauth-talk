@@ -14,8 +14,8 @@ and the security BCP from slide 12.
 [click] OAuth 2.1 is that stack, folded into one document. Not a new protocol: the same one,
 with the patches applied. Still an IETF draft, number 16, widely implemented already.
 
-[click] What changes. PKCE is required for every code flow. The implicit and password grants are
-gone: we never even showed them, and that's the point. Redirect URIs match exactly. No tokens in
+[click] What changes. PKCE is required for every code flow. Two insecure grants are gone, implicit
+and password: we never even showed them, and that's the point. Redirect URIs match exactly. No tokens in
 query strings. Refresh tokens for public clients are rotated or bound to the client.
 
 [click] It doesn't compete with OpenID Connect, which runs on top of the code flow just the same.
