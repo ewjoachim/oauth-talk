@@ -88,3 +88,41 @@ not the API: the API must reject it.
 [click] And the N different /me endpoints from before become one: /userinfo, called with the
 access token, for extra or fresh claims. Its sub must match the ID token's.
 -->
+
+---
+layout: full
+clicks: 4
+---
+
+<SlideTitle kicker="Workload identity" title="No user at all" />
+<WorkloadIdentity />
+
+<!--
+The same signed statement, with a job instead of a person. A GitHub Actions deploy job needs AWS
+credentials. No browser, no consent: the platform running the job vouches for it.
+
+[click] GitHub issues the job an ID token: iss is GitHub, sub says which repository and branch,
+aud says AWS.
+
+[click] The job hands it to AWS. AWS can't call a "GitHub /me" for a CI job, but it can verify
+the signature with GitHub's public keys, discovery and JWKS, like before. The trust policy lists
+the issuer and conditions on aud and sub. Out come credentials valid for an hour. CI holds no
+long-lived cloud keys at all. (Trading one token for another is called token exchange, RFC 8693.)
+
+[click] Mallory runs a job in her own repository. GitHub signs her token too: it's genuine. But
+sub says mallory/evil: rejected.
+
+[click] Unless someone forgot the sub condition. Then any repository on GitHub gets in, with a
+perfectly valid token. Verifying a token proves who signed it; authorization is checking what
+it says.
+-->
+
+---
+layout: full
+---
+
+<RoadAhead arriving="OpenID Connect" :lit="['PKCE', 'JWT · JWKS']" />
+
+<!--
+That was OpenID Connect, 2014: know who someone, or something, is.
+-->

@@ -10,6 +10,7 @@ const NOTES: Record<string, string> = {
   auth_time: "07:59, a minute before",
   amr: "password + 2FA",
 };
+const TINTS: Record<string, string> = { iss: "tint issuer", aud: "tint client" };
 const show = (value: unknown) => JSON.stringify(value);
 </script>
 
@@ -25,7 +26,7 @@ const show = (value: unknown) => JSON.stringify(value);
       <div class="decoded fade" :class="{ on: $clicks >= 2 }">
         <div class="part">id_token payload</div>
         <pre>{
-<template v-for="(value, key, i) in ID" :key="key">  <span class="key">"{{ key }}"</span>: <span :class="{ tint: key === 'aud' }">{{ show(value) }}</span>{{ i < Object.keys(ID).length - 1 ? "," : "" }}<span v-if="NOTES[key]" class="note">  {{ NOTES[key] }}</span>
+<template v-for="(value, key, i) in ID" :key="key">  <span class="key">"{{ key }}"</span>: <span :class="TINTS[key]">{{ show(value) }}</span>{{ i < Object.keys(ID).length - 1 ? "," : "" }}<span v-if="NOTES[key]" class="note">  {{ NOTES[key] }}</span>
 </template>}</pre>
       </div>
     </section>
@@ -123,9 +124,18 @@ pre {
 
 .tint {
   border-radius: 4px;
+  background: var(--highlight);
+  box-shadow: 0 0 0 4px var(--highlight);
+}
+
+.tint.issuer {
+  --highlight: rgba(255, 143, 171, 0.2);
+  color: var(--role-as);
+}
+
+.tint.client {
+  --highlight: rgba(169, 115, 255, 0.25);
   color: var(--accent-pale);
-  background: rgba(169, 115, 255, 0.25);
-  box-shadow: 0 0 0 4px rgba(169, 115, 255, 0.25);
 }
 
 .route {

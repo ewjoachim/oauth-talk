@@ -19,7 +19,7 @@ const KID = JWT.idToken.header.kid;
       <span class="label method">GET</span>
       <div>
         <div class="url"><span class="link-issuer">{{ ISSUER }}/.well-known/openid-configuration</span></div>
-        <pre>{ "issuer": "{{ ISSUER }}",
+        <pre>{ "issuer": <span class="link-issuer">"{{ ISSUER }}"</span>,
   "authorization_endpoint": "{{ ISSUER }}/authorize", <span class="door-ref front"><span class="lane" /><span class="mini-door">authorization endpoint</span></span>
   "token_endpoint": "{{ ISSUER }}/token", <span class="door-ref back"><span class="lane" /><span class="mini-door">token endpoint</span></span>
   "userinfo_endpoint": "{{ ISSUER }}/userinfo",
