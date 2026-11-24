@@ -183,7 +183,7 @@ the pattern of the next section.
 
 ---
 layout: full
-clicks: 6
+clicks: 7
 ---
 
 <SlideTitle kicker="state & PKCE" title="The two attack scenarios" />
@@ -193,8 +193,10 @@ clicks: 6
 <!--
 Same picture. When Bob clicks Connect, before anything leaves, Botify makes up two random values.
 
-[click] state, and a verifier. The verifier stays home; what leaves is its SHA-256 hash, the
-challenge. You can't work back from the hash to the verifier.
+[click] state, and a verifier: two random strings, new for every attempt.
+
+[click] From the verifier, Botify computes its SHA-256 hash: the challenge. The verifier stays
+home; what leaves is the challenge. You can't work back from the hash to the verifier.
 
 [click] state and challenge ride the front channel to the authorization endpoint. Mallory is
 watching: URLs leak, so she gets a copy of both. Neither helps her: the challenge is a hash.

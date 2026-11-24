@@ -105,10 +105,22 @@ export const pkceBeats: Beat<CoreCtx>[] = [
     async run({ world }, instant) {
       const state = chip(world, "state", "state", KEPT.x, KEPT.state, "leak");
       const verifier = chip(world, "verifier", "verifier", KEPT.x, KEPT.verifier, "secret");
+      const values = el("g", { class: "random-values" }, world.layers.objects);
+      world.add("random-values", values);
+      text(values, "af0ifjsl", { class: "random-value", x: KEPT.x, y: KEPT.state + 46, "text-anchor": "middle" });
+      text(values, "dBjftJeZ4CVP…", { class: "random-value", x: KEPT.x, y: KEPT.verifier + 46, "text-anchor": "middle" });
+      gsap.set([state, verifier, values], { opacity: 0 });
+      await to([state, verifier], { opacity: 1, duration: 0.5, stagger: 0.3 }, instant);
+      await to(values, { opacity: 1, duration: 0.5 }, instant);
+    },
+  },
+  {
+    id: "challenge",
+    async run({ world }, instant) {
+      await to(world.get("random-values"), { opacity: 0, duration: 0.4 }, instant);
       const arrow = hashArrow(world, "botify-hash", KEPT.x, KEPT.verifier + 30, KEPT.challenge - 32);
       const challenge = chip(world, "challenge", "challenge", KEPT.x, KEPT.challenge, "challenge");
-      gsap.set([state, verifier, arrow, challenge], { opacity: 0 });
-      await to([state, verifier], { opacity: 1, duration: 0.5, stagger: 0.3 }, instant);
+      gsap.set([arrow, challenge], { opacity: 0 });
       await to([arrow, challenge], { opacity: 1, duration: 0.5, stagger: 0.3 }, instant);
     },
   },

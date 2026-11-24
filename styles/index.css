@@ -645,3 +645,9 @@
 .stage-chip.challenge text {
   fill: var(--info);
 }
+
+.random-value {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  fill: var(--muted);
+}
