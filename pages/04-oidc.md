@@ -61,3 +61,30 @@ algorithms, and jwks_uri.
 configure an issuer URL, verify anything it signs. Keep this "one URL, then everything else"
 pattern in mind: it comes back with MCP.
 -->
+
+---
+layout: full
+clicks: 4
+---
+
+<SlideTitle kicker="OpenID Connect" title="Courier or recipient" />
+<IdTokenLogin />
+
+<!--
+Logging in is the same code flow, with scope=openid. The token response has one more token: the
+ID token.
+
+[click] Two tokens, two recipients. The access token is for the API: its aud is the API, and the
+API checks it. Botify is only the courier: it must not open the parcel, the format can change
+any time. The ID token is for Botify: aud is botify, Botify is the recipient, so it's always a
+signed JWT Botify verifies.
+
+[click] Inside: iss and sub, the stable user id (not the email). aud: Botify. auth_time and amr:
+when and how Bob logged in, here a password plus 2FA, a minute ago.
+
+[click] A common mistake: sending the ID token to your own API as a bearer. Its aud is Botify,
+not the API: the API must reject it.
+
+[click] And the N different /me endpoints from before become one: /userinfo, called with the
+access token, for extra or fresh claims. Its sub must match the ID token's.
+-->
