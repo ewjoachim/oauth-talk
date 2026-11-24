@@ -1,6 +1,6 @@
 import { gsap } from "gsap";
 import type { Beat } from "./beat";
-import { monoWidth, pathOf, provider, type Browser } from "./objects";
+import { monoWidth, pathOf, provider, roleShape, type Browser } from "./objects";
 import { FULL, bobActor, botifyActor, browserActor, revealLane, visitstatsActor, type LaneSpec } from "./layout";
 import { along, el, fadeIn, text, to, type World } from "./world";
 
@@ -246,8 +246,8 @@ export const channelsBeats: Beat<CoreCtx>[] = [
 const DOORS_BOX = { left: 880, right: 1760, top: 300, divider: 840, bottom: 960 };
 const DOOR = { width: 400, height: 96 };
 const DOOR_Y = { authorization: 480, token: 700 };
-const IN_X = 1245;
-const OUT_LEFT = 1460;
+const IN_LEFT = 1110;
+const OUT_LEFT = 1480;
 
 const DOOR_LANES: Record<string, LaneSpec> = {
   front: { channel: "front", d: `M-20 ${DOOR_Y.authorization} L${DOORS_BOX.left - DOOR.width / 2 - 4} ${DOOR_Y.authorization}`, arrow: "end", label: { lines: ["front channel"], x: 340, y: DOOR_Y.authorization + 46 } },
@@ -268,15 +268,25 @@ function leftChip(world: World, id: string, label: string, left: number, y: numb
 }
 
 function exchangeArrow(world: World, y: number) {
-  return el("path", { class: "jobs-arrow", d: `M${IN_X + 105} ${y} L${OUT_LEFT - 30} ${y}`, "marker-end": world.url("arrow-api") }, world.layers.objects);
+  return el("path", { class: "jobs-arrow", d: `M1370 ${y} L${OUT_LEFT - 30} ${y}`, "marker-end": world.url("arrow-api") }, world.layers.objects);
 }
 
-function allowButton(world: World, x: number, y: number) {
+function allowButton(world: World, left: number, y: number) {
   const g = el("g", { class: "mini-allow" }, world.layers.objects);
-  el("circle", { class: "role-shape user", cx: x - 90, cy: y, r: 10 }, g);
-  el("rect", { x: x - 65, y: y - 26, width: 130, height: 52, rx: 10 }, g);
-  text(g, "Allow", { x, y: y + 8, "text-anchor": "middle" });
+  el("circle", { class: "role-shape user", cx: left + 10, cy: y, r: 10 }, g);
+  el("rect", { x: left + 35, y: y - 26, width: 130, height: 52, rx: 10 }, g);
+  text(g, "Allow", { x: left + 100, y: y + 8, "text-anchor": "middle" });
   return g;
+}
+
+function clientChip(world: World, id: string, label: string, left: number, y: number) {
+  const width = monoWidth(label, 22) + 66;
+  const g = el("g", { class: "stage-chip client" }, world.layers.objects);
+  gsap.set(g, { x: left + width / 2, y });
+  el("rect", { x: -width / 2, y: -24, width, height: 48, rx: 24 }, g);
+  roleShape(g, "client", -width / 2 + 28, 0);
+  text(g, label, { x: -width / 2 + 48, y: 8 });
+  return world.add(id, g);
 }
 
 async function revealDoor(world: World, lane: string, node: SVGGElement, instant: boolean) {
@@ -315,7 +325,7 @@ export const endpointsBeats: Beat<CoreCtx>[] = [
     id: "consent-for-code",
     async run({ world }, instant) {
       const y = DOOR_Y.authorization;
-      const parts = [allowButton(world, IN_X, y), exchangeArrow(world, y), leftChip(world, "auth-code", "code", OUT_LEFT, y, "leak")];
+      const parts = [allowButton(world, IN_LEFT, y), exchangeArrow(world, y), leftChip(world, "auth-code", "code", OUT_LEFT, y, "leak")];
       gsap.set(parts, { opacity: 0 });
       await to(parts, { opacity: 1, duration: 0.5, stagger: 0.3 }, instant);
     },
@@ -330,11 +340,20 @@ export const endpointsBeats: Beat<CoreCtx>[] = [
     id: "code-for-tokens",
     async run({ world }, instant) {
       const y = DOOR_Y.token;
-      const input = chip(world, "token-code", "code", IN_X, y, "leak");
+      const input = [leftChip(world, "token-code", "code", IN_LEFT, y - 30, "leak"), clientChip(world, "client-secret", "client secret", IN_LEFT, y + 30)];
       const tokens = [leftChip(world, "access", "access token", OUT_LEFT, y - 30, "access"), leftChip(world, "refresh", "refresh token", OUT_LEFT, y + 30, "refresh")];
       const parts = [input, exchangeArrow(world, y), tokens];
       gsap.set(parts.flat(), { opacity: 0 });
       await to(parts, { opacity: 1, duration: 0.5, stagger: 0.3 }, instant);
+    },
+  },
+];
+
+export const grantsBeats: Beat<CoreCtx>[] = [
+  {
+    id: "endpoints",
+    async run(ctx) {
+      for (const beat of endpointsBeats) await beat.run(ctx, true);
     },
   },
 ];

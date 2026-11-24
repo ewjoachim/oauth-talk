@@ -7,9 +7,9 @@ const CONCEPTS: { key: string; label: string; roles?: Role[] }[] = [
   { key: "servers", label: "servers", roles: ["as", "api"] },
   { key: "registration", label: "client", roles: ["client"] },
   { key: "consent", label: "user & scopes", roles: ["user"] },
-  { key: "tokens", label: "tokens" },
   { key: "channels", label: "2 channels" },
   { key: "endpoints", label: "2 endpoints" },
+  { key: "tokens", label: "tokens" },
   { key: "grant-types", label: "grant types" },
 ];
 

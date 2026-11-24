@@ -565,3 +565,11 @@
 .stage-chip.refresh text {
   fill: #8fe3a8;
 }
+
+.stage-chip.client rect {
+  stroke: var(--role-client);
+}
+
+.stage-chip.client text {
+  fill: var(--role-client);
+}

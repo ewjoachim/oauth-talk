@@ -11,11 +11,12 @@ const EXTENSIONS = [
 </script>
 
 <template>
+  <StageScene scene="grants" class="stage" :class="{ dim: $clicks >= 1 }" />
   <div class="grants">
     <div class="kicker">Grant types</div>
     <h2>One endpoint, many proofs</h2>
 
-    <div class="card">
+    <div class="card" :class="{ on: $clicks >= 1 }">
       <div class="endpoint"><span class="method">POST</span> /token</div>
 
       <div class="core">
@@ -29,7 +30,7 @@ const EXTENSIONS = [
         <span class="proof"><RoleChip role="client">Botify's</RoleChip> own credentials, no Bob</span>
       </div>
 
-      <div class="extensions reveal" :class="{ on: $clicks >= 1 }">
+      <div class="extensions reveal" :class="{ on: $clicks >= 2 }">
         <div class="label">extensions</div>
         <div class="rows">
           <template v-for="ext in EXTENSIONS" :key="ext.name">
@@ -59,12 +60,30 @@ h2 {
   line-height: 1.05;
 }
 
+.stage {
+  transition: opacity 0.6s ease;
+}
+
+.stage.dim {
+  opacity: 0;
+}
+
 .card {
   align-self: flex-start;
+  transform-origin: 760px 450px;
+  transition:
+    scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.4s ease;
   padding: 40px 48px;
   border-radius: 22px;
   background: var(--surface);
   border: 2px solid var(--border);
+}
+
+.card:not(.on) {
+  scale: 0.15;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .endpoint {

@@ -37,7 +37,7 @@ export type RoleKind = "user" | "client" | "as" | "api";
 
 const ROLE_SHAPE = 10;
 
-function roleShape(parent: SVGElement, kind: RoleKind, cx: number, cy: number) {
+export function roleShape(parent: SVGElement, kind: RoleKind, cx: number, cy: number) {
   const r = ROLE_SHAPE;
   const attrs = { class: `role-shape ${kind}` };
   if (kind === "user") return el("circle", { ...attrs, cx, cy, r }, parent);
