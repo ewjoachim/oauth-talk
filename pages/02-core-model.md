@@ -195,8 +195,8 @@ Same picture. When Bob clicks Connect, before anything leaves, Botify makes up t
 
 [click] state, and a verifier: two random strings, new for every attempt.
 
-[click] From the verifier, Botify computes its SHA-256 hash: the challenge. The verifier stays
-home; what leaves is the challenge. You can't work back from the hash to the verifier.
+[click] From the verifier, Botify computes its SHA-256 hash: the challenge. That pair is PKCE
+(Proof Key for Code Exchange). The verifier stays home; what leaves is the challenge. You can't work back from the hash to the verifier.
 
 [click] state and challenge ride the front channel to the authorization endpoint. Mallory is
 watching: URLs leak, so she gets a copy of both. Neither helps her: the challenge is a hash.
@@ -207,7 +207,7 @@ the URL. Botify checks the state is the one it made: this callback belongs to a 
 started. Then it forgets it: a state is good for one callback only.
 
 [click] At the token endpoint, Botify sends the code and, for the first time, the verifier,
-on the back channel. VisitStats hashes it: same challenge. Whoever redeems the code is whoever
+on the back channel. VisitStats hashes it: same challenge, that's the PKCE check. Whoever redeems the code is whoever
 started the flow.
 
 [click] Mallory. She gets Bob's browser to land on Botify's callback with her own code: a link,

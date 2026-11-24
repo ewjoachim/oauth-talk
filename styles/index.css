@@ -615,7 +615,7 @@
 
 .hash-label {
   font-family: var(--font-mono);
-  font-size: 18px;
+  font-size: 26px;
   fill: var(--muted);
 }
 
@@ -646,8 +646,21 @@
   fill: var(--info);
 }
 
+.pkce-brace path {
+  fill: none;
+  stroke: var(--info);
+  stroke-width: 3;
+}
+
+.pkce-brace text {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  fill: var(--info);
+}
+
 .random-value {
   font-family: var(--font-mono);
-  font-size: 18px;
+  font-size: 22px;
   fill: var(--muted);
 }

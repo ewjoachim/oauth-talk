@@ -25,7 +25,7 @@ function state(i: number) {
       <span class="dot" />
       <span v-if="state(i) === 'arriving'" class="name"><span class="unknown">?</span><span class="known">{{ entry.name }}</span></span>
       <span v-else class="name">{{ state(i) === "ghost" ? "?" : entry.name }}</span>
-      <span v-if="questions || state(i) === 'arriving'" class="question">{{ entry.question }}</span>
+      <span v-if="questions" class="question">{{ entry.question }}</span>
     </div>
   </div>
 </template>
@@ -146,8 +146,7 @@ function state(i: number) {
   color: var(--border);
 }
 
-.arriving .known,
-.arriving .question {
+.arriving .known {
   opacity: 0;
 }
 
@@ -161,10 +160,6 @@ function state(i: number) {
 
 .arriving.play .known {
   animation: fade-in 0.5s 1.1s ease both;
-}
-
-.arriving.play .question {
-  animation: fade-in 0.6s 1.6s ease both;
 }
 
 @keyframes light-up {
@@ -194,8 +189,7 @@ function state(i: number) {
 @media (prefers-reduced-motion: reduce) {
   .arriving.play .dot,
   .arriving.play .unknown,
-  .arriving.play .known,
-  .arriving.play .question {
+  .arriving.play .known {
     animation-duration: 0.01s;
   }
 }

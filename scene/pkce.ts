@@ -2,7 +2,7 @@ import { gsap } from "gsap";
 import type { Beat } from "./beat";
 import { chip, LANES, type CoreCtx } from "./coreModel";
 import { SHORT_VIEW, VISITSTATS_SHORT, bobActor, botifyActor, browserActor, revealLane } from "./layout";
-import { pathOf, person, provider } from "./objects";
+import { monoWidth, pathOf, person, provider } from "./objects";
 import { along, el, fadeIn, text, to, type Point, type World } from "./world";
 
 const AT_BOTIFY = { x: 170, y: 556 };
@@ -11,9 +11,10 @@ const BROWSER_RIGHT = { x: 1264, y: 300 };
 const AT_VISITSTATS = { x: 1840, y: 556 };
 const STACK = 56;
 
-const KEPT = { x: 130, state: 715, verifier: 805, challenge: 905 };
+const KEPT = { x: 130, state: 715, verifier: 815, challenge: 915 };
 const COMPARED = 340;
-const VS = { x: 1610, verifier: 805, challenge: 905, code: 1840 };
+const RETURNED_CODE = { x: 380, y: 785 };
+const VS = { x: 1610, verifier: 815, challenge: 915, code: 1840 };
 const MALLORY = { x: 960, y: 640 };
 const SNATCHED = { x: MALLORY.x + 190, y: MALLORY.y - 30 };
 const SNATCHED_CODE = { x: SNATCHED.x, y: SNATCHED.y + STACK * 1.5 };
@@ -41,11 +42,33 @@ function drop(world: World, id: string, from: SVGGElement) {
   return node;
 }
 
+const chipEdge = (label: string) => (monoWidth(label, 22) + 36) / 2;
+
 function hashArrow(world: World, id: string, x: number, from: number, until: number) {
   const g = el("g", { class: "hash" }, world.layers.objects);
-  el("path", { class: "jobs-arrow", d: `M${x} ${from} L${x} ${until}`, "marker-end": world.url("arrow-muted") }, g);
-  text(g, "SHA-256", { class: "hash-label", x: x + 16, y: (from + until) / 2 + 7 });
+  const start = x + chipEdge("verifier") + 6;
+  const end = x + chipEdge("challenge") + 12;
+  const bend = end + 26;
+  const radius = (until - from) / 2;
+  const d = `M${start} ${from} L${bend} ${from} A${radius} ${radius} 0 0 1 ${bend} ${until} L${end} ${until}`;
+  el("path", { class: "jobs-arrow", d, "marker-end": world.url("arrow-muted") }, g);
+  text(g, "SHA-256", { class: "hash-label", x: bend + radius + 22, y: (from + until) / 2 + 9 });
   return world.add(id, g);
+}
+
+function pkceBrace(world: World, id: string, x: number, from: number, until: number) {
+  const g = el("g", { class: "pkce-brace" }, world.layers.objects);
+  const edge = x - chipEdge("challenge") - 14;
+  const top = from - 24;
+  const bottom = until + 24;
+  el("path", { d: `M${edge + 12} ${top} L${edge} ${top} L${edge} ${bottom} L${edge + 12} ${bottom}` }, g);
+  text(g, "PKCE", { x: edge - 12, y: (top + bottom) / 2 + 8, "text-anchor": "end" });
+  return world.add(id, g);
+}
+
+function value(world: World, id: string, content: string, y: number) {
+  const node = text(world.layers.objects, content, { class: "random-value", x: KEPT.x, y: y + 50, "text-anchor": "middle" });
+  return world.add(id, node as unknown as SVGGElement);
 }
 
 function verdict(world: World, id: string, ok: boolean, at: Point) {
@@ -93,11 +116,8 @@ export const pkceBeats: Beat<CoreCtx>[] = [
     async run({ world }, instant) {
       const state = chip(world, "state", "state", KEPT.x, KEPT.state, "leak");
       const verifier = chip(world, "verifier", "verifier", KEPT.x, KEPT.verifier, "secret");
-      const values = el("g", { class: "random-values" }, world.layers.objects);
-      world.add("random-values", values);
-      text(values, "af0ifjsl", { class: "random-value", x: KEPT.x, y: KEPT.state + 46, "text-anchor": "middle" });
-      text(values, "dBjftJeZ4CVP", { class: "random-value", x: KEPT.x, y: KEPT.verifier + 46, "text-anchor": "middle" });
-      gsap.set([state, verifier, values], { opacity: 0 });
+      const values = [value(world, "state-value", "af0ifjsl", KEPT.state), value(world, "verifier-value", "dBjftJeZ4CVP", KEPT.verifier)];
+      gsap.set([state, verifier, ...values], { opacity: 0 });
       await to([state, verifier], { opacity: 1, duration: 0.5, stagger: 0.3 }, instant);
       await to(values, { opacity: 1, duration: 0.5 }, instant);
     },
@@ -105,11 +125,13 @@ export const pkceBeats: Beat<CoreCtx>[] = [
   {
     id: "challenge",
     async run({ world }, instant) {
-      await to(world.get("random-values"), { opacity: 0, duration: 0.4 }, instant);
-      const arrow = hashArrow(world, "botify-hash", KEPT.x, KEPT.verifier + 30, KEPT.challenge - 32);
+      const arrow = hashArrow(world, "botify-hash", KEPT.x, KEPT.verifier, KEPT.challenge);
       const challenge = chip(world, "challenge", "challenge", KEPT.x, KEPT.challenge, "challenge");
-      gsap.set([arrow, challenge], { opacity: 0 });
+      const brace = pkceBrace(world, "botify-pkce", KEPT.x, KEPT.verifier, KEPT.challenge);
+      gsap.set([arrow, challenge, brace], { opacity: 0 });
       await to([arrow, challenge], { opacity: 1, duration: 0.5, stagger: 0.3 }, instant);
+      await settle(instant);
+      await to(brace, { opacity: 1, duration: 0.5 }, instant);
     },
   },
   {
@@ -176,11 +198,11 @@ export const pkceBeats: Beat<CoreCtx>[] = [
       const kept = drop(world, "code", back);
       await Promise.all([
         to(state, { x: COMPARED, y: KEPT.state, duration: 0.6 }, instant),
-        to(kept, { x: COMPARED, y: KEPT.verifier, duration: 0.6 }, instant),
+        to(kept, { ...RETURNED_CODE, duration: 0.6 }, instant),
       ]);
       await pop(verdict(world, "state-ok", true, { x: (KEPT.x + COMPARED) / 2 + 8, y: KEPT.state }), instant);
       await settle(instant);
-      await to([world.get("state"), state, world.get("state-ok")], { opacity: 0, duration: 0.6 }, instant);
+      await to([world.get("state"), world.get("state-value"), state, world.get("state-ok")], { opacity: 0, duration: 0.6 }, instant);
     },
   },
   {
@@ -198,16 +220,18 @@ export const pkceBeats: Beat<CoreCtx>[] = [
         to(code, { x: VS.code, y: 720, duration: 0.5 }, instant),
         to(verifier, { x: VS.x, y: VS.verifier, duration: 0.5 }, instant),
       ]);
-      const arrow = hashArrow(world, "vs-hash", VS.x, VS.verifier + 30, VS.challenge - 32);
-      gsap.set(arrow, { opacity: 0 });
+      const arrow = hashArrow(world, "vs-hash", VS.x, VS.verifier, VS.challenge);
+      const brace = pkceBrace(world, "vs-pkce", VS.x, VS.verifier, VS.challenge);
+      gsap.set([arrow, brace], { opacity: 0 });
       await to(arrow, { opacity: 1, duration: 0.4 }, instant);
-      await pop(verdict(world, "challenge-ok", true, { x: VS.x + 120, y: VS.challenge }), instant);
+      await pop(verdict(world, "challenge-ok", true, { x: VS.x + 240, y: VS.challenge }), instant);
+      await to(brace, { opacity: 1, duration: 0.5 }, instant);
     },
   },
   {
     id: "forged-callback",
     async run({ world }, instant) {
-      await fadeAway(world, ["out-state", "state-ok", "code", "sent-verifier", "vs-hash", "challenge-ok"], instant);
+      await fadeAway(world, ["out-state", "state-ok", "code", "sent-verifier", "vs-hash", "vs-pkce", "challenge-ok"], instant);
       const start = { x: MALLORY.x - 150, y: MALLORY.y - 30 };
       const path = el("path", { class: "attack-path", d: `M${start.x} ${start.y - 30} L${BROWSER_LEFT.x + 60} 400` }, world.layers.lanes);
       world.add("csrf-path", path as unknown as SVGGElement);
