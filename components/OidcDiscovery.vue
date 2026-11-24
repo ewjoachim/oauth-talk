@@ -20,8 +20,8 @@ const KID = JWT.idToken.header.kid;
       <div>
         <div class="url"><span class="link-issuer">{{ ISSUER }}/.well-known/openid-configuration</span></div>
         <pre>{ "issuer": "{{ ISSUER }}",
-  "authorization_endpoint": "{{ ISSUER }}/authorize",
-  "token_endpoint": "{{ ISSUER }}/token",
+  "authorization_endpoint": "{{ ISSUER }}/authorize", <span class="door-ref front"><span class="lane" /><span class="mini-door">authorization endpoint</span></span>
+  "token_endpoint": "{{ ISSUER }}/token", <span class="door-ref back"><span class="lane" /><span class="mini-door">token endpoint</span></span>
   "userinfo_endpoint": "{{ ISSUER }}/userinfo",
   "jwks_uri": <span class="link-jwks">"{{ ISSUER }}/.well-known/jwks.json"</span>, … }</pre>
       </div>
@@ -126,6 +126,51 @@ pre {
   color: var(--jwt-signature);
   background: rgba(255, 184, 107, 0.22);
   box-shadow: 0 0 0 4px rgba(255, 184, 107, 0.22);
+}
+
+.door-ref {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 16px;
+  vertical-align: middle;
+}
+
+.lane {
+  position: relative;
+  width: 50px;
+  margin-right: 14px;
+  border-top: 3px dashed var(--front);
+}
+
+.lane::after {
+  content: "";
+  position: absolute;
+  right: -12px;
+  top: -9px;
+  border: 7.5px solid transparent;
+  border-left: 12px solid var(--front);
+  border-right: none;
+}
+
+.back .lane {
+  width: calc(50px + 16ch);
+  border-top-style: solid;
+  border-top-color: var(--back);
+}
+
+.back .lane::after {
+  border-left-color: var(--back);
+}
+
+.mini-door {
+  padding: 0 14px;
+  border: 2px solid var(--accent-soft);
+  border-radius: 10px;
+  background: var(--bg);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 30px;
 }
 
 .verified {

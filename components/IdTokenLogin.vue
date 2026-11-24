@@ -19,6 +19,7 @@ const show = (value: unknown) => JSON.stringify(value);
       <pre><span class="method">200 OK</span>
 { "access_token": <span class="access">"eyJhbGciOiJSUzI1NiIs…"</span>,
   "id_token": <span class="id">"{{ JWT.idToken.segments.header.slice(0, 18) }}…"</span>,
+  "refresh_token": <span class="refresh">"8xLqT0vNw…"</span>,
   "token_type": "Bearer", "expires_in": 3600 }</pre>
 
       <div class="decoded fade" :class="{ on: $clicks >= 2 }">
@@ -96,6 +97,10 @@ pre {
 
 .id {
   color: var(--role-user);
+}
+
+.refresh {
+  color: #8fe3a8;
 }
 
 .part {
