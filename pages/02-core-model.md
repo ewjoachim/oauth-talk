@@ -179,16 +179,6 @@ the pattern of the next section.
 
 ---
 layout: full
----
-
-<RoadAhead arriving="PKCE" />
-
-<!--
-Demo: the timeline comes back before each new spec, and its slot lights up. Next: state and PKCE.
--->
-
----
-layout: full
 clicks: 6
 ---
 
@@ -219,6 +209,16 @@ data could flow to her. No matching state: rejected.
 [click] Or she grabs Bob's code: a malicious app registered for the same redirect, on a phone.
 Without a client secret, nothing else stops her. With PKCE she has the code but not the
 verifier: invalid_grant. Built for mobile in 2015, required for everyone today.
+-->
+
+---
+layout: full
+---
+
+<RoadAhead arriving="PKCE" />
+
+<!--
+That was PKCE, 2015: its slot on the road lights up.
 -->
 
 ---
