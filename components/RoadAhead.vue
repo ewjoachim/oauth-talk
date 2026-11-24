@@ -1,10 +1,23 @@
 <script setup lang="ts">
 import { useIsSlideActive } from "@slidev/client";
+import { ref, watch } from "vue";
 import { TIMELINE } from "../data/timeline";
 
 const props = defineProps<{ arriving: string; lit?: string[] }>();
 
 const active = useIsSlideActive();
+const play = ref(false);
+
+watch(
+  active,
+  (now) => {
+    if (!now) return;
+    play.value = false;
+    requestAnimationFrame(() => requestAnimationFrame(() => (play.value = true)));
+  },
+  { immediate: true },
+);
+
 const position = (name: string) => TIMELINE.findIndex((entry) => entry.name === name);
 const index = position(props.arriving);
 const lit = (props.lit ?? []).map(position);
@@ -13,7 +26,7 @@ const lit = (props.lit ?? []).map(position);
 <template>
   <SlideTitle kicker="2012 → today" title="The road ahead" />
   <div class="timeline-dock">
-    <SpecTimeline :reached="3" :lit="lit" future :arriving="index" :play="active" />
+    <SpecTimeline :reached="3" :lit="lit" future :arriving="index" :play="play" />
   </div>
 </template>
 
