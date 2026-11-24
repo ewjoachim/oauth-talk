@@ -179,6 +179,8 @@ export const pkceBeats: Beat<CoreCtx>[] = [
         to(kept, { x: COMPARED, y: KEPT.verifier, duration: 0.6 }, instant),
       ]);
       await pop(verdict(world, "state-ok", true, { x: (KEPT.x + COMPARED) / 2 + 8, y: KEPT.state }), instant);
+      await settle(instant);
+      await to([world.get("state"), state, world.get("state-ok")], { opacity: 0, duration: 0.6 }, instant);
     },
   },
   {

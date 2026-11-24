@@ -204,7 +204,7 @@ VisitStats keeps the challenge next to the code it's about to issue.
 
 [click] The code comes back with state, untouched. Mallory copies the code on its way: it's in
 the URL. Botify checks the state is the one it made: this callback belongs to a flow Botify
-started.
+started. Then it forgets it: a state is good for one callback only.
 
 [click] At the token endpoint, Botify sends the code and, for the first time, the verifier,
 on the back channel. VisitStats hashes it: same challenge. Whoever redeems the code is whoever
@@ -212,7 +212,9 @@ started the flow.
 
 [click] Mallory. She gets Bob's browser to land on Botify's callback with her own code: a link,
 an iframe. Without state, Bob's Botify would get connected to Mallory's VisitStats, and Bob's
-data could flow to her. No matching state: rejected.
+data could flow to her. Her copy of Bob's state is useless: already spent. No matching state:
+rejected. (If asked: had she raced Bob's real callback with the leaked state, PKCE would still
+stop her: her code is bound to her own challenge, and Botify sends Bob's verifier.)
 
 [click] Or she uses the code she copied. On a phone, a malicious app registered for the same
 redirect gets it just as easily. Without a client secret, nothing else stops her. With PKCE she has the code but not the
