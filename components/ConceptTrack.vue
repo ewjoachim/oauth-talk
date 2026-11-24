@@ -14,7 +14,7 @@ const CONCEPTS: { key: string; label: string; roles?: Role[] }[] = [
   { key: "pkce", label: "state & PKCE" },
 ];
 
-const props = defineProps<{ current: string; big?: boolean }>();
+const props = defineProps<{ current: string; big?: boolean; dimmed?: string[] }>();
 
 const at = computed(() => (props.current === "done" ? CONCEPTS.length : CONCEPTS.findIndex((c) => c.key === props.current)));
 </script>
@@ -24,7 +24,7 @@ const at = computed(() => (props.current === "done" ? CONCEPTS.length : CONCEPTS
     <li
       v-for="(concept, i) in CONCEPTS"
       :key="concept.key"
-      :class="{ done: i < at, current: i === at }"
+      :class="{ done: i < at, current: i === at, dimmed: dimmed?.includes(concept.key) }"
       :style="{ '--i': i }"
     >
       <span class="mark" aria-hidden="true">{{ i < at ? "✓" : "" }}</span>
@@ -103,6 +103,10 @@ li.current {
 li.current .mark {
   border-color: var(--accent);
   background: rgba(169, 115, 255, 0.25);
+}
+
+li.dimmed {
+  opacity: 0.35;
 }
 
 .concept-track.big {

@@ -158,7 +158,7 @@ layout: full
 clicks: 3
 ---
 
-<SlideTitle kicker="Grant types" title="Handling grants from the token endpoint" />
+<SlideTitle kicker="Grant types" title="Two grants and plenty more" />
 <StageScene scene="grants" />
 <ConceptTrack current="grant-types" />
 
