@@ -108,7 +108,7 @@ export const pkceBeats: Beat<CoreCtx>[] = [
       const values = el("g", { class: "random-values" }, world.layers.objects);
       world.add("random-values", values);
       text(values, "af0ifjsl", { class: "random-value", x: KEPT.x, y: KEPT.state + 46, "text-anchor": "middle" });
-      text(values, "dBjftJeZ4CVP…", { class: "random-value", x: KEPT.x, y: KEPT.verifier + 46, "text-anchor": "middle" });
+      text(values, "dBjftJeZ4CVP", { class: "random-value", x: KEPT.x, y: KEPT.verifier + 46, "text-anchor": "middle" });
       gsap.set([state, verifier, values], { opacity: 0 });
       await to([state, verifier], { opacity: 1, duration: 0.5, stagger: 0.3 }, instant);
       await to(values, { opacity: 1, duration: 0.5 }, instant);
