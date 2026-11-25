@@ -713,3 +713,10 @@
   font-size: 22px;
   fill: var(--muted);
 }
+
+.well-known {
+  border-radius: 4px;
+  color: var(--text);
+  background: rgba(244, 242, 250, 0.12);
+  box-shadow: 0 0 0 4px rgba(244, 242, 250, 0.12);
+}

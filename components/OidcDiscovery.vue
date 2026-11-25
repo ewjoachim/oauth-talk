@@ -18,7 +18,7 @@ const KID = JWT.idToken.header.kid;
     <div class="step fade" :class="{ on: $clicks >= 1 }">
       <span class="label method">GET</span>
       <div>
-        <div class="url"><span class="link-issuer">{{ ISSUER }}/.well-known/openid-configuration</span></div>
+        <div class="url"><span class="link-issuer">{{ ISSUER }}</span><span class="well-known">/.well-known/openid-configuration</span></div>
         <pre>{ "issuer": <span class="link-issuer">"{{ ISSUER }}"</span>,
   "authorization_endpoint": "{{ ISSUER }}/authorize", <span class="door-ref front"><span class="lane" /><span class="mini-door">authorization endpoint</span></span>
   "token_endpoint": "{{ ISSUER }}/token", <span class="door-ref back"><span class="lane" /><span class="mini-door">token endpoint</span></span>

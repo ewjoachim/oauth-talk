@@ -18,7 +18,7 @@ const TOKEN = `"token_endpoint": "${AS_URL}/token",`.padEnd(AUTHORIZE.length);
     <div class="step fade" :class="{ on: $clicks >= 1 }">
       <span class="label method">GET</span>
       <div>
-        <div class="url"><span class="link-api">{{ API_URL.slice(0, -1) }}/.well-known/oauth-protected-resource</span><span class="rfc">RFC 9728</span></div>
+        <div class="url"><span class="link-api">{{ API_URL.slice(0, -1) }}</span><span class="well-known">/.well-known/oauth-protected-resource</span><span class="rfc">RFC 9728</span></div>
         <pre>{ "resource": <span class="link-api">"{{ API_URL }}"</span>,
   "authorization_servers": [ <span class="link-as">"{{ AS_URL }}"</span> ],
   "scopes_supported": [ "read", "read_write" ] }</pre>
@@ -28,7 +28,7 @@ const TOKEN = `"token_endpoint": "${AS_URL}/token",`.padEnd(AUTHORIZE.length);
     <div class="step fade" :class="{ on: $clicks >= 2 }">
       <span class="label method">GET</span>
       <div>
-        <div class="url"><span class="link-as">{{ AS_URL }}/.well-known/oauth-authorization-server</span><span class="rfc">RFC 8414</span></div>
+        <div class="url"><span class="link-as">{{ AS_URL }}</span><span class="well-known">/.well-known/oauth-authorization-server</span><span class="rfc">RFC 8414</span></div>
         <pre>{ "issuer": <span class="link-as">"{{ AS_URL }}"</span>,
   {{ AUTHORIZE }} <span class="door-ref front"><span class="lane" /><span class="mini-door">authorization endpoint</span></span>
   {{ TOKEN }} <span class="door-ref back"><span class="lane" /><span class="mini-door">token endpoint</span></span>
