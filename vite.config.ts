@@ -16,6 +16,14 @@ async function store(comments: Record<string, unknown>[]) {
   await rename(`${FILE}.tmp`, FILE);
 }
 
+let queue: Promise<unknown> = Promise.resolve();
+
+function serial<T>(task: () => Promise<T>): Promise<T> {
+  const run = queue.then(task);
+  queue = run.catch(() => undefined);
+  return run;
+}
+
 async function body(req: IncomingMessage) {
   let text = "";
   for await (const chunk of req) text += chunk;
@@ -28,19 +36,26 @@ function reviewComments(): Plugin {
     apply: "serve",
     configureServer(server) {
       server.middlewares.use("/__comments", async (req, res) => {
-        const comments = await load();
-        const id = new URL(req.url ?? "", "http://local").searchParams.get("id");
-        if (req.method === "POST") {
-          const newId = randomUUID().slice(0, 8);
-          await store([...comments, { id: newId, ...(await body(req)), at: new Date().toISOString() }]);
-        } else if (req.method === "PATCH") {
-          const { note } = await body(req);
-          await store(comments.map((comment) => (comment.id === id ? { ...comment, note } : comment)));
-        } else if (req.method === "DELETE") {
-          await store(comments.filter((comment) => comment.id !== id));
+        try {
+          const id = new URL(req.url ?? "", "http://local").searchParams.get("id");
+          const payload = req.method === "POST" || req.method === "PATCH" ? await body(req) : undefined;
+          const comments = await serial(async () => {
+            const current = await load();
+            if (req.method === "POST") {
+              await store([...current, { id: randomUUID().slice(0, 8), ...payload, at: new Date().toISOString() }]);
+            } else if (req.method === "PATCH") {
+              await store(current.map((comment) => (comment.id === id ? { ...comment, note: payload.note } : comment)));
+            } else if (req.method === "DELETE") {
+              await store(current.filter((comment) => comment.id !== id));
+            }
+            return load();
+          });
+          res.setHeader("Content-Type", "application/json");
+          res.end(JSON.stringify(comments));
+        } catch (error) {
+          res.statusCode = 500;
+          res.end(String(error));
         }
-        res.setHeader("Content-Type", "application/json");
-        res.end(JSON.stringify(await load()));
       });
     },
   };
