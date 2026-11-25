@@ -21,11 +21,11 @@ const PARTS: { claim: string; role?: Role; text: string; lead?: string; vocabula
         <span class="part">
           <span class="claim fade" :class="{ on: $clicks >= 1 }">{{ part.claim }}</span>
           <span class="value" :class="part.role ?? 'time'"><RoleChip v-if="part.role" :role="part.role" />{{ part.text }}</span>
-          <span class="vocabulary fade" :class="{ on: $clicks >= 3 && part.vocabulary }">{{ part.vocabulary ?? "" }}</span>
+          <span class="vocabulary fade" :class="{ on: $clicks >= 2 && part.vocabulary }">{{ part.vocabulary ?? "" }}</span>
         </span>
       </template>
     </p>
-    <div class="seal fade" :class="{ on: $clicks >= 2 }">
+    <div class="seal fade" :class="{ on: $clicks >= 1 }">
       signed by <RoleChip role="as">VisitStats</RoleChip> <span class="kid">vs-2026-11</span>
     </div>
   </div>
