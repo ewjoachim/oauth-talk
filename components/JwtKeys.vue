@@ -17,6 +17,7 @@ function algParts(full: string) {
 
 const HS = algParts("H[MAC + ]S[HA-]256");
 const RS = algParts("R[SA + ]S[HA-]256");
+const JWKS = algParts("J[SON ]W[eb ]K[ey ]S[et]");
 </script>
 
 <template>
@@ -60,7 +61,7 @@ const RS = algParts("R[SA + ]S[HA-]256");
   "kid": <mark>"{{ current.kid }}"</mark> }</pre>
       <span class="match" aria-hidden="true">→</span>
       <div class="doc">
-        <div class="jwks-title"><span class="jwks-name">JWKS</span><span class="jwks-def">JSON Web Key Set: VisitStats' public keys, at a public URL</span></div>
+        <div class="jwks-title"><span class="jwks-name">JWKS</span><span class="jwks-def"><span v-for="(part, i) in JWKS" :key="i" :class="{ added: part.added }">{{ part.text }}</span></span></div>
         <div class="url"><span class="method">GET</span> https://visitstats.example/.well-known/<span class="jwks-file">jwks.json</span></div>
         <pre>{ "keys": [
 <span class="fade" :class="{ on: $clicks >= 5 }">  { "kid": "{{ NEXT.kid }}", "kty": "RSA", "n": "{{ NEXT.n }}" },
@@ -194,9 +195,16 @@ const RS = algParts("R[SA + ]S[HA-]256");
 }
 
 .jwks-def {
-  font-family: var(--font-body);
-  font-size: 26px;
-  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 700;
+  white-space: pre;
+  color: var(--jwt-signature);
+}
+
+.jwks-def .added {
+  font-weight: 400;
+  color: #c4c1cc;
 }
 
 .jwks-file {

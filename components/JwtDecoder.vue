@@ -25,6 +25,7 @@ const FULL_KEYS: Record<string, string> = {
   aud: "aud[ience]",
   iat: "i[ssued ]at",
   exp: "exp[iration time]",
+  jwt: "J[SON ]W[eb ]T[oken]",
 };
 
 function keyParts(key: string) {
@@ -52,7 +53,7 @@ const payloadLines = computed(() =>
 
 <template>
   <div class="decoder">
-    <div class="definition"><span class="name">JWT</span><span class="meaning">JSON Web Token: claims in JSON, signed, packed into one URL-safe string</span></div>
+    <div class="definition"><span class="name">JWT</span><span class="meaning"><span v-for="(part, i) in keyParts('jwt')" :key="i" :class="{ added: part.added }">{{ part.text }}</span></span></div>
     <p class="token" :class="{ split }">
       <span class="jwt-header">{{ JWT.segments.header }}</span><span class="dot">.</span><span class="jwt-payload" :class="{ tampered }">{{ tampered ? JWT.segments.tamperedPayload : JWT.segments.payload }}</span><span class="dot">.</span><span class="jwt-signature">{{ JWT.segments.signature }}</span>
     </p>
@@ -123,9 +124,16 @@ const payloadLines = computed(() =>
 }
 
 .meaning {
-  font-family: var(--font-body);
-  font-size: 26px;
-  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 700;
+  white-space: pre;
+  color: var(--accent-pale);
+}
+
+.meaning .added {
+  font-weight: 400;
+  color: #c4c1cc;
 }
 
 .token {
