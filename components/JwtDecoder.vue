@@ -52,6 +52,7 @@ const payloadLines = computed(() =>
 
 <template>
   <div class="decoder">
+    <div class="definition"><span class="name">JWT</span><span class="meaning">JSON Web Token: claims in JSON, signed, packed into one URL-safe string</span></div>
     <p class="token" :class="{ split }">
       <span class="jwt-header">{{ JWT.segments.header }}</span><span class="dot">.</span><span class="jwt-payload" :class="{ tampered }">{{ tampered ? JWT.segments.tamperedPayload : JWT.segments.payload }}</span><span class="dot">.</span><span class="jwt-signature">{{ JWT.segments.signature }}</span>
     </p>
@@ -105,6 +106,26 @@ const payloadLines = computed(() =>
   display: flex;
   flex-direction: column;
   gap: 36px;
+}
+
+.definition {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  margin-bottom: -16px;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--accent-pale);
+}
+
+.meaning {
+  font-family: var(--font-body);
+  font-size: 26px;
+  color: var(--text);
 }
 
 .token {
