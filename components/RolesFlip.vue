@@ -16,7 +16,7 @@ const ARRIVALS = [290, 380, 470];
   <div class="flip">
     <svg class="arrows" viewBox="0 0 1680 760" aria-hidden="true">
       <defs>
-        <marker id="flip-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+        <marker id="flip-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto">
           <path d="M0 0 L12 6 L0 12 Z" fill="var(--muted)" />
         </marker>
       </defs>

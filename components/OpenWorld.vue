@@ -9,13 +9,13 @@ const { $clicks } = useSlideContext();
   <div class="open-world">
     <svg class="arrows" viewBox="0 0 1680 760" aria-hidden="true">
       <defs>
-        <marker id="world-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+        <marker id="world-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto">
           <path d="M0 0 L12 6 L0 12 Z" fill="var(--muted)" />
         </marker>
       </defs>
-      <line x1="800" y1="150" x2="1178" y2="300" marker-end="url(#world-head)" />
+      <line x1="800" y1="136" x2="1178" y2="300" marker-end="url(#world-head)" />
       <line class="fade" :class="{ on: $clicks === 1 }" x1="998" y1="-40" x2="846" y2="0" marker-end="url(#world-head)" />
-      <line class="fade dashed" :class="{ on: $clicks >= 2 }" x1="800" y1="585" x2="1178" y2="460" marker-end="url(#world-head)" />
+      <line class="fade dashed" :class="{ on: $clicks >= 2 }" x1="800" y1="525" x2="1178" y2="460" marker-end="url(#world-head)" />
     </svg>
 
     <div class="dashboard">
