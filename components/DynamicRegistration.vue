@@ -102,9 +102,9 @@ onUnmounted(stop);
     </section>
 
     <section class="right">
-      <BrowserWindow :url="`developers.${api.toLowerCase()}.example/apps/new`" class="portal fade" :class="{ on: $clicks === 0 }">
+      <div class="portal fade" :class="{ on: $clicks === 0 }">
         <Transition name="page" mode="out-in">
-          <div :key="cell">
+          <BrowserWindow :key="cell" :url="`developers.${api.toLowerCase()}.example/apps/new`">
             <div class="top"><div class="brand">{{ api }} <span>for developers</span></div><DevBadge /></div>
             <div class="form">
               <span class="label">Name</span>
@@ -114,9 +114,9 @@ onUnmounted(stop);
               <div class="register">Register<ClickCursor v-if="pressing" :key="cell" class="cursor" /></div>
               <div class="issued" :class="{ on: issued }"><span class="label">client_id</span><span ref="issuedValue" class="mono value" :class="{ sent }">{{ clientId }}</span></div>
             </div>
-          </div>
+          </BrowserWindow>
         </Transition>
-      </BrowserWindow>
+      </div>
       <div class="exchange fade" :class="{ on: $clicks >= 1 }">
         <pre><span class="method">POST</span> <span class="tint as">{{ AS_URL }}</span><span class="tint path">/register</span>
 { "client_name": <span class="tint good">"Notebook"</span>,
