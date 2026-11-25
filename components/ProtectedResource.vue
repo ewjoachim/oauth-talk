@@ -34,11 +34,11 @@ const TOKEN = `"token_endpoint": "${AS_URL}/token",`.padEnd(AUTHORIZE.length);
       <span class="label method">GET</span>
       <div>
         <div class="url"><span class="link-as">{{ AS_URL }}</span><span class="well-known">/.well-known/oauth-authorization-server</span><span class="rfc">RFC 8414</span></div>
-        <div class="url compare fade" :class="{ on: $clicks >= 3 }"><span class="link-as">{{ AS_URL }}</span><span class="well-known">/.well-known/openid-configuration</span><span class="rfc">OIDC discovery, same JSON</span></div>
         <pre>{ "issuer": <span class="link-as">"{{ AS_URL }}"</span>,
   {{ AUTHORIZE }} <span class="door-ref front"><span class="lane" /><span class="mini-door">authorization endpoint</span></span>
   {{ TOKEN }} <span class="door-ref back"><span class="lane" /><span class="mini-door">token endpoint</span></span>
   "code_challenge_methods_supported": [ "S256" ], … }</pre>
+        <div class="url compare fade" :class="{ on: $clicks >= 3 }"><span class="link-as">{{ AS_URL }}</span><span class="well-known">/.well-known/openid-configuration</span><span class="rfc">OIDC discovery, same JSON</span></div>
       </div>
     </div>
 
@@ -110,6 +110,10 @@ const TOKEN = `"token_endpoint": "${AS_URL}/token",`.padEnd(AUTHORIZE.length);
 .rfc {
   background: var(--surface-2);
   color: var(--accent-pale);
+}
+
+.compare {
+  margin: 12px 0 0;
 }
 
 .compare.fade.on {
