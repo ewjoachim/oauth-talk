@@ -16,12 +16,12 @@ const NEXT = { kid: "vs-2027-05", n: "mT4wQb9Z…" };
       <div class="holder">
         <RoleChip role="as">VisitStats</RoleChip>
         <span class="key secret">🔑 secret</span>
-        <span class="can">signs</span>
+        <span class="can">sign and verify</span>
       </div>
       <div v-for="api in ['VisitStats API', 'Partner API']" :key="api" class="holder">
         <RoleChip role="api">{{ api }}</RoleChip>
         <span class="key secret">🔑 secret</span>
-        <span class="can">verifies · <span class="forge fade" :class="{ on: $clicks >= 1 }">can sign too</span></span>
+        <span class="can"><span class="forge" :class="{ on: $clicks >= 1 }">sign</span> and verify</span>
       </div>
     </div>
 
@@ -30,12 +30,12 @@ const NEXT = { kid: "vs-2027-05", n: "mT4wQb9Z…" };
       <div class="holder">
         <RoleChip role="as">VisitStats</RoleChip>
         <span class="key private">🔒 private key</span>
-        <span class="can">signs</span>
+        <span class="can">sign</span>
       </div>
       <div v-for="api in ['VisitStats API', 'Partner API']" :key="api" class="holder">
         <RoleChip role="api">{{ api }}</RoleChip>
         <span class="key public">🔑 public key</span>
-        <span class="can">verifies</span>
+        <span class="can">verify</span>
       </div>
     </div>
 
@@ -117,6 +117,10 @@ const NEXT = { kid: "vs-2027-05", n: "mT4wQb9Z…" };
 }
 
 .forge {
+  transition: color 0.5s ease;
+}
+
+.forge.on {
   color: var(--danger);
   font-weight: 700;
 }
