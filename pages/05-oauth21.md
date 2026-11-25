@@ -3,13 +3,13 @@ layout: full
 clicks: 2
 ---
 
-<SlideTitle kicker="OAuth 2.1" title="Ten years of patches, folded in" />
+<SlideTitle kicker="OAuth 2.1" title="Ten years of Best Current Practices (BCP), folded in" />
 <Oauth21 />
 
 <!--
 To implement OAuth 2.0 correctly in 2024, you read the 2012 core, then a stack of documents that
 corrected its original advice: bearer tokens, the threat model, PKCE, native apps, the security
-Best Current Practice, "BCP" for short, and one more BCP for browser apps.
+Best Current Practices, "BCP" for short, and one more BCP for browser apps.
 
 [click] OAuth 2.1 is that stack, folded into one document. Not a new protocol: the same one,
 with the patches applied. Still an IETF draft, number 16, widely implemented already.
