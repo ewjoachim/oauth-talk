@@ -2,7 +2,10 @@
 import { onUnmounted, ref, watch } from "vue";
 import { APIS, INSTALLS, REGISTERED_IDS, TOOL_DOMAINS, TOOLS } from "../data/openWorld";
 
-const props = defineProps<{ mode: "forms" | "ids" | "urls"; installs?: boolean }>();
+const props = withDefaults(defineProps<{ mode: "forms" | "ids" | "urls"; installs?: boolean; filled?: number[]; active?: number }>(), {
+  filled: () => [],
+  active: -1,
+});
 
 const counts = ref(INSTALLS.map((row) => [...row]));
 let timer: ReturnType<typeof setInterval> | undefined;
@@ -40,16 +43,16 @@ onUnmounted(() => clearInterval(timer));
         v-for="(api, col) in APIS"
         :key="api"
         class="cell"
-        :class="{ blank: mode === 'urls' }"
+        :class="{ blank: mode === 'urls', active: mode === 'forms' && row * APIS.length + col === active }"
         :style="{ gridRow: row + 2, gridColumn: col + 2 }"
       >
-        <svg class="layer form" :class="{ on: mode === 'forms' }" viewBox="0 0 30 36" aria-hidden="true">
+        <svg class="layer form" :class="{ on: mode === 'forms' && !filled.includes(row * APIS.length + col) }" viewBox="0 0 30 36" aria-hidden="true">
           <rect x="1.5" y="1.5" width="27" height="33" rx="3" />
           <line x1="7" y1="11" x2="23" y2="11" />
           <line x1="7" y1="18" x2="23" y2="18" />
           <line x1="7" y1="25" x2="16" y2="25" />
         </svg>
-        <span class="layer id" :class="{ on: mode === 'ids' }">{{ REGISTERED_IDS[row][col] }}</span>
+        <span class="layer id" :class="{ on: mode === 'ids' || (mode === 'forms' && filled.includes(row * APIS.length + col)) }">{{ REGISTERED_IDS[row][col] }}</span>
         <span class="installs" :class="{ on: installs }">+<RollingNumber :value="counts[row][col]" /></span>
       </div>
       <div class="url" :class="{ on: mode === 'urls' }" :style="{ gridRow: row + 2 }">
@@ -93,6 +96,10 @@ onUnmounted(() => clearInterval(timer));
   transition:
     opacity 0.5s ease,
     border-color 0.5s ease;
+}
+
+.cell.active {
+  border-color: var(--role-as);
 }
 
 .cell.blank {

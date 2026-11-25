@@ -1,14 +1,96 @@
 <script setup lang="ts">
 import { useSlideContext } from "@slidev/client";
-import { AS_URL } from "../data/openWorld";
+import { computed, onUnmounted, ref, watch } from "vue";
+import { APIS, AS_URL, REGISTERED_IDS, TOOL_DOMAINS, TOOLS } from "../data/openWorld";
 
 const { $clicks } = useSlideContext();
+
+const CELLS = TOOLS.length * APIS.length;
+const cell = ref(0);
+const filled = ref<number[]>([]);
+let order: number[] = [];
+const pressing = ref(false);
+const issued = ref(false);
+const sent = ref(false);
+const root = ref<HTMLElement>();
+const issuedValue = ref<HTMLElement>();
+const flight = ref<{ x: number; y: number; moving: boolean } | null>(null);
+let timers: ReturnType<typeof setTimeout>[] = [];
+
+const tool = computed(() => TOOLS[Math.floor(cell.value / APIS.length)]);
+const api = computed(() => APIS[cell.value % APIS.length]);
+const clientId = computed(() => REGISTERED_IDS[Math.floor(cell.value / APIS.length)][cell.value % APIS.length]);
+
+function stop() {
+  timers.forEach(clearTimeout);
+  timers = [];
+}
+
+function center(el: Element) {
+  const box = root.value!.getBoundingClientRect();
+  const scale = box.width / root.value!.offsetWidth;
+  const rect = el.getBoundingClientRect();
+  return { x: (rect.left + rect.width / 2 - box.left) / scale, y: (rect.top + rect.height / 2 - box.top) / scale };
+}
+
+function fly(index: number) {
+  const target = root.value?.querySelectorAll(".cell")[index];
+  if (!issuedValue.value || !target) return;
+  const from = center(issuedValue.value);
+  const to = center(target);
+  flight.value = { ...from, moving: false };
+  sent.value = true;
+  requestAnimationFrame(() => requestAnimationFrame(() => (flight.value = { ...to, moving: true })));
+}
+
+function shuffled() {
+  const cells = Array.from({ length: CELLS }, (_, i) => i);
+  for (let i = cells.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cells[i], cells[j]] = [cells[j], cells[i]];
+  }
+  return cells;
+}
+
+function register(step: number) {
+  if (step === 0) {
+    order = shuffled();
+    filled.value = [];
+  }
+  const index = order[step];
+  cell.value = index;
+  pressing.value = false;
+  issued.value = false;
+  sent.value = false;
+  flight.value = null;
+  timers.push(setTimeout(() => (pressing.value = true), 200));
+  timers.push(setTimeout(() => (issued.value = true), 1150));
+  timers.push(setTimeout(() => fly(index), 1500));
+  timers.push(setTimeout(() => ((filled.value = [...filled.value, index]), (flight.value = null)), 2150));
+  timers.push(setTimeout(() => register((step + 1) % CELLS), step + 1 === CELLS ? 3500 : 2400));
+}
+
+watch(
+  $clicks,
+  (now) => {
+    stop();
+    flight.value = null;
+    if (now === 0) register(0);
+  },
+  { immediate: true },
+);
+onUnmounted(stop);
 </script>
 
 <template>
-  <div class="dcr">
+  <div ref="root" class="dcr">
     <section class="left">
-      <RegistrationGrid :mode="$clicks >= 1 ? 'ids' : 'forms'" :installs="$clicks >= 3" />
+      <RegistrationGrid
+        :mode="$clicks >= 1 ? 'ids' : 'forms'"
+        :installs="$clicks >= 3"
+        :filled="filled"
+        :active="$clicks === 0 && !issued ? cell : -1"
+      />
       <div class="endpoint fade" :class="{ on: $clicks >= 1 }">
         <span class="lane" />
         <div class="door">
@@ -20,6 +102,17 @@ const { $clicks } = useSlideContext();
     </section>
 
     <section class="right">
+      <BrowserWindow :url="`developers.${api.toLowerCase()}.example/apps/new`" class="portal fade" :class="{ on: $clicks === 0 }">
+        <div class="top"><div class="brand">{{ api }} <span>for developers</span></div><DevBadge /></div>
+        <div class="form">
+          <span class="label">Name</span>
+          <div class="field">{{ tool }}</div>
+          <span class="label">Redirect URI</span>
+          <div class="field mono">https://{{ TOOL_DOMAINS[tool] }}/cb</div>
+          <div class="register">Register<ClickCursor v-if="pressing" :key="cell" class="cursor" /></div>
+          <div class="issued" :class="{ on: issued }"><span class="label">client_id</span><span ref="issuedValue" class="mono value" :class="{ sent }">{{ clientId }}</span></div>
+        </div>
+      </BrowserWindow>
       <div class="exchange fade" :class="{ on: $clicks >= 1 }">
         <pre><span class="method">POST</span> <span class="tint as">{{ AS_URL }}</span><span class="tint path">/register</span>
 { "client_name": <span class="tint good">"Notebook"</span>,
@@ -36,6 +129,8 @@ const { $clicks } = useSlideContext();
         <div class="response"><span class="status ok">201</span><span class="mono">{ "client_id": "c_m4l1c3" }</span><span class="note bad">accepted, like any other</span></div>
       </div>
     </section>
+
+    <span v-if="flight" class="flight" :class="{ moving: flight.moving }" :style="{ translate: `${flight.x}px ${flight.y}px` }">{{ clientId }}</span>
   </div>
 </template>
 
@@ -117,7 +212,113 @@ const { $clicks } = useSlideContext();
   color: var(--text);
 }
 
+.portal {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.portal :deep(.page) {
+  padding: 24px 32px 28px;
+}
+
+.top {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 30px;
+  color: var(--role-as);
+}
+
+.brand span {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 16px 20px;
+}
+
+.label {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--accent-pale);
+}
+
+.field {
+  padding: 10px 18px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  font-size: 24px;
+}
+
+.register {
+  position: relative;
+  grid-column: 2;
+  justify-self: end;
+  padding: 12px 28px;
+  border-radius: 12px;
+  background: var(--role-as);
+  color: #1b1530;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.cursor {
+  left: 60%;
+  top: 55%;
+}
+
+.issued {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 24px;
+  color: var(--accent-pale);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.issued.on {
+  opacity: 1;
+}
+
+.value.sent {
+  opacity: 0;
+}
+
+.flight {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  padding: 4px 14px;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  transform: translate(-50%, -50%);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--accent-pale);
+  pointer-events: none;
+}
+
+.flight.moving {
+  transition: translate 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
 .right {
+  position: relative;
   display: grid;
   align-content: start;
   gap: 40px;
