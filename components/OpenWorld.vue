@@ -14,7 +14,8 @@ const { $clicks } = useSlideContext();
         </marker>
       </defs>
       <line x1="800" y1="150" x2="1178" y2="300" marker-end="url(#world-head)" />
-      <line class="fade dashed" :class="{ on: $clicks >= 1 }" x1="800" y1="585" x2="1178" y2="460" marker-end="url(#world-head)" />
+      <line class="fade" :class="{ on: $clicks === 1 }" x1="1098" y1="40" x2="842" y2="8" marker-end="url(#world-head)" />
+      <line class="fade dashed" :class="{ on: $clicks >= 2 }" x1="800" y1="585" x2="1178" y2="460" marker-end="url(#world-head)" />
     </svg>
 
     <div class="dashboard">
@@ -23,17 +24,25 @@ const { $clicks } = useSlideContext();
 <span class="key">token_url</span>      {{ AS_URL }}/token
 <span class="key">client_id</span>      acme-dashboard
 <span class="key">client_secret</span>  <span class="secret">••••••••</span></pre>
-      <div class="sticker">by hand · in advance</div>
+      <div class="sticker fade" :class="{ on: $clicks >= 1 }">by hand · in advance</div>
     </div>
 
-    <div class="tool fade" :class="{ on: $clicks >= 1 }">
+    <BrowserWindow url="developers.botify.example/apps/new" class="portal fade" :class="{ on: $clicks === 1 }">
+      <div class="brand">Botify <span>for developers</span></div>
+      <div class="form">
+        <div class="field">Acme dashboard</div>
+        <div class="button register">Register</div>
+      </div>
+    </BrowserWindow>
+
+    <div class="tool fade" :class="{ on: $clicks >= 2 }">
       <RoleChip role="client" class="who">Any tool</RoleChip>
       <div class="window">
         <span class="label">API URL</span>
         <div class="field">{{ API_URL }}</div>
         <div class="button">Connect</div>
       </div>
-      <div class="bubble tool-q fade" :class="{ on: $clicks >= 2 }">
+      <div class="bubble tool-q fade" :class="{ on: $clicks >= 3 }">
         <span class="mark">?</span>where do I get a token
       </div>
     </div>
@@ -44,7 +53,7 @@ const { $clicks } = useSlideContext();
         <RoleChip role="as">authorization server</RoleChip>
         <RoleChip role="api">API</RoleChip>
       </div>
-      <div class="bubble botify-q fade" :class="{ on: $clicks >= 2 }">
+      <div class="bubble botify-q fade" :class="{ on: $clicks >= 3 }">
         <span class="mark">?</span>who is this tool
       </div>
     </div>
@@ -131,6 +140,41 @@ pre {
   font-weight: 700;
   rotate: 4deg;
   box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.6);
+}
+
+.portal {
+  position: absolute;
+  left: 1100px;
+  top: -80px;
+  width: 580px;
+}
+
+.portal :deep(.page) {
+  padding: 16px 24px 20px;
+}
+
+.brand {
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--role-as);
+}
+
+.brand span {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+}
+
+.register {
+  background: var(--role-as);
+  color: #1b1530;
 }
 
 .window {

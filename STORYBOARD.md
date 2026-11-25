@@ -339,8 +339,9 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
   exact redirect URIs.
 
 **7.2 — Nobody introduced them**
-- Screen: Acme dashboard's config (endpoints, `client_id`, secret) with the "by hand · in
-  advance" sticker from 2.2. Then "Any tool" with a single "API URL" field, dashed arrow to
+- Screen: Acme dashboard's config (endpoints, `client_id`, secret). Then the "by hand · in
+  advance" sticker from 2.2, with a small Botify developer-portal window pointing at it. Then
+  the portal goes and "Any tool" appears, with a single "API URL" field, dashed arrow to
   Botify. Two question pills: purple on the tool ("where do I get a token"), pink on Botify
   ("who is this tool").
 - Explain: everything we've seen assumes the client and the server were introduced

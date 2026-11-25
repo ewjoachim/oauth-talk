@@ -20,16 +20,19 @@ PKCE and exact redirect URIs.
 
 ---
 layout: full
-clicks: 2
+clicks: 3
 ---
 
 <SlideTitle kicker="An open world" title="Nobody introduced them" />
 <OpenWorld />
 
 <!--
-Everything we've seen assumes the client and the server were introduced beforehand. A developer
-at Acme read Botify's docs, copied the endpoints, registered the app, got a client_id. Fine
-for Acme's own dashboard.
+Everything we've seen assumes the client and the server were introduced beforehand. Acme's
+dashboard knows Botify's endpoints and has a client_id and a secret.
+
+[click] Where from? A developer at Acme read Botify's docs, copied the endpoints, and registered
+the app on Botify's developer portal, like Botify did with VisitStats in section 2. By hand, in
+advance. Fine for Acme's own dashboard.
 
 [click] But more and more tools are generic: a notebook, a BI tool, an assistant. Written once,
 by someone who has never heard of Botify, and pointed at whatever API their user types in.
