@@ -716,6 +716,7 @@
 }
 
 .well-known {
+  margin-left: 10px;
   border-radius: 4px;
   color: var(--well-known);
   background: rgba(255, 209, 102, 0.16);
