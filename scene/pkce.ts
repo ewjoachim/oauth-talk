@@ -18,8 +18,8 @@ const RETURNED_CODE = { x: 410, y: 935 };
 const VS = { x: 1610, verifier: KEPT.verifier - LIFT, challenge: KEPT.challenge - LIFT };
 const ISSUED = { x: 1820, y: 655 };
 const REDEEMED = { x: ISSUED.x, y: 740 };
-const MALLORY = { x: 960, y: 640 };
-const SNATCHED = { x: MALLORY.x + 190, y: MALLORY.y - 30 };
+const ATTACKER = { x: 960, y: 640 };
+const SNATCHED = { x: ATTACKER.x + 190, y: ATTACKER.y - 30 };
 const SNATCHED_CODE = { x: SNATCHED.x, y: SNATCHED.y + STACK * 1.5 };
 const BROWSER_MIDDLE = { x: 960, y: 300 };
 
@@ -117,7 +117,7 @@ export const pkceBeats: Beat<CoreCtx>[] = [
         docks: [],
       });
       for (const id of ["frontIn", "frontOut", "back"]) await revealLane(world, id, LANES[id], true);
-      person(world, "mallory", { label: "Mallory", role: "attacker", ...MALLORY }).classList.add("mallory");
+      person(world, "attacker", { label: "Attacker", ...ATTACKER }).classList.add("attacker");
       await fadeIn([world.layers.actors, world.layers.lanes], instant);
     },
   },
@@ -158,7 +158,7 @@ export const pkceBeats: Beat<CoreCtx>[] = [
         { id: "snatched-state", label: "state", cls: "leak" },
         { id: "snatched-challenge", label: "challenge", cls: "challenge" },
       ], BROWSER_RIGHT);
-      const leak = chip(world, "leak-pill", "URLs leak", MALLORY.x, MALLORY.y - 120, "leak");
+      const leak = chip(world, "leak-pill", "URLs leak", ATTACKER.x, ATTACKER.y - 120, "leak");
       gsap.set([copy, leak], { opacity: 0 });
       if (instant) {
         gsap.set(out, AT_VISITSTATS);
@@ -246,7 +246,7 @@ export const pkceBeats: Beat<CoreCtx>[] = [
     id: "forged-callback",
     async run({ world }, instant) {
       await fadeAway(world, ["out-state", "state-ok", "code", "sent-verifier", "vs-hash", "vs-pkce", "challenge-ok", "code-ok"], instant);
-      const start = { x: MALLORY.x - 150, y: MALLORY.y - 30 };
+      const start = { x: ATTACKER.x - 150, y: ATTACKER.y - 30 };
       const path = el("path", { class: "attack-path", d: `M${start.x} ${start.y - 30} L${BROWSER_LEFT.x + 60} 400` }, world.layers.lanes);
       world.add("csrf-path", path as unknown as SVGGElement);
       gsap.set(path, { opacity: 0 });
@@ -275,8 +275,8 @@ export const pkceBeats: Beat<CoreCtx>[] = [
     id: "stolen-code",
     async run({ world }, instant) {
       const stolen = world.get("snatched-code");
-      const y = MALLORY.y + 60;
-      const path = el("path", { class: "attack-path", d: `M${MALLORY.x + 90} ${y} L${VISITSTATS_SHORT.left - 50} ${y}`, "marker-end": world.url("arrow-blocked") }, world.layers.lanes);
+      const y = ATTACKER.y + 60;
+      const path = el("path", { class: "attack-path", d: `M${ATTACKER.x + 90} ${y} L${VISITSTATS_SHORT.left - 50} ${y}`, "marker-end": world.url("arrow-blocked") }, world.layers.lanes);
       world.add("steal-path", path as unknown as SVGGElement);
       gsap.set(path, { opacity: 0 });
       world.get("snatched-code-chip").setAttribute("class", "stage-chip danger");
@@ -287,7 +287,7 @@ export const pkceBeats: Beat<CoreCtx>[] = [
       gsap.set(pill, { opacity: 0 });
       await to(pill, { opacity: 1, duration: 0.4 }, instant);
       await settle(instant);
-      const faces = [face(world, "mallory", "sad"), face(world, "bob", "happy")];
+      const faces = [face(world, "attacker", "sad"), face(world, "bob", "happy")];
       gsap.set(faces, { opacity: 0 });
       await to(faces, { opacity: 1, duration: 0.5 }, instant);
     },

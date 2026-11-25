@@ -691,12 +691,12 @@
   stroke-linecap: round;
 }
 
-.mallory .face path {
+.attacker .face path {
   stroke: var(--danger);
 }
 
-.world .person.mallory > circle,
-.world .person.mallory > path {
+.world .person.attacker > circle,
+.world .person.attacker > path {
   stroke: var(--danger);
 }
 

@@ -222,18 +222,18 @@ clicks: 7
 <ConceptTrack current="pkce" />
 
 <!--
-Same picture, plus Mallory, who would love a way in. When Bob clicks Connect, before anything leaves, Botify makes up two random values.
+Same picture, plus an attacker, who would love a way in. When Bob clicks Connect, before anything leaves, Botify makes up two random values.
 
 [click] state, and a verifier: two random strings, new for every attempt.
 
 [click] From the verifier, Botify computes its SHA-256 hash: the challenge. That pair is PKCE
 (Proof Key for Code Exchange). The verifier stays home; what leaves is the challenge. You can't work back from the hash to the verifier.
 
-[click] state and challenge ride the front channel to the authorization endpoint. Mallory is
-watching: URLs leak, so she gets a copy of both. Neither helps her: the challenge is a hash.
+[click] state and challenge ride the front channel to the authorization endpoint. The attacker is
+watching: URLs leak, so they get a copy of both. Neither helps them: the challenge is a hash.
 VisitStats keeps the challenge next to the code it's about to issue.
 
-[click] VisitStats issues a code, keeps a copy, and sends it back with state, untouched. Mallory copies the code on its way: it's in
+[click] VisitStats issues a code, keeps a copy, and sends it back with state, untouched. The attacker copies the code on its way: it's in
 the URL. Botify checks the state is the one it made: this callback belongs to a flow Botify
 started.
 
@@ -241,15 +241,15 @@ started.
 on the back channel. VisitStats checks the code is one it issued, then hashes the verifier: same challenge, that's the PKCE check. Whoever redeems the code is whoever
 started the flow.
 
-[click] Mallory. She gets Bob's browser to land on Botify's callback with her own code, and her
-copy of Bob's state: a link, an iframe. Without state, Bob's Botify would get connected to Mallory's VisitStats, and Bob's
-data could flow to her. Her copy of Bob's state is useless: already spent. No matching state:
-rejected. (If asked: had she raced Bob's real callback with the leaked state, PKCE would still
-stop her: her code is bound to her own challenge, and Botify sends Bob's verifier.)
+[click] The attacker gets Bob's browser to land on Botify's callback with their own code, and
+their copy of Bob's state: a link, an iframe. Without state, Bob's Botify would get connected to the attacker's VisitStats account, and Bob's
+data could flow to them. Their copy of Bob's state is useless: already spent. No matching state:
+rejected. (If asked: had they raced Bob's real callback with the leaked state, PKCE would still
+stop them: their code is bound to their own challenge, and Botify sends Bob's verifier.)
 
-[click] Or she uses the code she copied. On a phone, a malicious app registered for the same
-redirect gets it just as easily. Without a client secret, nothing else stops her. With PKCE she has the code but not the
-verifier: invalid_grant. Built for mobile in 2015, required for everyone today. Mallory leaves empty-handed; Bob's data stays his.
+[click] Or they use the code they copied. On a phone, a malicious app registered for the same
+redirect gets it just as easily. Without a client secret, nothing else stops them. With PKCE they have the code but not the
+verifier: invalid_grant. Built for mobile in 2015, required for everyone today. The attacker leaves empty-handed; Bob's data stays his.
 -->
 
 ---

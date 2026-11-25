@@ -53,8 +53,8 @@ back. client_id: Botify. exp, the expiration time: it dies an hour after iat, is
 [click] The signature: computed over header and payload with VisitStats' private key. The API
 checks it with the public key.
 
-[click] Mallory has a copy and edits the scope to admin. Re-encoding is easy, anyone can do it.
-But the signature was made over the old bytes, and she can't make a new one without the private
+[click] An attacker has a copy and edits the scope to admin. Re-encoding is easy, anyone can do it.
+But the signature was made over the old bytes, and they can't make a new one without the private
 key. Rejected.
 -->
 
@@ -96,7 +96,7 @@ clicks: 2
 What an API checks before trusting a JWT. The signature, with an algorithm you chose. The issuer.
 The expiry. And the audience: is this token for me? Bob's token passes all four.
 
-[click] Mallory sends a token with alg "none" and no signature at all. The spec allows "none" for
+[click] An attacker sends a token with alg "none" and no signature at all. The spec allows "none" for
 already-protected contexts, and old libraries believed the header and skipped the check. If you
 pin the algorithm yourself, RS256, it fails right there. Same family: libraries tricked into
 checking an RS256 token as HS256, with the public key as the secret.

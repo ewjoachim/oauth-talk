@@ -5,9 +5,9 @@ import { computed } from "vue";
 const { $clicks } = useSlideContext();
 
 const OURS = "repo:acme/infra:ref:refs/heads/main";
-const THEIRS = "repo:mallory/evil:ref:refs/heads/main";
+const THEIRS = "repo:attacker/evil:ref:refs/heads/main";
 
-const mallory = computed(() => $clicks.value >= 3);
+const attacker = computed(() => $clicks.value >= 3);
 
 const CHECKS = [
   { key: "signature", expect: "GitHub's JWKS" },
@@ -17,7 +17,7 @@ const CHECKS = [
 ];
 
 function status(key: string) {
-  return key === "sub" && mallory.value ? "fail" : "pass";
+  return key === "sub" && attacker.value ? "fail" : "pass";
 }
 </script>
 
@@ -26,14 +26,14 @@ function status(key: string) {
     <div class="parties">
       <RoleChip role="as" class="party">GitHub Actions</RoleChip>
       <span class="arrow fade" :class="{ on: $clicks >= 1 }">ID token →</span>
-      <RoleChip role="client" class="party" :class="{ bad: mallory }">deploy job · {{ mallory ? "mallory/evil" : "acme/infra" }}</RoleChip>
+      <RoleChip role="client" class="party" :class="{ bad: attacker }">deploy job · {{ attacker ? "attacker/evil" : "acme/infra" }}</RoleChip>
       <span class="arrow fade" :class="{ on: $clicks >= 2 }">ID token →</span>
       <RoleChip role="api" class="party">AWS</RoleChip>
     </div>
 
     <div class="details">
       <pre class="fade" :class="{ on: $clicks >= 1 }">{ <span class="key">"iss"</span>: <span class="issuer">"https://token.actions.githubusercontent.com"</span>,
-  <span class="key">"sub"</span>: <span :class="{ bad: mallory }">"{{ mallory ? THEIRS : OURS }}"</span>,
+  <span class="key">"sub"</span>: <span :class="{ bad: attacker }">"{{ attacker ? THEIRS : OURS }}"</span>,
   <span class="key">"aud"</span>: "sts.amazonaws.com",
   <span class="key">"exp"</span>: 1796112300, … }</pre>
 
@@ -44,8 +44,8 @@ function status(key: string) {
           <span class="claim">{{ check.key }}</span>
           <span class="expect"><span :class="{ issuer: check.issuer }">{{ check.expect }}</span></span>
         </div>
-        <span class="outcome" :class="mallory ? 'no' : 'ok'">
-          {{ mallory ? "✕ sub doesn't match" : "✓ temporary credentials, 1 h" }}
+        <span class="outcome" :class="attacker ? 'no' : 'ok'">
+          {{ attacker ? "✕ sub doesn't match" : "✓ temporary credentials, 1 h" }}
         </span>
       </div>
     </div>

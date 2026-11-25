@@ -16,7 +16,7 @@ rehearsal runs long, trim from §5 onwards, never from §2.
 | **Botify** | Client in parts 1–2, AS + RS in parts 3–4 | The arc flips halfway |
 | **VisitStats** | AS + RS (fictional analytics provider) | Placeholder name |
 | **Browser** | User agent | The front channel lives here |
-| **Mallory** | Attacker | Toggled on/off in demo beats |
+| **Attacker** | Attacker, unnamed | Toggled on/off in demo beats |
 | Acme dashboard, Acme CLI, AI agent | Clients of Botify in the second half | Confidential / public / MCP |
 | CI job, cloud | Workload + relying party in 5.5 | GitHub Actions → AWS/GCP |
 
@@ -191,9 +191,9 @@ which came in 2015.
 **2.8 — The two attack scenarios: `state` and PKCE** *(~2')*
 - Screen: one slide. When Bob clicks Connect, Botify mints two random values. `state` comes
   back on the callback and Botify checks it; the PKCE verifier's hash goes to `/authorize`, the
-  verifier itself to `/token`, and VisitStats checks they match. Mallory tries both attacks.
+  verifier itself to `/token`, and VisitStats checks they match. The attacker tries both attacks.
 - Explain: both bind the end of the flow to its start, like 1.0a's verifier. `state`: CSRF on
-  the callback; without it, Mallory can land *her* code in Bob's session, and Bob's Botify
+  the callback; without it, an attacker can land *their* code in Bob's session, and Bob's Botify
   account ends up connected to her VisitStats. PKCE (RFC 7636, 2015): code interception;
   apps that can't keep a secret (mobile, SPA, CLI) are *public clients*, and a malicious app
   registered for the same custom URL scheme can grab the code. Only the hash travels in the
@@ -235,7 +235,7 @@ signed by a real key (`data/jwt.ts`): it decodes and verifies on jwt.io.
 - Screen: the full access token, then split into header / payload / signature and decoded.
   Claims annotated with role chips and tinted values (`iss` ▲, `sub` ●, `aud` ◆, `client_id` ■,
   readable dates for `iat`/`exp`). The signature: RS256 over header.payload with the private
-  key, checked with the public key `kid`. Last click: Mallory edits `scope` to `visits:admin`,
+  key, checked with the public key `kid`. Last click: an attacker edits `scope` to `visits:admin`,
   the payload re-encodes, the signature no longer matches.
 - Explain: base64url is encoding, not encryption: anyone can read it. Re-encoding is easy;
   re-signing needs the private key.
@@ -248,7 +248,7 @@ signed by a real key (`data/jwt.ts`): it decodes and verifies on jwt.io.
 
 **4.4 — Before you trust it**
 - Screen: the API's checklist (signature with RS256 pinned, `iss`, `exp`, `aud`) run against
-  three tokens: Bob's (all ✓), Mallory's `alg: none` (signature ✕), a real token meant for
+  three tokens: Bob's (all ✓), an attacker's `alg: none` (signature ✕), a real token meant for
   another API (`aud` ✕).
 - Explain: pick the algorithm yourself; check the audience. RFC 9068 for JWT access tokens.
 

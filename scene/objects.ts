@@ -107,12 +107,12 @@ export function provider(
   return g;
 }
 
-export function person(world: World, id: string, opts: { label: string; role: string; kind?: RoleKind; x: number; y: number }) {
+export function person(world: World, id: string, opts: { label: string; role?: string; kind?: RoleKind; x: number; y: number }) {
   const g = place(el("g", { class: "person" }, world.layers.actors), opts.x, opts.y);
   el("circle", { cx: 0, cy: -34, r: 18 }, g);
   el("path", { d: "M-32 20 Q-32 -8 0 -8 Q32 -8 32 20 Z" }, g);
   text(g, opts.label, { class: "person-label", "text-anchor": "middle", y: 56 });
-  roleLabel(g, opts.role, 0, 86, opts.kind);
+  if (opts.role) roleLabel(g, opts.role, 0, 86, opts.kind);
   return world.add(id, g);
 }
 

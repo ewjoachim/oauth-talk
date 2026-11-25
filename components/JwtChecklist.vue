@@ -24,7 +24,7 @@ const CHECKS: { key: Check; expect: string }[] = [
 
 const SAMPLES: Sample[] = [
   { who: "Bob's token", alg: "RS256", signature: `${JWT.segments.signature.slice(0, 12)}…`, scope: "visits:read", aud: JWT.payload.aud },
-  { who: "forged by Mallory", alg: "none", signature: "", scope: "visits:admin", aud: JWT.payload.aud, fails: "signature" },
+  { who: "forged by an attacker", alg: "none", signature: "", scope: "visits:admin", aud: JWT.payload.aud, fails: "signature" },
   { who: "meant for another API", alg: "RS256", signature: "Zq0Lr7xNb2Ye…", scope: "reports:read", aud: "https://api.partner.example", fails: "aud" },
 ];
 
