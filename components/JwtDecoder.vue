@@ -180,13 +180,16 @@ const payloadLines = computed(() =>
 }
 
 .token .dot {
+  line-height: 0;
   transition:
     color 0.5s ease,
-    margin 0.5s ease;
+    margin 0.5s ease,
+    font-size 0.5s ease;
 }
 
 .token.split .dot {
-  margin: 0 0.6ch;
+  margin: 0 0.4ch;
+  font-size: 38px;
   color: var(--text);
   font-weight: 700;
 }
