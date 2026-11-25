@@ -215,6 +215,14 @@ async function bumpHost(world: World, browser: Browser) {
   host.removeAttribute("fill-opacity");
 }
 
+const SCAFFOLDING = [
+  ...[...FRONT_TRAITS, ...BACK_TRAITS].flat().map((trait) => trait.id),
+  "cant-call",
+  "one-way",
+  "firewall",
+  "firewall-inside",
+];
+
 export const channelsBeats: Beat<CoreCtx>[] = [
   {
     id: "stage",
@@ -290,6 +298,9 @@ export const channelsBeats: Beat<CoreCtx>[] = [
     id: "connect",
     async run({ world, browser }, instant) {
       if (!browser) return;
+      const scaffolding = SCAFFOLDING.filter((id) => world.has(id)).map((id) => world.get(id));
+      await to(scaffolding, { opacity: 0, duration: 0.5 }, instant);
+      SCAFFOLDING.forEach((id) => world.remove(id));
       browser.setUrl(BOTIFY_URL);
       botifyPage(browser.page, "connect");
       await fadeIn(browser.page, instant, { duration: 0.4 });
