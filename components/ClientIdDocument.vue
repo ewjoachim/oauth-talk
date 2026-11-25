@@ -35,7 +35,10 @@ const RULES = [
 
     <section class="right fade" :class="{ on: $clicks >= 2 }">
       <RegistrationGrid mode="urls" />
-      <div class="caption">one ID per tool, everywhere · nothing stored</div>
+      <dl class="stats">
+        <dt>Total clients</dt><dd>4</dd>
+        <dt>Storage</dt><dd>not needed</dd>
+      </dl>
     </section>
 
     <div class="rules fade" :class="{ on: $clicks >= 3 }">
@@ -152,8 +155,21 @@ pre b {
   gap: 30px;
 }
 
-.caption {
+.stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 10px 24px;
   font-size: 26px;
+}
+
+.stats dt {
+  color: var(--muted);
+}
+
+.stats dd {
+  margin: 0;
+  font-weight: 700;
   color: var(--back);
 }
 
