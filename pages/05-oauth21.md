@@ -8,8 +8,8 @@ clicks: 2
 
 <!--
 To implement OAuth 2.0 correctly in 2024, you read the 2012 core, then a stack of documents that
-corrected its original advice: bearer tokens, the threat model, PKCE, native apps, browser apps,
-and the security BCP from slide 12.
+corrected its original advice: bearer tokens, the threat model, PKCE, native apps, the security
+Best Current Practice, "BCP" for short, and one more BCP for browser apps.
 
 [click] OAuth 2.1 is that stack, folded into one document. Not a new protocol: the same one,
 with the patches applied. Still an IETF draft, number 16, widely implemented already.

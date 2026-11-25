@@ -9,8 +9,8 @@ const STACK = [
   { id: "RFC 6819", year: 2013, title: "threat model" },
   { id: "RFC 7636", year: 2015, title: "PKCE" },
   { id: "RFC 8252", year: 2017, title: "native apps" },
+  { id: "RFC 9700", year: 2025, title: "security", bcp: true },
   { id: "BCP", year: 2025, title: "browser-based apps" },
-  { id: "RFC 9700", year: 2025, title: "security BCP" },
 ];
 
 const CHANGES = [
@@ -23,7 +23,7 @@ const CHANGES = [
 ];
 
 const PER_ROW = 4;
-const spread = (i: number) => ({ x: (i % PER_ROW) * 420, y: Math.floor(i / PER_ROW) * 230 });
+const spread = (i: number) => ({ x: (i % PER_ROW) * 420, y: Math.floor(i / PER_ROW) * 246 });
 const piled = (i: number) => ({ x: i * 6, y: i * 6 });
 const tilt = (i: number) => ((i * 37) % 9) - 4;
 </script>
@@ -42,7 +42,7 @@ const tilt = (i: number) => ((i * 37) % 9) - 4;
         }"
       >
         <span class="id">{{ card.id }}</span>
-        <span class="title">{{ card.title }}</span>
+        <span class="title">{{ card.title }}<template v-if="card.bcp"><br /><b>B</b>est <b>C</b>urrent <b>P</b>ractice</template></span>
         <span class="year">{{ card.year }}</span>
       </div>
       <div class="card merged" :class="{ on: $clicks >= 1 }" :style="{ translate: `${piled(STACK.length).x}px ${piled(STACK.length).y}px` }">
@@ -83,7 +83,7 @@ const tilt = (i: number) => ((i * 37) % 9) - 4;
   top: 0;
   left: 0;
   width: 360px;
-  height: 190px;
+  height: 216px;
   box-sizing: border-box;
   padding: 22px 26px;
   border-radius: 18px;
@@ -107,7 +107,13 @@ const tilt = (i: number) => ((i * 37) % 9) - 4;
 .title {
   margin-top: 6px;
   font-size: 26px;
+  line-height: 1.3;
   color: var(--accent-soft);
+}
+
+.title b {
+  font-weight: 700;
+  color: var(--text);
 }
 
 .year {
