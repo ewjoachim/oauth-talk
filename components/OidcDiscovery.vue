@@ -6,6 +6,8 @@ const { $clicks } = useSlideContext();
 
 const ISSUER = JWT.idToken.payload.iss;
 const KID = JWT.idToken.header.kid;
+const AUTHORIZE = `"authorization_endpoint": "${ISSUER}/authorize",`;
+const TOKEN = `"token_endpoint": "${ISSUER}/token",`.padEnd(AUTHORIZE.length);
 </script>
 
 <template>
@@ -20,8 +22,8 @@ const KID = JWT.idToken.header.kid;
       <div>
         <div class="url"><span class="link-issuer">{{ ISSUER }}</span><span class="well-known">/.well-known/openid-configuration</span></div>
         <pre>{ "issuer": <span class="link-issuer">"{{ ISSUER }}"</span>,
-  "authorization_endpoint": "{{ ISSUER }}/authorize", <span class="door-ref front"><span class="lane" /><span class="mini-door">authorization endpoint</span></span>
-  "token_endpoint": "{{ ISSUER }}/token", <span class="door-ref back"><span class="lane" /><span class="mini-door">token endpoint</span></span>
+  {{ AUTHORIZE }} <span class="door-ref front"><span class="lane" /><span class="mini-door">authorization endpoint</span></span>
+  {{ TOKEN }} <span class="door-ref back"><span class="lane" /><span class="mini-door">token endpoint</span></span>
   "userinfo_endpoint": "{{ ISSUER }}/userinfo",
   "jwks_uri": <span class="link-jwks">"{{ ISSUER }}/.well-known/jwks.json"</span>, … }</pre>
       </div>
@@ -131,7 +133,7 @@ pre {
 .door-ref {
   display: inline-flex;
   align-items: center;
-  margin-left: 16px;
+  margin-left: 4px;
   vertical-align: middle;
 }
 
@@ -153,7 +155,6 @@ pre {
 }
 
 .back .lane {
-  width: calc(50px + 16ch);
   border-top-style: solid;
   border-top-color: var(--back);
 }
