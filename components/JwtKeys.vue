@@ -61,7 +61,7 @@ const JWKS = algParts("J[SON ]W[eb ]K[ey ]S[et]");
   "kid": <mark>"{{ current.kid }}"</mark> }</pre>
       <span class="match" aria-hidden="true">→</span>
       <div class="doc">
-        <div class="jwks-title"><span class="jwks-name">JWKS</span><span class="jwks-def" :class="{ on: $clicks >= 5 }"><template v-for="(part, i) in JWKS" :key="i"><span v-if="part.added" class="grow" :style="{ '--n': part.text.length }">{{ part.text }}</span><template v-else>{{ part.text }}</template></template></span></div>
+        <div class="jwks-title"><span class="jwks-name">JWKS<span class="colon" :class="{ on: $clicks >= 5 }">:</span></span><span class="jwks-def" :class="{ on: $clicks >= 5 }"><template v-for="(part, i) in JWKS" :key="i"><span v-if="part.added" class="grow" :style="{ '--n': part.text.length }">{{ part.text }}</span><template v-else>{{ part.text }}</template></template></span></div>
         <div class="url"><span class="method">GET</span> https://visitstats.example/.well-known/<span class="jwks-file">jwks.json</span></div>
         <pre>{ "keys": [
 <span class="fade" :class="{ on: $clicks >= 6 }">  { "kid": "{{ NEXT.kid }}", "kty": "RSA", "n": "{{ NEXT.n }}" },
@@ -198,10 +198,19 @@ const JWKS = algParts("J[SON ]W[eb ]K[ey ]S[et]");
 
 .jwks-def {
   opacity: 0;
-  translate: calc(-4ch - 20px) 0;
+  translate: calc(-5ch - 20px) 0;
   transition:
     translate 0.4s ease,
     opacity 0s linear 0.4s;
+}
+
+.colon {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.colon.on {
+  opacity: 1;
 }
 
 .jwks-def.on {
