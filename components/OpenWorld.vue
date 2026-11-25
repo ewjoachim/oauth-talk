@@ -14,7 +14,7 @@ const { $clicks } = useSlideContext();
         </marker>
       </defs>
       <line x1="800" y1="150" x2="1178" y2="300" marker-end="url(#world-head)" />
-      <line class="fade" :class="{ on: $clicks === 1 }" x1="1098" y1="40" x2="842" y2="8" marker-end="url(#world-head)" />
+      <line class="fade" :class="{ on: $clicks === 1 }" x1="998" y1="-40" x2="846" y2="0" marker-end="url(#world-head)" />
       <line class="fade dashed" :class="{ on: $clicks >= 2 }" x1="800" y1="585" x2="1178" y2="460" marker-end="url(#world-head)" />
     </svg>
 
@@ -144,8 +144,8 @@ pre {
 
 .portal {
   position: absolute;
-  left: 1100px;
-  top: -80px;
+  left: 1000px;
+  top: -160px;
   width: 580px;
 }
 
@@ -172,7 +172,7 @@ pre {
   gap: 16px;
 }
 
-.register {
+.button.register {
   background: var(--role-as);
   color: #1b1530;
 }
