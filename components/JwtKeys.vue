@@ -22,7 +22,10 @@ const RS = algParts("R[SA + ]S[HA-]256");
 <template>
   <div class="keys">
     <div class="row">
-      <span class="alg"><template v-for="(part, i) in HS" :key="i"><span v-if="part.added" class="grow" :class="{ on: $clicks >= 1 }" :style="{ '--n': part.text.length }">{{ part.text }}</span><template v-else>{{ part.text }}</template></template></span>
+      <div class="alg">
+        <div>HS256</div>
+        <div class="expansion" :class="{ on: $clicks >= 1 }"><template v-for="(part, i) in HS" :key="i"><span v-if="part.added" class="grow" :style="{ '--n': part.text.length }">{{ part.text }}</span><template v-else>{{ part.text }}</template></template></div>
+      </div>
       <div class="holder">
         <RoleChip role="as">VisitStats</RoleChip>
         <span class="key secret">🔑 secret</span>
@@ -36,7 +39,10 @@ const RS = algParts("R[SA + ]S[HA-]256");
     </div>
 
     <div class="row fade" :class="{ on: $clicks >= 2 }">
-      <span class="alg"><template v-for="(part, i) in RS" :key="i"><span v-if="part.added" class="grow on">{{ part.text }}</span><template v-else>{{ part.text }}</template></template></span>
+      <div class="alg">
+        <div>RS256</div>
+        <div class="expansion" :class="{ on: $clicks >= 3 }"><template v-for="(part, i) in RS" :key="i"><span v-if="part.added" class="grow" :style="{ '--n': part.text.length }">{{ part.text }}</span><template v-else>{{ part.text }}</template></template></div>
+      </div>
       <div class="holder">
         <RoleChip role="as">VisitStats</RoleChip>
         <span class="key private">🔒 private key</span>
@@ -49,16 +55,16 @@ const RS = algParts("R[SA + ]S[HA-]256");
       </div>
     </div>
 
-    <div class="jwks fade" :class="{ on: $clicks >= 3 }">
+    <div class="jwks fade" :class="{ on: $clicks >= 4 }">
       <pre class="header-snippet">{ "alg": "RS256",
   "kid": <mark>"{{ current.kid }}"</mark> }</pre>
       <span class="match" aria-hidden="true">→</span>
       <div class="doc">
         <div class="url"><span class="method">GET</span> https://visitstats.example/.well-known/jwks.json</div>
         <pre>{ "keys": [
-<span class="fade" :class="{ on: $clicks >= 4 }">  { "kid": "{{ NEXT.kid }}", "kty": "RSA", "n": "{{ NEXT.n }}" },
+<span class="fade" :class="{ on: $clicks >= 5 }">  { "kid": "{{ NEXT.kid }}", "kty": "RSA", "n": "{{ NEXT.n }}" },
 </span>  { "kid": <mark>"{{ current.kid }}"</mark>, "kty": "RSA", "n": "{{ short(current.n) }}" },
-<span class="old" :class="{ gone: $clicks >= 4 }">  { "kid": "{{ previous.kid }}", "kty": "RSA", "n": "{{ short(previous.n) }}" }</span>
+<span class="old" :class="{ gone: $clicks >= 5 }">  { "kid": "{{ previous.kid }}", "kty": "RSA", "n": "{{ short(previous.n) }}" }</span>
 ] }</pre>
       </div>
     </div>
@@ -89,25 +95,34 @@ const RS = algParts("R[SA + ]S[HA-]256");
   color: var(--jwt-signature);
 }
 
+.expansion {
+  opacity: 0;
+  translate: 0 -100%;
+  transition:
+    translate 0.4s ease,
+    opacity 0s linear 0.4s;
+}
+
+.expansion.on {
+  opacity: 1;
+  translate: 0 0;
+  transition: translate 0.4s ease;
+}
+
 .grow {
   display: inline-block;
   vertical-align: bottom;
   overflow: hidden;
   white-space: pre;
+  max-width: 0;
   font-weight: 400;
   color: #c4c1cc;
-}
-
-.grow:not(.on) {
-  max-width: 0;
-}
-
-.grow[style] {
   transition: max-width 0.5s ease;
 }
 
-.grow[style].on {
+.expansion.on .grow {
   max-width: calc(var(--n) * 1ch);
+  transition: max-width 0.5s ease 0.4s;
 }
 
 .holder {

@@ -60,7 +60,7 @@ key. Rejected.
 
 ---
 layout: full
-clicks: 4
+clicks: 5
 ---
 
 <SlideTitle kicker="JWKS" title="One secret, or a key pair" />
@@ -74,8 +74,10 @@ verifies needs the same secret.
 compute it, so every API that can verify can also sign: forge a token for anyone. Fine with one
 party, doesn't scale past it.
 
-[click] RS256, an RSA signature over a SHA-256 hash, or ES256: a key pair. Only VisitStats holds the private key and signs. The APIs only
+[click] RS256, or ES256: a key pair. Only VisitStats holds the private key and signs. The APIs only
 get the public key: they can verify, they can't forge. Anyone can read, nobody can forge.
+
+[click] RS256 is an RSA signature over a SHA-256 hash.
 
 [click] Where do the APIs get the public key? VisitStats publishes its keys at a URL, the JWKS:
 a JSON Web Key Set. The token's header says which key signed it: kid. APIs cache the set.
