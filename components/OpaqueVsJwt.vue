@@ -16,22 +16,15 @@ const { $clicks } = useSlideContext();
       <div class="link bearer" />
       <RoleChip role="api" class="party">VisitStats API</RoleChip>
       <div v-if="kind === 'opaque'" class="exchange fade" :class="{ on: $clicks >= 1 }">
-        <div class="call">
-          <div class="link down" />
-          <span class="label">POST /introspect</span>
-        </div>
-        <div class="call">
-          <div class="link up" />
-          <pre>{ "active": true,
+        <span class="label">POST /introspect</span>
+        <div class="arrows"><div class="link down" /><div class="link up" /></div>
+        <pre>{ "active": true,
   "sub": "bob",
   "scope": "visits:read" }</pre>
-        </div>
       </div>
       <div v-else class="exchange fade" :class="{ on: $clicks >= 2 }">
-        <div class="call">
-          <span class="label">🔑 public key<br />fetched once</span>
-          <div class="link up dashed" />
-        </div>
+        <span class="label">🔑 public key<br />fetched once</span>
+        <div class="arrows"><div class="link up dashed" /></div>
         <pre>{ "sub": "bob",
   "scope": "visits:read",
   "exp": 1796115600 }</pre>
@@ -168,18 +161,25 @@ section + section {
 }
 
 .exchange {
+  justify-self: stretch;
   height: 100%;
-  display: flex;
+  display: grid;
+  grid-template-columns: 300px auto 1fr;
   align-items: center;
-  gap: 40px;
-  padding: 18px 0;
-  box-sizing: border-box;
+  column-gap: 24px;
 }
 
-.call {
+.exchange .label {
+  justify-self: end;
+}
+
+.exchange pre {
+  justify-self: start;
+}
+
+.arrows {
   display: flex;
-  align-items: center;
-  gap: 18px;
+  gap: 56px;
   height: 100%;
 }
 
