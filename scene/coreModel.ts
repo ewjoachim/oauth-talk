@@ -178,6 +178,32 @@ async function redirect(world: World, browser: Browser, url: typeof AUTHORIZE_UR
   g.remove();
 }
 
+const AUTHORIZE_PARAMS = [
+  { text: "response_type=code", color: "#c7a3ff", explanation: "send me back a code" },
+  { text: "client_id=botify", color: "#ffd166", explanation: "who is asking" },
+  { text: "redirect_uri=https://app.botify.example/cb", color: "#7ee0ff", explanation: "where to send the answer" },
+  { text: "scope=visits:read", color: "#ff8fab", explanation: "what for" },
+];
+const REQUEST_BOX = { x: 290, y: 330, width: 1360, height: 400 };
+const REQUEST_ROW = { x: 360, first: 410, step: 64, explanationX: 1210 };
+
+function authorizeRequest(world: World) {
+  const g = el("g", { class: "authorize-request" }, world.layers.overlay);
+  el("rect", { class: "request-dim", x: -200, y: -200, width: 2400, height: 1600 }, g);
+  el("rect", { class: "url-box", rx: 20, ...REQUEST_BOX }, g);
+  const head = text(g, "", { class: "url-big", x: REQUEST_ROW.x, y: REQUEST_ROW.first });
+  el("tspan", { "font-weight": "700" }, head).textContent = "GET ";
+  el("tspan", {}, head).textContent = "https://visitstats.example/authorize";
+  AUTHORIZE_PARAMS.forEach((param, i) => {
+    const y = REQUEST_ROW.first + (i + 1) * REQUEST_ROW.step;
+    const row = text(g, "", { class: "url-big", x: REQUEST_ROW.x + 36, y });
+    el("tspan", { class: "url-separator" }, row).textContent = i === 0 ? "?" : "&";
+    el("tspan", { fill: param.color }, row).textContent = param.text;
+    text(g, param.explanation, { class: "url-explanation", x: REQUEST_ROW.explanationX, y, fill: param.color });
+  });
+  return world.add("authorize-request", g);
+}
+
 async function bumpHost(world: World, browser: Browser) {
   const host = browser.url.querySelector(".url-host");
   if (!host?.textContent) return;
@@ -274,9 +300,19 @@ export const channelsBeats: Beat<CoreCtx>[] = [
     },
   },
   {
+    id: "authorize-request",
+    async run({ world }, instant) {
+      await fadeIn(authorizeRequest(world), instant, { duration: 0.5 });
+    },
+  },
+  {
     id: "consent-page",
     async run({ world, browser }, instant) {
       if (!browser) return;
+      if (world.has("authorize-request")) {
+        await to(world.get("authorize-request"), { opacity: 0, duration: 0.4 }, instant);
+        world.remove("authorize-request");
+      }
       await arrive(await trip(world, "visitstats", "GET", "HTML", instant), instant);
       consentPage(browser.page);
       await fadeIn(browser.page, instant, { duration: 0.4 });

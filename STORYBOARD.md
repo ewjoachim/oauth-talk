@@ -128,7 +128,11 @@ which came in 2015.
   VisitStats; chips: leak-proof, JSON APIs. Then a NAT/firewall line around Botify, the
   browser and Bob: VisitStats' red arrow towards Botify stops at it ("VisitStats can't call
   Botify"). Then a 302 envelope bounces from VisitStats to the browser, bumps the address bar
-  to Botify's host, and rides on to Botify.
+  to Botify's host, and rides on to Botify. When the browser lands on `/authorize`, the scene
+  dims and the request is spelled out, one colored parameter per line with its meaning:
+  `response_type=code` (send me back a code), `client_id=botify` (who is asking),
+  `redirect_uri` (where to send the answer), `scope` (what for). Same colors as the full flow;
+  `state` joins in 2.8.
 - Explain: the most useful idea in the talk. The front channel goes *through the browser*
   (redirects, query strings): it ends up in history, logs and referrer headers, can be read by
   extensions, and can be tampered with. The client can't authenticate there. The back channel

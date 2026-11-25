@@ -71,7 +71,7 @@ password into Botify. How the token got there is section 3.
 
 ---
 layout: full
-clicks: 10
+clicks: 11
 ---
 
 <SlideTitle kicker="Channels" title="The two roads" />
@@ -99,6 +99,11 @@ VisitStats can never call Botify first. Bob's browser is inside too: it can reac
 browser asks Botify, which answers with a 302 redirect.
 
 [click] The redirect lands in the address bar: we're on VisitStats' authorization page now.
+
+[click] That URL, spelled out. response_type=code: send me back a code. client_id: who is
+asking, the ID Botify got when it registered. redirect_uri: where to send the answer, one of the
+URIs Botify registered. scope: what for. Everything is in the URL, so everything is in the front
+channel: visible, and leakable.
 
 [click] The browser loads it. VisitStats answers with a page: the consent screen.
 

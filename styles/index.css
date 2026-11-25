@@ -352,6 +352,15 @@
 }
 
 
+.request-dim {
+  fill: var(--bg);
+  opacity: 0.8;
+}
+
+.url-separator {
+  fill: var(--muted);
+}
+
 .url-box {
   fill: var(--surface);
   stroke: var(--border);
