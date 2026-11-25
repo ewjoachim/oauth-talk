@@ -7,12 +7,22 @@ const { $clicks } = useSlideContext();
 const [current, previous] = JWT.jwks.keys;
 const short = (n: string) => `${n.slice(0, 8)}…`;
 const NEXT = { kid: "vs-2027-05", n: "mT4wQb9Z…" };
+
+function algParts(full: string) {
+  return full
+    .split(/(\[[^\]]*\])/)
+    .filter(Boolean)
+    .map((part) => (part.startsWith("[") ? { text: part.slice(1, -1), added: true } : { text: part, added: false }));
+}
+
+const HS = algParts("H[MAC + ]S[HA-]256");
+const RS = algParts("R[SA + ]S[HA-]256");
 </script>
 
 <template>
   <div class="keys">
     <div class="row">
-      <span class="alg">HS256</span>
+      <span class="alg"><template v-for="(part, i) in HS" :key="i"><span v-if="part.added" class="grow" :class="{ on: $clicks >= 1 }" :style="{ '--n': part.text.length }">{{ part.text }}</span><template v-else>{{ part.text }}</template></template></span>
       <div class="holder">
         <RoleChip role="as">VisitStats</RoleChip>
         <span class="key secret">🔑 secret</span>
@@ -26,7 +36,7 @@ const NEXT = { kid: "vs-2027-05", n: "mT4wQb9Z…" };
     </div>
 
     <div class="row fade" :class="{ on: $clicks >= 2 }">
-      <span class="alg">RS256</span>
+      <span class="alg"><template v-for="(part, i) in RS" :key="i"><span v-if="part.added" class="grow on">{{ part.text }}</span><template v-else>{{ part.text }}</template></template></span>
       <div class="holder">
         <RoleChip role="as">VisitStats</RoleChip>
         <span class="key private">🔒 private key</span>
@@ -66,7 +76,7 @@ const NEXT = { kid: "vs-2027-05", n: "mT4wQb9Z…" };
 
 .row {
   display: grid;
-  grid-template-columns: 160px repeat(3, 1fr);
+  grid-template-columns: 280px repeat(3, 1fr);
   align-items: start;
   gap: 32px;
 }
@@ -77,6 +87,27 @@ const NEXT = { kid: "vs-2027-05", n: "mT4wQb9Z…" };
   font-size: 30px;
   font-weight: 700;
   color: var(--jwt-signature);
+}
+
+.grow {
+  display: inline-block;
+  vertical-align: bottom;
+  overflow: hidden;
+  white-space: pre;
+  font-weight: 400;
+  color: #c4c1cc;
+}
+
+.grow:not(.on) {
+  max-width: 0;
+}
+
+.grow[style] {
+  transition: max-width 0.5s ease;
+}
+
+.grow[style].on {
+  max-width: calc(var(--n) * 1ch);
 }
 
 .holder {

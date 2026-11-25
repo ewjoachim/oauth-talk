@@ -241,8 +241,8 @@ started.
 on the back channel. VisitStats checks the code is one it issued, then hashes the verifier: same challenge, that's the PKCE check. Whoever redeems the code is whoever
 started the flow.
 
-[click] Mallory. She gets Bob's browser to land on Botify's callback with her own code: a link,
-an iframe. Without state, Bob's Botify would get connected to Mallory's VisitStats, and Bob's
+[click] Mallory. She gets Bob's browser to land on Botify's callback with her own code, and her
+copy of Bob's state: a link, an iframe. Without state, Bob's Botify would get connected to Mallory's VisitStats, and Bob's
 data could flow to her. Her copy of Bob's state is useless: already spent. No matching state:
 rejected. (If asked: had she raced Bob's real callback with the leaked state, PKCE would still
 stop her: her code is bound to her own challenge, and Botify sends Bob's verifier.)

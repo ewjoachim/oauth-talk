@@ -251,7 +251,12 @@ export const pkceBeats: Beat<CoreCtx>[] = [
       world.add("csrf-path", path as unknown as SVGGElement);
       gsap.set(path, { opacity: 0 });
       await to(path, { opacity: 1, duration: 0.5 }, instant);
-      const forged = carrier(world, "forged", [{ id: "forged-code", label: "code", cls: "danger" }], start);
+      const forged = carrier(world, "forged", [
+        { id: "forged-state", label: "state", cls: "danger" },
+        { id: "forged-code", label: "code", cls: "danger" },
+      ], start);
+      gsap.set(world.get("forged-state"), { y: -STACK });
+      gsap.set(world.get("forged-code"), { y: 0 });
       if (instant) gsap.set(forged, AT_BOTIFY);
       else {
         await pop(forged, false);
@@ -260,7 +265,7 @@ export const pkceBeats: Beat<CoreCtx>[] = [
         await to(forged, { ...BROWSER_LEFT, duration: 0.3 }, false);
         await along(forged, pathOf(world, "frontIn"), false, AT_BOTIFY, false, 0.9);
       }
-      await pop(verdict(world, "csrf-no", false, { x: AT_BOTIFY.x + 90, y: AT_BOTIFY.y }), instant);
+      await pop(verdict(world, "csrf-no", false, { x: AT_BOTIFY.x + 90, y: AT_BOTIFY.y - STACK / 2 }), instant);
       const pill = chip(world, "csrf-pill", "no matching state", 460, 530, "danger");
       gsap.set(pill, { opacity: 0 });
       await to(pill, { opacity: 1, duration: 0.4 }, instant);
