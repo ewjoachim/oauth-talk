@@ -16,9 +16,9 @@ const RULES = [
   <div class="cimd">
     <section class="left">
       <pre><span class="method">GET</span> {{ AS_URL }}/authorize
-  ?client_id=<span class="link-doc">https://<b>{{ DOMAIN }}</b>/oauth/client.json</span>
-  &amp;redirect_uri=<span class="link-cb">https://<b>{{ DOMAIN }}</b>/cb</span>
-  &amp;code_challenge=…&amp;state=…</pre>
+  ?<span class="link-doc">client_id=https://<b>{{ DOMAIN }}</b>/oauth/client.json</span>
+  &amp;<span class="link-cb">redirect_uri=https://<b>{{ DOMAIN }}</b>/cb</span>
+  &amp;code_challenge=…&amp;<span class="link-state">state=…</span></pre>
 
       <div class="fetch fade" :class="{ on: $clicks >= 1 }">
         <div class="who"><RoleChip role="as">Botify</RoleChip> <span class="method">GET</span> <span class="link-doc">https://<b>{{ DOMAIN }}</b>/oauth/client.json</span></div>
@@ -109,15 +109,22 @@ pre {
 }
 
 .link-doc {
-  color: var(--accent-pale);
-  background: rgba(169, 115, 255, 0.25);
-  box-shadow: 0 0 0 4px rgba(169, 115, 255, 0.25);
+  color: #ffd166;
+  background: rgba(255, 209, 102, 0.16);
+  box-shadow: 0 0 0 4px rgba(255, 209, 102, 0.16);
 }
 
 .link-cb {
-  color: var(--front);
-  background: rgba(255, 115, 51, 0.18);
-  box-shadow: 0 0 0 4px rgba(255, 115, 51, 0.18);
+  color: #7ee0ff;
+  background: rgba(126, 224, 255, 0.16);
+  box-shadow: 0 0 0 4px rgba(126, 224, 255, 0.16);
+}
+
+.link-state {
+  border-radius: 4px;
+  color: #b8f2a0;
+  background: rgba(184, 242, 160, 0.14);
+  box-shadow: 0 0 0 4px rgba(184, 242, 160, 0.14);
 }
 
 pre b {
