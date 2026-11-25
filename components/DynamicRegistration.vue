@@ -14,7 +14,7 @@ const issued = ref(false);
 const sent = ref(false);
 const root = ref<HTMLElement>();
 const issuedValue = ref<HTMLElement>();
-const flight = ref<{ x: number; y: number; moving: boolean } | null>(null);
+const flight = ref<{ x: number; y: number; moving: boolean; landed?: boolean } | null>(null);
 let timers: ReturnType<typeof setTimeout>[] = [];
 
 const tool = computed(() => TOOLS[Math.floor(cell.value / APIS.length)]);
@@ -66,7 +66,7 @@ function register(step: number) {
   timers.push(setTimeout(() => (pressing.value = true), 450));
   timers.push(setTimeout(() => (issued.value = true), 1400));
   timers.push(setTimeout(() => fly(index), 1750));
-  timers.push(setTimeout(() => ((filled.value = [...filled.value, index]), (flight.value = null)), 2400));
+  timers.push(setTimeout(() => ((filled.value = [...filled.value, index]), flight.value && (flight.value = { ...flight.value, landed: true })), 2400));
   timers.push(setTimeout(() => register((step + 1) % CELLS), step + 1 === CELLS ? 3700 : 2650));
 }
 
@@ -134,7 +134,7 @@ onUnmounted(stop);
       </div>
     </section>
 
-    <span v-if="flight" class="flight" :class="{ moving: flight.moving }" :style="{ translate: `${flight.x}px ${flight.y}px` }">{{ clientId }}</span>
+    <span v-if="flight" class="flight" :class="{ moving: flight.moving, landed: flight.landed }" :style="{ translate: `${flight.x}px ${flight.y}px` }">{{ clientId }}</span>
   </div>
 </template>
 
@@ -336,6 +336,11 @@ onUnmounted(stop);
 
 .flight.moving {
   transition: translate 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.flight.landed {
+  opacity: 0;
+  transition: opacity 0.5s ease;
 }
 
 .right {
