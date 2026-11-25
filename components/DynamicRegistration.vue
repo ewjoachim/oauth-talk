@@ -14,6 +14,14 @@ const { $clicks } = useSlideContext();
         <span class="swap" :class="{ on: $clicks >= 1 && $clicks < 3 }">one random <span class="mono">client_id</span> per pair</span>
         <span class="swap bad" :class="{ on: $clicks >= 3 }">+1 client per install, never cleaned up</span>
       </div>
+      <div class="endpoint fade" :class="{ on: $clicks >= 1 }">
+        <span class="lane" />
+        <div class="door">
+          <span class="door-name">registration endpoint</span>
+          <span class="door-path">/register</span>
+        </div>
+        <span class="since">RFC 7591</span>
+      </div>
     </section>
 
     <section class="right">
@@ -65,6 +73,60 @@ const { $clicks } = useSlideContext();
 
 .swap.on {
   opacity: 1;
+}
+
+.endpoint {
+  margin-top: 30px;
+  display: flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: 0;
+}
+
+.lane {
+  position: relative;
+  width: 140px;
+  margin-right: 18px;
+  border-top: 4px solid var(--back);
+}
+
+.lane::after {
+  content: "";
+  position: absolute;
+  right: -16px;
+  top: -12px;
+  border: 10px solid transparent;
+  border-left: 16px solid var(--back);
+  border-right: none;
+}
+
+.door {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 16px 36px;
+  border: 2px solid var(--accent-soft);
+  border-radius: 18px;
+  background: var(--bg);
+}
+
+.door-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 30px;
+}
+
+.door-path {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  color: var(--muted);
+}
+
+.since {
+  margin-left: 30px;
+  font-size: 22px;
+  color: var(--muted);
 }
 
 .right {
