@@ -223,7 +223,7 @@ PKCE by 2.8. The graveyard is cut (see Reserve beats).
 Driven by clicks like the rest of the deck (no live typing). The token is a real RS256 JWT
 signed by a real key (`data/jwt.ts`): it decodes and verifies on jwt.io.
 
-**4.1 — Opaque or self-contained**
+**4.1 — Opaque token vs self-contained token**
 - Screen: two columns, same parties. Left, `<random string>`: the API calls `POST /introspect`
   (RFC 7662) on every check. Right, `<data> + <signature>`: the API reads the claims itself,
   with the AS's public key fetched once. Traits: a call per check / revoked instantly vs no

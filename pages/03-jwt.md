@@ -9,7 +9,7 @@ layout: full
 clicks: 3
 ---
 
-<SlideTitle kicker="JWT" title="Opaque or self-contained" />
+<SlideTitle kicker="JWT" title="Opaque token vs self-contained token" />
 <OpaqueVsJwt />
 
 <!--

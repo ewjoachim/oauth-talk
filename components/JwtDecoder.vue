@@ -88,9 +88,9 @@ const payloadLines = computed(() =>
             <div class="arg"><RoleChip role="as">private key</RoleChip></div>
             <div>)</div>
           </div>
-          <div class="verdict" :class="tampered ? 'no' : 'ok'">
-            <template v-if="tampered">✕ doesn't match</template>
-            <template v-else>✓ <RoleChip role="as">public key</RoleChip> <span class="kid">{{ JWT.header.kid }}</span></template>
+          <div class="verdicts">
+            <div class="verdict ok fade" :class="{ on: !tampered }">✓ <RoleChip role="as">public key</RoleChip> <span class="kid">{{ JWT.header.kid }}</span></div>
+            <div class="verdict no fade" :class="{ on: tampered }">✕ doesn't match</div>
           </div>
         </div>
       </section>
@@ -253,9 +253,15 @@ pre,
   font-size: 22px;
 }
 
-.verdict {
-  white-space: nowrap;
+.verdicts {
+  display: grid;
   margin-top: 24px;
+}
+
+.verdict {
+  grid-area: 1 / 1;
+  justify-self: start;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 12px;
