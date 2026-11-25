@@ -64,11 +64,6 @@ const tilt = (i: number) => ((i * 37) % 9) - 4;
         </tr>
       </tbody>
     </table>
-
-    <div class="footer fade" :class="{ on: $clicks >= 3 }">
-      <span>+ OpenID Connect on top</span>
-      <span>+ RFC 8414 · <code>/.well-known/oauth-authorization-server</code></span>
-    </div>
   </div>
 </template>
 
@@ -172,23 +167,6 @@ td {
 .after {
   color: var(--back);
   font-weight: 600;
-}
-
-.footer {
-  position: absolute;
-  left: 520px;
-  bottom: 40px;
-  display: flex;
-  gap: 48px;
-  font-size: 26px;
-  color: var(--accent-soft);
-}
-
-code {
-  padding: 0;
-  background: none;
-  font-family: var(--font-mono);
-  font-size: 24px;
 }
 
 .fade {

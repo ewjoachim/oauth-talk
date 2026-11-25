@@ -318,14 +318,12 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
 
 **6.1 — Ten years of patches, folded in**
 - Screen: RFC cards: 6749, 6750, 6819, 7636, 8252, browser-apps BCP, 9700 (8628, device flow,
-  left out: 2.1 doesn't fold it in). They pile up under an "OAuth 2.1" card, then a diff table 2.0 → 2.1. Footer: "+ OIDC on top · RFC 8414 AS metadata".
+  left out: 2.1 doesn't fold it in). They pile up under an "OAuth 2.1" card, then a diff table 2.0 → 2.1.
 - Explain: to implement 2.0 correctly, you had to read the core spec plus a stack of security
   documents that contradicted its original advice. 2.1 is not a new protocol, it's that stack
   folded in: PKCE required, implicit and password grants removed, exact redirect URI matching,
   no bearer tokens in query strings, public-client refresh tokens rotated or bound. Still an
-  IETF draft (-16, Sept 2026), widely implemented already. It doesn't compete with OIDC, which
-  works on 2.1 with the code flow. And OIDC discovery was generalised as RFC 8414 (AS metadata,
-  `/.well-known/oauth-authorization-server`) for non-OIDC servers: we'll need it in 7.
+  IETF draft (-16, Sept 2026), widely implemented already.
 
 **6.2 — The road ahead**: BCP · OAuth 2.1 lights up.
 
@@ -352,14 +350,17 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
   get a token, and Botify doesn't know the tool. We'll take them one at a time.
 
 **7.3 — Where do I get a token? The API says**
-- Screen: the tool, knowing only `https://api.botify.example/`, fetches
-  `https://api.botify.example/.well-known/oauth-protected-resource` →
+- Screen: a chain of two lookups. The tool, knowing only `https://api.botify.example/`, fetches
+  `https://api.botify.example/.well-known/oauth-protected-resource` (RFC 9728) →
   `{ "resource": …, "authorization_servers": ["https://auth.botify.example"],
-  "scopes_supported": […] }`. Then, from that AS, the metadata we saw in 6.1.
+  "scopes_supported": […] }`. Then `https://auth.botify.example/.well-known/oauth-authorization-server`
+  (RFC 8414) → `authorization_endpoint`, `token_endpoint`, `jwks_uri`…, with the mini doors from
+  5.3 and a "same JSON as OIDC discovery" callback.
 - Explain: the first question mark. The tool has only an API URL, and an API URL doesn't say
   who issues its tokens. RFC 9728 (2025), *Protected Resource Metadata*, lets the resource
   server publish that at a well-known address: "my tokens come from this AS, and I understand
-  these scopes". From there, the AS's own metadata (6.1) gives `/authorize` and `/token`. The
+  these scopes". From there, the AS's own metadata gives `/authorize` and `/token`: that's
+  OIDC discovery (5.3) generalised to plain OAuth servers, RFC 8414. The
   tool went from one URL to everything it needs to run a code flow. (It's a companion spec,
   not part of OAuth 2.1.) The AS and the API can even be run by different companies.
 
