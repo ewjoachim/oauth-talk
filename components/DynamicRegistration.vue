@@ -19,7 +19,6 @@ const { $clicks } = useSlideContext();
     <section class="right">
       <div class="exchange fade" :class="{ on: $clicks >= 1 }">
         <pre><span class="method">POST</span> {{ AS_URL }}/register
-<span class="noauth">no Authorization header</span>
 { "client_name": <span class="tint good">"Notebook"</span>,
   "redirect_uris": [ "https://<span class="tint good">notebook.example</span>/cb" ],
   "logo_uri": "https://<span class="tint good">notebook.example</span>/logo.png" }</pre>
@@ -28,7 +27,6 @@ const { $clicks } = useSlideContext();
 
       <div class="exchange fade" :class="{ on: $clicks >= 2 }">
         <pre><span class="method">POST</span> {{ AS_URL }}/register
-<span class="noauth">no Authorization header</span>
 { "client_name": <span class="tint evil">"Botify Official"</span>,
   "redirect_uris": [ "https://<span class="tint evil">evil.example</span>/cb" ],
   "logo_uri": "https://<span class="tint evil">evil.example</span>/botify.png" }</pre>
@@ -90,14 +88,6 @@ pre {
   font-size: 22px;
   line-height: 1.5;
   color: var(--text);
-}
-
-.noauth {
-  padding: 0 10px;
-  border: 2px dashed var(--jwt-signature);
-  border-radius: 8px;
-  color: var(--jwt-signature);
-  font-size: 20px;
 }
 
 .tint {
