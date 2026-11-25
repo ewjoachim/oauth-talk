@@ -15,9 +15,9 @@ watch(
     if (!on) return;
     timer = setInterval(() => {
       counts.value = counts.value.map((row, r) =>
-        row.map((count, c) => count + Math.round(Math.random() * INSTALLS[r][c] * 0.02)),
+        row.map((count, c) => count + Math.round(Math.random() * INSTALLS[r][c] * 0.05)),
       );
-    }, 300);
+    }, 700);
   },
   { immediate: true },
 );
@@ -50,7 +50,7 @@ onUnmounted(() => clearInterval(timer));
           <line x1="7" y1="25" x2="16" y2="25" />
         </svg>
         <span class="layer id" :class="{ on: mode === 'ids' }">{{ REGISTERED_IDS[row][col] }}</span>
-        <span class="installs" :class="{ on: installs }">+{{ counts[row][col].toLocaleString("en") }}</span>
+        <span class="installs" :class="{ on: installs }">+<RollingNumber :value="counts[row][col]" /></span>
       </div>
       <div class="url" :class="{ on: mode === 'urls' }" :style="{ gridRow: row + 2 }">
         {{ TOOL_DOMAINS[tool] }}/oauth/client.json
@@ -128,14 +128,14 @@ onUnmounted(() => clearInterval(timer));
   position: absolute;
   top: -14px;
   right: -10px;
-  padding: 0 10px;
+  padding: 2px 10px;
   border-radius: 999px;
   background: var(--danger);
   color: #1b1530;
   font-family: var(--font-mono);
   font-size: 17px;
   font-weight: 700;
-  line-height: 26px;
+  line-height: 1.3em;
   opacity: 0;
   transition: opacity 0.5s ease;
 }
