@@ -34,7 +34,7 @@ const TOKEN = `"token_endpoint": "${AS_URL}/token",`.padEnd(AUTHORIZE.length);
       <span class="label method">GET</span>
       <div>
         <div class="url"><span class="link-as">{{ AS_URL }}</span><span class="well-known">/.well-known/oauth-authorization-server</span><span class="rfc">RFC 8414</span></div>
-        <div class="url compare"><span class="link-as">{{ AS_URL }}</span><span class="well-known">/.well-known/openid-configuration</span><span class="rfc">OIDC discovery, same JSON</span></div>
+        <div class="url compare fade" :class="{ on: $clicks >= 3 }"><span class="link-as">{{ AS_URL }}</span><span class="well-known">/.well-known/openid-configuration</span><span class="rfc">OIDC discovery, same JSON</span></div>
         <pre>{ "issuer": <span class="link-as">"{{ AS_URL }}"</span>,
   {{ AUTHORIZE }} <span class="door-ref front"><span class="lane" /><span class="mini-door">authorization endpoint</span></span>
   {{ TOKEN }} <span class="door-ref back"><span class="lane" /><span class="mini-door">token endpoint</span></span>
@@ -42,7 +42,7 @@ const TOKEN = `"token_endpoint": "${AS_URL}/token",`.padEnd(AUTHORIZE.length);
       </div>
     </div>
 
-    <div class="step fade" :class="{ on: $clicks >= 3 }">
+    <div class="step fade" :class="{ on: $clicks >= 4 }">
       <span class="label">client_id</span>
       <div class="missing"><span class="mark">?</span>Botify has never heard of this tool</div>
     </div>
@@ -112,7 +112,7 @@ const TOKEN = `"token_endpoint": "${AS_URL}/token",`.padEnd(AUTHORIZE.length);
   color: var(--accent-pale);
 }
 
-.compare {
+.compare.fade.on {
   opacity: 0.55;
 }
 

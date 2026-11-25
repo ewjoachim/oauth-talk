@@ -43,7 +43,7 @@ know the tool. One at a time.
 
 ---
 layout: full
-clicks: 3
+clicks: 4
 ---
 
 <SlideTitle kicker="Protected Resource Metadata (PRM)" title="Ask the API" />
@@ -56,9 +56,11 @@ The tool only has an API URL. And an API URL doesn't say who issues its tokens.
 authorization server, and I understand these scopes." The API and the authorization server can
 even be run by different companies.
 
-[click] Then the authorization server's own metadata, RFC 8414. That's OIDC discovery from
-section 5, generalised to plain OAuth servers: the two doors, and PKCE support. From one URL,
-everything needed to run a code flow.
+[click] Then the authorization server's own metadata, RFC 8414: the two doors, and PKCE support.
+From one URL, everything needed to run a code flow.
+
+[click] Look familiar? That's OIDC discovery from section 5: same JSON, generalised to plain
+OAuth servers. Only the last part of the URL changes.
 
 [click] Almost everything. The tool still has no client_id: Botify has never heard of it.
 -->

@@ -352,8 +352,9 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
   get a token, and Botify doesn't know the tool. We'll take them one at a time.
 
 **7.3 — Ask the API** (kicker: Protected Resource Metadata (PRM))
-- Screen: a chain of two lookups, then a last beat "client_id ? Botify has never heard of this
-  tool". The tool, knowing only `https://api.botify.example/`, fetches
+- Screen: a chain of two lookups; then, dimmed under the RFC 8414 URL, the OIDC
+  `openid-configuration` URL for comparison; then a last beat "client_id ? Botify has never
+  heard of this tool". The tool, knowing only `https://api.botify.example/`, fetches
   `https://api.botify.example/.well-known/oauth-protected-resource` (RFC 9728) →
   `{ "resource": …, "authorization_servers": ["https://auth.botify.example"],
   "scopes_supported": […] }`. Then `https://auth.botify.example/.well-known/oauth-authorization-server`
