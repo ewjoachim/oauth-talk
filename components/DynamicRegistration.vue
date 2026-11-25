@@ -63,11 +63,11 @@ function register(step: number) {
   issued.value = false;
   sent.value = false;
   flight.value = null;
-  timers.push(setTimeout(() => (pressing.value = true), 200));
-  timers.push(setTimeout(() => (issued.value = true), 1150));
-  timers.push(setTimeout(() => fly(index), 1500));
-  timers.push(setTimeout(() => ((filled.value = [...filled.value, index]), (flight.value = null)), 2150));
-  timers.push(setTimeout(() => register((step + 1) % CELLS), step + 1 === CELLS ? 3500 : 2400));
+  timers.push(setTimeout(() => (pressing.value = true), 450));
+  timers.push(setTimeout(() => (issued.value = true), 1400));
+  timers.push(setTimeout(() => fly(index), 1750));
+  timers.push(setTimeout(() => ((filled.value = [...filled.value, index]), (flight.value = null)), 2400));
+  timers.push(setTimeout(() => register((step + 1) % CELLS), step + 1 === CELLS ? 3700 : 2650));
 }
 
 watch(
@@ -103,15 +103,19 @@ onUnmounted(stop);
 
     <section class="right">
       <BrowserWindow :url="`developers.${api.toLowerCase()}.example/apps/new`" class="portal fade" :class="{ on: $clicks === 0 }">
-        <div class="top"><div class="brand">{{ api }} <span>for developers</span></div><DevBadge /></div>
-        <div class="form">
-          <span class="label">Name</span>
-          <div class="field">{{ tool }}</div>
-          <span class="label">Redirect URI</span>
-          <div class="field mono">https://{{ TOOL_DOMAINS[tool] }}/cb</div>
-          <div class="register">Register<ClickCursor v-if="pressing" :key="cell" class="cursor" /></div>
-          <div class="issued" :class="{ on: issued }"><span class="label">client_id</span><span ref="issuedValue" class="mono value" :class="{ sent }">{{ clientId }}</span></div>
-        </div>
+        <Transition name="page" mode="out-in">
+          <div :key="cell">
+            <div class="top"><div class="brand">{{ api }} <span>for developers</span></div><DevBadge /></div>
+            <div class="form">
+              <span class="label">Name</span>
+              <div class="field">{{ tool }}</div>
+              <span class="label">Redirect URI</span>
+              <div class="field mono">https://{{ TOOL_DOMAINS[tool] }}/cb</div>
+              <div class="register">Register<ClickCursor v-if="pressing" :key="cell" class="cursor" /></div>
+              <div class="issued" :class="{ on: issued }"><span class="label">client_id</span><span ref="issuedValue" class="mono value" :class="{ sent }">{{ clientId }}</span></div>
+            </div>
+          </div>
+        </Transition>
       </BrowserWindow>
       <div class="exchange fade" :class="{ on: $clicks >= 1 }">
         <pre><span class="method">POST</span> <span class="tint as">{{ AS_URL }}</span><span class="tint path">/register</span>
@@ -210,6 +214,16 @@ onUnmounted(stop);
   font-size: 26px;
   font-weight: 600;
   color: var(--text);
+}
+
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.22s ease;
+}
+
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
 }
 
 .portal {
