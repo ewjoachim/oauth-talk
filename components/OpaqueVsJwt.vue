@@ -7,8 +7,12 @@ const { $clicks } = useSlideContext();
   <div class="opaque-vs-jwt">
     <section v-for="kind in ['opaque', 'jwt']" :key="kind" :class="kind">
       <div class="token">
-        <template v-if="kind === 'opaque'">&lt;random string&gt;</template>
-        <template v-else><span class="jwt-payload">&lt;data&gt;</span> + <span class="jwt-signature">&lt;signature&gt;</span></template>
+        <span class="stripe" />
+        <span class="name">ACCESS TOKEN</span>
+        <span class="inside">
+          <template v-if="kind === 'opaque'">&lt;random string&gt;</template>
+          <template v-else><span class="jwt-payload">&lt;data&gt;</span> + <span class="jwt-signature">&lt;signature&gt;</span></template>
+        </span>
       </div>
       <div class="link bearer" />
       <RoleChip role="api" class="party">VisitStats API</RoleChip>
@@ -68,19 +72,40 @@ section + section {
 }
 
 .token {
-  padding: 22px 30px;
+  position: relative;
+  box-sizing: border-box;
+  min-width: 420px;
+  height: 150px;
+  padding: 20px 28px;
   border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
   background: linear-gradient(135deg, #7d4ad6, #4b2c8f);
   box-shadow: 0 24px 50px -24px rgba(169, 115, 255, 0.7);
-  font-family: var(--font-mono);
-  font-size: 28px;
   color: #fff;
 }
 
-.jwt .token {
-  background: var(--surface);
-  border: 2px solid var(--border);
-  box-shadow: none;
+.stripe {
+  position: absolute;
+  top: 22px;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background: #15111f;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: 0.04em;
+}
+
+.inside {
+  font-family: var(--font-mono);
+  font-size: 26px;
 }
 
 .jwt-payload {
