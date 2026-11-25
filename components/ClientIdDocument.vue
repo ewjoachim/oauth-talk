@@ -18,7 +18,7 @@ const RULES = [
       <pre><span class="method">GET</span> {{ AS_URL }}/authorize
   ?<span class="link-doc">client_id=https://<b>{{ DOMAIN }}</b>/oauth/client.json</span>
   &amp;<span class="link-cb">redirect_uri=https://<b>{{ DOMAIN }}</b>/cb</span>
-  &amp;code_challenge=…&amp;<span class="link-state">state=…</span></pre>
+  &amp;code_challenge=…</pre>
 
       <div class="fetch fade" :class="{ on: $clicks >= 1 }">
         <div class="who"><RoleChip role="as">Botify</RoleChip> <span class="method">GET</span> <span class="link-doc">https://<b>{{ DOMAIN }}</b>/oauth/client.json</span></div>
@@ -120,12 +120,6 @@ pre {
   box-shadow: 0 0 0 4px rgba(126, 224, 255, 0.16);
 }
 
-.link-state {
-  border-radius: 4px;
-  color: #b8f2a0;
-  background: rgba(184, 242, 160, 0.14);
-  box-shadow: 0 0 0 4px rgba(184, 242, 160, 0.14);
-}
 
 pre b {
   font-weight: 700;

@@ -98,8 +98,8 @@ Each beat = one clicker press. **Screen** is what's shown; **Explain** is the po
 ## 2 · Core concepts — 9'
 
 Every slide carries the concept tracker (top right): servers, client, user & scopes,
-2 channels, 2 endpoints, tokens, grant types, state & PKCE. The current one is highlighted,
-earlier ones are ticked. Slide 1.3 shows the same list ("and brought"), minus state & PKCE,
+2 channels, 2 endpoints, tokens, grant types, PKCE. The current one is highlighted,
+earlier ones are ticked. Slide 1.3 shows the same list ("and brought"), minus PKCE,
 which came in 2015.
 
 **2.1 — The two parts of VisitStats**
@@ -135,8 +135,7 @@ which came in 2015.
   to Botify's host, and rides on to Botify. When the browser lands on `/authorize`, the scene
   dims and the request is spelled out, one colored parameter per line with its meaning:
   `response_type=code` (send me back a code), `client_id=botify` (who is asking),
-  `redirect_uri` (where to send the answer), `scope` (what for). Same colors as the full flow;
-  `state` joins in 2.8. Each envelope carries its payload as colored pills (authorize params,
+  `redirect_uri` (where to send the answer), `scope` (what for). Same colors as the full flow. Each envelope carries its payload as colored pills (authorize params,
   then `code`); a pill appears on one click and only moves on the next. Botify holds its
   `client_id` and client secret from the start. VisitStats keeps the `redirect_uri` until Bob
   allows, sends it back with the code, and both fly into the address bar; the code stays with
@@ -188,18 +187,20 @@ which came in 2015.
   the list is extensible, later RFCs add grants named with URNs (JWT bearer, device code, token
   exchange).
 
-**2.8 — The two attack scenarios: `state` and PKCE** *(~2')*
-- Screen: one slide. When Bob clicks Connect, Botify mints two random values. `state` comes
-  back on the callback and Botify checks it; the PKCE verifier's hash goes to `/authorize`, the
-  verifier itself to `/token`, and VisitStats checks they match. The attacker tries both attacks.
-- Explain: both bind the end of the flow to its start, like 1.0a's verifier. `state`: CSRF on
-  the callback; without it, an attacker can land *their* code in Bob's session, and Bob's Botify
-  account ends up connected to her VisitStats. PKCE (RFC 7636, 2015): code interception;
-  apps that can't keep a secret (mobile, SPA, CLI) are *public clients*, and a malicious app
-  registered for the same custom URL scheme can grab the code. Only the hash travels in the
-  front channel; the hash doesn't let you work back to the verifier. Built for mobile, now
-  required for everyone (security BCP, OAuth 2.1), because it also stops code *injection*.
-  When the AS supports PKCE, current guidance lets PKCE cover CSRF too.
+**2.8 — OAuth under attack!: PKCE** *(~2')*
+- Screen: one slide, no `state`. When Bob clicks Connect, Botify mints a verifier and hashes it
+  into the challenge. The challenge goes to `/authorize` (the attacker copies it, useless), the
+  code comes back (the attacker copies it), and the verifier goes to `/token`, where VisitStats
+  checks the hash. Attack 1, code injection: the attacker runs their own flow, then pushes their
+  code into Bob's callback; Botify redeems it with Bob's verifier, which doesn't hash to the
+  attacker's challenge. Attack 2, code interception: the attacker redeems Bob's copied code with
+  no verifier. Both end in `invalid_grant`.
+- Explain: PKCE binds the end of the flow to its start, like 1.0a's verifier. RFC 7636, 2015:
+  public clients (mobile, SPA, CLI) can't keep a secret, and a malicious app registered for the
+  same custom URL scheme can grab the code. Only the hash travels in the front channel. Built
+  for mobile, now required for everyone (security BCP, OAuth 2.1), because it also stops code
+  injection, the CSRF that `state` used to cover. `state` is left out on purpose: with PKCE
+  enforced, the BCP lets PKCE do that job.
 
 **2.9 — No secret needed** *(to build)*
 - Screen: back to 2.7's boxes. `authorization_code` gains the PKCE verifier; drop
@@ -215,8 +216,8 @@ which came in 2015.
 ## 3 · Grants — folded into §2
 
 The end-to-end authorization-code pass moved to the MCP finale (§8), the first time the whole
-flow is seen at once. Client credentials and refresh are covered by 2.6 and 2.7, `state` and
-PKCE by 2.8. The graveyard is cut (see Reserve beats).
+flow is seen at once. Client credentials and refresh are covered by 2.6 and 2.7, PKCE by
+2.8. The graveyard is cut (see Reserve beats).
 
 ## 4 · Interlude: JWT & JWKS — 3.5'
 
@@ -457,12 +458,12 @@ tool call, not an LLM.
   do DCR). Note what's *not* there: no `jwks_uri`. We'll see why in 8.11.
 
 **8.5 — The agent prepares**
-- Screen: agent's local state: `code_verifier`, `code_challenge`, `state`; its `client_id` is
+- Screen: agent's local state: `code_verifier`, `code_challenge`; its `client_id` is
   `https://agent.example/oauth/client.json`.
-- Explain: PKCE and `state` (2.8), generated per attempt. Nothing has left the agent yet.
+- Explain: PKCE (2.8), generated per attempt. Nothing has left the agent yet.
 
 **8.6 — To `/authorize`, through the browser**
-- Screen: browser opens `https://app.botify.com/oauth/authorize?response_type=code&client_id=https://agent.example/oauth/client.json&redirect_uri=…&code_challenge=…&code_challenge_method=S256&state=…&scope=read_write&resource=https://mcp.botify.com/`.
+- Screen: browser opens `https://app.botify.com/oauth/authorize?response_type=code&client_id=https://agent.example/oauth/client.json&redirect_uri=…&code_challenge=…&code_challenge_method=S256&scope=read_write&resource=https://mcp.botify.com/`.
 - Explain: the front channel (2.4). New here: `resource` (RFC 8707) names the server the token
   is for, so its `aud` will be the MCP server.
 
@@ -481,9 +482,9 @@ tool call, not an LLM.
 - Explain: the consent screen shows a domain the AS verified, not a self-asserted name (the
   DCR weakness of 7.4).
 
-**8.9 — Code back, `state` checked**
-- Screen: `302` → `redirect_uri?code=…&state=…`; agent compares `state` ✓.
-- Explain: the code comes back through the browser (2.4), and `state` is checked (2.8).
+**8.9 — Code back**
+- Screen: `302` → `redirect_uri?code=…`.
+- Explain: the code comes back through the browser (2.4).
 
 **8.10 — Code → token**
 - Screen: `POST https://app.botify.com/oauth/token/` with `grant_type=authorization_code`, `code`, `code_verifier`,

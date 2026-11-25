@@ -11,7 +11,7 @@ const CONCEPTS: { key: string; label: string; roles?: Role[] }[] = [
   { key: "endpoints", label: "2 endpoints" },
   { key: "tokens", label: "2 tokens" },
   { key: "grant-types", label: "grant types" },
-  { key: "pkce", label: "state & PKCE" },
+  { key: "pkce", label: "PKCE" },
 ];
 
 const props = defineProps<{ current: string; big?: boolean; dimmed?: string[] }>();

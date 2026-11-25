@@ -214,42 +214,45 @@ the pattern of the next section.
 
 ---
 layout: full
-clicks: 7
+clicks: 8
 ---
 
-<SlideTitle kicker="state & PKCE" title="The two attack scenarios" />
+<SlideTitle kicker="PKCE" title="OAuth under attack!" />
 <StageScene scene="pkce" />
 <ConceptTrack current="pkce" />
 
 <!--
-Same picture, plus an attacker, who would love a way in. When Bob clicks Connect, before anything leaves, Botify makes up two random values.
+Same picture, plus an attacker, who would love a way in. When Bob clicks Connect, before anything
+leaves, Botify makes up a secret for this one attempt.
 
-[click] state, and a verifier: two random strings, new for every attempt.
+[click] The verifier: a random string, new for every attempt. It stays at Botify.
 
-[click] From the verifier, Botify computes its SHA-256 hash: the challenge. That pair is PKCE
-(Proof Key for Code Exchange). The verifier stays home; what leaves is the challenge. You can't work back from the hash to the verifier.
+[click] From the verifier, Botify computes its SHA-256 hash: the challenge. That pair is PKCE,
+Proof Key for Code Exchange. You can't work back from the hash to the verifier.
 
-[click] state and challenge ride the front channel to the authorization endpoint. The attacker is
-watching: URLs leak, so they get a copy of both. Neither helps them: the challenge is a hash.
-VisitStats keeps the challenge next to the code it's about to issue.
+[click] The challenge rides the front channel to the authorization endpoint. The attacker is
+watching: URLs leak, so they get a copy. It doesn't help them: it's a hash. VisitStats keeps the
+challenge next to the code it's about to issue.
 
-[click] VisitStats issues a code, keeps a copy, and sends it back with state, untouched. The attacker copies the code on its way: it's in
-the URL. Botify checks the state is the one it made: this callback belongs to a flow Botify
-started.
+[click] VisitStats issues a code, keeps a copy, and sends it back through the browser. The
+attacker copies the code on its way: it's in the URL.
 
-[click] Then it forgets it: a state is good for one callback only. At the token endpoint, Botify sends the code and, for the first time, the verifier,
-on the back channel. VisitStats checks the code is one it issued, then hashes the verifier: same challenge, that's the PKCE check. Whoever redeems the code is whoever
-started the flow.
+[click] At the token endpoint, Botify sends the code and, for the first time, the verifier, on
+the back channel. VisitStats checks the code is one it issued, then hashes the verifier: same
+challenge. Whoever redeems the code is whoever started the flow.
 
-[click] The attacker gets Bob's browser to land on Botify's callback with their own code, and
-their copy of Bob's state: a link, an iframe. Without state, Bob's Botify would get connected to the attacker's VisitStats account, and Bob's
-data could flow to them. Their copy of Bob's state is useless: already spent. No matching state:
-rejected. (If asked: had they raced Bob's real callback with the leaked state, PKCE would still
-stop them: their code is bound to their own challenge, and Botify sends Bob's verifier.)
+[click] First attack. The attacker runs the same flow with their own VisitStats account. VisitStats
+now holds the attacker's code, tied to the attacker's challenge. The attacker keeps the code.
 
-[click] Or they use the code they copied. On a phone, a malicious app registered for the same
-redirect gets it just as easily. Without a client secret, nothing else stops them. With PKCE they have the code but not the
-verifier: invalid_grant. Built for mobile in 2015, required for everyone today. The attacker leaves empty-handed; Bob's data stays his.
+[click] They get Bob's browser to land on Botify's callback with that code: a link, an iframe.
+Botify takes it, as if Bob had just connected, and redeems it with the verifier from Bob's
+session. The code is genuine, but Bob's verifier doesn't hash to the attacker's challenge:
+invalid_grant. Without PKCE, Bob's Botify would now be wired to the attacker's account.
+
+[click] Second attack: the code they copied from Bob's flow. On a phone, a malicious app
+registered for the same redirect gets it just as easily. Without a client secret, nothing else
+stops them. With PKCE they have the code but not the verifier: invalid_grant. Built for mobile in
+2015, required for everyone today. The attacker leaves empty-handed; Bob's data stays his.
 -->
 
 ---
