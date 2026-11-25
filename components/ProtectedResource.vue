@@ -11,11 +11,16 @@ const TOKEN = `"token_endpoint": "${AS_URL}/token",`.padEnd(AUTHORIZE.length);
 <template>
   <div class="prm">
     <div class="step">
-      <span class="label"><RoleChip role="api">API URL</RoleChip></span>
-      <div class="start"><span class="link-api">{{ API_URL }}</span></div>
+      <span class="label method">GET</span>
+      <div>
+        <div class="url"><span class="link-api">{{ API_URL }}</span><span class="rfc">no token</span></div>
+        <pre class="fade" :class="{ on: $clicks >= 1 }"><span class="status">401 Unauthorized</span>
+WWW-Authenticate: Bearer resource_metadata=
+  "<span class="link-api">{{ API_URL.slice(0, -1) }}</span><span class="path">/.well-known/oauth-protected-resource</span>"</pre>
+      </div>
     </div>
 
-    <div class="step fade" :class="{ on: $clicks >= 1 }">
+    <div class="step fade" :class="{ on: $clicks >= 2 }">
       <span class="label method">GET</span>
       <div>
         <div class="url"><span class="link-api">{{ API_URL.slice(0, -1) }}</span><span class="well-known">/.well-known/oauth-protected-resource</span><span class="rfc">RFC 9728</span></div>
@@ -25,12 +30,12 @@ const TOKEN = `"token_endpoint": "${AS_URL}/token",`.padEnd(AUTHORIZE.length);
       </div>
     </div>
 
-    <div class="step fade" :class="{ on: $clicks >= 2 }">
+    <div class="step fade" :class="{ on: $clicks >= 3 }">
       <span class="label"><RoleChip role="as">issuer</RoleChip></span>
       <div class="start"><span class="link-as">{{ AS_URL }}</span></div>
     </div>
 
-    <div class="step fade" :class="{ on: $clicks >= 2 }">
+    <div class="step fade" :class="{ on: $clicks >= 3 }">
       <span class="label method">GET</span>
       <div>
         <div class="url"><span class="link-as">{{ AS_URL }}</span><span class="well-known">/.well-known/oauth-authorization-server</span><span class="rfc">RFC 8414</span></div>
@@ -38,7 +43,7 @@ const TOKEN = `"token_endpoint": "${AS_URL}/token",`.padEnd(AUTHORIZE.length);
   {{ AUTHORIZE }} <span class="door-ref front"><span class="lane" /><span class="mini-door">authorization endpoint</span></span>
   {{ TOKEN }} <span class="door-ref back"><span class="lane" /><span class="mini-door">token endpoint</span></span>
   "code_challenge_methods_supported": [ "S256" ], … }</pre>
-        <div class="url compare fade" :class="{ on: $clicks >= 3 }"><span class="link-as">{{ AS_URL }}</span><span class="well-known">/.well-known/openid-configuration</span><span class="rfc">OIDC discovery, same JSON</span></div>
+        <div class="url compare fade" :class="{ on: $clicks >= 4 }"><span class="link-as">{{ AS_URL }}</span><span class="well-known">/.well-known/openid-configuration</span><span class="rfc">OIDC discovery, same JSON</span></div>
       </div>
     </div>
 
@@ -51,7 +56,7 @@ const TOKEN = `"token_endpoint": "${AS_URL}/token",`.padEnd(AUTHORIZE.length);
   inset: 250px 120px 50px;
   display: grid;
   align-content: start;
-  gap: 30px;
+  gap: 22px;
 }
 
 .step {
@@ -106,6 +111,15 @@ const TOKEN = `"token_endpoint": "${AS_URL}/token",`.padEnd(AUTHORIZE.length);
 .rfc {
   background: var(--surface-2);
   color: var(--accent-pale);
+}
+
+.status {
+  font-weight: 700;
+  color: var(--danger);
+}
+
+.path {
+  color: var(--well-known);
 }
 
 .compare {

@@ -49,16 +49,19 @@ know the tool. One at a time.
 
 ---
 layout: full
-clicks: 3
+clicks: 4
 ---
 
 <SlideTitle kicker="Protected Resource Metadata (PRM)" title="Where is your front door?" />
 <ProtectedResource />
 
 <!--
-The tool only has an API URL. And an API URL doesn't say who issues its tokens.
+The tool only has an API URL, and an API URL doesn't say who issues its tokens. So it just
+calls it, with no token.
 
-[click] RFC 9728, 2025: the API publishes it at a well-known address. "My tokens come from this
+[click] 401. And in the WWW-Authenticate header, a pointer: where to read about this API.
+
+[click] RFC 9728, 2025: the API publishes it at that well-known address. "My tokens come from this
 authorization server, and I understand these scopes." The API and the authorization server can
 even be run by different companies.
 
