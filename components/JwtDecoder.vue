@@ -180,18 +180,15 @@ const payloadLines = computed(() =>
 }
 
 .token .dot {
-  border-radius: 4px;
   transition:
     color 0.5s ease,
-    background-color 0.5s ease,
-    box-shadow 0.5s ease;
+    margin 0.5s ease;
 }
 
 .token.split .dot {
-  color: var(--bg);
+  margin: 0 0.6ch;
+  color: var(--text);
   font-weight: 700;
-  background: var(--text);
-  box-shadow: 0 0 0 3px var(--text);
 }
 
 .jwt-header {
