@@ -329,19 +329,20 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
 
 ## 7 · Clients in an open world — 3.5'
 
-**7.1 — The Stage flips**
-- Screen: Botify moves to the AS + RS side. Acme's dashboard (confidential) and CLI (public),
-  an AI agent appear as clients.
+**7.1 — Now Botify issues the tokens**
+- Screen: ■ Botify → ▲◆ VisitStats. VisitStats fades, Botify slides to its place and becomes
+  ▲ authorization server + ◆ API. Then three clients arrow in: Acme dashboard (confidential:
+  client secret, or a private key), Acme CLI and AI agent (public: PKCE · exact redirect URI).
 - Explain: everything so far was Botify as a client. Now customers build on Botify data, and
   we're the ones issuing tokens. Same rules as section 2: confidential clients authenticate at
   `/token` (a secret, or better a key: `private_key_jwt`), public clients rely on PKCE and
   exact redirect URIs.
 
-**7.2 — An open world**
-- Screen: so far, each client was hand-configured: Acme's dashboard has Botify's endpoints and
-  its `client_id` typed into a config file. Next to it, a generic tool (a notebook, a BI tool,
-  an assistant) with a single empty field: "API URL". Two question marks appear: one above the
-  tool ("where do I get a token?"), one above Botify ("who is this tool?").
+**7.2 — Nobody introduced them**
+- Screen: Acme dashboard's config (endpoints, `client_id`, secret) with the "by hand · in
+  advance" sticker from 2.2. Then "Any tool" with a single "API URL" field, dashed arrow to
+  Botify. Two question pills: purple on the tool ("where do I get a token"), pink on Botify
+  ("who is this tool").
 - Explain: everything we've seen assumes the client and the server were introduced
   beforehand: a developer read Botify's docs, copied the endpoints, registered the app and got
   a `client_id`. That works for Acme's own dashboard. But more and more tools are generic:
@@ -349,8 +350,9 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
   user chooses. Nobody introduced them. Two things are missing: the tool doesn't know where to
   get a token, and Botify doesn't know the tool. We'll take them one at a time.
 
-**7.3 — Where do I get a token? The API says**
-- Screen: a chain of two lookups. The tool, knowing only `https://api.botify.example/`, fetches
+**7.3 — Ask the API** (kicker: Protected Resource Metadata (PRM))
+- Screen: a chain of two lookups, then a last beat "client_id ? Botify has never heard of this
+  tool". The tool, knowing only `https://api.botify.example/`, fetches
   `https://api.botify.example/.well-known/oauth-protected-resource` (RFC 9728) →
   `{ "resource": …, "authorization_servers": ["https://auth.botify.example"],
   "scopes_supported": […] }`. Then `https://auth.botify.example/.well-known/oauth-authorization-server`
@@ -364,10 +366,11 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
   tool went from one URL to everything it needs to run a code flow. (It's a companion spec,
   not part of OAuth 2.1.) The AS and the API can even be run by different companies.
 
-**7.4 — Who is this tool? Dynamic Client Registration, and its problems**
-- Screen: the second question mark. Grid N tools × M APIs, each cell a manual dev-portal form.
-  Then `POST /register` with metadata → `client_id`; the grid fills with random IDs, a fake
-  "Acme Official" registration slips in, the client table keeps growing.
+**7.4 — Who is this tool?** (kicker: Dynamic Client Registration (DCR))
+- Screen: grid 4 tools × 3 APIs, each cell a form icon ("N×M forms, by hand"). Then
+  `POST /register` → `201 client_id`, the cells turn into random IDs. Then a "Botify Official"
+  registration from evil.example, also 201 ("no auth, any name"). Then red "+312", "+7,820"…
+  install counts on every cell ("+1 client per install, never cleaned up").
 - Explain: the tool can now reach `/authorize`, but it has no `client_id`, and Botify has never
   heard of it. Nobody can fill in N×M forms. RFC 7591 (2015) lets the client register itself
   through an API: name, redirect URIs, logo → a `client_id`. But in an open ecosystem that
@@ -375,8 +378,11 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
   self-asserted, which makes consent-screen phishing easy; and every install registers a new
   client, so the table grows forever and the IDs mean nothing.
 
-**7.5 — Client ID Metadata Documents (CIMD)**
-- Screen: `client_id = https://tool.example/oauth/client.json`; the AS fetches it. Grid collapses.
+**7.5 — The client_id is a URL** (kicker: Client ID Metadata Documents (CIMD))
+- Screen: `/authorize?client_id=https://notebook.example/oauth/client.json&redirect_uri=…`. Then
+  Botify GETs that URL: the JSON (client_id, name, logo, redirect_uris), "only whoever controls
+  notebook.example can publish this". Then the grid again, one green URL per tool spanning all
+  APIs ("one ID per tool, everywhere · nothing stored"). Then the rule of thumb row.
 - Explain: the `client_id` *is* an HTTPS URL. The AS fetches the JSON there (name, logo,
   `redirect_uris`, maybe `jwks_uri`). Trust is anchored in the domain: only whoever controls
   tool.example can publish that document, and codes only go to redirect URIs it lists. No
@@ -388,6 +394,8 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
   native apps can still be impersonated. Status: an IETF working-group draft (2026), young
   but already supported by real servers. Rule of thumb: pre-registration for known partners,
   CIMD for open ecosystems, DCR as fallback for servers that don't support CIMD yet.
+
+**7.6 — The road ahead**: PRM · CIMD lights up.
 
 ## 8 · MCP: the live demo — 6.5'
 

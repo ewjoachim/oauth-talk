@@ -42,6 +42,10 @@ src: ./pages/05-oauth21.md
 ---
 
 ---
+src: ./pages/06-open-world.md
+---
+
+---
 clicks: 49
 ---
 

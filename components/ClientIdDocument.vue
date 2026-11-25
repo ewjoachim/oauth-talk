@@ -1,0 +1,176 @@
+<script setup lang="ts">
+import { useSlideContext } from "@slidev/client";
+import { AS_URL } from "../data/openWorld";
+
+const { $clicks } = useSlideContext();
+
+const DOC = "https://notebook.example/oauth/client.json";
+const RULES = [
+  { who: "known partner", how: "pre-registration" },
+  { who: "open ecosystem", how: "CIMD" },
+  { who: "server without CIMD", how: "DCR" },
+];
+</script>
+
+<template>
+  <div class="cimd">
+    <section class="left">
+      <pre><span class="method">GET</span> {{ AS_URL }}/authorize
+  ?client_id=<span class="link-doc">{{ DOC }}</span>
+  &amp;redirect_uri=<span class="link-cb">https://notebook.example/cb</span>
+  &amp;code_challenge=…&amp;state=…</pre>
+
+      <div class="fetch fade" :class="{ on: $clicks >= 1 }">
+        <div class="who"><RoleChip role="as">Botify</RoleChip> <span class="method">GET</span> <span class="link-doc">{{ DOC }}</span></div>
+        <pre>{ "client_id": <span class="link-doc">"{{ DOC }}"</span>,
+  "client_name": "Notebook",
+  "logo_uri": "https://notebook.example/logo.png",
+  "redirect_uris": [ <span class="link-cb">"https://notebook.example/cb"</span> ] }</pre>
+        <div class="trust">only whoever controls <span class="domain">notebook.example</span> can publish this</div>
+      </div>
+    </section>
+
+    <section class="right fade" :class="{ on: $clicks >= 2 }">
+      <RegistrationGrid mode="urls" />
+      <div class="caption">one ID per tool, everywhere · nothing stored</div>
+    </section>
+
+    <div class="rules fade" :class="{ on: $clicks >= 3 }">
+      <div v-for="rule in RULES" :key="rule.how" class="rule">
+        <span class="when">{{ rule.who }}</span>
+        <span class="arrow">→</span>
+        <span class="how">{{ rule.how }}</span>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.cimd {
+  position: absolute;
+  inset: 250px 120px 50px;
+  display: grid;
+  grid-template-columns: 880px 1fr;
+  grid-template-rows: auto 1fr;
+  column-gap: 60px;
+}
+
+.left {
+  display: grid;
+  align-content: start;
+  gap: 30px;
+}
+
+pre {
+  margin: 0;
+  padding: 14px 22px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 2px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 22px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.method {
+  font-weight: 700;
+}
+
+.fetch {
+  display: grid;
+  gap: 12px;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  white-space: nowrap;
+}
+
+.who :deep(.role-chip) {
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.link-doc,
+.link-cb {
+  border-radius: 4px;
+}
+
+.link-doc {
+  color: var(--accent-pale);
+  background: rgba(169, 115, 255, 0.25);
+  box-shadow: 0 0 0 4px rgba(169, 115, 255, 0.25);
+}
+
+.link-cb {
+  color: var(--front);
+  background: rgba(255, 115, 51, 0.18);
+  box-shadow: 0 0 0 4px rgba(255, 115, 51, 0.18);
+}
+
+.trust {
+  font-size: 26px;
+  color: var(--accent-soft);
+}
+
+.domain {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.right {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 30px;
+}
+
+.caption {
+  font-size: 26px;
+  color: var(--back);
+}
+
+.rules {
+  grid-column: 1 / -1;
+  align-self: end;
+  display: flex;
+  gap: 60px;
+}
+
+.rule {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 28px;
+  white-space: nowrap;
+}
+
+.when {
+  color: var(--muted);
+}
+
+.arrow {
+  color: var(--muted);
+}
+
+.how {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.fade {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.fade.on {
+  opacity: 1;
+}
+</style>
