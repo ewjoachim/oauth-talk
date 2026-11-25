@@ -19,7 +19,6 @@ const CHANGES = [
   { what: "password grant", before: "allowed", after: "removed" },
   { what: "redirect URI", before: "pattern match", after: "exact match" },
   { what: "token in query string", before: "allowed", after: "forbidden" },
-  { what: "public client refresh", before: "anything", after: "rotated or bound" },
 ];
 
 const PER_ROW = 4;

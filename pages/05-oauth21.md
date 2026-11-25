@@ -16,7 +16,7 @@ with the patches applied. Still an IETF draft, number 16, widely implemented alr
 
 [click] What changes. PKCE is required for every code flow. Two insecure grants are gone, implicit
 and password: we never even showed them, and that's the point. Redirect URIs match exactly. No tokens in
-query strings. Refresh tokens for public clients are rotated or bound to the client.
+query strings.
 -->
 
 ---

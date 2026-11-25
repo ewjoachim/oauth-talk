@@ -322,7 +322,7 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
 - Explain: to implement 2.0 correctly, you had to read the core spec plus a stack of security
   documents that contradicted its original advice. 2.1 is not a new protocol, it's that stack
   folded in: PKCE required, implicit and password grants removed, exact redirect URI matching,
-  no bearer tokens in query strings, public-client refresh tokens rotated or bound. Still an
+  no bearer tokens in query strings. Still an
   IETF draft (-16, Sept 2026), widely implemented already.
 
 **6.2 — The road ahead**: BCP · OAuth 2.1 lights up.
