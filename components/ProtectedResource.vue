@@ -117,7 +117,7 @@ const TOKEN = `"token_endpoint": "${AS_URL}/token",`.padEnd(AUTHORIZE.length);
 }
 
 .compare.fade.on {
-  opacity: 0.55;
+  opacity: 0.8;
 }
 
 pre {
