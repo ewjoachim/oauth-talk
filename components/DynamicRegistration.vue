@@ -19,18 +19,20 @@ const { $clicks } = useSlideContext();
     <section class="right">
       <div class="exchange fade" :class="{ on: $clicks >= 1 }">
         <pre><span class="method">POST</span> {{ AS_URL }}/register
-{ "client_name": "Notebook",
-  "redirect_uris": [ "https://notebook.example/cb" ],
-  "logo_uri": "https://notebook.example/logo.png" }</pre>
+<span class="noauth">no Authorization header</span>
+{ "client_name": <span class="tint good">"Notebook"</span>,
+  "redirect_uris": [ "https://<span class="tint good">notebook.example</span>/cb" ],
+  "logo_uri": "https://<span class="tint good">notebook.example</span>/logo.png" }</pre>
         <div class="response"><span class="status ok">201</span><span class="mono">{ "client_id": "c_8f3k2q" }</span></div>
       </div>
 
       <div class="exchange fade" :class="{ on: $clicks >= 2 }">
         <pre><span class="method">POST</span> {{ AS_URL }}/register
-{ "client_name": <span class="bad">"Botify Official"</span>,
-  "redirect_uris": [ "https://evil.example/cb" ],
-  "logo_uri": "https://evil.example/botify.png" }</pre>
-        <div class="response"><span class="status bad-status">201</span><span class="mono">{ "client_id": "c_m4l1c3" }</span><span class="note bad">no auth, any name</span></div>
+<span class="noauth">no Authorization header</span>
+{ "client_name": <span class="tint evil">"Botify Official"</span>,
+  "redirect_uris": [ "https://<span class="tint evil">evil.example</span>/cb" ],
+  "logo_uri": "https://<span class="tint evil">evil.example</span>/botify.png" }</pre>
+        <div class="response"><span class="status ok">201</span><span class="mono">{ "client_id": "c_m4l1c3" }</span><span class="note bad">accepted, like any other</span></div>
       </div>
     </section>
   </div>
@@ -90,6 +92,31 @@ pre {
   color: var(--text);
 }
 
+.noauth {
+  padding: 0 10px;
+  border: 2px dashed var(--jwt-signature);
+  border-radius: 8px;
+  color: var(--jwt-signature);
+  font-size: 20px;
+}
+
+.tint {
+  border-radius: 4px;
+}
+
+.tint.good {
+  color: var(--accent-pale);
+  background: rgba(169, 115, 255, 0.25);
+  box-shadow: 0 0 0 4px rgba(169, 115, 255, 0.25);
+}
+
+.tint.evil {
+  color: var(--danger);
+  font-weight: 700;
+  background: rgba(255, 92, 122, 0.18);
+  box-shadow: 0 0 0 4px rgba(255, 92, 122, 0.18);
+}
+
 .method {
   font-weight: 700;
 }
@@ -116,10 +143,6 @@ pre {
 
 .status.ok {
   color: var(--back);
-}
-
-.status.bad-status {
-  color: var(--danger);
 }
 
 .bad {
