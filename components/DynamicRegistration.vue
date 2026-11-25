@@ -35,7 +35,7 @@ const { $clicks } = useSlideContext();
 
       <div class="exchange fade" :class="{ on: $clicks >= 2 }">
         <pre><span class="method">POST</span> <span class="tint as">{{ AS_URL }}</span><span class="tint path">/register</span>
-{ "client_name": <span class="tint fake">"Botify Official"</span>,
+{ "client_name": <span class="tint evil">"Botify Official"</span>,
   "redirect_uris": [ "https://<span class="tint evil">evil.example</span>/cb" ],
   "logo_uri": "https://<span class="tint evil">evil.example</span>/botify.png" }</pre>
         <div class="response"><span class="status ok">201</span><span class="mono">{ "client_id": "c_m4l1c3" }</span><span class="note bad">accepted, like any other</span></div>
@@ -184,18 +184,11 @@ pre {
   box-shadow: 0 0 0 4px rgba(169, 115, 255, 0.25);
 }
 
-.tint.fake {
+.tint.evil {
   color: var(--jwt-signature);
   font-weight: 700;
   background: rgba(255, 184, 107, 0.2);
   box-shadow: 0 0 0 4px rgba(255, 184, 107, 0.2);
-}
-
-.tint.evil {
-  color: var(--danger);
-  font-weight: 700;
-  background: rgba(255, 92, 122, 0.18);
-  box-shadow: 0 0 0 4px rgba(255, 92, 122, 0.18);
 }
 
 .method {
