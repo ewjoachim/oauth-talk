@@ -218,12 +218,19 @@ onUnmounted(stop);
 
 .page-enter-active,
 .page-leave-active {
-  transition: opacity 0.22s ease;
+  transition:
+    opacity 0.22s ease,
+    translate 0.22s ease;
 }
 
-.page-enter-from,
+.page-enter-from {
+  opacity: 0;
+  translate: 0 40px;
+}
+
 .page-leave-to {
   opacity: 0;
+  translate: 0 -40px;
 }
 
 .portal {
