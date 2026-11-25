@@ -28,6 +28,7 @@
   --jwt-header: #c9c4d6;
   --jwt-payload: var(--accent-pale);
   --jwt-signature: #ffb86b;
+  --well-known: #ffd166;
 
   --font-display: "Space Grotesk", Arial, sans-serif;
   --font-body: "Inter", sans-serif;
@@ -716,7 +717,7 @@
 
 .well-known {
   border-radius: 4px;
-  color: var(--text);
-  background: rgba(244, 242, 250, 0.12);
-  box-shadow: 0 0 0 4px rgba(244, 242, 250, 0.12);
+  color: var(--well-known);
+  background: rgba(255, 209, 102, 0.16);
+  box-shadow: 0 0 0 4px rgba(255, 209, 102, 0.16);
 }
