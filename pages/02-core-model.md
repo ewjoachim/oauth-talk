@@ -77,7 +77,7 @@ password into Botify. How the token got there is section 3.
 
 ---
 layout: full
-clicks: 13
+clicks: 14
 ---
 
 <SlideTitle kicker="Channels" title="The two roads" />
@@ -124,6 +124,10 @@ channel: visible, and leakable.
 [click] The browser follows it, and Botify gets the code. That's why the flow goes through the
 browser at all. Rule: only short-lived, single-use, useless-on-their-own things in the front
 channel.
+
+[click] Last step, on the back channel: Botify posts the code and its client secret to VisitStats,
+and gets JSON back: an access token and a refresh token. The secret and the tokens never touch
+the browser.
 -->
 
 ---

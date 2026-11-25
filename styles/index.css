@@ -563,6 +563,10 @@
   stroke: var(--back);
 }
 
+.envelope.back .envelope-tag {
+  fill: var(--back);
+}
+
 
 
 

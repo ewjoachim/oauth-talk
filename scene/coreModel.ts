@@ -131,6 +131,10 @@ function settle(instant: boolean) {
   return instant ? Promise.resolve() : new Promise<void>((resolve) => gsap.delayedCall(0.5, resolve));
 }
 
+function linger(instant: boolean) {
+  return instant ? Promise.resolve() : new Promise<void>((resolve) => gsap.delayedCall(1.6, resolve));
+}
+
 function envelope(world: World, tag: string) {
   const g = el("g", { class: "envelope" }, world.layers.overlay);
   el("rect", { x: -40, y: -28, width: 80, height: 56, rx: 8 }, g);
@@ -139,23 +143,130 @@ function envelope(world: World, tag: string) {
   return { g, label };
 }
 
-async function trip(world: World, side: "botify" | "visitstats", request: string, response: string, instant: boolean) {
+type Payload = { label: string; color: string }[];
+
+const PAYLOAD = {
+  client: { label: "client_id", color: "#ffd166" },
+  redirect: { label: "redirect_uri", color: "#7ee0ff" },
+  scope: { label: "scope", color: "#ff8fab" },
+  code: { label: "code", color: "var(--front)" },
+  secret: { label: "client secret", color: "var(--role-client)" },
+  access: { label: "access token", color: "var(--accent-pale)" },
+  refresh: { label: "refresh token", color: "#8fe3a8" },
+};
+const AUTHORIZE_PAYLOAD = [PAYLOAD.client, PAYLOAD.redirect, PAYLOAD.scope];
+const PAYLOAD_STEP = 54;
+const PAYLOAD_DX = { botify: -90, visitstats: 90 };
+
+function payloadChip(parent: SVGGElement, item: Payload[number], y: number) {
+  const width = monoWidth(item.label, 22) + 36;
+  const row = el("g", { class: "stage-chip", transform: `translate(0 ${y})` }, parent);
+  el("rect", { x: -width / 2, y: -22, width, height: 44, rx: 22, style: `stroke: ${item.color}` }, row);
+  text(row, item.label, { x: 0, y: 8, "text-anchor": "middle", style: `fill: ${item.color}` });
+  return row;
+}
+
+function payload(parent: SVGGElement, items: Payload, direction = 1, dx = 0) {
+  const g = el("g", { class: "payload", transform: `translate(${dx} 0)` }, parent);
+  items.forEach((item, i) => payloadChip(g, item, direction * (72 + i * PAYLOAD_STEP)));
+  return g;
+}
+
+async function swapPayload(g: SVGGElement, label: SVGTextElement, response: string, items: Payload, instant: boolean, direction = 1, dx = 0) {
+  const old = g.querySelector(".payload");
+  await to([label, ...(old ? [old] : [])], { opacity: 0, duration: 0.15 }, instant);
+  old?.remove();
+  label.textContent = response;
+  const next = payload(g, items, direction, dx);
+  gsap.set(next, { opacity: 0 });
+  await to([label, next], { opacity: 1, duration: 0.25 }, instant);
+}
+
+async function trip(
+  world: World,
+  side: "botify" | "visitstats",
+  request: string,
+  response: string,
+  instant: boolean,
+  carry: { out?: Payload; back?: Payload; keep?: Payload[number] } = {},
+) {
   const { g, label } = envelope(world, instant ? response : request);
+  const dx = PAYLOAD_DX[side];
+  payload(g, (instant ? carry.back : carry.out) ?? [], 1, dx);
   if (instant) {
     gsap.set(g, BROWSER_EDGE[side]);
+    if (carry.keep) keepAtBotify(world, carry.keep);
     return world.add("in-flight", g);
   }
   const lane = pathOf(world, LANE_TO[side]);
   gsap.set(g, { ...BROWSER_EDGE[side], opacity: 0 });
   await to(g, { opacity: 1, duration: 0.3 }, false);
-  await settle(false);
+  await (carry.out?.length ? linger(false) : settle(false));
   await along(g, lane, false, AT_SERVER[side], false, 1.1);
-  await to(label, { opacity: 0, duration: 0.15 }, false);
-  label.textContent = response;
-  await to(label, { opacity: 1, duration: 0.15 }, false);
-  await settle(false);
+  if (carry.keep) {
+    const kept = keepAtBotify(world, carry.keep);
+    gsap.set(kept, { x: AT_SERVER[side].x + dx, y: AT_SERVER[side].y + 72 });
+    g.querySelector(".payload")?.remove();
+    await to(kept, { ...KEPT_AT_BOTIFY, duration: 0.7, ease: "power2.inOut" }, false);
+  }
+  await swapPayload(g, label, response, carry.back ?? [], false, 1, dx);
+  await (carry.back?.length ? linger(false) : settle(false));
   await along(g, lane, true, BROWSER_EDGE[side], false, 1.1);
   return world.add("in-flight", g);
+}
+
+const BACK_ENVELOPE = { botify: { x: 560, y: 740 }, visitstats: { x: 1360, y: 740 } };
+const KEPT_AT_BOTIFY = { x: 220, y: 860 };
+
+function keepAtBotify(world: World, item: Payload[number]) {
+  const g = el("g", { class: "kept" }, world.layers.objects);
+  payloadChip(g, item, 0);
+  gsap.set(g, KEPT_AT_BOTIFY);
+  return world.add("kept-code", g);
+}
+
+function tokensAtBotify(world: World) {
+  const g = el("g", { class: "kept" }, world.layers.objects);
+  payloadChip(g, PAYLOAD.refresh, 0);
+  payloadChip(g, PAYLOAD.access, PAYLOAD_STEP);
+  gsap.set(g, { x: KEPT_AT_BOTIFY.x, y: KEPT_AT_BOTIFY.y - PAYLOAD_STEP / 2 });
+  return world.add("kept-tokens", g);
+}
+
+async function tokenTrip(world: World, instant: boolean) {
+  const g = el("g", { class: "envelope back" }, world.layers.overlay);
+  el("rect", { x: -40, y: -28, width: 80, height: 56, rx: 8 }, g);
+  el("path", { d: "M-40 -26 L0 0 L40 -26" }, g);
+  const label = text(g, instant ? "JSON" : "POST", { class: "envelope-tag", x: 0, y: 21, "text-anchor": "middle" });
+  world.add("token-trip", g);
+  const kept = world.has("kept-code") ? world.get("kept-code") : undefined;
+  if (instant) {
+    kept?.remove();
+    g.remove();
+    tokensAtBotify(world);
+    return;
+  }
+  gsap.set(g, { ...BACK_ENVELOPE.botify, opacity: 0 });
+  if (kept) await to(kept, { x: BACK_ENVELOPE.botify.x, y: BACK_ENVELOPE.botify.y - 72, duration: 0.7, ease: "power2.inOut" }, false);
+  const outgoing = payload(g, [PAYLOAD.code, PAYLOAD.secret], -1);
+  const secret = outgoing.children[1];
+  gsap.set(secret, { opacity: 0 });
+  kept?.remove();
+  await to(g, { opacity: 1, duration: 0.3 }, false);
+  await to(secret, { opacity: 1, duration: 0.3 }, false);
+  await linger(false);
+  await to(g, { ...BACK_ENVELOPE.visitstats, duration: 1.2, ease: "power1.inOut" }, false);
+  await swapPayload(g, label, "JSON", [PAYLOAD.access, PAYLOAD.refresh], false, -1);
+  await linger(false);
+  await to(g, { ...BACK_ENVELOPE.botify, duration: 1.2, ease: "power1.inOut" }, false);
+  const tokens = tokensAtBotify(world);
+  gsap.set(tokens, { x: BACK_ENVELOPE.botify.x, y: BACK_ENVELOPE.botify.y - 72 - PAYLOAD_STEP });
+  g.querySelector(".payload")?.remove();
+  await Promise.all([
+    to(tokens, { x: KEPT_AT_BOTIFY.x, y: KEPT_AT_BOTIFY.y - PAYLOAD_STEP / 2, duration: 0.8, ease: "power2.inOut" }, false),
+    to(g, { opacity: 0, duration: 0.4 }, false),
+  ]);
+  g.remove();
 }
 
 async function arrive(g: SVGGElement, instant: boolean) {
@@ -311,7 +422,7 @@ export const channelsBeats: Beat<CoreCtx>[] = [
     async run({ world, browser }, instant) {
       if (!browser) return;
       await pressButton(browser, instant);
-      await trip(world, "botify", "GET", "302", instant);
+      await trip(world, "botify", "GET", "302", instant, { back: AUTHORIZE_PAYLOAD });
     },
   },
   {
@@ -334,7 +445,7 @@ export const channelsBeats: Beat<CoreCtx>[] = [
         await to(world.get("authorize-request"), { opacity: 0, duration: 0.4 }, instant);
         world.remove("authorize-request");
       }
-      await arrive(await trip(world, "visitstats", "GET", "HTML", instant), instant);
+      await arrive(await trip(world, "visitstats", "GET", "HTML", instant, { out: AUTHORIZE_PAYLOAD }), instant);
       consentPage(browser.page);
       await fadeIn(browser.page, instant, { duration: 0.4 });
     },
@@ -345,7 +456,7 @@ export const channelsBeats: Beat<CoreCtx>[] = [
       if (!browser) return;
       await settle(instant);
       await pressButton(browser, instant);
-      await trip(world, "visitstats", "POST", "302", instant);
+      await trip(world, "visitstats", "POST", "302", instant, { back: [PAYLOAD.code] });
     },
   },
   {
@@ -358,10 +469,14 @@ export const channelsBeats: Beat<CoreCtx>[] = [
     id: "code-delivered",
     async run({ world, browser }, instant) {
       if (!browser) return;
-      await arrive(await trip(world, "botify", "GET", "HTML", instant), instant);
+      await arrive(await trip(world, "botify", "GET", "HTML", instant, { out: [PAYLOAD.code], keep: PAYLOAD.code }), instant);
       botifyPage(browser.page, "connected");
       await fadeIn(browser.page, instant, { duration: 0.4 });
     },
+  },
+  {
+    id: "token-exchange",
+    run: ({ world }, instant) => tokenTrip(world, instant),
   },
 ];
 
