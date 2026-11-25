@@ -78,10 +78,10 @@ type Trait = { id: string; label: string };
 
 const FRONT_TRAITS: Trait[][] = [
   [
-    { id: "trait-leaks", label: "URLs leak" },
     { id: "trait-visible", label: "Bob is there" },
+    { id: "trait-html", label: "302 & HTML" },
   ],
-  [{ id: "trait-html", label: "302 & HTML" }],
+  [{ id: "trait-leaks", label: "URLs leak" }],
 ];
 
 const BACK_TRAITS: Trait[][] = [
@@ -385,11 +385,6 @@ export const channelsBeats: Beat<CoreCtx>[] = [
     id: "front-channel",
     async run({ world }, instant) {
       await Promise.all([revealLane(world, "frontIn", LANES.frontIn, instant), revealLane(world, "frontOut", LANES.frontOut, instant)]);
-    },
-  },
-  {
-    id: "front-traits",
-    async run({ world }, instant) {
       await showTraits(world, FRONT_TRAITS, [480, 544], "leak", instant);
     },
   },
@@ -507,11 +502,8 @@ export const channelsBeats: Beat<CoreCtx>[] = [
       if (!browser) return;
       await toBrowser(world, "visitstats", instant);
       await redirect(world, browser, CALLBACK_URL, instant);
+      await launch(world, "botify", "GET", [PAYLOAD.code], instant);
     },
-  },
-  {
-    id: "get-callback",
-    run: ({ world }, instant) => launch(world, "botify", "GET", [PAYLOAD.code], instant),
   },
   {
     id: "code-delivered",

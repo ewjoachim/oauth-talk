@@ -77,7 +77,7 @@ password into Botify. How the token got there is section 3.
 
 ---
 layout: full
-clicks: 18
+clicks: 16
 ---
 
 <SlideTitle kicker="Channels" title="The two roads" />
@@ -89,11 +89,10 @@ Same picture, plus the browser. Botify holds its client_id and client secret, fr
 registration. The most useful idea of the talk.
 
 [click] The front channel: anything that goes through the browser. Redirects, URLs, query strings.
-
-[click] What it's like there. URLs leak: browser history, server logs, the Referer header,
-extensions. Bob is there, and can
-act: log in, consent. And it speaks 302 redirects and HTML pages, made for a person, not JSON for a program. It can also be tampered
-with, and Botify can't prove who it is there.
+What it's like there: Bob is there, and can act: log in, consent. It speaks 302 redirects and
+HTML pages, made for a person, not JSON for a program. And URLs leak: browser history, server
+logs, the Referer header, extensions. It can also be tampered with, and Botify can't prove who
+it is there.
 
 [click] The back channel: a direct TLS call from Botify to VisitStats, where Botify proves who it
 is. Leak-proof, and JSON, for programs.
@@ -123,9 +122,7 @@ channel: visible, and leakable.
 [click] Bob clicks Allow: the browser posts it to VisitStats, which answers with another 302. In
 it, a code.
 
-[click] Back to Botify, with the code in the URL.
-
-[click] The browser carries the code to Botify.
+[click] Back to Botify, with the code in the URL: the browser is about to carry it there.
 
 [click] Botify keeps the code, and Bob waits. That's why the flow goes through the browser at all. Rule: only
 short-lived, single-use, useless-on-their-own things in the front channel.
@@ -237,9 +234,9 @@ VisitStats keeps the challenge next to the code it's about to issue.
 
 [click] VisitStats issues a code, keeps a copy, and sends it back with state, untouched. Mallory copies the code on its way: it's in
 the URL. Botify checks the state is the one it made: this callback belongs to a flow Botify
-started. Then it forgets it: a state is good for one callback only.
+started.
 
-[click] At the token endpoint, Botify sends the code and, for the first time, the verifier,
+[click] Then it forgets it: a state is good for one callback only. At the token endpoint, Botify sends the code and, for the first time, the verifier,
 on the back channel. VisitStats checks the code is one it issued, then hashes the verifier: same challenge, that's the PKCE check. Whoever redeems the code is whoever
 started the flow.
 

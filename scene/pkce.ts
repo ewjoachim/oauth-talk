@@ -212,15 +212,14 @@ export const pkceBeats: Beat<CoreCtx>[] = [
         to(kept, { ...RETURNED_CODE, duration: 0.6 }, instant),
       ]);
       await pop(verdict(world, "state-ok", true, { x: (KEPT.x + COMPARED) / 2 + 8, y: KEPT.state }), instant);
-      await settle(instant);
-      await to([world.get("state"), world.get("state-value"), state, world.get("state-ok")], { opacity: 0, duration: 0.6 }, instant);
-      const pkce = ["verifier", "verifier-value", "botify-hash", "challenge", "botify-pkce"].map((id) => world.get(id));
-      await to(pkce, { y: `-=${LIFT}`, duration: 0.8, ease: "power2.inOut" }, instant);
     },
   },
   {
     id: "token",
     async run({ world }, instant) {
+      await to(["state", "state-value", "out-state", "state-ok"].map((id) => world.get(id)), { opacity: 0, duration: 0.6 }, instant);
+      const pkce = ["verifier", "verifier-value", "botify-hash", "challenge", "botify-pkce"].map((id) => world.get(id));
+      await to(pkce, { y: `-=${LIFT}`, duration: 0.8, ease: "power2.inOut" }, instant);
       const code = world.get("code");
       const verifier = chip(world, "sent-verifier", "verifier", KEPT.x, KEPT.verifier - LIFT, "secret");
       const lane = { x: 560, y: 800 };
