@@ -179,9 +179,19 @@ const payloadLines = computed(() =>
   color: var(--accent-pale);
 }
 
-.split .dot {
-  color: var(--text);
+.token .dot {
+  border-radius: 4px;
+  transition:
+    color 0.5s ease,
+    background-color 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.token.split .dot {
+  color: var(--bg);
   font-weight: 700;
+  background: var(--text);
+  box-shadow: 0 0 0 3px var(--text);
 }
 
 .jwt-header {
