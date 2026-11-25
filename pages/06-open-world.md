@@ -52,7 +52,7 @@ layout: full
 clicks: 4
 ---
 
-<SlideTitle kicker="Protected Resource Metadata (PRM)" title="Ask the API" />
+<SlideTitle kicker="Protected Resource Metadata (PRM)" title="Where is your front door?" />
 <ProtectedResource />
 
 <!--
