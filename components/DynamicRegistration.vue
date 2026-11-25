@@ -10,7 +10,6 @@ const { $clicks } = useSlideContext();
     <section class="left">
       <RegistrationGrid :mode="$clicks >= 1 ? 'ids' : 'forms'" :installs="$clicks >= 3" />
       <div class="caption">
-        <span class="swap" :class="{ on: $clicks === 0 }">N tools × M APIs = N×M forms, by hand</span>
         <span class="swap" :class="{ on: $clicks >= 1 }">one random <span class="mono">client_id</span> per pair</span>
       </div>
       <div class="endpoint fade" :class="{ on: $clicks >= 1 }">
