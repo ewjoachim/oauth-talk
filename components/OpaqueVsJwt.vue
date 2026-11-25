@@ -5,7 +5,7 @@ const { $clicks } = useSlideContext();
 
 <template>
   <div class="opaque-vs-jwt">
-    <section v-for="kind in ['opaque', 'jwt']" :key="kind" :class="kind">
+    <section v-for="kind in ['opaque', 'jwt']" :key="kind" :class="[kind, { side: $clicks >= 3 }]">
       <div class="token">
         <span class="stripe"><span>
           <template v-if="kind === 'opaque'">&lt;random string&gt;</template>
@@ -22,7 +22,7 @@ const { $clicks } = useSlideContext();
   "sub": "bob",
   "scope": "visits:read" }</pre>
       </div>
-      <div v-else class="exchange fade" :class="{ on: $clicks >= 2 }">
+      <div v-else class="exchange fade" :class="{ on: $clicks >= 4 }">
         <span class="label">🔑 public key<br />fetched once</span>
         <div class="arrows"><div class="link up dashed" /></div>
         <pre>{ "sub": "bob",
@@ -30,7 +30,7 @@ const { $clicks } = useSlideContext();
   "exp": 1796115600 }</pre>
       </div>
       <RoleChip role="as" class="party">VisitStats authorization server</RoleChip>
-      <div class="traits fade" :class="{ on: $clicks >= 3 }">
+      <div class="traits fade" :class="{ on: $clicks >= (kind === 'opaque' ? 2 : 5) }">
         <template v-if="kind === 'opaque'">
           <span class="trait cost">a call per check</span>
           <span class="trait gain">revoked: instantly</span>
@@ -61,6 +61,25 @@ section {
 
 section + section {
   border-left: 2px dashed var(--border);
+}
+
+.opaque {
+  translate: 50% 0;
+  transition: translate 0.7s ease;
+}
+
+.opaque.side {
+  translate: 0 0;
+}
+
+.jwt {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.jwt.side {
+  opacity: 1;
+  transition: opacity 0.5s ease 0.7s;
 }
 
 .token {

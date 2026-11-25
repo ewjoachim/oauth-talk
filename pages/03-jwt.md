@@ -6,26 +6,28 @@ layout: full
 
 ---
 layout: full
-clicks: 3
+clicks: 5
 ---
 
 <SlideTitle kicker="JWT" title="Opaque token vs self-contained token" />
 <OpaqueVsJwt />
 
 <!--
-OAuth doesn't say what an access token looks like. Two families. Left, an opaque token: a random
-reference, meaningless on its own. Right, a JWT: the token carries its own claims, signed.
+OAuth doesn't say what an access token looks like. Two families. First, an opaque token: a
+random reference, meaningless on its own.
 
-[click] With an opaque token, the API has to ask the authorization server what it means: token
-introspection, RFC 7662. On every check, or with a cache.
+[click] The API has to ask the authorization server what it means: token introspection, RFC 7662.
+On every check, or with a cache.
 
-[click] With a JWT, the API reads it itself and checks the signature with VisitStats' public key,
-fetched once and cached. No call.
+[click] It costs a call, but revoking is instant: the next check says "inactive".
 
-[click] The trade-off. Opaque costs a call, but revoking is instant: the next check says
-"inactive". A JWT costs nothing to check, but stays valid until it expires, whatever happens.
-Hence short lifetimes: that one-hour access token from earlier. We make this choice in our own
-services.
+[click] The other family: a self-contained token, a JWT. The token carries its own claims, signed.
+
+[click] The API reads it itself and checks the signature with VisitStats' public key, fetched once
+and cached.
+
+[click] No call. But it stays valid until it expires, whatever happens. Hence short lifetimes:
+that one-hour access token from earlier. We make this choice in our own services.
 -->
 
 ---
