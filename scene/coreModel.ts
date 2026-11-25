@@ -1,6 +1,6 @@
 import { gsap } from "gsap";
 import type { Beat } from "./beat";
-import { monoWidth, pathOf, provider, roleShape, type Browser } from "./objects";
+import { BROWSER, monoWidth, pathOf, provider, roleShape, type Browser } from "./objects";
 import { botifyPage, consentPage, pressButton } from "./pages";
 import { FULL, SHORT_VIEW, bobActor, botifyActor, browserActor, revealLane, visitstatsActor, type LaneSpec } from "./layout";
 import { along, el, fadeIn, text, to, type World } from "./world";
@@ -331,10 +331,23 @@ const AUTHORIZE_PARAMS = [
 const REQUEST_BOX = { x: 290, y: 330, width: 1360, height: 400 };
 const REQUEST_ROW = { x: 360, first: 410, step: 64, explanationX: 1210 };
 
-function authorizeRequest(world: World) {
+function addressBar(browser: Browser) {
+  return { x: browser.urlOrigin.x - 16, y: browser.urlOrigin.y - 24, width: BROWSER.width - 120, height: 34, rx: 17 };
+}
+
+async function showAuthorizeRequest(world: World, browser: Browser, instant: boolean) {
   const g = el("g", { class: "authorize-request" }, world.layers.overlay);
-  el("rect", { class: "request-dim", x: -200, y: -200, width: 2400, height: 1600 }, g);
-  el("rect", { class: "url-box", rx: 20, ...REQUEST_BOX }, g);
+  world.add("authorize-request", g);
+  const dim = el("rect", { class: "request-dim", x: -200, y: -200, width: 2400, height: 1600 }, g);
+  const box = el("rect", { class: "url-box", ...addressBar(browser) }, g);
+  const content = el("g", {}, g);
+  authorizeContent(content);
+  gsap.set([dim, content], { opacity: 0 });
+  await Promise.all([to(dim, { opacity: 0.8, duration: 0.5 }, instant), to(box, { attr: { ...REQUEST_BOX, rx: 20 }, duration: 0.7, ease: "power2.inOut" }, instant)]);
+  await to(content, { opacity: 1, duration: 0.4 }, instant);
+}
+
+function authorizeContent(g: SVGGElement) {
   const head = text(g, "", { class: "url-big", x: REQUEST_ROW.x, y: REQUEST_ROW.first });
   el("tspan", { "font-weight": "700" }, head).textContent = "GET ";
   el("tspan", {}, head).textContent = "https://visitstats.example/authorize";
@@ -345,7 +358,6 @@ function authorizeRequest(world: World) {
     el("tspan", { fill: param.color }, row).textContent = param.text;
     text(g, param.explanation, { class: "url-explanation", x: REQUEST_ROW.explanationX, y, fill: param.color });
   });
-  return world.add("authorize-request", g);
 }
 
 async function bumpHost(world: World, browser: Browser) {
@@ -463,7 +475,7 @@ export const channelsBeats: Beat<CoreCtx>[] = [
       await toBrowser(world, "botify", instant);
       await redirect(world, browser, AUTHORIZE_URL, instant);
       await settle(instant);
-      await fadeIn(authorizeRequest(world), instant, { duration: 0.5 });
+      await showAuthorizeRequest(world, browser, instant);
     },
   },
   {

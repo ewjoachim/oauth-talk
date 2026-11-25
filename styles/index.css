@@ -354,7 +354,6 @@
 
 .request-dim {
   fill: var(--bg);
-  opacity: 0.8;
 }
 
 .url-separator {
