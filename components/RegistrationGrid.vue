@@ -1,30 +1,11 @@
 <script setup lang="ts">
-import { onUnmounted, ref, watch } from "vue";
-import { APIS, INSTALLS, REGISTERED_IDS, TOOL_DOMAINS, TOOLS } from "../data/openWorld";
+import { APIS, REGISTERED_IDS, TOOL_DOMAINS, TOOLS } from "../data/openWorld";
 
-const props = withDefaults(defineProps<{ mode: "forms" | "ids" | "urls"; installs?: boolean; filled?: number[]; active?: number }>(), {
+withDefaults(defineProps<{ mode: "forms" | "ids" | "urls"; installs?: number[][] | null; filled?: number[]; active?: number }>(), {
+  installs: null,
   filled: () => [],
   active: -1,
 });
-
-const counts = ref(INSTALLS.map((row) => [...row]));
-let timer: ReturnType<typeof setInterval> | undefined;
-
-watch(
-  () => props.installs,
-  (on) => {
-    clearInterval(timer);
-    counts.value = INSTALLS.map((row) => [...row]);
-    if (!on) return;
-    timer = setInterval(() => {
-      counts.value = counts.value.map((row, r) =>
-        row.map((count, c) => count + Math.round(Math.random() * INSTALLS[r][c] * 0.05)),
-      );
-    }, 700);
-  },
-  { immediate: true },
-);
-onUnmounted(() => clearInterval(timer));
 </script>
 
 <template>
@@ -53,7 +34,7 @@ onUnmounted(() => clearInterval(timer));
           <line x1="7" y1="25" x2="16" y2="25" />
         </svg>
         <span class="layer id" :class="{ on: mode === 'ids' || (mode === 'forms' && filled.includes(row * APIS.length + col)) }">{{ REGISTERED_IDS[row][col] }}</span>
-        <span class="installs" :class="{ on: installs }">+<RollingNumber :value="counts[row][col]" /></span>
+        <span class="installs" :class="{ on: installs }">+<RollingNumber :value="installs?.[row][col] ?? 0" /></span>
       </div>
       <div class="url" :class="{ on: mode === 'urls' }" :style="{ gridRow: row + 2 }">
         {{ TOOL_DOMAINS[tool] }}/oauth/client.json

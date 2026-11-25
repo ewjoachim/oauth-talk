@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useSlideContext } from "@slidev/client";
 import { computed, onUnmounted, ref, watch } from "vue";
-import { APIS, AS_URL, REGISTERED_IDS, TOOL_DOMAINS, TOOLS } from "../data/openWorld";
+import { APIS, AS_URL, INSTALLS, REGISTERED_IDS, TOOL_DOMAINS, TOOLS } from "../data/openWorld";
 
 const { $clicks } = useSlideContext();
 
@@ -17,6 +17,10 @@ const issuedValue = ref<HTMLElement>();
 const flight = ref<{ x: number; y: number; moving: boolean; landed?: boolean } | null>(null);
 let timers: ReturnType<typeof setTimeout>[] = [];
 
+const counts = ref<number[][]>(INSTALLS.map((row) => [...row]));
+const total = computed(() => counts.value.flat().reduce((sum, count) => sum + count, CELLS));
+let growth: ReturnType<typeof setInterval> | undefined;
+
 const tool = computed(() => TOOLS[Math.floor(cell.value / APIS.length)]);
 const api = computed(() => APIS[cell.value % APIS.length]);
 const clientId = computed(() => REGISTERED_IDS[Math.floor(cell.value / APIS.length)][cell.value % APIS.length]);
@@ -24,6 +28,14 @@ const clientId = computed(() => REGISTERED_IDS[Math.floor(cell.value / APIS.leng
 function stop() {
   timers.forEach(clearTimeout);
   timers = [];
+  clearInterval(growth);
+}
+
+function grow() {
+  counts.value = INSTALLS.map((row) => [...row]);
+  growth = setInterval(() => {
+    counts.value = counts.value.map((row, r) => row.map((count, c) => count + Math.round(Math.random() * INSTALLS[r][c] * 0.05)));
+  }, 700);
 }
 
 function center(el: Element) {
@@ -76,6 +88,7 @@ watch(
     stop();
     flight.value = null;
     if (now === 0) register(0);
+    if (now >= 3) grow();
   },
   { immediate: true },
 );
@@ -87,10 +100,14 @@ onUnmounted(stop);
     <section class="left">
       <RegistrationGrid
         :mode="$clicks >= 1 ? 'ids' : 'forms'"
-        :installs="$clicks >= 3"
+        :installs="$clicks >= 3 ? counts : null"
         :filled="filled"
         :active="$clicks === 0 && !issued ? cell : -1"
       />
+      <dl class="stats fade" :class="{ on: $clicks >= 3 }">
+        <dt>Total clients</dt><dd><RollingNumber :value="total" /></dd>
+        <dt>Storage</dt><dd>in databases</dd>
+      </dl>
     </section>
 
     <section class="right">
@@ -341,6 +358,25 @@ onUnmounted(stop);
 .flight.landed {
   opacity: 0;
   transition: opacity 0.5s ease;
+}
+
+.stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  gap: 10px 24px;
+  font-size: 26px;
+}
+
+.stats dt {
+  color: var(--muted);
+}
+
+.stats dd {
+  margin: 0;
+  font-weight: 700;
+  color: var(--danger);
 }
 
 .right {
