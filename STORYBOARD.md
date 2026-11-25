@@ -191,8 +191,10 @@ which came in 2015.
 - Screen: one slide, no `state`. When Bob clicks Connect, Botify mints a verifier and hashes it
   into the challenge. The challenge goes to `/authorize` (the attacker copies it, useless), the
   code comes back (the attacker copies it), and the verifier goes to `/token`, where VisitStats
-  checks the hash. Attack 1, code injection: the attacker runs their own flow, then pushes their
-  code into Bob's callback; Botify redeems it with Bob's verifier, which doesn't hash to the
+  checks the hash. Attack 1, code injection: the attacker runs their own flow (their red
+  challenge rides to VisitStats, a red code comes back), then a four-click exchange in speech
+  bubbles ("Hey Bob!" / "yeah?" / "click that" / "ok"), and they push their code into Bob's
+  callback; Botify redeems it with Bob's verifier, which doesn't hash to the
   attacker's challenge. Attack 2, code interception: the attacker redeems Bob's copied code with
   no verifier. Both end in `invalid_grant`.
 - Explain: PKCE binds the end of the flow to its start, like 1.0a's verifier. RFC 7636, 2015:

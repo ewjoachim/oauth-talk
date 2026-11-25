@@ -505,6 +505,18 @@
   stroke-dasharray: 10 7;
 }
 
+.speech rect,
+.speech path {
+  fill: var(--text);
+}
+
+.speech text {
+  font-family: var(--font-display);
+  font-size: 46px;
+  font-weight: 700;
+  fill: var(--bg);
+}
+
 .missing-cross {
   fill: none;
   stroke: var(--danger);

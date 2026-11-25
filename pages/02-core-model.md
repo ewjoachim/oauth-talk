@@ -214,7 +214,7 @@ the pattern of the next section.
 
 ---
 layout: full
-clicks: 8
+clicks: 13
 ---
 
 <SlideTitle kicker="PKCE" title="OAuth under attack!" />
@@ -241,10 +241,23 @@ attacker copies the code on its way: it's in the URL.
 the back channel. VisitStats checks the code is one it issued, then hashes the verifier: same
 challenge. Whoever redeems the code is whoever started the flow.
 
-[click] First attack. The attacker runs the same flow with their own VisitStats account. VisitStats
-now holds the attacker's code, tied to the attacker's challenge. The attacker keeps the code.
+[click] First attack. The attacker logs in to Botify as themselves and clicks Connect, like Bob
+did. A new attempt, with its own verifier and challenge.
 
-[click] They get Bob's browser to land on Botify's callback with that code: a link, an iframe.
+[click] The challenge goes to VisitStats; the attacker logs in to their own VisitStats account
+and allows. VisitStats issues a code for the attacker's account, tied to the attacker's
+challenge. The code comes back in a redirect to Botify's callback, and the attacker stops there:
+they keep the URL.
+
+[click] Now they need Bob to open it. "Hey Bob!"
+
+[click] "Yeah?"
+
+[click] "Click that."
+
+[click] "OK."
+
+[click] Bob's browser lands on Botify's callback with the attacker's code: a link, an iframe.
 Botify takes it, as if Bob had just connected, and redeems it with the verifier from Bob's
 session. The code is genuine, but Bob's verifier doesn't hash to the attacker's challenge:
 invalid_grant. Without PKCE, Bob's Botify would now be wired to the attacker's account.

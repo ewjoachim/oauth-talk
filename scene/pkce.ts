@@ -1,7 +1,7 @@
 import { gsap } from "gsap";
 import type { Beat } from "./beat";
 import { chip, LANES, type CoreCtx } from "./coreModel";
-import { SHORT_VIEW, VISITSTATS_SHORT, bobActor, botifyActor, browserActor, revealLane } from "./layout";
+import { BOB_AT, SHORT_VIEW, VISITSTATS_SHORT, bobActor, botifyActor, browserActor, revealLane } from "./layout";
 import { monoWidth, pathOf, person, provider } from "./objects";
 import { along, el, fadeIn, text, to, type Point, type World } from "./world";
 
@@ -114,6 +114,44 @@ async function redeem(code: SVGGElement, verifier: SVGGElement, instant: boolean
     to(code, { ...REDEEMED, duration: 0.5 }, instant),
     to(verifier, { x: VS.x, y: VS.verifier, duration: 0.5 }, instant),
   ]);
+}
+
+const BUBBLE = { height: 96, font: 46 };
+
+function bubble(world: World, id: string, at: Point, speaker: Point) {
+  const g = el("g", { class: "speech" }, world.layers.overlay);
+  gsap.set(g, { ...at, opacity: 0 });
+  const length = Math.hypot(speaker.x - at.x, speaker.y - at.y);
+  g.dataset.ux = String((speaker.x - at.x) / length);
+  g.dataset.uy = String((speaker.y - at.y) / length);
+  el("path", {}, g);
+  el("rect", { y: -BUBBLE.height / 2, height: BUBBLE.height, rx: BUBBLE.height / 2 }, g);
+  text(g, "", { x: 0, y: BUBBLE.font * 0.36, "text-anchor": "middle" });
+  return world.add(id, g);
+}
+
+function write(g: SVGGElement, words: string) {
+  const width = words.length * BUBBLE.font * 0.56 + 80;
+  g.querySelector("text")!.textContent = words;
+  const box = g.querySelector("rect")!;
+  box.setAttribute("x", String(-width / 2));
+  box.setAttribute("width", String(width));
+  const [ux, uy] = [Number(g.dataset.ux), Number(g.dataset.uy)];
+  const edge = Math.min(Math.abs(width / 2 / ux), Math.abs(BUBBLE.height / 2 / uy)) - 10;
+  const side = { x: -uy * 20, y: ux * 20 };
+  const tip = { x: ux * (edge + 56), y: uy * (edge + 56) };
+  g.querySelector("path")!.setAttribute("d", `M${ux * edge + side.x} ${uy * edge + side.y} L${tip.x} ${tip.y} L${ux * edge - side.x} ${uy * edge - side.y} Z`);
+}
+
+async function say(world: World, id: string, words: string, instant: boolean) {
+  const g = world.get(id);
+  if (instant || Number(gsap.getProperty(g, "opacity")) === 0) {
+    write(g, words);
+    return pop(g, instant);
+  }
+  await to(g, { opacity: 0, duration: 0.15 }, false);
+  write(g, words);
+  await to(g, { opacity: 1, duration: 0.2 }, false);
 }
 
 async function appear(node: SVGGElement, instant: boolean) {
@@ -240,18 +278,35 @@ export const pkceBeats: Beat<CoreCtx>[] = [
     id: "attacker-flow",
     async run({ world }, instant) {
       await fadeAway(world, ["out", "code", "issued-code", "out-challenge", "sent-verifier", "vs-hash", "vs-pkce", "challenge-ok", "code-ok"], instant);
-      const own = [
-        chip(world, "attacker-issued", "code", ISSUED.x, ISSUED.y, "danger"),
-        chip(world, "attacker-challenge", "challenge", VS.x, VS.challenge, "danger"),
-        carrier(world, "forged", [{ id: "forged-code", label: "code", cls: "danger" }], FORGED_AT),
-      ];
-      gsap.set(own, { opacity: 0 });
-      await to(own, { opacity: 1, duration: 0.5, stagger: 0.3 }, instant);
+      await appear(chip(world, "attacker-challenge", "challenge", FORGED_AT.x, FORGED_AT.y, "danger"), instant);
     },
   },
   {
+    id: "attacker-code",
+    async run({ world }, instant) {
+      await to(world.get("attacker-challenge"), { x: VS.x, y: VS.challenge, duration: 1.2, ease: "power1.inOut" }, instant);
+      await settle(instant);
+      await appear(chip(world, "attacker-issued", "code", ISSUED.x, ISSUED.y, "danger"), instant);
+      await settle(instant);
+      const forged = carrier(world, "forged", [{ id: "forged-code", label: "code", cls: "danger" }], ISSUED);
+      await to(forged, { ...FORGED_AT, duration: 1.2, ease: "power1.inOut" }, instant);
+    },
+  },
+  {
+    id: "hey-bob",
+    async run({ world }, instant) {
+      bubble(world, "attacker-says", { x: 720, y: 470 }, { x: ATTACKER.x - 10, y: ATTACKER.y - 40 });
+      bubble(world, "bob-says", { x: 1720, y: 110 }, { x: BOB_AT.x + 20, y: BOB_AT.y - 40 });
+      await say(world, "attacker-says", "Hey Bob!", instant);
+    },
+  },
+  { id: "yeah", run: ({ world }, instant) => say(world, "bob-says", "yeah?", instant) },
+  { id: "click-that", run: ({ world }, instant) => say(world, "attacker-says", "click that", instant) },
+  { id: "ok", run: ({ world }, instant) => say(world, "bob-says", "ok", instant) },
+  {
     id: "forged-callback",
     async run({ world }, instant) {
+      await fadeAway(world, ["attacker-says", "bob-says"], instant);
       const path = el("path", { class: "attack-path", d: `M${FORGED_AT.x} ${FORGED_AT.y - 30} L${BROWSER_LEFT.x + 60} 400` }, world.layers.lanes);
       world.add("forged-path", path as unknown as SVGGElement);
       await appear(path as unknown as SVGGElement, instant);
