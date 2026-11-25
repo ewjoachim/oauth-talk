@@ -61,12 +61,12 @@ const JWKS = algParts("J[SON ]W[eb ]K[ey ]S[et]");
   "kid": <mark>"{{ current.kid }}"</mark> }</pre>
       <span class="match" aria-hidden="true">→</span>
       <div class="doc">
-        <div class="jwks-title"><span class="jwks-name">JWKS</span><span class="jwks-def"><span v-for="(part, i) in JWKS" :key="i" :class="{ added: part.added }">{{ part.text }}</span></span></div>
+        <div class="jwks-title"><span class="jwks-name">JWKS</span><span class="jwks-def" :class="{ on: $clicks >= 5 }"><template v-for="(part, i) in JWKS" :key="i"><span v-if="part.added" class="grow" :style="{ '--n': part.text.length }">{{ part.text }}</span><template v-else>{{ part.text }}</template></template></span></div>
         <div class="url"><span class="method">GET</span> https://visitstats.example/.well-known/<span class="jwks-file">jwks.json</span></div>
         <pre>{ "keys": [
-<span class="fade" :class="{ on: $clicks >= 5 }">  { "kid": "{{ NEXT.kid }}", "kty": "RSA", "n": "{{ NEXT.n }}" },
+<span class="fade" :class="{ on: $clicks >= 6 }">  { "kid": "{{ NEXT.kid }}", "kty": "RSA", "n": "{{ NEXT.n }}" },
 </span>  { "kid": <mark>"{{ current.kid }}"</mark>, "kty": "RSA", "n": "{{ short(current.n) }}" },
-<span class="old" :class="{ gone: $clicks >= 5 }">  { "kid": "{{ previous.kid }}", "kty": "RSA", "n": "{{ short(previous.n) }}" }</span>
+<span class="old" :class="{ gone: $clicks >= 6 }">  { "kid": "{{ previous.kid }}", "kty": "RSA", "n": "{{ short(previous.n) }}" }</span>
 ] }</pre>
       </div>
     </div>
@@ -187,24 +187,32 @@ const JWKS = algParts("J[SON ]W[eb ]K[ey ]S[et]");
   margin-bottom: 14px;
 }
 
-.jwks-name {
-  font-family: var(--font-display);
-  font-size: 44px;
-  font-weight: 700;
-  color: var(--jwt-signature);
-}
-
+.jwks-name,
 .jwks-def {
   font-family: var(--font-mono);
-  font-size: 30px;
+  font-size: 40px;
   font-weight: 700;
   white-space: pre;
   color: var(--jwt-signature);
 }
 
-.jwks-def .added {
-  font-weight: 400;
-  color: #c4c1cc;
+.jwks-def {
+  opacity: 0;
+  translate: calc(-4ch - 20px) 0;
+  transition:
+    translate 0.4s ease,
+    opacity 0s linear 0.4s;
+}
+
+.jwks-def.on {
+  opacity: 1;
+  translate: 0 0;
+  transition: translate 0.4s ease;
+}
+
+.jwks-def.on .grow {
+  max-width: calc(var(--n) * 1ch);
+  transition: max-width 0.5s ease 0.4s;
 }
 
 .jwks-file {

@@ -60,7 +60,7 @@ key. Rejected.
 
 ---
 layout: full
-clicks: 5
+clicks: 6
 ---
 
 <SlideTitle kicker="JWKS" title="One secret, or a key pair" />
@@ -79,8 +79,10 @@ get the public key: they can verify, they can't forge. Anyone can read, nobody c
 
 [click] RS256 is an RSA signature over a SHA-256 hash.
 
-[click] Where do the APIs get the public key? VisitStats publishes its keys at a URL, the JWKS:
-a JSON Web Key Set. The token's header says which key signed it: kid. APIs cache the set.
+[click] Where do the APIs get the public key? VisitStats publishes its keys at a URL. The token's
+header says which key signed it: kid. APIs cache the set.
+
+[click] That set is the JWKS: a JSON Web Key Set.
 
 [click] Rotation: publish the new key first, start signing with it, drop the old one later. An API
 that sees an unknown kid refetches the set.
