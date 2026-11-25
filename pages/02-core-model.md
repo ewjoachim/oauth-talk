@@ -71,7 +71,7 @@ password into Botify. How the token got there is section 3.
 
 ---
 layout: full
-clicks: 11
+clicks: 12
 ---
 
 <SlideTitle kicker="Channels" title="The two roads" />
@@ -89,7 +89,9 @@ act: log in, consent. And it speaks 302 redirects and HTML pages, made for a per
 with, and Botify can't prove who it is there.
 
 [click] The back channel: a direct TLS call from Botify to VisitStats, where Botify proves who it
-is. Leak-proof, and JSON, for programs. Real secrets only ever travel here.
+is. Leak-proof, and JSON, for programs.
+
+[click] Real secrets only ever travel here.
 
 [click] Botify may be a CLI on Bob's laptop, or installed on his company's network: behind NAT and
 a firewall. Calls going out are fine, so Botify can call VisitStats, and VisitStats answers. But

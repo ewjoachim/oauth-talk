@@ -245,6 +245,11 @@ export const channelsBeats: Beat<CoreCtx>[] = [
     async run({ world }, instant) {
       await revealLane(world, "back", LANES.back, instant);
       await showTraits(world, BACK_TRAITS, [912], "secret", instant);
+    },
+  },
+  {
+    id: "back-envelope",
+    async run({ world }, instant) {
       const secret = el("g", { class: "envelope back" }, world.layers.objects);
       world.add("secret", secret);
       el("rect", { x: -30, y: -21, width: 60, height: 42, rx: 6 }, secret);
