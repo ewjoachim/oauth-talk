@@ -105,7 +105,7 @@ onUnmounted(stop);
       <div class="portal fade" :class="{ on: $clicks === 0 }">
         <Transition name="page" mode="out-in">
           <BrowserWindow :key="cell" :url="`developers.${api.toLowerCase()}.example/apps/new`">
-            <div class="top"><div class="brand">{{ api }} <span>for developers</span></div><DevBadge /></div>
+            <div class="top"><div class="brand">{{ api }} <span>for developers</span></div><DevBadge still /></div>
             <div class="form">
               <span class="label">Name</span>
               <div class="field">{{ tool }}</div>

@@ -2,6 +2,8 @@
 import { onMounted, onUnmounted, ref } from "vue";
 import DEVS from "./botify-devs.json";
 
+const props = defineProps<{ still?: boolean }>();
+
 const order = [...DEVS].sort(() => Math.random() - 0.5);
 const index = ref(0);
 const avatar = (path: string) => `${import.meta.env.BASE_URL}${path}`;
@@ -9,6 +11,7 @@ const avatar = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 let timer: ReturnType<typeof setInterval> | undefined;
 
 onMounted(() => {
+  if (props.still) return;
   for (const dev of order) new Image().src = avatar(dev.avatar);
   timer = setInterval(() => (index.value = (index.value + 1) % order.length), 700);
 });
