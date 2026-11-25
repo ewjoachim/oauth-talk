@@ -9,9 +9,6 @@ const { $clicks } = useSlideContext();
   <div class="dcr">
     <section class="left">
       <RegistrationGrid :mode="$clicks >= 1 ? 'ids' : 'forms'" :installs="$clicks >= 3" />
-      <div class="caption">
-        <span class="swap" :class="{ on: $clicks >= 1 }">one random <span class="mono">client_id</span> per pair</span>
-      </div>
       <div class="endpoint fade" :class="{ on: $clicks >= 1 }">
         <span class="lane" />
         <div class="door">
@@ -55,22 +52,6 @@ const { $clicks } = useSlideContext();
   display: grid;
   align-content: start;
   gap: 34px;
-}
-
-.caption {
-  display: grid;
-  font-size: 26px;
-  color: var(--accent-soft);
-}
-
-.swap {
-  grid-area: 1 / 1;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-
-.swap.on {
-  opacity: 1;
 }
 
 .endpoint {
