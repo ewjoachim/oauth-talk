@@ -26,6 +26,11 @@ const TOKEN = `"token_endpoint": "${AS_URL}/token",`.padEnd(AUTHORIZE.length);
     </div>
 
     <div class="step fade" :class="{ on: $clicks >= 2 }">
+      <span class="label"><RoleChip role="as">issuer</RoleChip></span>
+      <div class="start"><span class="link-as">{{ AS_URL }}</span></div>
+    </div>
+
+    <div class="step fade" :class="{ on: $clicks >= 2 }">
       <span class="label method">GET</span>
       <div>
         <div class="url"><span class="link-as">{{ AS_URL }}</span><span class="well-known">/.well-known/oauth-authorization-server</span><span class="rfc">RFC 8414</span></div>
