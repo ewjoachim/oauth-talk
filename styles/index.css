@@ -161,27 +161,27 @@
 
 .url {
   font-family: var(--font-mono);
-  font-size: 20px;
+  font-size: 22px;
   fill: var(--accent-pale);
 }
 
 .page-brand {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 28px;
+  font-size: 34px;
   fill: var(--text);
 }
 
 .page-text {
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: 22px;
+  font-size: 27px;
   fill: var(--text);
 }
 
 .page-muted {
   font-family: var(--font-body);
-  font-size: 18px;
+  font-size: 22px;
   fill: var(--muted);
 }
 
@@ -197,7 +197,7 @@
 .page-button text {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 20px;
+  font-size: 24px;
   fill: var(--bg);
 }
 

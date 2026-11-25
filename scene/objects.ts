@@ -126,7 +126,7 @@ export type Browser = {
   urlOrigin: { x: number; y: number };
 };
 
-export const BROWSER = { width: 600, height: 300, urlFont: 20 };
+export const BROWSER = { width: 600, height: 300, urlFont: 22 };
 
 export function browser(world: World, id: string, opts: { x: number; y: number; label?: string }): Browser {
   const { width, height } = BROWSER;

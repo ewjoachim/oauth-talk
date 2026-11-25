@@ -117,12 +117,13 @@ channel: visible, and leakable.
 
 [click] So the browser sends all of it to VisitStats.
 
-[click] VisitStats answers with a page: the consent screen.
+[click] VisitStats keeps the redirect_uri for later, and answers with a page: the consent screen.
 
 [click] Bob clicks Allow: the browser posts it to VisitStats, which answers with another 302. In
-it, a code.
+it, the redirect_uri it kept, and a code.
 
-[click] Back to Botify, with the code in the URL: the browser is about to carry it there.
+[click] The redirect_uri becomes the address, and the code rides in the URL: back to Botify,
+the browser is about to carry it there.
 
 [click] Botify keeps the code, and Bob waits. That's why the flow goes through the browser at all. Rule: only
 short-lived, single-use, useless-on-their-own things in the front channel.

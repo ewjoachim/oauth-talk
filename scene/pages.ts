@@ -22,32 +22,32 @@ export async function pressButton(b: Browser, instant: boolean) {
 export function botifyPage(page: SVGGElement, state: "connect" | "loading" | "waiting" | "connected") {
   page.replaceChildren();
   if (state === "loading") {
-    text(page, "Loading…", { class: "page-muted", x: -250, y: -40 });
+    text(page, "Loading…", { class: "page-muted", x: -250, y: -30 });
     return;
   }
-  text(page, "botify", { class: "page-brand botify", x: -250, y: -58 });
-  text(page, "Settings › Integrations", { class: "page-muted", x: -250, y: -28 });
+  text(page, "botify", { class: "page-brand botify", x: -250, y: -52 });
+  text(page, "Settings › Integrations", { class: "page-muted", x: -250, y: -16 });
   if (state === "waiting") {
-    el("circle", { class: "spinner", cx: -224, cy: 30, r: 22 }, page);
+    el("circle", { class: "spinner", cx: -222, cy: 50, r: 26 }, page);
     return;
   }
   if (state === "connected") {
-    text(page, "VisitStats connected ✓", { class: "page-text page-success", x: -250, y: 22 });
+    text(page, "VisitStats connected ✓", { class: "page-text page-success", x: -250, y: 40 });
     return;
   }
-  text(page, "VisitStats analytics", { class: "page-text", x: -250, y: 18 });
+  text(page, "VisitStats analytics", { class: "page-text", x: -250, y: 30 });
   const button = el("g", { class: "page-button connect" }, page);
-  el("rect", { x: -250, y: 38, width: 300, height: 46, rx: 10 }, button);
-  text(button, "Connect with VisitStats", { x: -100, y: 68, "text-anchor": "middle" });
+  el("rect", { x: -250, y: 52, width: 340, height: 54, rx: 12 }, button);
+  text(button, "Connect with VisitStats", { x: -80, y: 87, "text-anchor": "middle" });
 }
 
 export function consentPage(page: SVGGElement) {
   page.replaceChildren();
   el("path", { class: "page-sheet", d: "M-298 -97 H298 V132 Q298 148 282 148 H-282 Q-298 148 -298 132 Z" }, page);
-  text(page, "VisitStats", { class: "page-brand visitstats", x: -250, y: -58 });
-  text(page, "Signed in as bob@acme.com", { class: "page-muted on-light", x: -250, y: -28 });
-  text(page, "Botify wants to read your visits", { class: "page-text on-light", x: -250, y: 18 });
+  text(page, "VisitStats", { class: "page-brand visitstats", x: -250, y: -52 });
+  text(page, "Signed in as bob@acme.com", { class: "page-muted on-light", x: -250, y: -16 });
+  text(page, "Botify wants to read your visits", { class: "page-text on-light", x: -250, y: 30 });
   const button = el("g", { class: "page-button allow" }, page);
-  el("rect", { x: -250, y: 38, width: 120, height: 46, rx: 10 }, button);
-  text(button, "Allow", { x: -190, y: 68, "text-anchor": "middle" });
+  el("rect", { x: -250, y: 52, width: 140, height: 54, rx: 12 }, button);
+  text(button, "Allow", { x: -180, y: 87, "text-anchor": "middle" });
 }
