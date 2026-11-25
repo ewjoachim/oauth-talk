@@ -26,6 +26,10 @@ Recurring threads:
   and MCP.
 - **The timeline.** Grey placeholders that fill in as we go.
 
+Section dividers open sections 1 to 7 (none for the cold open or the wrap): the full list,
+current one big, past ones ticked: 1 History · 2 OAuth · 3 JWT · 4 OpenID Connect · 5 OAuth 2.1 ·
+6 New features · 7 MCP.
+
 Each beat = one clicker press. **Screen** is what's shown; **Explain** is the point to get across.
 ⌨ marks a mouse/keyboard interaction.
 

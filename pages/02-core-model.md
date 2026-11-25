@@ -1,5 +1,11 @@
 ---
 layout: full
+---
+
+<SectionDivider :current="2" />
+
+---
+layout: full
 clicks: 2
 ---
 
