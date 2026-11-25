@@ -19,6 +19,21 @@ const ANNOTATIONS: Record<string, { role?: Role; label: string }> = {
   exp: { label: "09:00, an hour later" },
 };
 
+const FULL_KEYS: Record<string, string> = {
+  iss: "iss[uer]",
+  sub: "sub[ject]",
+  aud: "aud[ience]",
+  iat: "i[ssued ]at",
+  exp: "exp[iration time]",
+};
+
+function keyParts(key: string) {
+  return (FULL_KEYS[key] ?? key)
+    .split(/(\[[^\]]*\])/)
+    .filter(Boolean)
+    .map((part) => (part.startsWith("[") ? { text: part.slice(1, -1), added: true } : { text: part, added: false }));
+}
+
 const show = (value: string | number) => JSON.stringify(value);
 
 function tint(key: string) {
@@ -54,7 +69,7 @@ const payloadLines = computed(() =>
         <div class="fade" :class="{ on: $clicks >= 3 }">
           <div class="json">{</div>
           <div v-for="(line, i) in payloadLines" :key="line.key" class="json line" :class="{ edited: line.edited }">
-            <span>  <span class="key">"{{ line.key }}"</span>: <span :class="tint(line.key)">{{ line.value }}</span>{{ i < payloadLines.length - 1 ? "," : "" }}</span>
+            <span>  <span class="key">"<template v-for="(part, p) in keyParts(line.key)" :key="p"><span v-if="part.added" class="grow" :class="{ on: $clicks >= 4 }" :style="{ '--n': part.text.length }">{{ part.text }}</span><template v-else>{{ part.text }}</template></template>"</span>: <span :class="tint(line.key)">{{ line.value }}</span>{{ i < payloadLines.length - 1 ? "," : "" }}</span>
             <span v-if="ANNOTATIONS[line.key]" class="note fade" :class="{ on: $clicks >= 4 }">
               <RoleChip v-if="ANNOTATIONS[line.key].role" :role="ANNOTATIONS[line.key].role!">{{ ANNOTATIONS[line.key].label }}</RoleChip>
               <span v-else class="plain">{{ ANNOTATIONS[line.key].label }}</span>
@@ -185,6 +200,23 @@ pre,
   color: var(--danger);
 }
 
+.grow {
+  display: inline-block;
+  vertical-align: bottom;
+  overflow: hidden;
+  white-space: pre;
+  max-width: 0;
+  transition: max-width 0.5s ease;
+}
+
+.grow.on {
+  max-width: calc(var(--n) * 1ch);
+}
+
+.note.fade.on {
+  transition-delay: 0.5s;
+}
+
 .note {
   font-family: var(--font-body);
   font-size: 22px;
@@ -231,8 +263,9 @@ pre,
   box-shadow: 0 0 0 4px var(--highlight);
   background: var(--highlight);
   transition:
-    background-color 0.5s ease,
-    box-shadow 0.5s ease;
+    color 0.5s ease 0.5s,
+    background-color 0.5s ease 0.5s,
+    box-shadow 0.5s ease 0.5s;
 }
 
 .tint.as {

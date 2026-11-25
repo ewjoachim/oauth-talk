@@ -46,8 +46,9 @@ That access token from earlier, in full. A JWT, RFC 7519.
 [click] The payload: the claims. Base64 is encoding, not encryption: anyone holding the token can
 read this. Never put secrets in it.
 
-[click] iss, who issued it: VisitStats. sub, who it's about: Bob. aud, who it's for: the
-VisitStats API, remember aud, it comes back. client_id: Botify. exp: it dies an hour after iat.
+[click] Three-letter names, to keep tokens small. iss, the issuer: VisitStats. sub, the subject,
+who it's about: Bob. aud, the audience, who it's for: the VisitStats API, remember aud, it comes
+back. client_id: Botify. exp, the expiration time: it dies an hour after iat, issued at.
 
 [click] The signature: computed over header and payload with VisitStats' private key. The API
 checks it with the public key.
