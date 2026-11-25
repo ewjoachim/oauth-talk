@@ -42,10 +42,6 @@ const TOKEN = `"token_endpoint": "${AS_URL}/token",`.padEnd(AUTHORIZE.length);
       </div>
     </div>
 
-    <div class="step fade" :class="{ on: $clicks >= 4 }">
-      <span class="label">client_id</span>
-      <div class="missing"><span class="mark">?</span>Botify has never heard of this tool</div>
-    </div>
   </div>
 </template>
 
@@ -193,26 +189,6 @@ pre {
   line-height: 30px;
 }
 
-.missing {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  font-size: 28px;
-  color: var(--text);
-}
-
-.mark {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--role-as);
-  color: #1b1530;
-  font-family: var(--font-display);
-  font-size: 32px;
-  font-weight: 700;
-}
 
 .fade {
   opacity: 0;

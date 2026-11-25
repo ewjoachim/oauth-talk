@@ -49,7 +49,7 @@ know the tool. One at a time.
 
 ---
 layout: full
-clicks: 4
+clicks: 3
 ---
 
 <SlideTitle kicker="Protected Resource Metadata (PRM)" title="Where is your front door?" />
@@ -66,9 +66,8 @@ even be run by different companies.
 From one URL, everything needed to run a code flow.
 
 [click] Look familiar? That's OIDC discovery from section 5: same JSON, generalised to plain
-OAuth servers. Only the last part of the URL changes.
-
-[click] Almost everything. The tool still has no client_id: Botify has never heard of it.
+OAuth servers. Only the last part of the URL changes. One thing is still missing: the tool has
+no client_id, Botify has never heard of it.
 -->
 
 ---
