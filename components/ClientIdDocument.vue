@@ -4,7 +4,7 @@ import { AS_URL } from "../data/openWorld";
 
 const { $clicks } = useSlideContext();
 
-const DOC = "https://notebook.example/oauth/client.json";
+const DOMAIN = "notebook.example";
 const RULES = [
   { who: "known partner", how: "pre-registration" },
   { who: "open ecosystem", how: "CIMD" },
@@ -16,17 +16,20 @@ const RULES = [
   <div class="cimd">
     <section class="left">
       <pre><span class="method">GET</span> {{ AS_URL }}/authorize
-  ?client_id=<span class="link-doc">{{ DOC }}</span>
-  &amp;redirect_uri=<span class="link-cb">https://notebook.example/cb</span>
+  ?client_id=<span class="link-doc">https://<b>{{ DOMAIN }}</b>/oauth/client.json</span>
+  &amp;redirect_uri=<span class="link-cb">https://<b>{{ DOMAIN }}</b>/cb</span>
   &amp;code_challenge=…&amp;state=…</pre>
 
       <div class="fetch fade" :class="{ on: $clicks >= 1 }">
-        <div class="who"><RoleChip role="as">Botify</RoleChip> <span class="method">GET</span> <span class="link-doc">{{ DOC }}</span></div>
-        <pre>{ "client_id": <span class="link-doc">"{{ DOC }}"</span>,
+        <div class="who"><RoleChip role="as">Botify</RoleChip> <span class="method">GET</span> <span class="link-doc">https://<b>{{ DOMAIN }}</b>/oauth/client.json</span></div>
+        <pre>{ "client_id": <span class="link-doc">"https://<b>{{ DOMAIN }}</b>/oauth/client.json"</span>,
   "client_name": "Notebook",
-  "logo_uri": "https://notebook.example/logo.png",
-  "redirect_uris": [ <span class="link-cb">"https://notebook.example/cb"</span> ] }</pre>
-        <div class="trust">only whoever controls <span class="domain">notebook.example</span> can publish this</div>
+  "logo_uri": "https://<b>{{ DOMAIN }}</b>/logo.png",
+  "redirect_uris": [ <span class="link-cb">"https://<b>{{ DOMAIN }}</b>/cb"</span> ] }</pre>
+        <div class="cert">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+          <span>{{ DOMAIN }}</span>
+        </div>
       </div>
     </section>
 
@@ -114,15 +117,32 @@ pre {
   box-shadow: 0 0 0 4px rgba(255, 115, 51, 0.18);
 }
 
-.trust {
-  font-size: 26px;
-  color: var(--accent-soft);
-}
-
-.domain {
-  font-family: var(--font-mono);
+pre b {
   font-weight: 700;
   color: var(--text);
+}
+
+.cert {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 20px 8px 14px;
+  border: 2px solid var(--back);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--back);
+}
+
+.cert svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
 }
 
 .right {
