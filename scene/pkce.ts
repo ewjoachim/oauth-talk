@@ -22,6 +22,8 @@ const ATTACKER = { x: 960, y: 640 };
 const SNATCHED = { x: ATTACKER.x + 190, y: ATTACKER.y - 30 };
 const SNATCHED_CODE = { x: SNATCHED.x, y: SNATCHED.y + STACK * 1.5 };
 const BROWSER_MIDDLE = { x: 960, y: 300 };
+const BACK_Y = 880;
+const BACK_LANE = { ...LANES.back, d: `M484 ${BACK_Y} L1436 ${BACK_Y}`, label: { lines: ["back channel"], x: 960, y: BACK_Y + 46 } };
 
 type Item = { id: string; label: string; cls: string };
 
@@ -116,7 +118,8 @@ export const pkceBeats: Beat<CoreCtx>[] = [
         endpoints: [],
         docks: [],
       });
-      for (const id of ["frontIn", "frontOut", "back"]) await revealLane(world, id, LANES[id], true);
+      for (const id of ["frontIn", "frontOut"]) await revealLane(world, id, LANES[id], true);
+      await revealLane(world, "back", BACK_LANE, true);
       person(world, "attacker", { label: "Attacker", ...ATTACKER }).classList.add("attacker");
       await fadeIn([world.layers.actors, world.layers.lanes], instant);
     },
@@ -222,7 +225,7 @@ export const pkceBeats: Beat<CoreCtx>[] = [
       await to(pkce, { y: `-=${LIFT}`, duration: 0.8, ease: "power2.inOut" }, instant);
       const code = world.get("code");
       const verifier = chip(world, "sent-verifier", "verifier", KEPT.x, KEPT.verifier - LIFT, "secret");
-      const lane = { x: 560, y: 800 };
+      const lane = { x: 560, y: BACK_Y };
       await Promise.all([
         to(code, { x: lane.x, y: lane.y - STACK / 2, duration: 0.5 }, instant),
         to(verifier, { x: lane.x, y: lane.y + STACK / 2, duration: 0.5 }, instant),
@@ -282,8 +285,17 @@ export const pkceBeats: Beat<CoreCtx>[] = [
       world.get("snatched-code-chip").setAttribute("class", "stage-chip danger");
       await to(path, { opacity: 1, duration: 0.4 }, instant);
       await to(stolen, { x: VISITSTATS_SHORT.left - 140, y, duration: 1.1, ease: "power1.inOut" }, instant);
+      const missing = chip(world, "missing-verifier", "verifier", VISITSTATS_SHORT.left - 140, y + STACK, "secret missing");
+      const cross = el("path", { class: "missing-cross", d: "M-40 -20 L40 20 M40 -20 L-40 20" }, missing);
+      gsap.set(cross, { scale: 0, transformOrigin: "50% 50%" });
+      if (instant) gsap.set(cross, { scale: 1 });
+      else {
+        gsap.set(missing, { opacity: 0 });
+        await to(missing, { opacity: 1, duration: 0.25, repeat: 4, yoyo: true }, false);
+        await to(cross, { scale: 1, duration: 0.4, ease: "back.out(2)" }, false);
+      }
       await pop(verdict(world, "steal-no", false, { x: VISITSTATS_SHORT.left - 4, y }), instant);
-      const pill = chip(world, "steal-pill", "no verifier: invalid_grant", 1240, y + 56, "danger");
+      const pill = chip(world, "steal-pill", "no verifier: invalid_grant", 1240, y + STACK + 66, "danger");
       gsap.set(pill, { opacity: 0 });
       await to(pill, { opacity: 1, duration: 0.4 }, instant);
       await settle(instant);

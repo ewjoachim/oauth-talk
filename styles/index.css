@@ -501,6 +501,17 @@
   fill: var(--danger);
 }
 
+.stage-chip.missing rect {
+  stroke-dasharray: 10 7;
+}
+
+.missing-cross {
+  fill: none;
+  stroke: var(--danger);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
 .mini-password rect {
   fill: var(--bg);
   stroke: var(--border);
