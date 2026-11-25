@@ -169,7 +169,7 @@ one is then dead. That's rotation. Look at the access token: it's the one we'll 
 
 ---
 layout: full
-clicks: 3
+clicks: 4
 ---
 
 <SlideTitle kicker="Grant types" title="The many grants" />
@@ -177,8 +177,9 @@ clicks: 3
 <ConceptTrack current="grant-types" />
 
 <!--
-Back to the token endpoint. One endpoint, and grant_type says what Botify brings as proof. A code
-that Bob approved, plus Botify's own secret: that's the flow of the next section.
+Back to the token endpoint. One endpoint, and grant_type says what Botify brings as proof.
+
+[click] A code that Bob approved, plus Botify's own secret: that's the flow of the next section.
 
 [click] A refresh token, plus the secret, as we saw: same tokens back.
 

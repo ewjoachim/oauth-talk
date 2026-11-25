@@ -571,8 +571,14 @@ export const grantsBeats: Beat<CoreCtx>[] = [
       const y = GRANT_DOOR_Y;
       await revealLane(world, "back", { ...DOOR_LANES.back, d: `M-20 ${y} L${DOORS_BOX.left - DOOR.width / 2 - 4} ${y}`, label: { lines: ["back channel"], x: 340, y: y + 46 } }, true);
       door(world, "door-token", "token endpoint", "/token", y);
-      renderRow(world, GRANT_ROWS[0], GRANT_ROW_Y[0]);
       await fadeIn([world.root], instant);
+    },
+  },
+  {
+    id: "authorization-code",
+    async run({ world }, instant) {
+      const { g } = renderRow(world, GRANT_ROWS[0], GRANT_ROW_Y[0]);
+      await fadeIn(g, instant, { duration: 0.5 });
     },
   },
   { id: "refresh-token", run: ({ world }, instant) => duplicateRow(world, 1, instant) },
