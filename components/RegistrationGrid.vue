@@ -1,7 +1,27 @@
 <script setup lang="ts">
+import { onUnmounted, ref, watch } from "vue";
 import { APIS, INSTALLS, REGISTERED_IDS, TOOL_DOMAINS, TOOLS } from "../data/openWorld";
 
-defineProps<{ mode: "forms" | "ids" | "urls"; installs?: boolean }>();
+const props = defineProps<{ mode: "forms" | "ids" | "urls"; installs?: boolean }>();
+
+const counts = ref(INSTALLS.map((row) => [...row]));
+let timer: ReturnType<typeof setInterval> | undefined;
+
+watch(
+  () => props.installs,
+  (on) => {
+    clearInterval(timer);
+    counts.value = INSTALLS.map((row) => [...row]);
+    if (!on) return;
+    timer = setInterval(() => {
+      counts.value = counts.value.map((row, r) =>
+        row.map((count, c) => count + Math.round(Math.random() * INSTALLS[r][c] * 0.02)),
+      );
+    }, 300);
+  },
+  { immediate: true },
+);
+onUnmounted(() => clearInterval(timer));
 </script>
 
 <template>
@@ -30,7 +50,7 @@ defineProps<{ mode: "forms" | "ids" | "urls"; installs?: boolean }>();
           <line x1="7" y1="25" x2="16" y2="25" />
         </svg>
         <span class="layer id" :class="{ on: mode === 'ids' }">{{ REGISTERED_IDS[row][col] }}</span>
-        <span class="installs" :class="{ on: installs }">+{{ INSTALLS[row][col].toLocaleString("en") }}</span>
+        <span class="installs" :class="{ on: installs }">+{{ counts[row][col].toLocaleString("en") }}</span>
       </div>
       <div class="url" :class="{ on: mode === 'urls' }" :style="{ gridRow: row + 2 }">
         {{ TOOL_DOMAINS[tool] }}/oauth/client.json
