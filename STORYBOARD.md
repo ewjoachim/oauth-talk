@@ -128,8 +128,8 @@ which came in 2015.
 
 **2.4 — The two roads: front channel vs back channel**
 - Screen: the Stage with Bob, his browser, Botify, VisitStats. Front-channel arrows go from the
-  browser to each server; chips: Bob is there, 302 & HTML, and URLs leak below. Back channel, Botify →
-  VisitStats; chips: leak-proof, JSON APIs. Then a NAT/firewall line around Botify, the
+  browser to each server; chips: Bob is there, "Server to browser: HTML & 302", and URLs leak below. Back channel, Botify →
+  VisitStats; chips: leak-proof, "Server to server: JSON APIs". Then a NAT/firewall line around Botify, the
   browser and Bob: VisitStats' red arrow towards Botify stops at it ("VisitStats can't call
   Botify"). Then a 302 envelope bounces from VisitStats to the browser, bumps the address bar
   to Botify's host, and rides on to Botify. When the browser lands on `/authorize`, the scene

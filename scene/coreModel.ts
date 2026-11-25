@@ -79,7 +79,7 @@ type Trait = { id: string; label: string };
 const FRONT_TRAITS: Trait[][] = [
   [
     { id: "trait-visible", label: "Bob is there" },
-    { id: "trait-html", label: "302 & HTML" },
+    { id: "trait-html", label: "Server to browser: HTML & 302" },
   ],
   [{ id: "trait-leaks", label: "URLs leak" }],
 ];
@@ -87,7 +87,7 @@ const FRONT_TRAITS: Trait[][] = [
 const BACK_TRAITS: Trait[][] = [
   [
     { id: "trait-sealed", label: "leak-proof" },
-    { id: "trait-json", label: "JSON APIs" },
+    { id: "trait-json", label: "Server to server: JSON APIs" },
   ],
 ];
 
