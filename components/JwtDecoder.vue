@@ -68,8 +68,8 @@ const payloadLines = computed(() =>
         <div class="part">payload</div>
         <div class="fade" :class="{ on: $clicks >= 3 }">
           <div class="json">{</div>
-          <div v-for="(line, i) in payloadLines" :key="line.key" class="json line" :class="{ edited: line.edited }">
-            <span>  <span class="key">"<template v-for="(part, p) in keyParts(line.key)" :key="p"><span v-if="part.added" class="grow" :class="{ on: $clicks >= 4 }" :style="{ '--n': part.text.length }">{{ part.text }}</span><span v-else :class="{ original: FULL_KEYS[line.key], on: $clicks >= 4 }">{{ part.text }}</span></template>"</span>: <span :class="tint(line.key)">{{ line.value }}</span>{{ i < payloadLines.length - 1 ? "," : "" }}</span>
+          <div v-for="(line, i) in payloadLines" :key="line.key" class="json line">
+            <span>  <span class="key">"<template v-for="(part, p) in keyParts(line.key)" :key="p"><span v-if="part.added" class="grow" :class="{ on: $clicks >= 4 }" :style="{ '--n': part.text.length }">{{ part.text }}</span><span v-else :class="{ original: FULL_KEYS[line.key], on: $clicks >= 4 }">{{ part.text }}</span></template>"</span>: <span :class="[tint(line.key), { edited: line.edited }]">{{ line.value }}</span>{{ i < payloadLines.length - 1 ? "," : "" }}</span>
             <span v-if="ANNOTATIONS[line.key]" class="note fade" :class="{ on: $clicks >= 4 }">
               <RoleChip v-if="ANNOTATIONS[line.key].role" :role="ANNOTATIONS[line.key].role!">{{ ANNOTATIONS[line.key].label }}</RoleChip>
               <span v-else class="plain">{{ ANNOTATIONS[line.key].label }}</span>
@@ -196,7 +196,7 @@ pre,
   gap: 24px;
 }
 
-.line.edited {
+.edited {
   color: var(--danger);
 }
 
