@@ -77,7 +77,7 @@ password into Botify. How the token got there is section 3.
 
 ---
 layout: full
-clicks: 12
+clicks: 13
 ---
 
 <SlideTitle kicker="Channels" title="The two roads" />
@@ -103,8 +103,10 @@ is. Leak-proof, and JSON, for programs.
 a firewall. Calls going out are fine, so Botify can call VisitStats, and VisitStats answers. But
 VisitStats can never call Botify first. Bob's browser is inside too: it can reach Botify.
 
-[click] So how does anything get across? The browser makes every call. Bob clicks Connect: the
-browser asks Botify, which answers with a 302 redirect.
+[click] So how does anything get across? The browser makes every call. Bob is on Botify's
+integrations page.
+
+[click] He clicks Connect: the browser asks Botify, which answers with a 302 redirect.
 
 [click] The redirect lands in the address bar: we're on VisitStats' authorization page now.
 

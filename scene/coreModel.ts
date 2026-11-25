@@ -304,7 +304,12 @@ export const channelsBeats: Beat<CoreCtx>[] = [
       browser.setUrl(BOTIFY_URL);
       botifyPage(browser.page, "connect");
       await fadeIn(browser.page, instant, { duration: 0.4 });
-      await settle(instant);
+    },
+  },
+  {
+    id: "press-connect",
+    async run({ world, browser }, instant) {
+      if (!browser) return;
       await pressButton(browser, instant);
       await trip(world, "botify", "GET", "302", instant);
     },
