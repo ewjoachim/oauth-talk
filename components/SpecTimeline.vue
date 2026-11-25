@@ -9,6 +9,8 @@ const progress = computed(() => {
   return (props.reached - 1) / (TIMELINE.length - 1);
 });
 
+const label = (name: string) => name.replaceAll(" · ", "\u00a0· ");
+
 function state(i: number) {
   if (i === props.arriving) return "arriving";
   if (i < props.reached || props.lit?.includes(i)) return "lit";
@@ -23,8 +25,8 @@ function state(i: number) {
     <div v-for="(entry, i) in TIMELINE" :key="entry.name" class="entry" :class="[state(i), { play }]">
       <span class="year">{{ entry.year }}</span>
       <span class="dot" />
-      <span v-if="state(i) === 'arriving'" class="name"><span class="unknown">?</span><span class="known">{{ entry.name }}</span></span>
-      <span v-else class="name">{{ state(i) === "ghost" ? "?" : entry.name }}</span>
+      <span v-if="state(i) === 'arriving'" class="name"><span class="unknown">?</span><span class="known">{{ label(entry.name) }}</span></span>
+      <span v-else class="name">{{ state(i) === "ghost" ? "?" : label(entry.name) }}</span>
       <span v-if="questions" class="question">{{ entry.question }}</span>
     </div>
   </div>

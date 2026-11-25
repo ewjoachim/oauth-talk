@@ -401,7 +401,7 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
   but already supported by real servers. Rule of thumb: pre-registration for known partners,
   CIMD for open ecosystems, DCR as fallback for servers that don't support CIMD yet.
 
-**7.6 — The road ahead**: PRM · CIMD lights up.
+**7.6 — The road ahead**: PRM · DCR · CIMD lights up.
 
 ## 8 · MCP: the live demo — 6.5'
 

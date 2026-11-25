@@ -118,9 +118,9 @@ fallback for servers that don't support CIMD yet.
 layout: full
 ---
 
-<RoadAhead arriving="PRM · CIMD" :lit="['BCP · OAuth 2.1', 'OpenID Connect', 'PKCE', 'JWT · JWKS']" />
+<RoadAhead arriving="PRM · DCR · CIMD" :lit="['BCP · OAuth 2.1', 'OpenID Connect', 'PKCE', 'JWT · JWKS']" />
 
 <!--
-That was Protected Resource Metadata and Client ID Metadata Documents: a client and a server
+That was Protected Resource Metadata, Dynamic Client Registration and Client ID Metadata Documents: a client and a server
 that never met. One left: all of it at once.
 -->
