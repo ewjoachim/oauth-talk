@@ -91,14 +91,6 @@ onUnmounted(stop);
         :filled="filled"
         :active="$clicks === 0 && !issued ? cell : -1"
       />
-      <div class="endpoint fade" :class="{ on: $clicks >= 1 }">
-        <span class="lane" />
-        <div class="door">
-          <span class="door-name">registration endpoint</span>
-          <span class="door-path">/register</span>
-        </div>
-        <span class="since"><RoleChip role="as" class="owner">Botify</RoleChip><span>RFC 7591</span></span>
-      </div>
     </section>
 
     <section class="right">
@@ -117,6 +109,15 @@ onUnmounted(stop);
           </BrowserWindow>
         </Transition>
       </div>
+      <div class="endpoint fade" :class="{ on: $clicks >= 1 }">
+        <span class="lane" />
+        <div class="door">
+          <span class="door-name">registration endpoint</span>
+          <span class="door-path">/register</span>
+        </div>
+        <span class="since"><RoleChip role="as" class="owner">Botify</RoleChip><span>RFC 7591</span></span>
+      </div>
+
       <div class="exchange fade" :class="{ on: $clicks >= 1 }">
         <pre><span class="method">POST</span> <span class="tint as">{{ AS_URL }}</span><span class="tint path">/register</span>
 { "client_name": <span class="tint good">"Notebook"</span>,
@@ -154,7 +155,6 @@ onUnmounted(stop);
 }
 
 .endpoint {
-  margin-top: 30px;
   display: flex;
   white-space: nowrap;
   align-items: center;
