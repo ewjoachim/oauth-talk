@@ -138,7 +138,9 @@ which came in 2015.
   `redirect_uri` (where to send the answer), `scope` (what for). Same colors as the full flow;
   `state` joins in 2.8. Each envelope carries its payload as colored pills (authorize params,
   then `code`); a pill appears on one click and only moves on the next. Botify holds its
-  `client_id` and client secret from the start. The code stays at Botify while Bob's browser
+  `client_id` and client secret from the start. VisitStats keeps the `redirect_uri` until Bob
+  allows, sends it back with the code, and both fly into the address bar; the code stays with
+  the envelope, which goes on as the GET to Botify. The code stays at Botify while Bob's browser
   spins; then the back channel: code + `client_id` + secret out, access + refresh token back;
   only then does Botify answer the browser ("connected").
 - Explain: the most useful idea in the talk. The front channel goes *through the browser*
