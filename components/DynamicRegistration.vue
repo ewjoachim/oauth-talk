@@ -20,13 +20,13 @@ const { $clicks } = useSlideContext();
           <span class="door-name">registration endpoint</span>
           <span class="door-path">/register</span>
         </div>
-        <span class="since">RFC 7591</span>
+        <span class="since"><RoleChip role="as" class="owner">Botify</RoleChip><span>RFC 7591</span></span>
       </div>
     </section>
 
     <section class="right">
       <div class="exchange fade" :class="{ on: $clicks >= 1 }">
-        <pre><span class="method">POST</span> {{ AS_URL }}/register
+        <pre><span class="method">POST</span> <span class="tint as">{{ AS_URL }}</span><span class="tint path">/register</span>
 { "client_name": <span class="tint good">"Notebook"</span>,
   "redirect_uris": [ "https://<span class="tint good">notebook.example</span>/cb" ],
   "logo_uri": "https://<span class="tint good">notebook.example</span>/logo.png" }</pre>
@@ -34,7 +34,7 @@ const { $clicks } = useSlideContext();
       </div>
 
       <div class="exchange fade" :class="{ on: $clicks >= 2 }">
-        <pre><span class="method">POST</span> {{ AS_URL }}/register
+        <pre><span class="method">POST</span> <span class="tint as">{{ AS_URL }}</span><span class="tint path">/register</span>
 { "client_name": <span class="tint evil">"Botify Official"</span>,
   "redirect_uris": [ "https://<span class="tint evil">evil.example</span>/cb" ],
   "logo_uri": "https://<span class="tint evil">evil.example</span>/botify.png" }</pre>
@@ -120,13 +120,22 @@ const { $clicks } = useSlideContext();
 .door-path {
   font-family: var(--font-mono);
   font-size: 22px;
-  color: var(--muted);
+  color: var(--back);
 }
 
 .since {
   margin-left: 30px;
+  display: grid;
+  justify-items: start;
+  gap: 10px;
   font-size: 22px;
   color: var(--muted);
+}
+
+.owner {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--text);
 }
 
 .right {
@@ -154,6 +163,19 @@ pre {
 
 .tint {
   border-radius: 4px;
+}
+
+.tint.as {
+  color: var(--role-as);
+  background: rgba(255, 143, 171, 0.2);
+  box-shadow: 0 0 0 4px rgba(255, 143, 171, 0.2);
+}
+
+.tint.path {
+  margin-left: 10px;
+  color: var(--back);
+  background: rgba(153, 235, 71, 0.15);
+  box-shadow: 0 0 0 4px rgba(153, 235, 71, 0.15);
 }
 
 .tint.good {
