@@ -7,8 +7,8 @@ type Role = "user" | "client" | "as" | "api";
 
 const { $clicks } = useSlideContext();
 
-const split = computed(() => $clicks.value >= 1);
-const tampered = computed(() => $clicks.value >= 6);
+const split = computed(() => $clicks.value >= 2);
+const tampered = computed(() => $clicks.value >= 7);
 
 const ANNOTATIONS: Record<string, { role?: Role; label: string }> = {
   iss: { role: "as", label: "VisitStats" },
@@ -39,7 +39,7 @@ const show = (value: string | number) => JSON.stringify(value);
 
 function tint(key: string) {
   const role = ANNOTATIONS[key]?.role;
-  return role && $clicks.value >= 4 ? `tint ${role}` : "";
+  return role && $clicks.value >= 5 ? `tint ${role}` : "";
 }
 
 const payloadLines = computed(() =>
@@ -53,7 +53,7 @@ const payloadLines = computed(() =>
 
 <template>
   <div class="decoder">
-    <div class="definition"><span class="name">JWT</span><span class="meaning"><span v-for="(part, i) in keyParts('jwt')" :key="i" :class="{ added: part.added }">{{ part.text }}</span></span></div>
+    <div class="definition"><span class="name">JWT<span class="colon" :class="{ on: $clicks >= 1 }">:</span></span><span class="meaning" :class="{ on: $clicks >= 1 }"><template v-for="(part, i) in keyParts('jwt')" :key="i"><span v-if="part.added" class="grow" :style="{ '--n': part.text.length }">{{ part.text }}</span><template v-else>{{ part.text }}</template></template></span></div>
     <p class="token" :class="{ split }">
       <span class="jwt-header">{{ JWT.segments.header }}</span><span class="dot">.</span><span class="jwt-payload" :class="{ tampered }">{{ tampered ? JWT.segments.tamperedPayload : JWT.segments.payload }}</span><span class="dot">.</span><span class="jwt-signature">{{ JWT.segments.signature }}</span>
     </p>
@@ -61,18 +61,18 @@ const payloadLines = computed(() =>
     <div class="panels fade" :class="{ on: split }">
       <section class="header">
         <div class="part">header</div>
-        <pre class="fade" :class="{ on: $clicks >= 2 }">{
-<template v-for="(value, key, i) in JWT.header" :key="key">  <span class="key">"{{ key }}"</span>: <span :class="{ kid: key === 'kid' && $clicks >= 5 }">{{ show(value) }}</span>{{ i < 2 ? "," : "" }}
+        <pre class="fade" :class="{ on: $clicks >= 3 }">{
+<template v-for="(value, key, i) in JWT.header" :key="key">  <span class="key">"{{ key }}"</span>: <span :class="{ kid: key === 'kid' && $clicks >= 6 }">{{ show(value) }}</span>{{ i < 2 ? "," : "" }}
 </template>}</pre>
       </section>
 
       <section class="payload">
         <div class="part">payload</div>
-        <div class="fade" :class="{ on: $clicks >= 3 }">
+        <div class="fade" :class="{ on: $clicks >= 4 }">
           <div class="json">{</div>
           <div v-for="(line, i) in payloadLines" :key="line.key" class="json line">
-            <span>  <span class="key">"<template v-for="(part, p) in keyParts(line.key)" :key="p"><span v-if="part.added" class="grow" :class="{ on: $clicks >= 4 }" :style="{ '--n': part.text.length }">{{ part.text }}</span><span v-else :class="{ original: FULL_KEYS[line.key], on: $clicks >= 4 }">{{ part.text }}</span></template>"</span>: <span :class="[tint(line.key), { edited: line.edited }]">{{ line.value }}</span>{{ i < payloadLines.length - 1 ? "," : "" }}</span>
-            <span v-if="ANNOTATIONS[line.key]" class="note fade" :class="{ on: $clicks >= 4 }">
+            <span>  <span class="key">"<template v-for="(part, p) in keyParts(line.key)" :key="p"><span v-if="part.added" class="grow" :class="{ on: $clicks >= 5 }" :style="{ '--n': part.text.length }">{{ part.text }}</span><span v-else :class="{ original: FULL_KEYS[line.key], on: $clicks >= 5 }">{{ part.text }}</span></template>"</span>: <span :class="[tint(line.key), { edited: line.edited }]">{{ line.value }}</span>{{ i < payloadLines.length - 1 ? "," : "" }}</span>
+            <span v-if="ANNOTATIONS[line.key]" class="note fade" :class="{ on: $clicks >= 5 }">
               <RoleChip v-if="ANNOTATIONS[line.key].role" :role="ANNOTATIONS[line.key].role!">{{ ANNOTATIONS[line.key].label }}</RoleChip>
               <span v-else class="plain">{{ ANNOTATIONS[line.key].label }}</span>
             </span>
@@ -83,7 +83,7 @@ const payloadLines = computed(() =>
 
       <section class="signature">
         <div class="part">signature</div>
-        <div class="fade" :class="{ on: $clicks >= 5 }">
+        <div class="fade" :class="{ on: $clicks >= 6 }">
           <div class="formula">
             <div>RS256(</div>
             <div class="arg"><span class="jwt-header">header</span>.<span class="jwt-payload">payload</span>,</div>
@@ -116,24 +116,46 @@ const payloadLines = computed(() =>
   margin-bottom: -16px;
 }
 
-.name {
-  font-family: var(--font-display);
-  font-size: 44px;
-  font-weight: 700;
-  color: var(--accent-pale);
-}
-
+.name,
 .meaning {
   font-family: var(--font-mono);
-  font-size: 30px;
+  font-size: 40px;
   font-weight: 700;
   white-space: pre;
   color: var(--accent-pale);
 }
 
-.meaning .added {
+.colon {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.colon.on {
+  opacity: 1;
+}
+
+.meaning {
+  opacity: 0;
+  translate: calc(-4ch - 20px) 0;
+  transition:
+    translate 0.4s ease,
+    opacity 0s linear 0.4s;
+}
+
+.meaning.on {
+  opacity: 1;
+  translate: 0 0;
+  transition: translate 0.4s ease;
+}
+
+.meaning .grow {
   font-weight: 400;
   color: #c4c1cc;
+}
+
+.meaning.on .grow {
+  max-width: calc(var(--n) * 1ch);
+  transition: max-width 0.5s ease 0.4s;
 }
 
 .token {

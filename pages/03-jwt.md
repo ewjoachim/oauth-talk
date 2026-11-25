@@ -30,7 +30,7 @@ services.
 
 ---
 layout: full
-clicks: 6
+clicks: 7
 ---
 
 <SlideTitle kicker="JWT" title="JWT anatomy" />
@@ -38,6 +38,8 @@ clicks: 6
 
 <!--
 That access token from earlier, in full. A JWT, RFC 7519.
+
+[click] JSON Web Token.
 
 [click] Three parts, separated by two dots. Each is base64url.
 
