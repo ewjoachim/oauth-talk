@@ -136,7 +136,11 @@ which came in 2015.
   dims and the request is spelled out, one colored parameter per line with its meaning:
   `response_type=code` (send me back a code), `client_id=botify` (who is asking),
   `redirect_uri` (where to send the answer), `scope` (what for). Same colors as the full flow;
-  `state` joins in 2.8.
+  `state` joins in 2.8. Each envelope carries its payload as colored pills (authorize params,
+  then `code`); a pill appears on one click and only moves on the next. Botify holds its
+  `client_id` and client secret from the start. The code stays at Botify while Bob's browser
+  spins; then the back channel: code + `client_id` + secret out, access + refresh token back;
+  only then does Botify answer the browser ("connected").
 - Explain: the most useful idea in the talk. The front channel goes *through the browser*
   (redirects, query strings): it ends up in history, logs and referrer headers, can be read by
   extensions, and can be tampered with. The client can't authenticate there. The back channel

@@ -77,7 +77,7 @@ password into Botify. How the token got there is section 3.
 
 ---
 layout: full
-clicks: 14
+clicks: 18
 ---
 
 <SlideTitle kicker="Channels" title="The two roads" />
@@ -85,7 +85,8 @@ clicks: 14
 <ConceptTrack current="channels" />
 
 <!--
-Same picture, plus the browser. The most useful idea of the talk.
+Same picture, plus the browser. Botify holds its client_id and client secret, from the
+registration. The most useful idea of the talk.
 
 [click] The front channel: anything that goes through the browser. Redirects, URLs, query strings.
 
@@ -106,28 +107,37 @@ VisitStats can never call Botify first. Bob's browser is inside too: it can reac
 [click] So how does anything get across? The browser makes every call. Bob is on Botify's
 integrations page.
 
-[click] He clicks Connect: the browser asks Botify, which answers with a 302 redirect.
+[click] He clicks Connect: the browser asks Botify, which answers with a 302 redirect. In it,
+the request for VisitStats: client_id, redirect_uri, scope.
 
-[click] The redirect lands in the address bar: we're on VisitStats' authorization page now.
-
-[click] That URL, spelled out. response_type=code: send me back a code. client_id: who is
+[click] The redirect lands in the address bar: we're on VisitStats' authorization page now. That
+URL, spelled out. response_type=code: send me back a code. client_id: who is
 asking, the ID Botify got when it registered. redirect_uri: where to send the answer, one of the
 URIs Botify registered. scope: what for. Everything is in the URL, so everything is in the front
 channel: visible, and leakable.
 
-[click] The browser loads it. VisitStats answers with a page: the consent screen.
+[click] So the browser sends all of it to VisitStats.
 
-[click] Bob clicks Allow: the browser posts it to VisitStats, which answers with another 302.
+[click] VisitStats answers with a page: the consent screen.
+
+[click] Bob clicks Allow: the browser posts it to VisitStats, which answers with another 302. In
+it, a code.
 
 [click] Back to Botify, with the code in the URL.
 
-[click] The browser follows it, and Botify gets the code. That's why the flow goes through the
-browser at all. Rule: only short-lived, single-use, useless-on-their-own things in the front
-channel.
+[click] The browser carries the code to Botify.
 
-[click] Last step, on the back channel: Botify posts the code and its client secret to VisitStats,
-and gets JSON back: an access token and a refresh token. The secret and the tokens never touch
-the browser.
+[click] Botify keeps the code, and Bob waits. That's why the flow goes through the browser at all. Rule: only
+short-lived, single-use, useless-on-their-own things in the front channel.
+
+[click] Last step, on the back channel. Botify takes the code, adds its client_id and its client
+secret: this time, it proves who it is.
+
+[click] VisitStats checks both, and answers with JSON: an access token and a refresh token.
+
+[click] Botify keeps them. The secret and the tokens never touched the browser.
+
+[click] Only now does Botify answer Bob's browser: VisitStats is connected.
 -->
 
 ---

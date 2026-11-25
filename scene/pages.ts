@@ -19,7 +19,7 @@ export async function pressButton(b: Browser, instant: boolean) {
   cursor.remove();
 }
 
-export function botifyPage(page: SVGGElement, state: "connect" | "loading" | "connected") {
+export function botifyPage(page: SVGGElement, state: "connect" | "loading" | "waiting" | "connected") {
   page.replaceChildren();
   if (state === "loading") {
     text(page, "Loading…", { class: "page-muted", x: -250, y: -40 });
@@ -27,6 +27,10 @@ export function botifyPage(page: SVGGElement, state: "connect" | "loading" | "co
   }
   text(page, "botify", { class: "page-brand botify", x: -250, y: -58 });
   text(page, "Settings › Integrations", { class: "page-muted", x: -250, y: -28 });
+  if (state === "waiting") {
+    el("circle", { class: "spinner", cx: -224, cy: 30, r: 22 }, page);
+    return;
+  }
   if (state === "connected") {
     text(page, "VisitStats connected ✓", { class: "page-text page-success", x: -250, y: 22 });
     return;
