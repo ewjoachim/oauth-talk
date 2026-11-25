@@ -106,7 +106,7 @@ li.current .mark {
 }
 
 li.dimmed {
-  opacity: 0.35;
+  opacity: 0.6;
 }
 
 .concept-track.big {
