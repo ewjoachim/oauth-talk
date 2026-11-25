@@ -370,7 +370,7 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
 
 **7.4 — Who is this tool?** (kicker: Dynamic Client Registration (DCR))
 - Screen: grid 4 tools × 3 APIs, each cell a form icon ("N×M forms, by hand"). Then
-  `POST /register` → `201 client_id`, the cells turn into random IDs. Then a "Botify Official"
+  `POST /register` → `201 client_id`, the cells turn into random IDs. Then a "Botify"
   registration from evil.example, also 201 ("no auth, any name"). Then red "+312", "+7,820"…
   install counts on every cell ("+1 client per install, never cleaned up").
 - Explain: the tool can now reach `/authorize`, but it has no `client_id`, and Botify has never

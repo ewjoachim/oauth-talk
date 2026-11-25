@@ -128,7 +128,7 @@ onUnmounted(stop);
 
       <div class="exchange fade" :class="{ on: $clicks >= 2 }">
         <pre><span class="method">POST</span> <span class="tint as">{{ AS_URL }}</span><span class="tint path">/register</span>
-{ "client_name": <span class="tint evil">"Botify Official"</span>,
+{ "client_name": <span class="tint evil">"Botify"</span>,
   "redirect_uris": [ "https://<span class="tint evil">evil.example</span>/cb" ],
   "logo_uri": "https://<span class="tint evil">evil.example</span>/botify.png" }</pre>
         <div class="response"><span class="status ok">201</span><span class="mono">{ "client_id": "c_m4l1c3" }</span><span class="note bad">accepted, like any other</span></div>

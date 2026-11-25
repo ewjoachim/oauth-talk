@@ -81,7 +81,7 @@ Nobody fills in N times M forms.
 back comes a client_id. Every pair gets its own random ID.
 
 [click] But in an open world that endpoint can't require authentication, so anyone registers
-anything. Name and logo are self-asserted: "Botify Official" is accepted, and shows up on the
+anything. Name and logo are self-asserted: "Botify" is accepted, and shows up on the
 consent screen. Phishing made easy.
 
 [click] And every install registers again: the client table grows forever, and the IDs mean
