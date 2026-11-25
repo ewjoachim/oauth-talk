@@ -316,7 +316,7 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
 
 ## 6 · OAuth 2.1 — 1'
 
-**6.1 — Ten years of Best Current Practices (BCP), folded in**
+**6.1 — Ten years of Best Current Practices (BCP)**
 - Screen: RFC cards: 6749, 6750, 6819, 7636, 8252, browser-apps BCP, 9700 (8628, device flow,
   left out: 2.1 doesn't fold it in). They pile up under an "OAuth 2.1" card, then a diff table 2.0 → 2.1.
 - Explain: to implement 2.0 correctly, you had to read the core spec plus a stack of security

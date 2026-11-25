@@ -3,7 +3,7 @@ layout: full
 clicks: 2
 ---
 
-<SlideTitle kicker="OAuth 2.1" title="Ten years of Best Current Practices (BCP), folded in" />
+<SlideTitle kicker="OAuth 2.1" title="Ten years of Best Current Practices (BCP)" />
 <Oauth21 />
 
 <!--
