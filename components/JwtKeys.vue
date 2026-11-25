@@ -60,7 +60,8 @@ const RS = algParts("R[SA + ]S[HA-]256");
   "kid": <mark>"{{ current.kid }}"</mark> }</pre>
       <span class="match" aria-hidden="true">→</span>
       <div class="doc">
-        <div class="url"><span class="method">GET</span> https://visitstats.example/.well-known/jwks.json</div>
+        <div class="jwks-title"><span class="jwks-name">JWKS</span><span class="jwks-def">JSON Web Key Set: VisitStats' public keys, at a public URL</span></div>
+        <div class="url"><span class="method">GET</span> https://visitstats.example/.well-known/<span class="jwks-file">jwks.json</span></div>
         <pre>{ "keys": [
 <span class="fade" :class="{ on: $clicks >= 5 }">  { "kid": "{{ NEXT.kid }}", "kty": "RSA", "n": "{{ NEXT.n }}" },
 </span>  { "kid": <mark>"{{ current.kid }}"</mark>, "kty": "RSA", "n": "{{ short(current.n) }}" },
@@ -176,6 +177,31 @@ const RS = algParts("R[SA + ]S[HA-]256");
   display: flex;
   align-items: center;
   gap: 32px;
+}
+
+.jwks-title {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  margin-bottom: 14px;
+}
+
+.jwks-name {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--jwt-signature);
+}
+
+.jwks-def {
+  font-family: var(--font-body);
+  font-size: 26px;
+  color: var(--text);
+}
+
+.jwks-file {
+  font-weight: 700;
+  color: var(--jwt-signature);
 }
 
 .match {
