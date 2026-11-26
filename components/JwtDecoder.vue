@@ -35,6 +35,34 @@ function keyParts(key: string) {
     .map((part) => (part.startsWith("[") ? { text: part.slice(1, -1), added: true } : { text: part, added: false }));
 }
 
+const PER_ROW = 122;
+
+const rows = computed(() => {
+  const pieces = [
+    { cls: "jwt-header", text: JWT.segments.header },
+    { cls: "dot", text: "." },
+    { cls: tampered.value ? "jwt-payload tampered" : "jwt-payload", text: tampered.value ? JWT.segments.tamperedPayload : JWT.segments.payload },
+    { cls: "dot", text: "." },
+    { cls: "jwt-signature", text: JWT.segments.signature },
+  ];
+  const result: { cls: string; text: string }[][] = [[]];
+  let used = 0;
+  for (const piece of pieces) {
+    let rest = piece.text;
+    while (rest) {
+      if (used === PER_ROW) {
+        result.push([]);
+        used = 0;
+      }
+      const take = rest.slice(0, PER_ROW - used);
+      result.at(-1)!.push({ cls: piece.cls, text: take });
+      used += take.length;
+      rest = rest.slice(take.length);
+    }
+  }
+  return result;
+});
+
 const show = (value: string | number) => JSON.stringify(value);
 
 function tint(key: string) {
@@ -54,8 +82,8 @@ const payloadLines = computed(() =>
 <template>
   <div class="decoder">
     <div class="definition"><span class="name">JWT<span class="colon" :class="{ on: $clicks >= 1 }">:</span></span><span class="meaning" :class="{ on: $clicks >= 1 }"><template v-for="(part, i) in keyParts('jwt')" :key="i"><span v-if="part.added" class="grow" :style="{ '--n': part.text.length }">{{ part.text }}</span><template v-else>{{ part.text }}</template></template></span></div>
-    <p class="token" :class="{ split }">
-      <span class="jwt-header">{{ JWT.segments.header }}</span><span class="dot">.</span><span class="jwt-payload" :class="{ tampered }">{{ tampered ? JWT.segments.tamperedPayload : JWT.segments.payload }}</span><span class="dot">.</span><span class="jwt-signature">{{ JWT.segments.signature }}</span>
+    <p class="token" :class="{ split }" :style="{ '--per-row': PER_ROW }">
+      <span v-for="(row, r) in rows" :key="r" class="row" :class="{ squeeze: row.some((piece) => piece.cls === 'dot') }"><span v-for="(piece, i) in row" :key="i" :class="piece.cls">{{ piece.text }}</span></span>
     </p>
 
     <div class="panels fade" :class="{ on: split }">
@@ -167,8 +195,20 @@ const payloadLines = computed(() =>
   font-family: var(--font-mono);
   font-size: 22px;
   line-height: 1.5;
-  word-break: break-all;
   color: var(--accent-pale);
+  --dot-size: 1.7;
+  --dot-gap: 0.4;
+}
+
+.token .row {
+  display: block;
+  white-space: pre;
+  transform-origin: 0 50%;
+  transition: scale 0.5s ease;
+}
+
+.token.split .row.squeeze {
+  scale: calc(var(--per-row) / (var(--per-row) + var(--dot-size) * (1 + 2 * var(--dot-gap)) - 1)) 1;
 }
 
 .token span {
@@ -188,8 +228,8 @@ const payloadLines = computed(() =>
 }
 
 .token.split .dot {
-  margin: 0 0.4ch;
-  font-size: 38px;
+  margin: 0 calc(var(--dot-gap) * 1ch);
+  font-size: calc(var(--dot-size) * 1em);
   color: var(--text);
   font-weight: 700;
 }
