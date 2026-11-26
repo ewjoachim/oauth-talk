@@ -15,10 +15,10 @@ const consequences = [
 <template>
   <div class="cold-open">
     <div class="form" :class="{ centered: $clicks === 0, dim: $clicks >= 2 }">
-      <PasswordForm />
+      <PasswordForm :state="$clicks === 0 ? 'empty' : $clicks === 1 ? 'typing' : 'filled'" />
     </div>
     <div class="side">
-      <h2 class="question reveal" :class="{ on: $clicks >= 1 }">Remember 2008?</h2>
+      <h2 class="question reveal" :class="{ on: $clicks >= 1, late: $clicks === 1 }">Remember 2008?</h2>
       <ul>
         <li v-for="(item, i) in consequences" :key="item" class="reveal" :class="{ on: $clicks >= i + 2 }">
           <span class="cross" aria-hidden="true">✕</span>
@@ -52,6 +52,10 @@ const consequences = [
 
 .form.dim {
   opacity: 0.45;
+}
+
+.question.late {
+  transition-delay: 4.5s;
 }
 
 .question {

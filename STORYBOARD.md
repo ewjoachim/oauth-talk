@@ -38,7 +38,8 @@ Each beat = one clicker press. **Screen** is what's shown; **Explain** is the po
 ## 0 · Cold open — 2'
 
 **0.1 — The password form**
-- Screen: a Botify-styled "Connect VisitStats" form asking for Bob's VisitStats email and password.
+- Screen: a Botify-styled "Connect VisitStats" form asking for Bob's VisitStats email and password,
+  empty. One click: a cursor fills in both fields and presses Connect.
 - Explain: this was the norm until ~2008 (Yelp, Facebook asked for your Gmail password to "find
   your friends"). Ask the room: would you type it?
 
