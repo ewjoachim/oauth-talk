@@ -50,7 +50,6 @@ clicks: 11
 - 2012: OAuth 2.0
 - WRAP
 - HTTPS
-- Seven words
 
 [click]
 - Editor quits
@@ -59,5 +58,4 @@ clicks: 11
 
 [click]
 - 13 years patches
-- Fill slots
 -->
