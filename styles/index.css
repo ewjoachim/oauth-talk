@@ -26,7 +26,7 @@
   --role-api: #7ee0ff;
 
   --jwt-header: #c9c4d6;
-  --jwt-payload: var(--accent-pale);
+  --jwt-payload: #d2b2ff;
   --jwt-signature: #ffb86b;
   --well-known: #ffd166;
 
