@@ -22,7 +22,7 @@ onUnmounted(() => clearTimeout(release));
 
     <div class="stage">
       <div class="side">
-        <div class="credentials reveal" :class="{ on: $clicks >= 1 && !registering, gone: $clicks >= 4 }">
+        <div class="credentials reveal" :class="{ on: $clicks >= 1 && !registering }">
           <div class="row">
             <span class="key">client_id</span>
             <span class="value">botify</span>
@@ -39,7 +39,7 @@ onUnmounted(() => clearTimeout(release));
           </div>
         </div>
 
-        <div class="attempts reveal" :class="{ on: $clicks >= 2, gone: $clicks >= 4 }">
+        <div class="attempts reveal" :class="{ on: $clicks >= 2 }">
           <div class="attempt ok">
             <span class="mark">✓</span>
             <code>redirect_uri=https://app.botify.example/cb</code>
@@ -61,28 +61,11 @@ onUnmounted(() => clearTimeout(release));
           <div class="field mono">https://app.botify.example/cb</div>
           <div class="button">Register<ClickCursor v-if="registering" class="cursor" /></div>
         </BrowserWindow>
-        <div class="sticker" :class="{ on: $clicks >= 3 }">by hand · in advance</div>
+        <div class="sticker" :class="{ on: $clicks >= 1 && !registering, late: $clicks === 1 }">by hand · in advance</div>
       </div>
 
     </div>
 
-    <div class="botify-box" :class="{ on: $clicks >= 4 }">
-      <div class="box-head">
-        <span>Botify</span>
-        <svg viewBox="-102 -61 204 122" aria-hidden="true">
-          <g v-for="i in 3" :key="i" class="server">
-            <rect class="server-unit" x="-100" :y="-59 + (i - 1) * 42" width="200" height="34" rx="6" />
-            <circle class="server-led" cx="-80" :cy="-42 + (i - 1) * 42" r="5" />
-            <line v-for="v in 4" :key="v" class="server-vent" :x1="14 + v * 16" :x2="14 + v * 16" :y1="-50 + (i - 1) * 42" :y2="-34 + (i - 1) * 42" />
-          </g>
-        </svg>
-      </div>
-      <div class="box-creds">
-        <div><span class="key">client_id</span>botify</div>
-        <div><span class="key">client_secret</span><span class="secret">s3cr3t-••••</span></div>
-      </div>
-      <div class="box-role"><RoleChip role="client" class="bare">client</RoleChip></div>
-    </div>
   </div>
 </template>
 
@@ -122,12 +105,6 @@ h2 {
   transition:
     translate 0.8s cubic-bezier(0.65, 0, 0.35, 1),
     opacity 0.5s ease;
-}
-
-.credentials.gone,
-.attempts.gone {
-  opacity: 0;
-  pointer-events: none;
 }
 
 .form.centered {
@@ -331,73 +308,7 @@ label {
   scale: 1;
 }
 
-.botify-box {
-  position: absolute;
-  left: 62px;
-  top: 522px;
-  width: 476px;
-  height: 511px;
-  box-sizing: border-box;
-  padding: 22px 18px 14px 28px;
-  border: 2px solid var(--accent);
-  border-radius: 21px;
-  background: var(--surface);
-  display: flex;
-  flex-direction: column;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.6s ease 0.3s;
-}
-
-.botify-box.on {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.box-head {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 16px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 30px;
-}
-
-.box-head svg {
-  width: 64px;
-  height: 38px;
-}
-
-.box-creds {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 14px;
-  font-family: var(--font-mono);
-  font-size: 24px;
-}
-
-.box-creds .key {
-  display: inline-block;
-  width: 210px;
-  color: var(--muted);
-}
-
-.box-creds .secret {
-  color: var(--back);
-}
-
-.box-role {
-  display: flex;
-  justify-content: center;
-  font-size: 23px;
-}
-
-.bare {
-  padding: 0;
-  background: none;
-  color: #c9c6d2;
+.sticker.on.late {
+  transition-delay: 0.9s;
 }
 </style>
