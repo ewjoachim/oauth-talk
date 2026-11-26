@@ -31,7 +31,6 @@ clicks: 3
 [click]
 - Front desk
 - One door
-- Checkout
 
 [click]
 - Desk = AS

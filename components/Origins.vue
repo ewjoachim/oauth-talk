@@ -79,7 +79,7 @@ onUnmounted(() => clearInterval(wsTimer));
             <div class="box">
               <div class="bar versions"><span>OpenID 1.0 · 2005</span><span class="later">2.0 · 2007</span></div>
               <div class="body">
-                <strong>Authentication</strong>
+                <strong>Authentication (SSO)</strong>
                 <span>Log in anywhere; your identity is a URL.</span>
                 <div class="stack"><code v-for="tech in OPENID_STACK" :key="tech">{{ tech }}</code></div>
               </div>
