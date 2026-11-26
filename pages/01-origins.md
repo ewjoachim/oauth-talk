@@ -30,7 +30,7 @@ clicks: 11
 - HMAC signing
 
 [click]
-- No TLS needed
+- HTTPS in 2007 was complex and expensive
 
 [click]
 - Stolen token useless

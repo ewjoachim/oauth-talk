@@ -44,7 +44,6 @@ clicks: 2
 - client_secret
 - Redirect URI
 - By hand
-- Open world breaks it
 
 [click]
 - Exact URI only

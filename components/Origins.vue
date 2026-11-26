@@ -148,7 +148,7 @@ Authorization: OAuth oauth_token="ad180jjd733klru7",
               </div>
               <div class="added">
                 <div class="box-kicker">added</div>
-                <span><b>TLS</b> does the protecting</span>
+                <span><b>HTTPS</b> does the protecting</span>
               </div>
             </div>
             <div class="brought">
