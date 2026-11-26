@@ -37,13 +37,6 @@ const TOKEN = `"token_endpoint": "${ISSUER}/token",`.padEnd(AUTHORIZE.length);
       </div>
     </div>
 
-    <div class="step fade" :class="{ on: $clicks >= 3 }">
-      <span class="label">ID token</span>
-      <div class="verified">
-        <pre>{ "alg": "RS256", "kid": <span class="link-kid">"{{ KID }}"</span> }</pre>
-        <span class="ok">✓ signed by <RoleChip role="as">VisitStats</RoleChip></span>
-      </div>
-    </div>
   </div>
 </template>
 
@@ -174,27 +167,8 @@ pre {
   line-height: 30px;
 }
 
-.verified {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-}
 
-.ok {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 22px;
-  border-radius: 999px;
-  border: 2px solid var(--back);
-  font-family: var(--font-mono);
-  font-size: 24px;
-  color: var(--back);
-}
 
-.ok :deep(.role-chip) {
-  font-family: var(--font-body);
-}
 
 .fade {
   opacity: 0;

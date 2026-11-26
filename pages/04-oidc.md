@@ -47,7 +47,7 @@ clicks: 2
 
 ---
 layout: full
-clicks: 3
+clicks: 2
 ---
 
 <SlideTitle kicker="OpenID Connect" title="One URL, then everything else" />
@@ -62,9 +62,6 @@ clicks: 3
 
 [click]
 - JWKS
-
-[click]
-- kid match
 - No prior deal
 - MCP later
 -->
