@@ -20,8 +20,8 @@ const show = (value: unknown) => JSON.stringify(value);
       <pre><span class="method">200 OK</span>
 { "access_token": <span class="access">"eyJhbGciOiJSUzI1NiIs…"</span>,
   "refresh_token": <span class="refresh">"8xLqT0vNw…"</span>,
-  "token_type": "Bearer", "expires_in": 3600<template v-if="$clicks >= 1"><span class="arrived">,</span>
-<span class="arrived">  "id_token": <span class="id">"{{ JWT.idToken.segments.header.slice(0, 18) }}…"</span></span></template> }</pre>
+  "token_type": "Bearer", "expires_in": 3600<span class="tail"><span class="fade" :class="{ on: $clicks >= 1 }">,</span><span class="old-brace" :class="{ gone: $clicks >= 1 }"> }</span></span><template v-if="$clicks >= 1">
+<span class="arrived">  "id_token": <span class="id">"{{ JWT.idToken.segments.header.slice(0, 18) }}…"</span> }</span></template></pre>
 
       <div class="decoded fade" :class="{ on: $clicks >= 3 }">
         <div class="part">id_token payload</div>
@@ -186,6 +186,20 @@ pre {
   font-family: var(--font-mono);
   font-size: 22px;
   color: var(--muted);
+}
+
+.tail {
+  position: relative;
+}
+
+.old-brace {
+  position: absolute;
+  left: 0;
+  transition: opacity 0.5s ease;
+}
+
+.old-brace.gone {
+  opacity: 0;
 }
 
 .arrived {
