@@ -24,8 +24,8 @@ const TOKEN = `"token_endpoint": "${ISSUER}/token",`.padEnd(AUTHORIZE.length);
         <pre>{ "issuer": <span class="link-issuer">"{{ ISSUER }}"</span>,
   {{ AUTHORIZE }} <span class="door-ref front"><span class="lane" /><span class="mini-door">authorization endpoint</span></span>
   {{ TOKEN }} <span class="door-ref back"><span class="lane" /><span class="mini-door">token endpoint</span></span>
-  "userinfo_endpoint": "{{ ISSUER }}/userinfo",
-  "jwks_uri": <span class="link-jwks">"{{ ISSUER }}/.well-known/jwks.json"</span>, … }</pre>
+  "userinfo_endpoint": "{{ ISSUER }}/userinfo",<span class="tail"><span class="old-tail" :class="{ gone: $clicks >= 2 }"> … }</span></span><template v-if="$clicks >= 2">
+<span class="arrived">  "jwks_uri": <span class="link-jwks">"{{ ISSUER }}/.well-known/jwks.json"</span>, … }</span></template></pre>
       </div>
     </div>
 
@@ -169,6 +169,30 @@ pre {
 
 
 
+
+.tail {
+  position: relative;
+}
+
+.old-tail {
+  position: absolute;
+  left: 0;
+  transition: opacity 0.5s ease;
+}
+
+.old-tail.gone {
+  opacity: 0;
+}
+
+.arrived {
+  animation: arrive 0.5s ease both;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
 
 .fade {
   opacity: 0;
