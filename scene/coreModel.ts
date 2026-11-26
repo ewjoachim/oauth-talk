@@ -619,14 +619,18 @@ function leftChip(world: World, id: string, label: string, left: number, y: numb
   return chip(world, id, label, left + (monoWidth(label, 22) + 36) / 2, y, cls);
 }
 
-function exchangeArrow(world: World, y: number) {
-  return el("path", { class: "jobs-arrow", d: `M1370 ${y} L${OUT_LEFT - 30} ${y}`, "marker-end": world.url("arrow-muted") }, world.layers.objects);
+const ARROW_GAP = 22;
+
+function exchangeArrow(world: World, y: number, from = 1370) {
+  return el("path", { class: "jobs-arrow", d: `M${from} ${y} L${OUT_LEFT - 30} ${y}`, "marker-end": world.url("arrow-muted") }, world.layers.objects);
 }
+
+const ALLOW = { offset: 35, width: 130 };
 
 function allowButton(world: World, left: number, y: number) {
   const g = el("g", { class: "mini-allow" }, world.layers.objects);
   el("circle", { class: "role-shape user", cx: left + 10, cy: y, r: 10 }, g);
-  el("rect", { x: left + 35, y: y - 26, width: 130, height: 52, rx: 10 }, g);
+  el("rect", { x: left + ALLOW.offset, y: y - 26, width: ALLOW.width, height: 52, rx: 10 }, g);
   text(g, "Allow", { x: left + 100, y: y + 8, "text-anchor": "middle" });
   return g;
 }
@@ -683,7 +687,7 @@ export const endpointsBeats: Beat<CoreCtx>[] = [
     id: "consent-for-code",
     async run({ world }, instant) {
       const y = DOOR_Y.authorization;
-      const parts = [allowButton(world, IN_LEFT, y), exchangeArrow(world, y), leftChip(world, "auth-code", "code", OUT_LEFT, y, "leak")];
+      const parts = [allowButton(world, IN_LEFT, y), exchangeArrow(world, y, IN_LEFT + ALLOW.offset + ALLOW.width + ARROW_GAP), leftChip(world, "auth-code", "code", OUT_LEFT, y, "leak")];
       gsap.set(parts, { opacity: 0 });
       await to(parts, { opacity: 1, duration: 0.5, stagger: 0.3 }, instant);
     },
