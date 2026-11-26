@@ -11,6 +11,21 @@ const { $clicks } = useSlideContext();
 
     <div class="rows">
       <div class="row">
+        <div class="card access">
+          <span class="stripe" />
+          <span class="name">ACCESS TOKEN</span>
+          <span class="life">1 hour</span>
+        </div>
+        <div class="lane">
+          <div class="trips many">
+            <span v-for="i in 6" :key="i" class="trip" :style="{ animationDelay: `${i * 0.35}s` }" />
+          </div>
+          <pre class="reveal" :class="{ on: $clicks >= 4 }"><span class="method">GET</span> /v1/visits
+Authorization: Bearer <mark class="access">eyJhbGciOiJSUzI1NiIs…</mark></pre>
+        </div>
+        <RoleChip role="api" class="target">VisitStats API</RoleChip>
+      </div>
+      <div class="row reveal" :class="{ on: $clicks >= 1 }">
         <div class="card refresh">
           <span class="stripe" />
           <span class="name">REFRESH TOKEN</span>
@@ -34,21 +49,6 @@ grant_type=refresh_token
           </div>
         </div>
         <RoleChip role="as" class="target">VisitStats authorization server</RoleChip>
-      </div>
-      <div class="row reveal" :class="{ on: $clicks >= 1 }">
-        <div class="card access">
-          <span class="stripe" />
-          <span class="name">ACCESS TOKEN</span>
-          <span class="life">1 hour</span>
-        </div>
-        <div class="lane">
-          <div class="trips many">
-            <span v-for="i in 6" :key="i" class="trip" :style="{ animationDelay: `${i * 0.35}s` }" />
-          </div>
-          <pre class="reveal" :class="{ on: $clicks >= 4 }"><span class="method">GET</span> /v1/visits
-Authorization: Bearer <mark class="access">eyJhbGciOiJSUzI1NiIs…</mark></pre>
-        </div>
-        <RoleChip role="api" class="target">VisitStats API</RoleChip>
       </div>
 
     </div>
