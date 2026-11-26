@@ -13,8 +13,9 @@ layout: full
 <TitleSlide />
 
 <!--
-Welcome. From why OAuth exists to how an AI agent connects to our MCP server.
-Questions at the end.
+- Welcome
+- Why OAuth → MCP
+- Questions: end
 -->
 
 ---
