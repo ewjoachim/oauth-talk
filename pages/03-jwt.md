@@ -14,16 +14,21 @@ clicks: 5
 
 <!--
 - Opaque token
+
 [click]
 - Introspection
 - RFC 7662
+
 [click]
 - Instant revoke
+
 [click]
 - JWT
+
 [click]
 - Local check
 - Cached key
+
 [click]
 - Valid till expiry
 - Short lifetime
@@ -40,23 +45,30 @@ clicks: 7
 
 <!--
 - RFC 7519
+
 [click]
 - JSON Web Token
+
 [click]
 - Three parts
 - base64url
+
 [click]
 - Header: RS256
+
 [click]
 - Readable payload
 - No secrets
+
 [click]
 - iss, sub
 - aud!
 - exp, iat
+
 [click]
 - Signature
 - Private key
+
 [click]
 - Tampered scope
 - Rejected
@@ -74,19 +86,25 @@ clicks: 6
 - HS256 secret
 - Can't share
 - APIs ask
+
 [click]
 - HMAC
 - One party
+
 [click]
 - Key pair
 - Verify, not forge
+
 [click]
 - RSA
+
 [click]
 - kid
 - Cached keys
+
 [click]
 - JWKS
+
 [click]
 - Rotation
 - Unknown kid
@@ -105,10 +123,12 @@ clicks: 2
 - Issuer
 - Expiry
 - Audience
+
 [click]
 - alg: none
 - Pin algorithm
 - RS/HS confusion
+
 [click]
 - Wrong aud
 - Replay

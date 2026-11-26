@@ -15,9 +15,11 @@ clicks: 2
 <!--
 - 2012 + patches
 - BCP
+
 [click]
 - 2.1 = folded
 - Draft 17
+
 [click]
 - PKCE required
 - No implicit, password

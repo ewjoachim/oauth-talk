@@ -6,15 +6,12 @@ clicks: 1
 <ColdOpen />
 
 <!--
-- Bob, Acme
-- VisitStats data
-- Pre-2008 norm
+- 2008
 - Yelp, Facebook
+
 [click]
-- Show of hands
 - Everything
 - Forever
-- Stored readable
 - Breach, reuse
 - Revoke = reset
 - No 2FA
@@ -30,15 +27,18 @@ clicks: 3
 <!--
 - Hotels
 - Master key
+
 [click]
 - Front desk
 - One door
 - Checkout
+
 [click]
 - Desk = AS
 - Card = token
 - Door = API
 - Cancel card
+
 [click]
 - Delegated
 - Scoped

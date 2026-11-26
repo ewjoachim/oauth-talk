@@ -14,8 +14,6 @@ layout: full
 
 <!--
 - Welcome
-- Why OAuth → MCP
-- Questions: end
 -->
 
 ---

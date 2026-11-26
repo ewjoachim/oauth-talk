@@ -14,8 +14,10 @@ clicks: 2
 
 <!--
 - Botify as client
+
 [click]
 - Flip: Botify AS
+
 [click]
 - Confidential: dashboard
 - private_key_jwt
@@ -32,11 +34,14 @@ clicks: 3
 
 <!--
 - Introduced beforehand
+
 [click]
 - Docs, portal
 - By hand
+
 [click]
 - Generic tools
+
 [click]
 - Two gaps
 -->
@@ -52,12 +57,16 @@ clicks: 4
 <!--
 - Only a URL
 - No token
+
 [click]
 - 401 pointer
+
 [click]
 - PRM, RFC 9728
+
 [click]
 - RFC 8414
+
 [click]
 - OIDC discovery
 - No client_id
@@ -73,11 +82,14 @@ clicks: 3
 
 <!--
 - N × M forms
+
 [click]
 - DCR, RFC 7591
+
 [click]
 - Open endpoint
 - Phishing
+
 [click]
 - Table bloat
 -->
@@ -92,14 +104,17 @@ clicks: 3
 
 <!--
 - URL client_id
+
 [click]
 - Fetched document
 - Domain trust
 - OpenID echo
+
 [click]
 - Stateless
 - SSRF cost
 - Draft
+
 [click]
 - Partners: pre-registered
 - Open: CIMD

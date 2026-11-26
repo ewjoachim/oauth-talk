@@ -14,8 +14,10 @@ clicks: 2
 
 <!--
 - Login via VisitStats
+
 [click]
 - /me
+
 [click]
 - N providers
 - Token ≠ identity
@@ -33,9 +35,11 @@ clicks: 2
 - OIDC, 2014
 - Not IETF
 - One sentence
+
 [click]
 - ID token
 - Offline check
+
 [click]
 - OP, RP
 - Not 2007 OpenID
@@ -51,11 +55,14 @@ clicks: 3
 
 <!--
 - Issuer URL
+
 [click]
 - Discovery
 - jwks_uri
+
 [click]
 - JWKS
+
 [click]
 - kid match
 - No prior deal
@@ -72,16 +79,21 @@ clicks: 5
 
 <!--
 - scope=openid
+
 [click]
 - ID token
+
 [click]
 - Two recipients
 - Courier
+
 [click]
 - sub, aud
 - auth_time, amr
+
 [click]
 - Wrong aud
+
 [click]
 - /userinfo
 -->
@@ -97,13 +109,16 @@ clicks: 3
 <!--
 - GitHub Actions → AWS
 - No user
+
 [click]
 - Job's ID token
+
 [click]
 - Verify, JWKS
 - Trust policy
 - One-hour creds
 - Token exchange
+
 [click]
 - attacker/evil
 - Check sub

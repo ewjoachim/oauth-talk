@@ -17,9 +17,11 @@ clicks: 2
 <!--
 - Website + API
 - Resource server
+
 [click]
 - Authorization server
 - Separate jobs
+
 [click]
 - Only AS: password
 - API checks tokens
@@ -36,15 +38,19 @@ clicks: 4
 <!--
 - Know the client
 - Developer portal
+
 [click]
 - client_id: public
 - client_secret
 - Redirect URI
+
 [click]
 - Exact URI only
+
 [click]
 - By hand
 - Open world breaks it
+
 [click]
 - Client box
 -->
@@ -60,14 +66,19 @@ clicks: 5
 <!--
 - Resource owner
 - One button
+
 [click]
 - Lands on VisitStats
+
 [click]
 - Scope
+
 [click]
 - ≤ Bob's rights
+
 [click]
 - Free-form strings
+
 [click]
 - Allow → connected
 - No password typed
@@ -85,48 +96,64 @@ clicks: 16
 <!--
 - Browser added
 - Key idea
+
 [click]
 - Front channel
 - Bob acts
 - HTML, 302
 - URLs leak
 - Tamperable
+
 [click]
 - Back channel
 - TLS, JSON
+
 [click]
 - Secrets here only
+
 [click]
 - NAT, firewall
 - Outbound only
+
 [click]
 - Browser carries
+
 [click]
 - Connect → 302
+
 [click]
 - Authorize URL
 - response_type
 - client_id
 - redirect_uri
 - scope
+
 [click]
 - Browser sends
+
 [click]
 - Keeps redirect_uri
 - Consent page
+
 [click]
 - Allow → 302
 - Code
+
 [click]
 - Code in URL
+
 [click]
 - Short-lived only
+
 [click]
 - Code + secret
+
 [click]
 - Tokens, JSON
+
 [click]
 - Never in browser
+
 [click]
 - Connected
 -->
@@ -142,14 +169,18 @@ clicks: 4
 
 <!--
 - One door per road
+
 [click]
 - Authorization endpoint
 - Login, consent
+
 [click]
 - Yes → code
+
 [click]
 - Token endpoint
 - Botify only
+
 [click]
 - Code → tokens
 -->
@@ -166,15 +197,19 @@ clicks: 4
 - Refresh: stays home
 - Long-lived
 - Revocation
+
 [click]
 - Access: travels
 - Short-lived
+
 [click]
 - + client secret
 - Public: rotation
+
 [click]
 - Fresh access
 - Rotation
+
 [click]
 - Bearer
 - RFC 6750
@@ -191,13 +226,17 @@ clicks: 4
 
 <!--
 - grant_type
+
 [click]
 - Code + secret
+
 [click]
 - Refresh + secret
+
 [click]
 - Client credentials
 - No refresh
+
 [click]
 - URN grants
 - Same endpoint
@@ -215,37 +254,50 @@ clicks: 13
 <!--
 - Attacker
 - Per-attempt secret
+
 [click]
 - Verifier
+
 [click]
 - SHA-256 → challenge
 - PKCE
+
 [click]
 - Challenge leaks
 - Just a hash
+
 [click]
 - Code leaks
+
 [click]
 - Verifier, back channel
 - Hash matches
+
 [click]
 - Attack 1
 - Own Connect
+
 [click]
 - Attacker's code
 - Keeps URL
+
 [click]
 - "Hey Bob!"
+
 [click]
 - "Yeah?"
+
 [click]
 - "Click that."
+
 [click]
 - "OK."
+
 [click]
 - Injection
 - Wrong verifier
 - invalid_grant
+
 [click]
 - Attack 2
 - Stolen code
