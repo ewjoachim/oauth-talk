@@ -117,8 +117,13 @@ const tilt = (i: number) => ((i * 37) % 9) - 4;
 }
 
 .card.merged {
-  background: linear-gradient(135deg, #7d4ad6, #4b2c8f);
-  border-color: var(--accent);
+  background:
+    linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.45) 42%, transparent 54%),
+    linear-gradient(135deg, #fbe7a1, #e0b04a 45%, #b07a1c);
+  border-color: #fff1c2;
+  box-shadow:
+    0 0 40px -6px rgba(240, 190, 80, 0.55),
+    0 20px 40px -20px rgba(0, 0, 0, 0.8);
   opacity: 0;
   transition: opacity 0.5s ease 1.2s;
 }
@@ -127,9 +132,10 @@ const tilt = (i: number) => ((i * 37) % 9) - 4;
   opacity: 1;
 }
 
+.merged .id,
 .merged .title,
 .merged .year {
-  color: #fff;
+  color: #3a2504;
 }
 
 table {
