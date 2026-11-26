@@ -24,7 +24,7 @@ const JWKS = algParts("J[SON ]W[eb ]K[ey ]S[et]");
   <div class="keys">
     <div class="row">
       <div class="alg">
-        <div>HS256 <span class="kind">(symmetric)</span></div>
+        <div>HS256 <span class="kind fade" :class="{ on: $clicks >= 1 }">(symmetric)</span></div>
         <div class="expansion" :class="{ on: $clicks >= 1 }"><template v-for="(part, i) in HS" :key="i"><span v-if="part.added" class="grow" :style="{ '--n': part.text.length }">{{ part.text }}</span><template v-else>{{ part.text }}</template></template></div>
       </div>
       <div class="holder">
@@ -40,7 +40,7 @@ const JWKS = algParts("J[SON ]W[eb ]K[ey ]S[et]");
 
     <div class="row fade" :class="{ on: $clicks >= 2 }">
       <div class="alg">
-        <div>RS256 <span class="kind">(asymmetric)</span></div>
+        <div>RS256 <span class="kind fade" :class="{ on: $clicks >= 3 }">(asymmetric)</span></div>
         <div class="expansion" :class="{ on: $clicks >= 3 }"><template v-for="(part, i) in RS" :key="i"><span v-if="part.added" class="grow" :style="{ '--n': part.text.length }">{{ part.text }}</span><template v-else>{{ part.text }}</template></template></div>
       </div>
       <div class="holder">
