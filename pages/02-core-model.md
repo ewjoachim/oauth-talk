@@ -100,7 +100,7 @@ clicks: 16
 
 [click]
 - Back channel
-- TLS, JSON
+- HTTPS, JSON
 
 [click]
 - Secrets here only

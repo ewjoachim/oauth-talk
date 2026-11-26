@@ -49,7 +49,7 @@ clicks: 11
 [click]
 - 2012: OAuth 2.0
 - WRAP
-- TLS, no signatures
+- HTTPS
 - Seven words
 
 [click]
