@@ -91,7 +91,7 @@ label {
 
 .body {
   position: relative;
-  --start: 0.9s;
+  --start: 0.3s;
 }
 
 .typed {

@@ -1,6 +1,6 @@
 ---
 layout: full
-clicks: 6
+clicks: 1
 ---
 
 <ColdOpen />
@@ -13,17 +13,11 @@ asked for your Gmail password to "find your friends".
 [click] Bob types his VisitStats email and password into Botify, and connects. Remember 2008?
 Show of hands: who would have typed their password here?
 
-[click] Botify now gets everything Bob can do, not just reading visits.
-
-[click] Forever. There is no expiry.
-
-[click] Botify has to store the actual password, in a form it can read back. A Botify breach
-hands out full VisitStats accounts, and with password reuse, often more than that.
-
-[click] The only way to revoke: change the password. That breaks every integration at once,
-including the legitimate ones.
-
-[click] And it can't work with 2FA or SSO. Botify can't type Bob's 2FA code.
+Botify now gets everything Bob can do, not just reading visits. Forever: there is no expiry.
+Botify has to store the actual password, in a form it can read back: a Botify breach hands out
+full VisitStats accounts, and with password reuse, often more than that. The only way to
+revoke: change the password, which breaks every integration at once. And it can't work with
+2FA or SSO: Botify can't type Bob's 2FA code.
 -->
 
 ---

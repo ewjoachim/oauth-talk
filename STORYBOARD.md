@@ -44,7 +44,7 @@ Each beat = one clicker press. **Screen** is what's shown; **Explain** is the po
   your friends"). Ask the room: would you type it?
 
 **0.2 — What goes wrong**
-- Screen: consequences fan out one by one.
+- Screen: nothing new, the filled-in form stays; the speaker says it.
 - Explain: Botify gets *everything* Bob can do, not just reading visits. No expiry. Botify
   has to store the password in a recoverable form, so a Botify breach hands out full VisitStats
   accounts (and, with password reuse, often more).
