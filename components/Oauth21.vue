@@ -47,7 +47,7 @@ const tilt = (i: number) => ((i * 37) % 9) - 4;
       <div class="card merged" :class="{ on: $clicks >= 1 }" :style="{ translate: `${piled(STACK.length).x}px ${piled(STACK.length).y}px` }">
         <span class="id">OAuth 2.1</span>
         <span class="title">all of the above</span>
-        <span class="year">draft-16 · 2026</span>
+        <span class="year">draft-17 · in progress</span>
       </div>
     </div>
 
