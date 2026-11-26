@@ -71,12 +71,12 @@ clicks: 6
 <JwtKeys />
 
 <!--
-Who can sign? With HS256, one shared secret: VisitStats signs with it, and every API that
-verifies needs the same secret.
+Who can sign? With HS256, one shared secret: VisitStats signs and verifies with it. We can't
+hand that secret to the APIs, especially a partner's: whoever can verify can also sign, and forge
+a token for anyone. So the APIs treat the token as if it were opaque and ask VisitStats.
 
-[click] HS256 is HMAC with SHA-256: a hash keyed with the secret. Whoever has the secret can
-compute it, so every API that can verify can also sign: forge a token for anyone. Fine with one
-party, doesn't scale past it.
+[click] HS256 is HMAC with SHA-256: a hash keyed with the secret. Fine with one party, doesn't
+scale past it.
 
 [click] RS256, or ES256: a key pair. Only VisitStats holds the private key and signs. The APIs only
 get the public key: they can verify, they can't forge. Anyone can read, nobody can forge.

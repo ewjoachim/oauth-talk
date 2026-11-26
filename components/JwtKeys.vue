@@ -30,12 +30,11 @@ const JWKS = algParts("J[SON ]W[eb ]K[ey ]S[et]");
       <div class="holder">
         <RoleChip role="as">VisitStats</RoleChip>
         <span class="key secret">🔑 secret</span>
-        <span class="can">sign and verify</span>
+        <div class="caps"><span class="cap">sign</span><span class="cap">verify</span></div>
       </div>
       <div v-for="api in ['VisitStats API', 'Partner API']" :key="api" class="holder">
         <RoleChip role="api">{{ api }}</RoleChip>
-        <span class="key secret">🔑 secret</span>
-        <span class="can"><span class="forge" :class="{ on: $clicks >= 1 }">sign</span> and verify</span>
+        <span class="cap delegate">delegates to VisitStats</span>
       </div>
     </div>
 
@@ -47,12 +46,12 @@ const JWKS = algParts("J[SON ]W[eb ]K[ey ]S[et]");
       <div class="holder">
         <RoleChip role="as">VisitStats</RoleChip>
         <span class="key private">🔒 private key</span>
-        <span class="can">sign</span>
+        <div class="caps"><span class="cap">sign</span></div>
       </div>
       <div v-for="api in ['VisitStats API', 'Partner API']" :key="api" class="holder">
         <RoleChip role="api">{{ api }}</RoleChip>
         <span class="key public">🔑 public key</span>
-        <span class="can">verify</span>
+        <div class="caps"><span class="cap">verify</span></div>
       </div>
     </div>
 
@@ -157,20 +156,25 @@ const JWKS = algParts("J[SON ]W[eb ]K[ey ]S[et]");
   color: var(--accent-pale);
 }
 
-.can {
+.caps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cap {
+  padding: 4px 16px;
+  border-radius: 999px;
+  border: 2px solid;
   font-family: var(--font-mono);
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 400;
   color: var(--text);
 }
 
-.forge {
-  transition: color 0.5s ease;
-}
-
-.forge.on {
-  color: var(--danger);
-  font-weight: 700;
+.cap.delegate {
+  border-style: dashed;
+  color: var(--muted);
 }
 
 .jwks {

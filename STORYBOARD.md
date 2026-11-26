@@ -244,8 +244,8 @@ signed by a real key (`data/jwt.ts`): it decodes and verifies on jwt.io.
   re-signing needs the private key.
 
 **4.3 — One secret, or a key pair**
-- Screen: HS256, the shared secret at the AS and every API ("can sign too"); RS256, private key
-  at the AS, public keys at the APIs. Then the header's `kid` matching a key in
+- Screen: HS256, the shared secret only at the AS (sign, verify); the APIs can't get it, so they
+  delegate to VisitStats. RS256, private key at the AS (sign), public keys at the APIs (verify). Then the header's `kid` matching a key in
   `/.well-known/jwks.json`; rotation adds a new key and retires the old one.
 - Explain: anyone can read, nobody can forge. APIs cache the JWKS and refetch on unknown `kid`.
 
