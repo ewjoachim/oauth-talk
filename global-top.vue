@@ -41,11 +41,11 @@ const ahead = computed(() => expected.value !== undefined && progress.value >= e
 </script>
 
 <template>
-  <div v-if="!isPresenter" class="progress">
+  <div class="progress">
     <div class="progress-fill" :style="{ width: `${shared * 100}%` }" />
     <div class="progress-gap" :class="{ ahead }" :style="{ left: `${shared * 100}%`, width: `${gap * 100}%` }" />
   </div>
-  <div v-if="!isPresenter" class="slide-number">{{ currentSlideNo }}<span v-if="clicks">·{{ clicks }}</span></div>
+  <div class="slide-number">{{ currentSlideNo }}<span v-if="clicks">·{{ clicks }}</span></div>
   <CommentLayer v-if="dev && !isPresenter && !isPrintMode" />
 </template>
 
