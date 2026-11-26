@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { configs, sharedState, useNav } from "@slidev/client";
-import { computed, onMounted, onUnmounted, ref } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 
 const { slides, currentSlideNo, clicks, isPresenter, isPrintMode } = useNav();
 const dev = import.meta.env.DEV;
@@ -17,6 +17,10 @@ function seconds(value: unknown) {
   const match = /^(\d+)\s*min$/.exec(String(value ?? ""));
   return match ? Number(match[1]) * 60 : 0;
 }
+
+watch(currentSlideNo, (slide, previous) => {
+  if (previous === 1 && slide !== 1) sharedState.timer = { status: "running", slides: {}, startedAt: Date.now(), pausedAt: 0 };
+});
 
 const now = ref(Date.now());
 let tick: ReturnType<typeof setInterval> | undefined;
