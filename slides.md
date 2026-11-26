@@ -48,9 +48,3 @@ src: ./pages/06-open-world.md
 ---
 src: ./pages/07-mcp.md
 ---
-
----
-clicks: 49
----
-
-<StageScene scene="authCode" />
