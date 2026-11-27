@@ -6,7 +6,7 @@ layout: full
 
 ---
 layout: full
-clicks: 1
+clicks: 2
 ---
 
 <SlideTitle kicker="OpenID Connect" title="Sign in with…" />
@@ -17,6 +17,8 @@ clicks: 1
 
 [click]
 - /me
+
+[click]
 - N providers
 - Token ≠ identity
 -->
