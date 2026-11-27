@@ -682,7 +682,10 @@ mark {
 }
 
 .brought :deep(.concept-track) {
-  gap: 22px;
+  display: grid;
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  gap: 22px 60px;
   font-size: 38px;
 }
 
