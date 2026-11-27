@@ -333,7 +333,7 @@ layout: full
 ---
 
 <div class="absolute inset-0 grid place-items-center">
-  <ConceptTrack current="done" big />
+  <ConceptRecap />
 </div>
 
 <!--
