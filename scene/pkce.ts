@@ -418,8 +418,14 @@ export const pkceBeats: Beat<CoreCtx>[] = [
     id: "forged-callback",
     async run({ world }, instant) {
       const code = await deliverForged(world, instant);
+      await to(code, { ...RETURNED_CODE, duration: 0.6 }, instant);
+    },
+  },
+  {
+    id: "forged-redeem",
+    async run({ world }, instant) {
       const verifier = chip(world, "forged-verifier", "verifier", KEPT.x, KEPT.verifier, "secret");
-      await redeem(code, verifier, instant);
+      await redeem(world.get("forged-code"), verifier, instant);
       await pop(verdict(world, "forged-code-ok", true, CODE_OK), instant);
       await settle(instant);
       const arrow = hashArrow(world, "forged-hash", VS.x, VS.verifier, VS.challenge, false);

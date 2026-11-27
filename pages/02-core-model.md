@@ -282,7 +282,7 @@ clicks: 8
 
 ---
 layout: full
-clicks: 8
+clicks: 9
 ---
 
 <SlideTitle><AcronymHeading pattern="P[roof ]K[ey for ]C[ode ]E[xchange]" color="var(--info)" /></SlideTitle>
@@ -321,6 +321,10 @@ clicks: 8
 
 [click]
 - Injection
+- Lands in Botify
+
+[click]
+- Bob's verifier
 - Wrong verifier
 - invalid_grant
 - Required today
