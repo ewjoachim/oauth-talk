@@ -9,7 +9,7 @@ const current = computed(() => STEPS[props.step]);
 const rows = computed(() => EXCHANGES.filter((e) => e.at <= props.step));
 const selected = computed(() => EXCHANGES.find((e) => e.id === current.value.exchange));
 const browser = computed(() => BROWSER[props.step]);
-const chat = computed(() => CHAT.filter((line) => line.at <= props.step).slice(-4));
+const chat = computed(() => CHAT.filter((line) => line.at <= props.step).slice(-6));
 
 const done = (e: (typeof EXCHANGES)[number]) => (e.doneAt ?? e.at) <= props.step;
 
@@ -38,7 +38,6 @@ const NOTE: Record<string, string> = {
 </script>
 
 <template>
-  <SlideTitle kicker="MCP" :title="current.title" />
   <div class="mcp-demo">
     <div class="left">
       <section class="screen">
@@ -144,7 +143,7 @@ const NOTE: Record<string, string> = {
 <style scoped>
 .mcp-demo {
   position: absolute;
-  inset: 232px 60px 44px;
+  inset: 60px 60px 60px;
   display: grid;
   grid-template-columns: 840px 1fr;
   gap: 24px;
@@ -152,7 +151,7 @@ const NOTE: Record<string, string> = {
 
 .left {
   display: grid;
-  grid-template-rows: 300px 1fr;
+  grid-template-rows: 400px 1fr;
   gap: 20px;
   min-height: 0;
 }
