@@ -25,7 +25,7 @@ clicks: 2
 
 ---
 layout: full
-clicks: 2
+clicks: 1
 ---
 
 <SlideTitle kicker="OpenID Connect" title="A signed identity statement" />
@@ -39,8 +39,6 @@ clicks: 2
 [click]
 - ID token
 - Offline check
-
-[click]
 - OP, RP
 - Not 2007 OpenID
 -->
