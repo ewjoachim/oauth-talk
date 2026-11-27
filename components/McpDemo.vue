@@ -229,14 +229,17 @@ section > header {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--muted);
 }
+
+.bar i:nth-child(1) { background: #ff5f57; }
+.bar i:nth-child(2) { background: #febc2e; }
+.bar i:nth-child(3) { background: #28c840; }
 
 .bar span {
   margin-left: 12px;
   font-family: var(--font-mono);
-  font-size: 16px;
-  color: var(--muted);
+  font-size: 21px;
+  color: var(--text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
