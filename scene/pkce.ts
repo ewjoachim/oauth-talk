@@ -355,19 +355,15 @@ export const pkceBeats: Beat<CoreCtx>[] = [
       await to(code, { x: 0, y: 0, duration: 0.6 }, instant);
       await settle(instant);
       const copy = carrier(world, "snatched-code", [{ id: "snatched-code-chip", label: "code", cls: "leak" }], BROWSER_MIDDLE);
-      const leak = chip(world, "leak-pill", "URLs leak", ATTACKER.x, ATTACKER.y - 120, "leak");
-      gsap.set(leak, { opacity: 0 });
       if (instant) {
         gsap.set(back, AT_BOTIFY);
         gsap.set(copy, SNATCHED);
-        gsap.set(leak, { opacity: 1 });
       } else {
         gsap.set(copy, { opacity: 0 });
         await along(back, pathOf(world, "frontOut"), true, BROWSER_RIGHT, false, 0.9);
         await to(back, { ...BROWSER_MIDDLE, duration: 0.3, ease: "none" }, false);
         gsap.set(copy, { opacity: 1 });
         await to(copy, { ...SNATCHED, duration: 0.9, ease: "power2.inOut" }, false);
-        await to(leak, { opacity: 1, duration: 0.4 }, false);
         await settle(false);
         await to(back, { ...BROWSER_LEFT, duration: 0.3, ease: "none" }, false);
         await along(back, pathOf(world, "frontIn"), false, AT_BOTIFY, false, 0.9);
@@ -394,9 +390,33 @@ export const pkceBeats: Beat<CoreCtx>[] = [
     },
   },
   {
-    id: "attacker-flow",
+    id: "stolen-code",
     async run({ world }, instant) {
       await fadeAway(world, ["out", "code", "issued-code", "out-challenge", "sent-verifier", "vs-hash", "vs-pkce", "challenge-ok", "code-ok", "issued-link"], instant);
+      const stolen = world.get("snatched-code");
+      const y = ATTACKER.y + 60;
+      const path = el("path", { class: "attack-path", d: `M${ATTACKER.x + 90} ${y} L${VISITSTATS_SHORT.left - 50} ${y}`, "marker-end": world.url("arrow-blocked") }, world.layers.lanes);
+      world.add("steal-path", path as unknown as SVGGElement);
+      gsap.set(path, { opacity: 0 });
+      await to(path, { opacity: 1, duration: 0.4 }, instant);
+      await to(stolen, { x: VISITSTATS_SHORT.left - 140, y, duration: 1.1, ease: "power1.inOut" }, instant);
+      const missing = chip(world, "missing-verifier", "verifier", VISITSTATS_SHORT.left - 140, y + STACK, "secret missing");
+      const cross = el("path", { class: "missing-cross", d: "M-40 -20 L40 20 M40 -20 L-40 20" }, missing);
+      gsap.set(cross, { scale: 0, transformOrigin: "50% 50%" });
+      if (instant) gsap.set(cross, { scale: 1 });
+      else {
+        gsap.set(missing, { opacity: 0 });
+        await to(missing, { opacity: 1, duration: 0.25, repeat: 4, yoyo: true }, false);
+        await to(cross, { scale: 1, duration: 0.4, ease: "back.out(2)" }, false);
+      }
+      await pop(verdict(world, "steal-no", false, { x: VISITSTATS_SHORT.left - 4, y }), instant);
+      await appear(chip(world, "steal-pill", "no verifier: invalid_grant", 1240, y + STACK + 66, "danger"), instant);
+    },
+  },
+  {
+    id: "attacker-flow",
+    async run({ world }, instant) {
+      await fadeAway(world, ["snatched-code", "steal-path", "missing-verifier", "steal-no", "steal-pill"], instant);
       await appear(chip(world, "attacker-challenge", "challenge", FORGED_AT.x, FORGED_AT.y, "danger"), instant);
     },
   },
@@ -430,30 +450,6 @@ export const pkceBeats: Beat<CoreCtx>[] = [
       await appear(arrow, instant);
       await pop(verdict(world, "forged-no", false, CHALLENGE_OK), instant);
       await appear(chip(world, "forged-pill", "wrong verifier: invalid_grant", 1190, 790, "danger"), instant);
-    },
-  },
-  {
-    id: "stolen-code",
-    async run({ world }, instant) {
-      await fadeAway(world, ["forged", "forged-code", "forged-verifier", "forged-code-ok", "forged-hash", "forged-no", "forged-pill", "attacker-issued", "attacker-challenge", "attacker-link"], instant);
-      const stolen = world.get("snatched-code");
-      const y = ATTACKER.y + 60;
-      const path = el("path", { class: "attack-path", d: `M${ATTACKER.x + 90} ${y} L${VISITSTATS_SHORT.left - 50} ${y}`, "marker-end": world.url("arrow-blocked") }, world.layers.lanes);
-      world.add("steal-path", path as unknown as SVGGElement);
-      gsap.set(path, { opacity: 0 });
-      await to(path, { opacity: 1, duration: 0.4 }, instant);
-      await to(stolen, { x: VISITSTATS_SHORT.left - 140, y, duration: 1.1, ease: "power1.inOut" }, instant);
-      const missing = chip(world, "missing-verifier", "verifier", VISITSTATS_SHORT.left - 140, y + STACK, "secret missing");
-      const cross = el("path", { class: "missing-cross", d: "M-40 -20 L40 20 M40 -20 L-40 20" }, missing);
-      gsap.set(cross, { scale: 0, transformOrigin: "50% 50%" });
-      if (instant) gsap.set(cross, { scale: 1 });
-      else {
-        gsap.set(missing, { opacity: 0 });
-        await to(missing, { opacity: 1, duration: 0.25, repeat: 4, yoyo: true }, false);
-        await to(cross, { scale: 1, duration: 0.4, ease: "back.out(2)" }, false);
-      }
-      await pop(verdict(world, "steal-no", false, { x: VISITSTATS_SHORT.left - 4, y }), instant);
-      await appear(chip(world, "steal-pill", "no verifier: invalid_grant", 1240, y + STACK + 66, "danger"), instant);
       await settle(instant);
       const faces = [face(world, "attacker", "sad"), face(world, "bob", "happy")];
       gsap.set(faces, { opacity: 0 });

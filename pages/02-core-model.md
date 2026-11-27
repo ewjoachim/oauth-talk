@@ -308,7 +308,13 @@ clicks: 9
 - Hash matches
 
 [click]
-- Attack 1
+- Attack #1
+- Stolen code
+- Mobile apps
+- No verifier
+
+[click]
+- Attack #2
 - Own Connect
 
 [click]
@@ -319,12 +325,6 @@ clicks: 9
 - Injection
 - Wrong verifier
 - invalid_grant
-
-[click]
-- Attack 2
-- Stolen code
-- Mobile apps
-- No verifier
 - Required today
 -->
 
