@@ -238,7 +238,7 @@ clicks: 4
 
 ---
 layout: full
-clicks: 7
+clicks: 8
 ---
 
 <SlideTitle kicker="Code injection" title="OAuth under attack!" />
@@ -265,6 +265,10 @@ clicks: 7
 
 [click]
 - "OK."
+
+[click]
+- Code lands in Botify
+- + client secret
 
 [click]
 - Botify redeems

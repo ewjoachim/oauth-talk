@@ -269,8 +269,14 @@ export const attackBeats: Beat<CoreCtx>[] = [
     id: "forged-callback",
     async run({ world }, instant) {
       const code = await deliverForged(world, instant);
-      const secret = chip(world, "sent-secret", "client secret", KEPT.x, KEPT.verifier, "client");
-      await redeem(code, secret, instant, SECRET_AT);
+      await to(code, { ...RETURNED_CODE, duration: 0.6 }, instant);
+      await appear(chip(world, "sent-secret", "client secret", KEPT.x, KEPT.verifier, "client"), instant);
+    },
+  },
+  {
+    id: "redeem",
+    async run({ world }, instant) {
+      await redeem(world.get("forged-code"), world.get("sent-secret"), instant, SECRET_AT);
       await pop(verdict(world, "forged-code-ok", true, CODE_OK), instant);
       await pop(verdict(world, "secret-ok", true, { x: SECRET_AT + chipEdge("client secret") + 36, y: VS.verifier }), instant);
       await settle(instant);
