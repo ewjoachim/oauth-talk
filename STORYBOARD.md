@@ -190,7 +190,7 @@ which came in 2015.
 
 **2.8 — OAuth under attack!: code injection** *(~1')*
 - Screen: same stage, no PKCE yet. The attacker runs their own flow and VisitStats sends them a
-  red code; a four-click exchange in speech bubbles ("Hey Bob!" / "yeah?" / "click that" /
+  red code; a four-click exchange in speech bubbles ("Hey Bob!" / "Yeah?" / "click that" /
   "ok"), and they push their code into Bob's callback. Botify redeems it with its own client
   secret: ✓ code, ✓ secret, an access token comes back, and Bob's Botify is now connected to
   the attacker's account.

@@ -234,7 +234,7 @@ const bubbleBeats: Beat<CoreCtx>[] = [
       await say(world, "attacker-says", "Hey Bob!", instant);
     },
   },
-  { id: "yeah", run: ({ world }, instant) => say(world, "bob-says", "yeah?", instant) },
+  { id: "yeah", run: ({ world }, instant) => say(world, "bob-says", "Yeah?", instant) },
   { id: "click-that", run: ({ world }, instant) => say(world, "attacker-says", "click that", instant) },
   { id: "ok", run: ({ world }, instant) => say(world, "bob-says", "ok", instant) },
 ];
