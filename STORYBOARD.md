@@ -350,27 +350,22 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
 
 ## 7 · Clients in an open world — 3.5'
 
-**7.1 — Now Botify issues the tokens**
+**7.1–7.2 — Now Botify issues the tokens** (one slide)
 - Screen: ■ Botify → ▲◆ VisitStats. VisitStats fades, Botify slides to its place and becomes
-  ▲ authorization server + ◆ API. Then three clients arrow in: Acme dashboard (confidential:
-  client secret, or a private key), Acme CLI and AI agent (public: PKCE · exact redirect URI).
+  ▲ authorization server + ◆ API. Then Acme dashboard's config (endpoints, `client_id`,
+  secret) with a "confidential" pill and the "by hand · in advance" sticker from 2.2, a small
+  Botify developer-portal window pointing at it. Then the portal goes and "Any tool" appears
+  with a "public" pill and a single "API URL" field, dashed arrow to Botify. Two question
+  pills: purple on the tool ("where do I get a token"), pink on Botify ("who is this tool").
 - Explain: everything so far was Botify as a client. Now customers build on Botify data, and
   we're the ones issuing tokens. Same rules as section 2: confidential clients authenticate at
-  `/token` (a secret, or better a key: `private_key_jwt`), public clients rely on PKCE and
-  exact redirect URIs.
-
-**7.2 — Nobody introduced them**
-- Screen: Acme dashboard's config (endpoints, `client_id`, secret). Then the "by hand · in
-  advance" sticker from 2.2, with a small Botify developer-portal window pointing at it. Then
-  the portal goes and "Any tool" appears, with a single "API URL" field, dashed arrow to
-  Botify. Two question pills: purple on the tool ("where do I get a token"), pink on Botify
-  ("who is this tool").
-- Explain: everything we've seen assumes the client and the server were introduced
-  beforehand: a developer read Botify's docs, copied the endpoints, registered the app and got
-  a `client_id`. That works for Acme's own dashboard. But more and more tools are generic:
-  written once, by someone who has never heard of Botify, and pointed at whatever API their
-  user chooses. Nobody introduced them. Two things are missing: the tool doesn't know where to
-  get a token, and Botify doesn't know the tool. We'll take them one at a time.
+  `/token` (a secret, or better a key: `private_key_jwt`), public clients (CLIs, agents) rely
+  on PKCE and exact redirect URIs. The dashboard and Botify were introduced beforehand: a
+  developer read Botify's docs, copied the endpoints, registered the app and got a
+  `client_id`. But more and more tools are generic: written once, by someone who has never
+  heard of Botify, and pointed at whatever API their user chooses. Nobody introduced them. Two
+  things are missing: the tool doesn't know where to get a token, and Botify doesn't know the
+  tool. We'll take them one at a time.
 
 **7.3 — Where is your front door?** (kicker: Protected Resource Metadata (PRM))
 - Screen: a chain of two lookups; then, dimmed below the RFC 8414 JSON, the OIDC

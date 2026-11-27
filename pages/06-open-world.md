@@ -6,11 +6,11 @@ layout: full
 
 ---
 layout: full
-clicks: 2
+clicks: 4
 ---
 
 <SlideTitle kicker="Clients in an open world" title="Now Botify issues the tokens" />
-<RolesFlip />
+<OpenWorld />
 
 <!--
 - Botify as client
@@ -21,25 +21,12 @@ clicks: 2
 [click]
 - Confidential: dashboard
 - private_key_jwt
-- Public: CLI, agent
--->
-
----
-layout: full
-clicks: 3
----
-
-<SlideTitle kicker="An open world" title="Nobody introduced them" />
-<OpenWorld />
-
-<!--
 - Introduced beforehand
-
-[click]
 - Docs, portal
 - By hand
 
 [click]
+- Public: CLI, agent
 - Generic tools
 
 [click]

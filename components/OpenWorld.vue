@@ -13,21 +13,33 @@ const { $clicks } = useSlideContext();
           <path d="M0 0 L12 6 L0 12 Z" fill="var(--muted)" />
         </marker>
       </defs>
-      <line x1="800" y1="136" x2="1178" y2="300" marker-end="url(#world-head)" />
-      <line class="fade" :class="{ on: $clicks === 1 }" x1="998" y1="-40" x2="846" y2="0" marker-end="url(#world-head)" />
-      <line class="fade dashed" :class="{ on: $clicks >= 2 }" x1="800" y1="525" x2="1178" y2="460" marker-end="url(#world-head)" />
+      <line class="fade" :class="{ on: $clicks === 0 }" x1="500" y1="380" x2="1178" y2="380" marker-end="url(#world-head)" />
+      <line class="fade" :class="{ on: $clicks >= 2 }" x1="800" y1="136" x2="1178" y2="300" marker-end="url(#world-head)" />
+      <line class="fade" :class="{ on: $clicks === 2 }" x1="998" y1="-40" x2="846" y2="0" marker-end="url(#world-head)" />
+      <line class="fade dashed" :class="{ on: $clicks >= 3 }" x1="800" y1="525" x2="1178" y2="460" marker-end="url(#world-head)" />
     </svg>
 
-    <div class="dashboard">
-      <RoleChip role="client" class="who">Acme dashboard</RoleChip>
+    <div class="party visitstats fade" :class="{ on: $clicks === 0 }">
+      <span class="name">VisitStats</span>
+      <div class="chips">
+        <RoleChip role="as">authorization server</RoleChip>
+        <RoleChip role="api">API</RoleChip>
+      </div>
+    </div>
+
+    <div class="dashboard fade" :class="{ on: $clicks >= 2 }">
+      <div class="head">
+        <RoleChip role="client" class="who">Acme dashboard</RoleChip>
+        <span class="kind confidential">confidential</span>
+      </div>
       <pre><span class="key">authorize_url</span>  {{ AS_URL }}/authorize
 <span class="key">token_url</span>      {{ AS_URL }}/token
 <span class="key">client_id</span>      acme-dashboard
 <span class="key">client_secret</span>  <span class="secret">••••••••</span></pre>
-      <div class="sticker fade" :class="{ on: $clicks >= 1 }">by hand · in advance</div>
+      <div class="sticker">by hand · in advance</div>
     </div>
 
-    <BrowserWindow url="developers.botify.example/apps/new" class="portal fade" :class="{ on: $clicks === 1 }">
+    <BrowserWindow url="developers.botify.example/apps/new" class="portal fade" :class="{ on: $clicks === 2 }">
       <div class="brand">Botify <span>for developers</span></div>
       <div class="form">
         <div class="field">Acme dashboard</div>
@@ -35,25 +47,31 @@ const { $clicks } = useSlideContext();
       </div>
     </BrowserWindow>
 
-    <div class="tool fade" :class="{ on: $clicks >= 2 }">
-      <RoleChip role="client" class="who">Any tool</RoleChip>
+    <div class="tool fade" :class="{ on: $clicks >= 3 }">
+      <div class="head">
+        <RoleChip role="client" class="who">Any tool</RoleChip>
+        <span class="kind public">public</span>
+      </div>
       <div class="window">
         <span class="label">API URL</span>
         <div class="field">{{ API_URL }}</div>
         <div class="button">Connect</div>
       </div>
-      <div class="bubble tool-q fade" :class="{ on: $clicks >= 3 }">
+      <div class="bubble tool-q fade" :class="{ on: $clicks >= 4 }">
         <span class="mark">?</span>where do I get a token
       </div>
     </div>
 
-    <div class="botify">
+    <div class="party botify" :class="{ moved: $clicks >= 1 }">
       <span class="name">Botify</span>
       <div class="chips">
-        <RoleChip role="as">authorization server</RoleChip>
-        <RoleChip role="api">API</RoleChip>
+        <span class="swap" :class="{ on: $clicks === 0 }"><RoleChip role="client">client</RoleChip></span>
+        <span class="swap late" :class="{ on: $clicks >= 1 }">
+          <RoleChip role="as">authorization server</RoleChip>
+          <RoleChip role="api">API</RoleChip>
+        </span>
       </div>
-      <div class="bubble botify-q fade" :class="{ on: $clicks >= 3 }">
+      <div class="bubble botify-q fade" :class="{ on: $clicks >= 4 }">
         <span class="mark">?</span>who is this tool
       </div>
     </div>
@@ -106,9 +124,32 @@ const { $clicks } = useSlideContext();
   top: 430px;
 }
 
+.head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
 .who {
   font-size: 30px;
   font-weight: 600;
+}
+
+.kind {
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.kind.confidential {
+  background: rgba(153, 235, 71, 0.15);
+  color: var(--back);
+}
+
+.kind.public {
+  background: var(--surface-2);
+  color: var(--accent-pale);
 }
 
 pre {
@@ -208,20 +249,33 @@ pre {
   font-weight: 700;
 }
 
-.botify {
+.party {
   position: absolute;
-  left: 1180px;
+  left: 0;
   top: 180px;
   width: 500px;
   height: 400px;
   box-sizing: border-box;
   padding: 36px 44px;
-  border: 2px solid var(--accent);
+  border: 2px solid var(--border);
   border-radius: 24px;
   background: var(--surface);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+}
+
+.visitstats {
+  left: 1180px;
+}
+
+.botify {
+  border-color: var(--accent);
+  transition: translate 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.4s;
+}
+
+.botify.moved {
+  translate: 1180px 0;
 }
 
 .name {
@@ -235,6 +289,24 @@ pre {
   justify-items: start;
   gap: 16px;
   font-size: 28px;
+}
+
+.swap {
+  grid-area: 1 / 1;
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 16px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.swap.on {
+  opacity: 1;
+}
+
+.swap.late.on {
+  transition-delay: 1.3s;
 }
 
 .bubble {
