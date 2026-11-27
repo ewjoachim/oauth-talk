@@ -1,19 +1,22 @@
 <script setup lang="ts">
 import { useSlideContext } from "@slidev/client";
 
-const props = withDefaults(defineProps<{ pattern: string; at?: number }>(), { at: 1 });
+const props = withDefaults(defineProps<{ pattern: string; color: string; at?: number }>(), { at: 1 });
 const { $clicks } = useSlideContext();
 
 const PARTS = props.pattern
   .split(/(\[[^\]]*\])/)
   .filter(Boolean)
   .map((part) => (part.startsWith("[") ? { text: part.slice(1, -1), added: true } : { text: part, added: false }));
+const ACRONYM = PARTS.filter((part) => !part.added)
+  .map((part) => part.text)
+  .join("");
 </script>
 
 <template>
   <span class="heading">
-    <span class="name"><slot /><span class="colon" :class="{ on: $clicks >= at }">:</span></span>
-    <span class="def" :class="{ on: $clicks >= at }"><template v-for="(part, i) in PARTS" :key="i"><span v-if="part.added" class="grow" :style="{ '--n': part.text.length }">{{ part.text }}</span><template v-else>{{ part.text }}</template></template></span>
+    <span class="name"><TermPill :color="color">{{ ACRONYM }}</TermPill><span class="colon" :class="{ on: $clicks >= at }">:</span></span>
+    <span class="def" :class="{ on: $clicks >= at }"><template v-for="(part, i) in PARTS" :key="i"><span v-if="part.added" class="grow" :style="{ '--n': part.text.length }">{{ part.text }}</span><span v-else class="initial" :style="{ color }">{{ part.text }}</span></template></span>
   </span>
 </template>
 

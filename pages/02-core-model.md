@@ -285,7 +285,7 @@ layout: full
 clicks: 9
 ---
 
-<SlideTitle kicker="PKCE"><AcronymHeading pattern="P[roof ]K[ey for ]C[ode ]E[xchange]"><PkcePill /></AcronymHeading></SlideTitle>
+<SlideTitle kicker="PKCE"><AcronymHeading pattern="P[roof ]K[ey for ]C[ode ]E[xchange]" color="var(--info)" /></SlideTitle>
 <StageScene scene="pkce" />
 <ConceptTrack current="pkce" />
 
