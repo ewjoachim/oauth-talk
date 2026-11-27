@@ -12,6 +12,7 @@ const NOTES: Record<string, string> = {
 };
 const TINTS: Record<string, string> = { iss: "tint issuer", aud: "tint client" };
 const show = (value: unknown) => JSON.stringify(value);
+const SCOPES = ["visits:read", "visits:write", "billing", "users:admin"];
 </script>
 
 <template>
@@ -33,6 +34,13 @@ const show = (value: unknown) => JSON.stringify(value);
     </section>
 
     <section class="right">
+      <div class="recall fade" :class="{ on: $clicks === 0 }">
+        <div class="recall-label">scopes</div>
+        <div class="perms">
+          <code v-for="perm in SCOPES" :key="perm" class="perm">{{ perm }}</code>
+          <code class="perm openid">openid</code>
+        </div>
+      </div>
       <div class="route fade" :class="{ on: $clicks >= 2 }">
         <span class="token access">access_token</span>
         <span class="arrow">→</span>
@@ -75,6 +83,46 @@ section {
   display: grid;
   gap: 30px;
   align-content: start;
+}
+
+.right {
+  position: relative;
+}
+
+.recall {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.recall-label {
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-soft);
+}
+
+.perms {
+  display: flex;
+  gap: 10px;
+}
+
+.perm {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 2px solid var(--accent);
+  background: rgba(169, 115, 255, 0.12);
+  color: var(--accent-pale);
+  font-family: var(--font-mono);
+  font-size: 22px;
+}
+
+.perm.openid {
+  border-color: var(--role-user);
+  background: rgba(255, 209, 102, 0.12);
+  color: var(--role-user);
 }
 
 pre {
