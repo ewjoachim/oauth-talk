@@ -260,9 +260,11 @@ signed by a real key (`data/jwt.ts`): it decodes and verifies on jwt.io.
 - Explain: anyone can read, nobody can forge. APIs cache the JWKS and refetch on unknown `kid`.
 
 **4.4 — Before you trust it**
-- Screen: the API's checklist (signature with RS256 pinned, `iss`, `exp`, `aud`) run against
-  three tokens: Bob's (all ✓), an attacker's `alg: none` (signature ✕), a real token meant for
-  another API (`aud` ✕).
+- Screen: the API's checklist (signature with RS256 pinned, `iss`, `exp`, `aud`), empty at
+  first, then run against one token per click; checks stop at the first failure: a payload
+  edited by an attacker (signature ✕), an attacker's `alg: none` (signature ✕), a token from the
+  staging server (`iss` ✕), an expired one (`exp` ✕), one meant for another API (`aud` ✕), and
+  finally Bob's (all ✓).
 - Explain: pick the algorithm yourself; check the audience. RFC 9068 for JWT access tokens.
 
 ## 5 · OIDC: verifiable identity — 4'

@@ -4,13 +4,18 @@ import { computed } from "vue";
 import { JWT } from "../data/jwt";
 
 type Check = "signature" | "iss" | "exp" | "aud";
+type Field = "alg" | "signature" | "iss" | "exp" | "aud" | "scope";
 type Sample = {
   who: string;
   alg: string;
   signature: string;
-  scope: string;
+  iss: string;
+  exp: number;
+  when: string;
   aud: string;
+  scope: string;
   fails?: Check;
+  bad: Field[];
 };
 
 const { $clicks } = useSlideContext();
@@ -22,21 +27,46 @@ const CHECKS: { key: Check; expect: string }[] = [
   { key: "aud", expect: JWT.payload.aud },
 ];
 
+const BOB: Sample = {
+  who: "Bob's token",
+  alg: "RS256",
+  signature: `${JWT.segments.signature.slice(0, 12)}…`,
+  iss: JWT.payload.iss,
+  exp: JWT.payload.exp,
+  when: "in 40 min",
+  aud: JWT.payload.aud,
+  scope: "visits:read",
+  bad: [],
+};
+
 const SAMPLES: Sample[] = [
-  { who: "Bob's token", alg: "RS256", signature: `${JWT.segments.signature.slice(0, 12)}…`, scope: "visits:read", aud: JWT.payload.aud },
-  { who: "forged by an attacker", alg: "none", signature: "", scope: "visits:admin", aud: JWT.payload.aud, fails: "signature" },
-  { who: "meant for another API", alg: "RS256", signature: "Zq0Lr7xNb2Ye…", scope: "reports:read", aud: "https://api.partner.example", fails: "aud" },
+  { ...BOB, who: "edited by an attacker", scope: "visits:admin", fails: "signature", bad: ["scope", "signature"] },
+  { ...BOB, who: "forged by an attacker", alg: "none", signature: "", scope: "visits:admin", fails: "signature", bad: ["alg", "signature"] },
+  { ...BOB, who: "from the staging server", iss: "https://staging.visitstats.example", fails: "iss", bad: ["iss"] },
+  { ...BOB, who: "expired", exp: JWT.payload.exp - 6000, when: "an hour ago", fails: "exp", bad: ["exp"] },
+  { ...BOB, who: "meant for another API", aud: "https://api.partner.example", scope: "reports:read", fails: "aud", bad: ["aud"] },
+  BOB,
 ];
 
-const sample = computed(() => SAMPLES[Math.min($clicks.value, SAMPLES.length - 1)]);
+const sample = computed(() => SAMPLES[Math.max(0, Math.min($clicks.value - 1, SAMPLES.length - 1))]);
+const judged = computed(() => $clicks.value >= 1);
+
+function state(index: number) {
+  if (!judged.value) return "pending";
+  const failed = sample.value.fails ? CHECKS.findIndex((check) => check.key === sample.value.fails) : CHECKS.length;
+  if (index < failed) return "passed";
+  return index === failed ? "failed" : "pending";
+}
+
+const bad = (field: Field) => judged.value && sample.value.bad.includes(field);
 </script>
 
 <template>
   <div class="checklist">
     <section class="checks">
       <RoleChip role="api" class="who">VisitStats API checks</RoleChip>
-      <div v-for="check in CHECKS" :key="check.key" class="check" :class="{ failed: sample.fails === check.key }">
-        <span class="box">{{ sample.fails === check.key ? "✕" : "✓" }}</span>
+      <div v-for="(check, i) in CHECKS" :key="check.key" class="check" :class="state(i)">
+        <span class="box">{{ state(i) === "failed" ? "✕" : state(i) === "passed" ? "✓" : "" }}</span>
         <span class="claim">{{ check.key }}</span>
         <span class="expect">{{ check.expect }}</span>
       </div>
@@ -45,12 +75,13 @@ const sample = computed(() => SAMPLES[Math.min($clicks.value, SAMPLES.length - 1
     <Transition name="swap" mode="out-in">
       <section :key="sample.who" class="sample">
         <div class="label">{{ sample.who }}</div>
-        <pre><span class="part header">header</span>    { "alg": <span :class="{ bad: sample.fails === 'signature' }">"{{ sample.alg }}"</span> }
-<span class="part payload">payload</span>   { "iss": "{{ JWT.payload.iss }}",
+        <pre><span class="part header">header</span>    { "alg": <span :class="{ bad: bad('alg') }">"{{ sample.alg }}"</span> }
+<span class="part payload">payload</span>   { "iss": <span :class="{ bad: bad('iss') }">"{{ sample.iss }}"</span>,
             "sub": "bob",
-            "aud": <span :class="{ bad: sample.fails === 'aud' }">"{{ sample.aud }}"</span>,
-            "scope": "{{ sample.scope }}", … }
-<span class="part signature">signature</span> <span v-if="sample.signature" class="sig">{{ sample.signature }}</span><span v-else class="bad">(empty)</span></pre>
+            "aud": <span :class="{ bad: bad('aud') }">"{{ sample.aud }}"</span>,
+            "exp": <span :class="{ bad: bad('exp') }">{{ sample.exp }}</span>,<span class="when" :class="{ bad: bad('exp') }">  {{ sample.when }}</span>
+            "scope": <span :class="{ bad: bad('scope') }">"{{ sample.scope }}"</span>, … }
+<span class="part signature">signature</span> <span v-if="sample.signature" class="sig" :class="{ bad: bad('signature') }">{{ sample.signature }}</span><span v-else :class="{ bad: bad('signature') }">(empty)</span></pre>
       </section>
     </Transition>
   </div>
@@ -112,6 +143,10 @@ const sample = computed(() => SAMPLES[Math.min($clicks.value, SAMPLES.length - 1
   color: var(--muted);
 }
 
+.check.pending .box {
+  border-color: var(--border);
+}
+
 .check.failed .box {
   border-color: var(--danger);
   color: var(--danger);
@@ -155,7 +190,13 @@ pre {
   color: var(--jwt-signature);
 }
 
-.bad {
+.when {
+  font-family: var(--font-body);
+  color: var(--accent-soft);
+}
+
+.bad,
+.sig.bad {
   color: var(--danger);
   font-weight: 700;
 }

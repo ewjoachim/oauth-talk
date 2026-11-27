@@ -105,7 +105,7 @@ clicks: 6
 
 ---
 layout: full
-clicks: 2
+clicks: 6
 ---
 
 <SlideTitle kicker="JWT" title="Before you trust it" />
@@ -118,13 +118,27 @@ clicks: 2
 - Audience
 
 [click]
+- Edited payload
+- Signature fails
+
+[click]
 - alg: none
 - Pin algorithm
 - RS/HS confusion
 
 [click]
+- Staging issuer
+- Same key, other iss
+
+[click]
+- Expired
+
+[click]
 - Wrong aud
 - Replay
+
+[click]
+- All four pass
 - RFC 9068
 -->
 
