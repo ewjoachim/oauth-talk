@@ -38,7 +38,7 @@ layout: full
 clicks: 4
 ---
 
-<SlideTitle kicker="Protected Resource Metadata (PRM)" title="Where is your front door?" />
+<SlideTitle kicker="Where is your front door?"><AcronymHeading pattern="P[rotected ]R[esource ]M[etadata]"><TermPill color="var(--role-api)">PRM</TermPill></AcronymHeading></SlideTitle>
 <ProtectedResource />
 
 <!--
@@ -64,7 +64,7 @@ layout: full
 clicks: 3
 ---
 
-<SlideTitle kicker="Dynamic Client Registration (DCR)" title="Who is this tool?" />
+<SlideTitle kicker="Who is this tool?"><AcronymHeading pattern="D[ynamic ]C[lient ]R[egistration]"><TermPill color="var(--role-client)">DCR</TermPill></AcronymHeading></SlideTitle>
 <DynamicRegistration />
 
 <!--
@@ -86,7 +86,7 @@ layout: full
 clicks: 3
 ---
 
-<SlideTitle kicker="Client ID Metadata Documents (CIMD)" title="The client_id is a URL" />
+<SlideTitle kicker="The client_id is a URL"><AcronymHeading pattern="C[lient ]I[D ]M[etadata ]D[ocuments]"><TermPill color="var(--role-client)">CIMD</TermPill></AcronymHeading></SlideTitle>
 <ClientIdDocument />
 
 <!--

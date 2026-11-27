@@ -285,7 +285,7 @@ layout: full
 clicks: 9
 ---
 
-<SlideTitle kicker="PKCE">Proof Key for Code Exchange <PkcePill /></SlideTitle>
+<SlideTitle kicker="PKCE"><AcronymHeading pattern="P[roof ]K[ey for ]C[ode ]E[xchange]"><PkcePill /></AcronymHeading></SlideTitle>
 <StageScene scene="pkce" />
 <ConceptTrack current="pkce" />
 

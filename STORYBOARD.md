@@ -371,7 +371,7 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
   things are missing: the tool doesn't know where to get a token, and Botify doesn't know the
   tool. We'll take them one at a time.
 
-**7.3 — Where is your front door?** (kicker: Protected Resource Metadata (PRM))
+**7.3 — PRM: Protected Resource Metadata** (kicker: Where is your front door?; the acronym pill expands on click 1)
 - Screen: a chain of two lookups, each GET labelled with who receives it (◆ API, ◆ API,
   ▲ issuer); then, dimmed below the RFC 8414 JSON, the OIDC
   `openid-configuration` URL for comparison. The tool, knowing only `https://api.botify.example/`, calls it with no token and gets
@@ -389,7 +389,7 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
   tool went from one URL to everything it needs to run a code flow. (It's a companion spec,
   not part of OAuth 2.1.) The AS and the API can even be run by different companies.
 
-**7.4 — Who is this tool?** (kicker: Dynamic Client Registration (DCR))
+**7.4 — DCR: Dynamic Client Registration** (kicker: Who is this tool?; the acronym pill expands on click 1)
 - Screen: grid 4 tools × 3 APIs, each cell a form icon ("N×M forms, by hand"). Then
   `POST /register` → `201 client_id`, the cells turn into random IDs. Then a "Botify"
   registration from evil.example, also 201 ("no auth, any name"). Then red "+312", "+7,820"…
@@ -401,7 +401,7 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
   self-asserted, which makes consent-screen phishing easy; and every install registers a new
   client, so the table grows forever and the IDs mean nothing.
 
-**7.5 — The client_id is a URL** (kicker: Client ID Metadata Documents (CIMD))
+**7.5 — CIMD: Client ID Metadata Documents** (kicker: The client_id is a URL; the acronym pill expands on click 1)
 - Screen: `/authorize?client_id=https://notebook.example/oauth/client.json&redirect_uri=…`. Then
   Botify GETs that URL: the JSON (client_id, name, logo, redirect_uris), "only whoever controls
   notebook.example can publish this". Then the grid again, one green URL per tool spanning all
