@@ -202,8 +202,8 @@ which came in 2015.
   challenge. The challenge goes to `/authorize` (the attacker copies it, useless); VisitStats
   stores it and issues the code next to it, a bracket tying the pair. The code comes back (the
   attacker copies it), and the verifier goes to `/token`, where VisitStats checks the hash.
-  Replay of 2.8: the attacker's red challenge is stored with their red code, they push the code
-  into Bob's callback, and Botify redeems it with Bob's verifier, which doesn't hash to the
+  Replay of 2.8: the attacker's red challenge is stored with their red code, two short bubbles
+  ("Me again" / "Ok, I click"), they push the code into Bob's callback, and Botify redeems it with Bob's verifier, which doesn't hash to the
   attacker's challenge. Then code interception: the attacker redeems Bob's copied code with no
   verifier. Both end in `invalid_grant`.
 - Explain: PKCE binds the end of the flow to its start, like 1.0a's verifier. RFC 7636, 2015:

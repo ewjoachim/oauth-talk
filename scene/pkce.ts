@@ -221,12 +221,16 @@ async function deliverForged(world: World, instant: boolean) {
   return drop(world, "forged-code", forged);
 }
 
+function bubbles(world: World) {
+  bubble(world, "attacker-says", { x: 720, y: 470 }, { x: ATTACKER.x - 10, y: ATTACKER.y - 40 });
+  bubble(world, "bob-says", { x: 1720, y: 110 }, { x: BOB_AT.x + 20, y: BOB_AT.y - 40 });
+}
+
 const bubbleBeats: Beat<CoreCtx>[] = [
   {
     id: "hey-bob",
     async run({ world }, instant) {
-      bubble(world, "attacker-says", { x: 720, y: 470 }, { x: ATTACKER.x - 10, y: ATTACKER.y - 40 });
-      bubble(world, "bob-says", { x: 1720, y: 110 }, { x: BOB_AT.x + 20, y: BOB_AT.y - 40 });
+      bubbles(world);
       await say(world, "attacker-says", "Hey Bob!", instant);
     },
   },
@@ -402,6 +406,10 @@ export const pkceBeats: Beat<CoreCtx>[] = [
       const forged = carrier(world, "forged", [{ id: "forged-code", label: "code", cls: "danger" }], ISSUED);
       await travel(forged, OWN_FLOW.visitstats - 40, OWN_FLOW.attacker + 40, FORGED_AT, instant);
       await fadeAway(world, ["own-flow"], instant);
+      bubbles(world);
+      await say(world, "attacker-says", "Me again", instant);
+      await settle(instant);
+      await say(world, "bob-says", "Ok, I click", instant);
     },
   },
   {
