@@ -28,7 +28,7 @@ layout: full
 clicks: 1
 ---
 
-<SlideTitle kicker="OpenID Connect" title="A standardized signed identity" />
+<SlideTitle kicker="OpenID Connect" title="A standardized signed identity claim" />
 <IdStatement />
 
 <!--
