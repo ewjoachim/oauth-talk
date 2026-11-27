@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { useIsSlideActive } from "@slidev/client";
+import { ref, watch } from "vue";
 
-defineProps<{ state: "empty" | "typing" | "filled" }>();
+const props = defineProps<{ state: "empty" | "typing" | "filled" }>();
+const active = useIsSlideActive();
 
 const body = ref<HTMLElement>();
 const email = ref<HTMLElement>();
@@ -17,9 +19,15 @@ function spot(target: HTMLElement | undefined, name: string) {
   };
 }
 
-onMounted(() => {
-  spots.value = { ...spot(email.value, "email"), ...spot(password.value, "password"), ...spot(button.value, "button") };
-});
+watch(
+  [() => props.state, active],
+  async () => {
+    if (props.state !== "typing" || !active.value) return;
+    await document.fonts.ready;
+    spots.value = { ...spot(email.value, "email"), ...spot(password.value, "password"), ...spot(button.value, "button") };
+  },
+  { immediate: true, flush: "post" },
+);
 </script>
 
 <template>
