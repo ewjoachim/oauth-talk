@@ -139,7 +139,7 @@ export const EXCHANGES: Exchange[] = [
       "  &code_challenge_method=S256",
       `  &resource=**${MCP_URL}**`,
     ],
-    response: ["**302 Found**", "Location: **/login?next=/oauth/authorize%3Fresponse_type%3Dcode…**"],
+    response: ["**302 Found**", "Location: **/login?next=/oauth/authorize?response_type=code…**"],
   },
   {
     id: "cimd",
@@ -222,7 +222,7 @@ export const EXCHANGES: Exchange[] = [
     request: [
       `GET ${REDIRECT}`,
       `  ?code=**${MCP.code}**`,
-      `  &iss=**https%3A%2F%2Fapp.botify.com%2F**`,
+      `  &iss=**${AS_URL}**`,
     ],
     response: ["200 OK", "", "(Connected! You can close this tab.)"],
     checks: ["iss = the AS we chose (no mix-up)"],
