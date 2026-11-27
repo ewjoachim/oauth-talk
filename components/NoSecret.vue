@@ -3,7 +3,7 @@ import { useSlideContext } from "@slidev/client";
 
 const { $clicks } = useSlideContext();
 
-const EXAMPLES = ["Mobile app", "Desktop app", "CLI"];
+const EXAMPLES = ["Mobile app", "Desktop app", "CLI", "MCP"];
 </script>
 
 <template>

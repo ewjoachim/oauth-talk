@@ -114,6 +114,6 @@ clicks: 2
 - Loopback redirect
 
 [click]
-- Mobile, desktop, CLI
+- Mobile, desktop, CLI, MCP
 - Can't keep a secret
 -->
