@@ -5,13 +5,13 @@ import { TIMELINE } from "../data/timeline";
 
 const { $clicks } = useSlideContext();
 
-const STAGE_BY_CLICK = [0, 1, 1, 2, 2, 2, 2, 2, 2, 3, 4, 5];
+const STAGE_BY_CLICK = [0, 1, 1, 2, 2, 2, 2, 2, 2, 4, 3, 5];
 const stage = computed(() => STAGE_BY_CLICK[Math.min($clicks.value, STAGE_BY_CLICK.length - 1)]);
 
 const position = (name: string) => TIMELINE.findIndex((entry) => entry.name === name);
 
 const lit = computed(() => {
-  if ($clicks.value >= 9) return ["OAuth 1.0", "OAuth 1.0a", "OAuth 2.0"].map(position);
+  if ($clicks.value >= 10) return ["OAuth 1.0", "OAuth 1.0a", "OAuth 2.0"].map(position);
   if ($clicks.value >= 8) return ["OAuth 1.0", "OAuth 1.0a"].map(position);
   if ($clicks.value >= 2) return ["OAuth 1.0"].map(position);
   return [];
@@ -54,7 +54,7 @@ onUnmounted(() => clearInterval(wsTimer));
 <template>
   <div class="origins">
     <div class="content">
-      <Transition name="swap" mode="out-in" :duration="{ enter: 350, leave: stage === 4 ? 750 : 350 }">
+      <Transition name="swap" mode="out-in" :duration="{ enter: 350, leave: stage === 5 ? 750 : 350 }">
         <section v-if="stage === 0" key="before">
           <div class="kicker">2006</div>
           <h2>To each their own</h2>
@@ -177,7 +177,7 @@ Authorization: OAuth oauth_token="ad180jjd733klru7",
     </div>
 
     <Transition name="strip">
-      <ConceptTrack v-if="stage >= 4" current="none" />
+      <ConceptTrack v-if="stage === 5" current="none" />
     </Transition>
     <div class="timeline-dock" :class="{ focus: stage === 5 }">
       <SpecTimeline :lit="lit" :future="stage === 5" />

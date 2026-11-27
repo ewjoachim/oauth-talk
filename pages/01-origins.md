@@ -47,14 +47,14 @@ clicks: 11
 - Hole → evolve
 
 [click]
-- 2012: OAuth 2.0
-- WRAP
-- HTTPS
-
-[click]
 - Editor quits
 - Framework, options
 - WS-*
+
+[click]
+- 2012: OAuth 2.0
+- WRAP
+- HTTPS
 
 [click]
 - 13 years patches
