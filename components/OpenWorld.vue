@@ -30,7 +30,7 @@ const { $clicks } = useSlideContext();
     <div class="dashboard fade" :class="{ on: $clicks >= 2 }">
       <div class="head">
         <RoleChip role="client" class="who">Acme dashboard</RoleChip>
-        <span class="kind confidential">confidential</span>
+        <TermPill class="kind" color="var(--back)">confidential</TermPill>
       </div>
       <pre><span class="key">authorize_url</span>  {{ AS_URL }}/authorize
 <span class="key">token_url</span>      {{ AS_URL }}/token
@@ -50,7 +50,7 @@ const { $clicks } = useSlideContext();
     <div class="tool fade" :class="{ on: $clicks >= 3 }">
       <div class="head">
         <RoleChip role="client" class="who">Any tool</RoleChip>
-        <span class="kind public">public</span>
+        <TermPill class="kind" color="var(--accent-pale)">public</TermPill>
         <PkcePill class="kind">mandatory PKCE</PkcePill>
       </div>
       <div class="window">
@@ -134,21 +134,10 @@ const { $clicks } = useSlideContext();
 }
 
 .kind {
-  padding: 4px 14px;
-  border-radius: 999px;
   font-size: 22px;
-  font-weight: 600;
 }
 
-.kind.confidential {
-  background: rgba(153, 235, 71, 0.15);
-  color: var(--back);
-}
 
-.kind.public {
-  background: var(--surface-2);
-  color: var(--accent-pale);
-}
 
 pre {
   margin: 0;

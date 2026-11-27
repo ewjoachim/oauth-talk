@@ -202,12 +202,11 @@ which came in 2015.
 - Screen: same stage. When Bob clicks Connect, Botify mints a verifier and hashes it into the
   challenge. The challenge goes to `/authorize` (it may leak, said aloud: it's only a hash);
   VisitStats stores it and issues the code next to it, a bracket tying the pair. The code comes
-  back (the attacker copies it) and a matching bracket ties it to Botify's verifier; the verifier
-  goes to `/token`, where VisitStats checks the hash. Attack #1, code interception: the attacker
-  redeems Bob's copied code with no verifier. Attack #2, replay of 2.8: the attacker's red
-  challenge is stored with their red code, two short bubbles ("Me again" / "Ok, I click"), they
-  push the code into Bob's callback, and Botify redeems it with Bob's verifier, which doesn't
-  hash to the attacker's challenge. Both end in `invalid_grant`.
+  back and a matching bracket ties it to Botify's verifier; the verifier goes to `/token`, where
+  VisitStats checks the hash. Replay of 2.8: the attacker's red challenge is stored with their
+  red code, two short bubbles ("Me again" / "Ok, I click"), they push the code into Bob's
+  callback, and Botify redeems it with Bob's verifier, which doesn't hash to the attacker's
+  challenge: `invalid_grant`.
 - Explain: PKCE binds the end of the flow to its start, like 1.0a's verifier. RFC 7636, 2015:
   public clients (mobile, SPA, CLI) can't keep a secret, and a malicious app registered for the
   same custom URL scheme can grab the code. Only the hash travels in the front channel. Built
@@ -215,10 +214,10 @@ which came in 2015.
   injection, the CSRF that `state` used to cover. `state` is left out on purpose: with PKCE
   enforced, the BCP lets PKCE do that job.
 
-**2.10 — No secret needed** *(to build)*
-- Screen: back to 2.7's boxes. `authorization_code` gains the PKCE verifier; drop
-  `client_credentials`, and the client secret can go: code + verifier → tokens; refresh with
-  rotation.
+**2.10 — No secret needed** (kicker: Confidential and public clients)
+- Screen: ■ Botify, tagged *confidential*, sends `POST /token` with code, `code_verifier` (PKCE
+  pill), `client_id` and `client_secret`. The secret line is struck out: the request still
+  works. Then three *public* clients (mobile app, desktop app, CLI), each with the PKCE pill.
 - Explain: a public client can still do the whole flow. Without a secret, a stolen refresh
   token works for anyone, so public clients need rotation (or tokens bound to the client's
   key). Sets up MCP: agents are public clients.

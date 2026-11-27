@@ -282,10 +282,10 @@ clicks: 8
 
 ---
 layout: full
-clicks: 9
+clicks: 8
 ---
 
-<SlideTitle kicker="PKCE"><AcronymHeading pattern="P[roof ]K[ey for ]C[ode ]E[xchange]" color="var(--info)" /></SlideTitle>
+<SlideTitle><AcronymHeading pattern="P[roof ]K[ey for ]C[ode ]E[xchange]" color="var(--info)" /></SlideTitle>
 <StageScene scene="pkce" />
 <ConceptTrack current="pkce" />
 
@@ -312,13 +312,7 @@ clicks: 9
 - Hash matches
 
 [click]
-- Attack #1
-- Stolen code
-- Mobile apps
-- No verifier
-
-[click]
-- Attack #2
+- Same attack
 - Own Connect
 
 [click]
@@ -330,6 +324,29 @@ clicks: 9
 - Wrong verifier
 - invalid_grant
 - Required today
+-->
+
+---
+layout: full
+clicks: 2
+---
+
+<SlideTitle kicker="Confidential and public clients" title="No secret needed" />
+<NoSecret />
+<ConceptTrack current="pkce" />
+
+<!--
+- Botify: confidential
+- Secret + verifier
+
+[click]
+- Verifier is enough
+- Drop the secret
+
+[click]
+- Public clients
+- Mobile, desktop, CLI
+- Can't keep a secret
 -->
 
 ---
