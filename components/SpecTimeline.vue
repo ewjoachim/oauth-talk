@@ -2,7 +2,7 @@
 import { computed } from "vue";
 import { TIMELINE } from "../data/timeline";
 
-const props = defineProps<{ lit: number[]; future?: boolean; questions?: boolean; arriving?: number; play?: boolean }>();
+const props = defineProps<{ lit: number[]; future?: boolean; questions?: boolean; reveal?: boolean }>();
 
 const last = computed(() => Math.max(-1, ...props.lit));
 
@@ -11,17 +11,16 @@ const progress = computed(() => Math.max(0, last.value) / (TIMELINE.length - 1))
 const label = (name: string) => name.replaceAll(" · ", "\u00a0· ");
 
 function state(i: number) {
-  if (i === props.arriving) return "arriving";
-  if (props.lit.includes(i)) return "lit";
+  if (props.lit.includes(i)) return props.reveal ? "arriving" : "lit";
   return props.future || i < last.value ? "ghost" : "hidden";
 }
 </script>
 
 <template>
-  <div class="timeline" :style="{ '--progress': progress }">
+  <div class="timeline" :class="{ revealing: reveal }" :style="{ '--progress': progress }">
     <div class="rail" />
     <div class="rail-fill" />
-    <div v-for="(entry, i) in TIMELINE" :key="entry.name" class="entry" :class="[state(i), { play }]">
+    <div v-for="(entry, i) in TIMELINE" :key="entry.name" class="entry" :class="state(i)" :style="{ '--i': i }">
       <span class="year">{{ entry.year }}</span>
       <span class="dot" />
       <span v-if="state(i) === 'arriving'" class="name"><span class="unknown">?</span><span class="known">{{ label(entry.name) }}</span></span>
@@ -152,16 +151,26 @@ function state(i: number) {
   opacity: 0;
 }
 
-.arriving.play .dot {
-  animation: light-up 0.9s 0.5s ease both;
+.arriving .dot {
+  animation: light-up 0.9s calc(0.5s + var(--i) * 0.35s) ease both;
 }
 
-.arriving.play .unknown {
-  animation: fade-out 0.3s 0.9s ease both;
+.arriving .unknown {
+  animation: fade-out 0.3s calc(0.9s + var(--i) * 0.35s) ease both;
 }
 
-.arriving.play .known {
-  animation: fade-in 0.5s 1.1s ease both;
+.arriving .known {
+  animation: fade-in 0.5s calc(1.1s + var(--i) * 0.35s) ease both;
+}
+
+.revealing .rail-fill {
+  animation: grow 2.8s 0.7s linear both;
+}
+
+@keyframes grow {
+  from {
+    width: 0;
+  }
 }
 
 @keyframes light-up {
@@ -189,9 +198,10 @@ function state(i: number) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arriving.play .dot,
-  .arriving.play .unknown,
-  .arriving.play .known {
+  .arriving .dot,
+  .arriving .unknown,
+  .arriving .known,
+  .revealing .rail-fill {
     animation-duration: 0.01s;
   }
 }

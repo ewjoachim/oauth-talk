@@ -121,13 +121,3 @@ clicks: 3
 - DCR fallback
 -->
 
----
-layout: full
----
-
-<RoadAhead arriving="PRM · DCR · CIMD" :lit="['BCP · OAuth 2.1', 'OpenID Connect', 'PKCE', 'JWT · JWKS']" />
-
-<!--
-- PRM, DCR, CIMD
-- MCP next
--->

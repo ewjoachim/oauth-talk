@@ -27,12 +27,3 @@ clicks: 2
 - No query tokens
 -->
 
----
-layout: full
----
-
-<RoadAhead arriving="BCP · OAuth 2.1" :lit="['OpenID Connect', 'PKCE', 'JWT · JWKS']" />
-
-<!--
-- BCP, OAuth 2.1
--->

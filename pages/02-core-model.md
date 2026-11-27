@@ -332,16 +332,6 @@ clicks: 9
 layout: full
 ---
 
-<RoadAhead arriving="PKCE" />
-
-<!--
-- PKCE, 2015
--->
-
----
-layout: full
----
-
 <div class="absolute inset-0 grid place-items-center">
   <ConceptTrack current="done" big />
 </div>

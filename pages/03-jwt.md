@@ -128,12 +128,3 @@ clicks: 2
 - RFC 9068
 -->
 
----
-layout: full
----
-
-<RoadAhead arriving="JWT · JWKS" :lit="['PKCE']" />
-
-<!--
-- JWT, JWKS
--->

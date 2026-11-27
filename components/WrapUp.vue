@@ -1,6 +1,9 @@
 <script setup lang="ts">
+import { useIsSlideActive } from "@slidev/client";
 import { CONCEPTS } from "../data/concepts";
 import { TIMELINE } from "../data/timeline";
+
+const active = useIsSlideActive();
 
 const ITEMS = [...CONCEPTS, { key: "jwt", label: "JWT" }, { key: "oidc", label: "OpenID Connect" }, { key: "cimd", label: "CIMD" }];
 </script>
@@ -15,7 +18,7 @@ const ITEMS = [...CONCEPTS, { key: "jwt", label: "JWT" }, { key: "oidc", label: 
     </li>
   </ol>
   <div class="timeline-dock">
-    <SpecTimeline :lit="TIMELINE.map((_, i) => i)" />
+    <SpecTimeline :lit="TIMELINE.map((_, i) => i)" :reveal="active" />
   </div>
 </template>
 

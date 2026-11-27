@@ -24,7 +24,8 @@ Recurring threads:
 - **Front channel vs back channel.** The Stage always draws them as two different lanes.
 - **`aud`, the audience.** "Who is this token for?" comes back in JWT, OIDC, workload identity
   and MCP.
-- **The timeline.** Grey placeholders that fill in as we go.
+- **The timeline.** Shown full of "?" at the end of section 1, then fully lit, orb by orb, on
+  the final slide. No road-ahead slides in between.
 
 Section dividers open sections 1 to 7 (none for the cold open or the wrap): the full list,
 current one big, past ones ticked: 1 History · 2 OAuth · 3 JWT · 4 OpenID Connect · 5 OAuth 2.1 ·
@@ -264,8 +265,6 @@ signed by a real key (`data/jwt.ts`): it decodes and verifies on jwt.io.
   another API (`aud` ✕).
 - Explain: pick the algorithm yourself; check the audience. RFC 9068 for JWT access tokens.
 
-**4.5 — The road ahead**: JWT · JWKS lights up on the timeline.
-
 ## 5 · OIDC: verifiable identity — 4'
 
 Thread of the section: OIDC's lasting contribution is a standard, signed statement, "issuer X
@@ -333,8 +332,6 @@ rely on most at Botify.
   `sub` condition and *any repository on GitHub* gets in with a perfectly valid token.
   Verifying a token proves who signed it; authorization is checking what it says.
 
-**5.6 — The road ahead**: OpenID Connect lights up; the rail fills through PKCE and JWT · JWKS.
-
 Built notes: VisitStats' `sub` is `bob` everywhere (access token, ID token, `/me`, `/userinfo`).
 The ID token is a real JWT signed with the same key as section 4 (`data/jwt.ts`). The issuer URL
 keeps a pink highlight from 5.3 to 5.5; 5.3 shows the slide-9 endpoint boxes next to the
@@ -350,8 +347,6 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
   folded in: PKCE required, implicit and password grants removed, exact redirect URI matching,
   no bearer tokens in query strings. Still an
   IETF draft (-16, Sept 2026), widely implemented already.
-
-**6.2 — The road ahead**: BCP · OAuth 2.1 lights up.
 
 ## 7 · Clients in an open world — 3.5'
 
@@ -422,8 +417,6 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
   native apps can still be impersonated. Status: an IETF working-group draft (2026), young
   but already supported by real servers. Rule of thumb: pre-registration for known partners,
   CIMD for open ecosystems, DCR as fallback for servers that don't support CIMD yet.
-
-**7.6 — The road ahead**: PRM · DCR · CIMD lights up.
 
 ## 8 · MCP: the live demo — 6.5'
 
@@ -529,7 +522,8 @@ tool call, not an LLM.
 
 **9.1 — Thank you** (single slide)
 - Screen: kicker "Thank you!", title "Happy to take questions… later!". The concept checklist,
-  every item ticked, plus JWT, OpenID Connect and CIMD; below it the timeline, every orb lit.
+  every item ticked, plus JWT, OpenID Connect and CIMD; below it the timeline, whose orbs
+  light up one by one in date order (JWT · JWKS dated 2010, its first drafts).
 - Explain: no Q&A in the room; invite people to come and talk afterwards.
 
 ## Verified (2026-10-26)

@@ -121,12 +121,3 @@ clicks: 3
 - Check sub
 -->
 
----
-layout: full
----
-
-<RoadAhead arriving="OpenID Connect" :lit="['PKCE', 'JWT · JWKS']" />
-
-<!--
-- OIDC
--->
