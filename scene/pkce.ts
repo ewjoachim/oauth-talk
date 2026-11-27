@@ -73,6 +73,24 @@ function pkceBrace(world: World, id: string, x: number, from: number, until: num
   return world.add(id, g);
 }
 
+const OWN_FLOW = { y: 740, attacker: ATTACKER.x + 85, visitstats: VISITSTATS_SHORT.left - 16 };
+
+async function ownFlow(world: World, instant: boolean) {
+  const d = `M${OWN_FLOW.attacker} ${OWN_FLOW.y} L${OWN_FLOW.visitstats} ${OWN_FLOW.y}`;
+  const marker = world.url("arrow-blocked");
+  const path = el("path", { class: "attack-path", d, "marker-start": marker, "marker-end": marker }, world.layers.lanes);
+  world.add("own-flow", path as unknown as SVGGElement);
+  await appear(path as unknown as SVGGElement, instant);
+}
+
+async function travel(node: SVGGElement, from: number, until: number, end: Point, instant: boolean) {
+  if (!instant) {
+    await to(node, { x: from, y: OWN_FLOW.y, duration: 0.4 }, false);
+    await to(node, { x: until, duration: 0.9, ease: "power1.inOut" }, false);
+  }
+  await to(node, { ...end, duration: 0.4 }, instant);
+}
+
 function pairLink(world: World, id: string) {
   const top = ISSUED.y + 32;
   const bottom = top + 16;
@@ -225,10 +243,12 @@ export const attackBeats: Beat<CoreCtx>[] = [
   {
     id: "attacker-code",
     async run({ world }, instant) {
+      await ownFlow(world, instant);
       await appear(chip(world, "attacker-issued", "code", ISSUED.x, ISSUED.y, "danger"), instant);
       await settle(instant);
       const forged = carrier(world, "forged", [{ id: "forged-code", label: "code", cls: "danger" }], ISSUED);
-      await to(forged, { ...FORGED_AT, duration: 1.2, ease: "power1.inOut" }, instant);
+      await travel(forged, OWN_FLOW.visitstats - 40, OWN_FLOW.attacker + 40, FORGED_AT, instant);
+      await fadeAway(world, ["own-flow"], instant);
     },
   },
   ...bubbleBeats,
@@ -373,13 +393,15 @@ export const pkceBeats: Beat<CoreCtx>[] = [
   {
     id: "attacker-code",
     async run({ world }, instant) {
-      await to(world.get("attacker-challenge"), { x: VS.x, y: VS.challenge, duration: 1.2, ease: "power1.inOut" }, instant);
+      await ownFlow(world, instant);
+      await travel(world.get("attacker-challenge"), OWN_FLOW.attacker + 60, OWN_FLOW.visitstats - 60, { x: VS.x, y: VS.challenge }, instant);
       await settle(instant);
       await appear(chip(world, "attacker-issued", "code", ISSUED.x, ISSUED.y, "danger"), instant);
       await appear(pairLink(world, "attacker-link"), instant);
       await settle(instant);
       const forged = carrier(world, "forged", [{ id: "forged-code", label: "code", cls: "danger" }], ISSUED);
-      await to(forged, { ...FORGED_AT, duration: 1.2, ease: "power1.inOut" }, instant);
+      await travel(forged, OWN_FLOW.visitstats - 40, OWN_FLOW.attacker + 40, FORGED_AT, instant);
+      await fadeAway(world, ["own-flow"], instant);
     },
   },
   {

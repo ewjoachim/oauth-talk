@@ -188,13 +188,13 @@ clicks: 4
 <ConceptTrack current="tokens" />
 
 <!--
+- Access: travels
+- Short-lived
+
+[click]
 - Refresh: stays home
 - Long-lived
 - Revocation
-
-[click]
-- Access: travels
-- Short-lived
 
 [click]
 - + client secret
