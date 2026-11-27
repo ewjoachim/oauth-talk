@@ -41,7 +41,7 @@ const NOTE: Record<string, string> = {
   <div class="mcp-demo">
     <div class="left">
       <section class="screen">
-        <header>What Bob sees</header>
+        <header>{{ browser ? "Bob's browser" : "Bob's agent" }}</header>
         <Transition name="swap" mode="out-in">
         <div v-if="browser" :key="browser.page" class="window">
           <div class="bar"><i /><i /><i /><span>{{ browser.url }}</span></div>
