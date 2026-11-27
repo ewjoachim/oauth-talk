@@ -145,7 +145,7 @@ const NOTE: Record<string, string> = {
   position: absolute;
   inset: 60px 60px 60px;
   display: grid;
-  grid-template-columns: 900px 1fr;
+  grid-template-columns: 960px 1fr;
   gap: 24px;
 }
 
@@ -486,7 +486,7 @@ section > header {
 pre {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1.4;
   white-space: pre;
 }
