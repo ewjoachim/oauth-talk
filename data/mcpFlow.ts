@@ -14,7 +14,7 @@ export const ACTORS: { id: Actor; name: string; host: string; role: Role }[] = [
 export const SHORT: Record<Actor, string> = {
   browser: "Browser",
   agent: "Agent",
-  site: "agent.example",
+  site: "Agent",
   as: "Botify AS",
   mcp: "Botify MCP",
 };
