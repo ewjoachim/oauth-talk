@@ -5,7 +5,7 @@ import { TIMELINE } from "../data/timeline";
 
 const active = useIsSlideActive();
 
-const ITEMS = [...CONCEPTS, { key: "jwt", label: "JWT" }, { key: "oidc", label: "OpenID Connect" }, { key: "cimd", label: "CIMD" }];
+const ITEMS = [...CONCEPTS, { key: "pkce", label: "PKCE" }, { key: "jwt", label: "JWT" }, { key: "oidc", label: "OpenID Connect" }, { key: "cimd", label: "CIMD" }];
 </script>
 
 <template>

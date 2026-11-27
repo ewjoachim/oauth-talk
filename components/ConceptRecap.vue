@@ -8,7 +8,6 @@
       <span v-else-if="concept.key === 'endpoints'"><span class="front">/authorize</span> and <span class="back">/token</span></span>
       <span v-else-if="concept.key === 'tokens'"><span class="pill access">access token</span> and <span class="pill refresh">refresh token</span></span>
       <span v-else-if="concept.key === 'grant-types'">grant types: <span class="pill code">authorization_code</span>, <span class="pill refresh">refresh_token</span>, …</span>
-      <span v-else-if="concept.key === 'pkce'">Securing the <span class="front">front channel</span> with <PkcePill /></span>
     </template>
   </ConceptTrack>
 </template>

@@ -156,7 +156,7 @@ Authorization: OAuth oauth_token="ad180jjd733klru7",
             </div>
             <div class="brought">
               <div class="box-kicker">and brought</div>
-              <ConceptTrack current="none" big :dimmed="['pkce']" />
+              <ConceptTrack current="none" big />
             </div>
           </div>
         </section>

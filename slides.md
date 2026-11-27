@@ -29,25 +29,29 @@ src: ./pages/02-core-model.md
 ---
 
 ---
-src: ./pages/03-jwt.md
+src: ./pages/03-pkce.md
 ---
 
 ---
-src: ./pages/04-oidc.md
+src: ./pages/04-jwt.md
 ---
 
 ---
-src: ./pages/05-oauth21.md
+src: ./pages/05-oidc.md
 ---
 
 ---
-src: ./pages/06-open-world.md
+src: ./pages/06-oauth21.md
 ---
 
 ---
-src: ./pages/07-mcp.md
+src: ./pages/07-open-world.md
 ---
 
 ---
-src: ./pages/08-wrap.md
+src: ./pages/08-mcp.md
+---
+
+---
+src: ./pages/09-wrap.md
 ---

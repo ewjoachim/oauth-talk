@@ -2,7 +2,7 @@
 layout: full
 ---
 
-<SectionDivider :current="5" />
+<SectionDivider :current="6" />
 
 ---
 layout: full

@@ -189,7 +189,13 @@ which came in 2015.
   the list is extensible, later RFCs add grants named with URNs (JWT bearer, device code, token
   exchange).
 
-**2.8 — OAuth under attack!: code injection** *(~1')*
+**2.8 — Recap**
+- Screen: the concept tracker, big, every item ticked, each spelled out (no PKCE: it gets its own
+  section).
+
+## 3 · PKCE
+
+**3.1 — OAuth under attack!: code injection** *(~1')*
 - Screen: same stage, no PKCE yet. The attacker runs their own flow and VisitStats sends them a
   red code; a four-click exchange in speech bubbles ("Hey Bob!" / "Yeah?" / "Click that" /
   "Ok"), and they push their code into Bob's callback. Botify redeems it with its own client
@@ -198,12 +204,12 @@ which came in 2015.
 - Explain: the client secret doesn't help: Botify redeems the attacker's code with its own
   secret. The end of the flow isn't bound to whoever started it.
 
-**2.9 — Proof Key for Code Exchange (PKCE)** *(~2')*
+**3.2 — PKCE: Proof Key for Code Exchange** *(~2')*
 - Screen: same stage. When Bob clicks Connect, Botify mints a verifier and hashes it into the
   challenge. The challenge goes to `/authorize` (it may leak, said aloud: it's only a hash);
   VisitStats stores it and issues the code next to it, a bracket tying the pair. The code comes
   back and a matching bracket ties it to Botify's verifier; the verifier goes to `/token`, where
-  VisitStats checks the hash. Replay of 2.8: the attacker's red challenge is stored with their
+  VisitStats checks the hash. Replay of 3.1: the attacker's red challenge is stored with their
   red code, two short bubbles ("Me again" / "Ok, I click"), they push the code into Bob's
   callback, and Botify redeems it with Bob's verifier, which doesn't hash to the attacker's
   challenge: `invalid_grant`.
@@ -214,7 +220,7 @@ which came in 2015.
   injection, the CSRF that `state` used to cover. `state` is left out on purpose: with PKCE
   enforced, the BCP lets PKCE do that job.
 
-**2.10 — No secret needed** (kicker: Confidential and public clients)
+**3.3 — No secret needed** (kicker: Confidential and public clients)
 - Screen: two registration boxes like 2.2's. Left: ■ Botify, *confidential*: `client_id`,
   `client_secret` (back channel only), `redirect_uri`. Right: ■ Botify CLI, *public*: same
   fields, but `client_secret` struck out ("none") with the PKCE pill in its place, and a loopback
@@ -223,14 +229,11 @@ which came in 2015.
   token works for anyone, so public clients need rotation (or tokens bound to the client's
   key). Sets up MCP: agents are public clients.
 
-**2.11 — Recap**
-- Screen: the concept tracker, big, every item ticked.
-
-## 3 · Grants — folded into §2
+## Grants — folded into §2
 
 The end-to-end authorization-code pass moved to the MCP finale (§8), the first time the whole
 flow is seen at once. Client credentials and refresh are covered by 2.6 and 2.7, PKCE by
-2.9. The graveyard is cut (see Reserve beats).
+3.2. The graveyard is cut (see Reserve beats).
 
 ## 4 · Interlude: JWT & JWKS — 3.5'
 
@@ -468,7 +471,7 @@ tool call, not an LLM.
 **8.5 — The agent prepares**
 - Screen: agent's local state: `code_verifier`, `code_challenge`; its `client_id` is
   `https://claude.ai/oauth/claude-code-client-metadata`.
-- Explain: PKCE (2.9), generated per attempt. Nothing has left the agent yet.
+- Explain: PKCE (3.2), generated per attempt. Nothing has left the agent yet.
 
 **8.6 — To `/authorize`, through the browser**
 - Screen: browser opens `https://app.botify.com/oauth/authorize?response_type=code&client_id=https://claude.ai/oauth/claude-code-client-metadata&redirect_uri=…&code_challenge=…&code_challenge_method=S256&scope=read_write&resource=https://mcp.botify.com/`.
@@ -499,7 +502,7 @@ tool call, not an LLM.
   `client_id` (URL), `resource`; no client secret, no `redirect_uri` (an OAuth 2.0 check PKCE
   makes redundant). Response: `access_token`, `token_type`. Optional fields the story doesn't
   use are left out throughout the demo.
-- Explain: public client (7.1): no secret, PKCE carries the proof (2.9, 2.10).
+- Explain: public client (7.1): no secret, PKCE carries the proof (3.2, 3.3).
 
 **8.11 — ⌨ Decode the access token, the MCP server validates it**
 - Screen: decoded token: header `alg: RS256`, `kid`; claims `iss = https://app.botify.com/`, `sub`,

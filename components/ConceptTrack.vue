@@ -2,7 +2,7 @@
 import { computed } from "vue";
 import { CONCEPTS } from "../data/concepts";
 
-const props = defineProps<{ current: string; big?: boolean; dimmed?: string[] }>();
+const props = defineProps<{ current: string; big?: boolean }>();
 
 const at = computed(() => (props.current === "done" ? CONCEPTS.length : CONCEPTS.findIndex((c) => c.key === props.current)));
 </script>
@@ -12,14 +12,13 @@ const at = computed(() => (props.current === "done" ? CONCEPTS.length : CONCEPTS
     <li
       v-for="(concept, i) in CONCEPTS"
       :key="concept.key"
-      :class="{ done: i < at, current: i === at, dimmed: dimmed?.includes(concept.key) }"
+      :class="{ done: i < at, current: i === at }"
       :style="{ '--i': i }"
     >
       <span class="mark" aria-hidden="true">{{ i < at ? "✓" : "" }}</span>
       <slot :concept="concept">
         <span class="shapes"><RoleChip v-for="role in concept.roles" :key="role" :role="role" /></span>
-        <PkcePill v-if="big && concept.key === 'pkce'" />
-        <template v-else>{{ concept.label }}</template>
+        {{ concept.label }}
       </slot>
     </li>
   </ol>
@@ -96,9 +95,6 @@ li.current .mark {
   background: rgba(169, 115, 255, 0.25);
 }
 
-li.dimmed {
-  opacity: 0.6;
-}
 
 .concept-track.big {
   position: static;
