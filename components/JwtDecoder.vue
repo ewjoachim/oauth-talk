@@ -25,7 +25,6 @@ const FULL_KEYS: Record<string, string> = {
   aud: "aud[ience]",
   iat: "i[ssued ]at",
   exp: "exp[iration time]",
-  jwt: "J[SON ]W[eb ]T[oken]",
 };
 
 function keyParts(key: string) {
@@ -81,7 +80,7 @@ const payloadLines = computed(() =>
 
 <template>
   <div class="decoder">
-    <div class="definition"><span class="name">JWT<span class="colon" :class="{ on: $clicks >= 1 }">:</span></span><span class="meaning" :class="{ on: $clicks >= 1 }"><template v-for="(part, i) in keyParts('jwt')" :key="i"><span v-if="part.added" class="grow" :style="{ '--n': part.text.length }">{{ part.text }}</span><template v-else>{{ part.text }}</template></template></span></div>
+    <div class="definition"><AcronymHeading pattern="J[SON ]W[eb ]T[oken]" color="var(--accent-pale)" :at="1" /></div>
     <p class="token" :class="{ split }" :style="{ '--per-row': PER_ROW }">
       <span v-for="(row, r) in rows" :key="r" class="row" :class="{ squeeze: row.some((piece) => piece.cls === 'dot') }"><span v-for="(piece, i) in row" :key="i" :class="piece.cls">{{ piece.text }}</span></span>
     </p>
@@ -138,52 +137,11 @@ const payloadLines = computed(() =>
 }
 
 .definition {
-  display: flex;
-  align-items: baseline;
-  gap: 20px;
   margin-bottom: -16px;
-}
-
-.name,
-.meaning {
   font-family: var(--font-mono);
   font-size: 40px;
   font-weight: 700;
-  white-space: pre;
-  color: var(--accent-pale);
-}
-
-.colon {
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.colon.on {
-  opacity: 1;
-}
-
-.meaning {
-  opacity: 0;
-  translate: calc(-4ch - 20px) 0;
-  transition:
-    translate 0.4s ease,
-    opacity 0s linear 0.4s;
-}
-
-.meaning.on {
-  opacity: 1;
-  translate: 0 0;
-  transition: translate 0.4s ease;
-}
-
-.meaning .grow {
-  font-weight: 400;
-  color: #c4c1cc;
-}
-
-.meaning.on .grow {
-  max-width: calc(var(--n) * 1ch);
-  transition: max-width 0.5s ease 0.4s;
+  color: var(--text);
 }
 
 .token {

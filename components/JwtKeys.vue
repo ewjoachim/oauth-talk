@@ -17,7 +17,6 @@ function algParts(full: string) {
 
 const HS = algParts("H[MAC + ]S[HA-]256");
 const RS = algParts("R[SA + ]S[HA-]256");
-const JWKS = algParts("J[SON ]W[eb ]K[ey ]S[et]");
 </script>
 
 <template>
@@ -60,7 +59,7 @@ const JWKS = algParts("J[SON ]W[eb ]K[ey ]S[et]");
   "kid": <mark>"{{ current.kid }}"</mark> }</pre>
       <span class="match" aria-hidden="true">→</span>
       <div class="doc">
-        <div class="jwks-title"><span class="jwks-name">JWKS<span class="colon" :class="{ on: $clicks >= 5 }">:</span></span><span class="jwks-def" :class="{ on: $clicks >= 5 }"><template v-for="(part, i) in JWKS" :key="i"><span v-if="part.added" class="grow" :style="{ '--n': part.text.length }">{{ part.text }}</span><template v-else>{{ part.text }}</template></template></span></div>
+        <div class="jwks-title"><AcronymHeading pattern="J[SON ]W[eb ]K[ey ]S[et]" color="var(--jwt-signature)" :at="5" /></div>
         <div class="url"><span class="method">GET</span> https://visitstats.example/.well-known/<span class="jwks-file">jwks.json</span></div>
         <pre>{ "keys": [
 <span class="fade" :class="{ on: $clicks >= 6 }">  { "kid": "{{ NEXT.kid }}", "kty": "RSA", "n": "{{ NEXT.n }}" },
@@ -192,47 +191,11 @@ const JWKS = algParts("J[SON ]W[eb ]K[ey ]S[et]");
 }
 
 .jwks-title {
-  display: flex;
-  align-items: baseline;
-  gap: 20px;
   margin-bottom: 14px;
-}
-
-.jwks-name,
-.jwks-def {
   font-family: var(--font-mono);
   font-size: 40px;
   font-weight: 700;
-  white-space: pre;
-  color: var(--jwt-signature);
-}
-
-.jwks-def {
-  opacity: 0;
-  translate: calc(-5ch - 20px) 0;
-  transition:
-    translate 0.4s ease,
-    opacity 0s linear 0.4s;
-}
-
-.colon {
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.colon.on {
-  opacity: 1;
-}
-
-.jwks-def.on {
-  opacity: 1;
-  translate: 0 0;
-  transition: translate 0.4s ease;
-}
-
-.jwks-def.on .grow {
-  max-width: calc(var(--n) * 1ch);
-  transition: max-width 0.5s ease 0.4s;
+  color: var(--text);
 }
 
 .jwks-file {
