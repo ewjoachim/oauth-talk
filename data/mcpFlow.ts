@@ -169,7 +169,7 @@ export const EXCHANGES: Exchange[] = [
     request: [
       "GET https://app.botify.com/oauth/authorize",
       "  ?response_type=code",
-      `  &client_id=${CLIENT_ID}`,
+      `  &client_id=**${CLIENT_ID}**`,
       `  &redirect_uri=${REDIRECT}`,
       "  &scope=read_write",
       `  &code_challenge=${MCP.challenge}`,
