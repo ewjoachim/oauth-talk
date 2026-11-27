@@ -16,8 +16,10 @@ const at = computed(() => (props.current === "done" ? CONCEPTS.length : CONCEPTS
       :style="{ '--i': i }"
     >
       <span class="mark" aria-hidden="true">{{ i < at ? "✓" : "" }}</span>
-      <span class="shapes"><RoleChip v-for="role in concept.roles" :key="role" :role="role" /></span>
-      <slot :concept="concept">{{ concept.label }}</slot>
+      <slot :concept="concept">
+        <span class="shapes"><RoleChip v-for="role in concept.roles" :key="role" :role="role" /></span>
+        {{ concept.label }}
+      </slot>
     </li>
   </ol>
 </template>
