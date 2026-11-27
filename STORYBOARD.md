@@ -356,7 +356,7 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
   secret) with a "confidential" pill and the "by hand · in advance" sticker from 2.2, a small
   Botify developer-portal window pointing at it. Then the portal goes and "Any tool" appears
   with a "public" pill and a single "API URL" field, dashed arrow to Botify. One question
-  pill, purple on the tool: "where do I get a token".
+  pill, purple on the tool: "how do I start the OAuth dance".
 - Explain: everything so far was Botify as a client. Now customers build on Botify data, and
   we're the ones issuing tokens. Same rules as section 2: confidential clients authenticate at
   `/token` (a secret, or better a key: `private_key_jwt`), public clients (CLIs, agents) rely

@@ -58,7 +58,7 @@ const { $clicks } = useSlideContext();
         <div class="button">Connect</div>
       </div>
       <div class="bubble tool-q fade" :class="{ on: $clicks >= 4 }">
-        <span class="mark">?</span>where do I get a token
+        <span class="mark">?</span>how do I start the OAuth dance
       </div>
     </div>
 
