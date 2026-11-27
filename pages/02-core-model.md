@@ -192,6 +192,10 @@ clicks: 4
 - Short-lived
 
 [click]
+- Bearer
+- RFC 6750
+
+[click]
 - Refresh: stays home
 - Long-lived
 - Revocation
@@ -203,10 +207,6 @@ clicks: 4
 [click]
 - Fresh access
 - Rotation
-
-[click]
-- Bearer
-- RFC 6750
 -->
 
 ---

@@ -20,12 +20,12 @@ const { $clicks } = useSlideContext();
           <div class="trips many">
             <span v-for="i in 6" :key="i" class="trip" :style="{ animationDelay: `${i * 0.35}s` }" />
           </div>
-          <pre class="reveal" :class="{ on: $clicks >= 4 }"><span class="method">GET</span> /v1/visits
+          <pre class="reveal" :class="{ on: $clicks >= 1 }"><span class="method">GET</span> /v1/visits
 Authorization: Bearer <mark class="access">eyJhbGciOiJSUzI1NiIs…</mark></pre>
         </div>
         <RoleChip role="api" class="target">VisitStats API</RoleChip>
       </div>
-      <div class="row reveal" :class="{ on: $clicks >= 1 }">
+      <div class="row reveal" :class="{ on: $clicks >= 2 }">
         <div class="card refresh">
           <span class="stripe" />
           <span class="name">REFRESH TOKEN</span>
@@ -36,13 +36,13 @@ Authorization: Bearer <mark class="access">eyJhbGciOiJSUzI1NiIs…</mark></pre>
             <span class="trip once" />
           </div>
           <div class="exchange">
-            <pre class="reveal" :class="{ on: $clicks >= 2 }"><span class="method">POST</span> /token
+            <pre class="reveal" :class="{ on: $clicks >= 3 }"><span class="method">POST</span> /token
 grant_type=refresh_token
 &refresh_token=<mark class="refresh">8xLqT0vNw…</mark>
 &client_id=<mark class="client">botify</mark>
 &client_secret=<mark class="client">s3cr3t-••••</mark></pre>
-            <span class="reply-arrow reveal" :class="{ on: $clicks >= 3 }" aria-hidden="true">→</span>
-            <pre class="reveal" :class="{ on: $clicks >= 3 }"><span class="method">200 OK</span>
+            <span class="reply-arrow reveal" :class="{ on: $clicks >= 4 }" aria-hidden="true">→</span>
+            <pre class="reveal" :class="{ on: $clicks >= 4 }"><span class="method">200 OK</span>
 { "access_token": "<mark class="access">eyJhbGciOiJSUzI1NiIs…</mark>",
   "expires_in": 3600,
   "refresh_token": "<mark class="refresh">9yMrQ2pLx…</mark>" }</pre>
