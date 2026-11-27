@@ -1,11 +1,12 @@
 import { gsap } from "gsap";
 import type { Beat } from "./beat";
 import { chip, LANES, type CoreCtx } from "./coreModel";
-import { BOB_AT, SHORT_VIEW, VISITSTATS_SHORT, bobActor, botifyActor, browserActor, revealLane } from "./layout";
+import { BOB_AT, SHORT_VIEW, VISITSTATS_SHORT as VISITSTATS_BOX, bobActor, botifyActor, browserActor, revealLane } from "./layout";
 import { monoWidth, pathOf, person, provider } from "./objects";
 import { botifyPage } from "./pages";
 import { along, el, fadeIn, text, to, type Point, type World } from "./world";
 
+const VISITSTATS_SHORT = { ...VISITSTATS_BOX, left: VISITSTATS_BOX.left - 30 };
 const AT_BOTIFY = { x: 170, y: 556 };
 const BROWSER_LEFT = { x: 656, y: 300 };
 const BROWSER_RIGHT = { x: 1264, y: 300 };
@@ -24,7 +25,7 @@ const SNATCHED = { x: ATTACKER.x + 190, y: ATTACKER.y - 30 };
 const FORGED_AT = { x: ATTACKER.x - 150, y: ATTACKER.y - 30 };
 const BROWSER_MIDDLE = { x: 960, y: 300 };
 const BACK_Y = 880;
-const BACK_LANE = { ...LANES.back, d: `M484 ${BACK_Y} L1436 ${BACK_Y}`, label: { lines: ["back channel"], x: 960, y: BACK_Y + 46 } };
+const BACK_LANE = { ...LANES.back, d: `M484 ${BACK_Y} L${VISITSTATS_SHORT.left - 4} ${BACK_Y}`, label: { lines: ["back channel"], x: 960, y: BACK_Y + 46 } };
 
 type Item = { id: string; label: string; cls: string };
 
@@ -70,7 +71,9 @@ function pkceBrace(world: World, id: string, x: number, from: number, until: num
   const middle = (top + bottom) / 2 + 8;
   el("path", { d: `M${edge + 12} ${top} L${edge} ${top} L${edge} ${bottom} L${edge + 12} ${bottom}` }, g);
   if (owner) text(g, owner, { x: edge - 12, y: middle - 16, "text-anchor": "end" });
-  text(g, "PKCE", { x: edge - 12, y: owner ? middle + 16 : middle, "text-anchor": "end" });
+  const label = { right: edge - 4, y: owner ? middle + 20 : middle, width: monoWidth("PKCE", 24) + 14 };
+  el("rect", { class: "pkce-pill", x: label.right - label.width, y: label.y - 24, width: label.width, height: 34, rx: 17 }, g);
+  text(g, "PKCE", { x: label.right - label.width / 2, y: label.y, "text-anchor": "middle" });
   return world.add(id, g);
 }
 

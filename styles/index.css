@@ -756,6 +756,12 @@
   stroke-width: 3;
 }
 
+.pkce-brace .pkce-pill {
+  fill: color-mix(in srgb, var(--info) 14%, transparent);
+  stroke: var(--info);
+  stroke-width: 2;
+}
+
 .pkce-brace text {
   font-family: var(--font-mono);
   font-size: 24px;
