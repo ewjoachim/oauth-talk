@@ -92,10 +92,10 @@ async function travel(node: SVGGElement, from: number, until: number, end: Point
   await to(node, { ...end, duration: 0.4 }, instant);
 }
 
-function pairLink(world: World, id: string) {
-  const top = ISSUED.y + 32;
-  const bottom = top + 16;
-  const d = `M${VS.x} ${top} L${VS.x} ${bottom} L${ISSUED.x} ${bottom} L${ISSUED.x} ${top}`;
+function pairLink(world: World, id: string, from = VS.x, until = ISSUED.x, y = ISSUED.y, side = 1) {
+  const top = y + side * 32;
+  const bottom = top + side * 16;
+  const d = `M${from} ${top} L${from} ${bottom} L${until} ${bottom} L${until} ${top}`;
   const path = el("path", { class: "pair-link", d }, world.layers.objects);
   return world.add(id, path as unknown as SVGGElement);
 }
@@ -209,9 +209,6 @@ async function stage(ctx: CoreCtx, instant: boolean) {
 
 async function deliverForged(world: World, instant: boolean) {
   await fadeAway(world, ["attacker-says", "bob-says"], instant);
-  const path = el("path", { class: "attack-path", d: `M${FORGED_AT.x} ${FORGED_AT.y - 30} L${BROWSER_LEFT.x + 60} 400` }, world.layers.lanes);
-  world.add("forged-path", path as unknown as SVGGElement);
-  await appear(path as unknown as SVGGElement, instant);
   const forged = world.get("forged");
   if (instant) gsap.set(forged, AT_BOTIFY);
   else {
@@ -283,7 +280,9 @@ export const attackBeats: Beat<CoreCtx>[] = [
       const page = ctx.browser!.page;
       botifyPage(page, "connected");
       await appear(page, instant);
-      await appear(chip(world, "whose-token", "attacker's account", KEPT.x + 40, KEPT.verifier + STACK, "danger"), instant);
+      const left = KEPT.x + 40 - chipEdge("attacker's account");
+      await appear(chip(world, "bobs-botify", "Bob's Botify account", left + chipEdge("Bob's Botify account"), KEPT.verifier + STACK, "user"), instant);
+      await appear(chip(world, "whose-token", "Attacker's VisitStats account", left + chipEdge("Attacker's VisitStats account"), KEPT.verifier + STACK * 2, "danger"), instant);
       await settle(instant);
       const smile = face(world, "attacker", "happy");
       await appear(smile, instant);
@@ -318,9 +317,8 @@ export const pkceBeats: Beat<CoreCtx>[] = [
   {
     id: "to-authorize",
     async run({ world }, instant) {
-      const out = carrier(world, "out", [{ id: "out-challenge", label: "challenge", cls: "challenge" }], AT_BOTIFY);
-      gsap.set(out, { opacity: 0 });
-      await to(out, { opacity: 1, duration: 0.3 }, instant);
+      const out = carrier(world, "out", [{ id: "out-challenge", label: "challenge", cls: "challenge" }], { x: KEPT.x, y: KEPT.challenge });
+      await to(out, { ...AT_BOTIFY, duration: 0.6, ease: "power1.inOut" }, instant);
       await settle(instant);
       if (instant) gsap.set(out, AT_VISITSTATS);
       else {
@@ -365,12 +363,14 @@ export const pkceBeats: Beat<CoreCtx>[] = [
       }
       const kept = drop(world, "code", back);
       await to(kept, { ...RETURNED_CODE, duration: 0.6 }, instant);
+      await appear(pairLink(world, "botify-link", KEPT.x, RETURNED_CODE.x, RETURNED_CODE.y, -1), instant);
     },
   },
   {
     id: "token",
     async run({ world }, instant) {
       const verifier = chip(world, "sent-verifier", "verifier", KEPT.x, KEPT.verifier, "secret");
+      await fadeAway(world, ["botify-link"], instant);
       await redeem(world.get("code"), verifier, instant);
       await pop(verdict(world, "code-ok", true, CODE_OK), instant);
       await settle(instant);
@@ -424,7 +424,7 @@ export const pkceBeats: Beat<CoreCtx>[] = [
   {
     id: "stolen-code",
     async run({ world }, instant) {
-      await fadeAway(world, ["forged", "forged-code", "forged-verifier", "forged-code-ok", "forged-hash", "forged-no", "forged-pill", "forged-path", "attacker-issued", "attacker-challenge", "attacker-link"], instant);
+      await fadeAway(world, ["forged", "forged-code", "forged-verifier", "forged-code-ok", "forged-hash", "forged-no", "forged-pill", "attacker-issued", "attacker-challenge", "attacker-link"], instant);
       const stolen = world.get("snatched-code");
       const y = ATTACKER.y + 60;
       const path = el("path", { class: "attack-path", d: `M${ATTACKER.x + 90} ${y} L${VISITSTATS_SHORT.left - 50} ${y}`, "marker-end": world.url("arrow-blocked") }, world.layers.lanes);

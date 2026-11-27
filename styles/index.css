@@ -648,6 +648,14 @@
   fill: var(--role-client);
 }
 
+.stage-chip.user rect {
+  stroke: var(--role-user);
+}
+
+.stage-chip.user text {
+  fill: var(--role-user);
+}
+
 .grant-label {
   font-family: var(--font-mono);
   font-size: 20px;
