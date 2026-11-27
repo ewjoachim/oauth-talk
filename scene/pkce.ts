@@ -237,8 +237,19 @@ const bubbleBeats: Beat<CoreCtx>[] = [
   { id: "ok", run: ({ world }, instant) => say(world, "bob-says", "Ok", instant) },
 ];
 
-const STOLEN_TOKEN = { x: KEPT.x, y: KEPT.verifier };
+const ACCOUNTS_LEFT = KEPT.x + 40 - chipEdge("attacker's account");
+const TOKEN_LEFT = ACCOUNTS_LEFT - 48;
+const STOLEN_TOKEN = { x: TOKEN_LEFT + chipEdge("access token"), y: KEPT.verifier };
 const SECRET_AT = VS.x - 20;
+
+function tree(world: World, id: string) {
+  const trunk = TOKEN_LEFT + 24;
+  const tip = ACCOUNTS_LEFT - 8;
+  const [first, second] = [KEPT.verifier + STACK, KEPT.verifier + STACK * 2];
+  const d = `M${trunk} ${KEPT.verifier + 24} V${second} H${tip} M${trunk} ${first} H${tip}`;
+  const path = el("path", { class: "pair-link", d }, world.layers.objects);
+  return world.add(id, path as unknown as SVGGElement);
+}
 
 export const attackBeats: Beat<CoreCtx>[] = [
   { id: "stage", run: (ctx, instant) => stage(ctx, instant) },
@@ -280,9 +291,9 @@ export const attackBeats: Beat<CoreCtx>[] = [
       const page = ctx.browser!.page;
       botifyPage(page, "connected");
       await appear(page, instant);
-      const left = KEPT.x + 40 - chipEdge("attacker's account");
-      await appear(chip(world, "bobs-botify", "Bob's Botify account", left + chipEdge("Bob's Botify account"), KEPT.verifier + STACK, "user"), instant);
-      await appear(chip(world, "whose-token", "Attacker's VisitStats account", left + chipEdge("Attacker's VisitStats account"), KEPT.verifier + STACK * 2, "danger"), instant);
+      await appear(tree(world, "token-tree"), instant);
+      await appear(chip(world, "bobs-botify", "Bob's Botify account", ACCOUNTS_LEFT + chipEdge("Bob's Botify account"), KEPT.verifier + STACK, "user"), instant);
+      await appear(chip(world, "whose-token", "Attacker's VisitStats account", ACCOUNTS_LEFT + chipEdge("Attacker's VisitStats account"), KEPT.verifier + STACK * 2, "danger"), instant);
       await settle(instant);
       const smile = face(world, "attacker", "happy");
       await appear(smile, instant);
