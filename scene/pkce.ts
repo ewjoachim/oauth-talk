@@ -3,7 +3,7 @@ import type { Beat } from "./beat";
 import { chip, LANES, type CoreCtx } from "./coreModel";
 import { BOB_AT, BOTIFY_SHORT, SHORT_VIEW, VISITSTATS_SHORT as VISITSTATS_BOX, bobActor, botifyActor, browserActor, revealLane } from "./layout";
 import { monoWidth, pathOf, person, provider } from "./objects";
-import { botifyPage } from "./pages";
+import { botifyPage, pressButton } from "./pages";
 import { along, el, fadeIn, text, to, type Point, type World } from "./world";
 
 const VISITSTATS_SHORT = { ...VISITSTATS_BOX, left: VISITSTATS_BOX.left - 30 };
@@ -335,7 +335,11 @@ export const pkceBeats: Beat<CoreCtx>[] = [
   },
   {
     id: "to-authorize",
-    async run({ world }, instant) {
+    async run({ world, browser }, instant) {
+      botifyPage(browser!.page, "connect");
+      await appear(browser!.page, instant);
+      await pressButton(browser!, instant);
+      botifyPage(browser!.page, "waiting");
       const out = carrier(world, "out", [{ id: "out-challenge", label: "challenge", cls: "challenge" }], { x: KEPT.x, y: KEPT.challenge });
       await to(out, { ...AT_BOTIFY, duration: 0.6, ease: "power1.inOut" }, instant);
       await settle(instant);
@@ -375,7 +379,7 @@ export const pkceBeats: Beat<CoreCtx>[] = [
   },
   {
     id: "token",
-    async run({ world }, instant) {
+    async run({ world, browser }, instant) {
       const verifier = chip(world, "sent-verifier", "verifier", KEPT.x, KEPT.verifier, "secret");
       await fadeAway(world, ["botify-link"], instant);
       await redeem(world.get("code"), verifier, instant);
@@ -387,11 +391,16 @@ export const pkceBeats: Beat<CoreCtx>[] = [
       await to(arrow, { opacity: 1, duration: 0.4 }, instant);
       await pop(verdict(world, "challenge-ok", true, CHALLENGE_OK), instant);
       await to(brace, { opacity: 1, duration: 0.5 }, instant);
+      botifyPage(browser!.page, "connected");
+      await appear(browser!.page, instant);
     },
   },
   {
     id: "attacker-flow",
-    async run({ world }, instant) {
+    async run({ world, browser }, instant) {
+      await to(browser!.page, { opacity: 0, duration: 0.4 }, instant);
+      browser!.page.replaceChildren();
+      gsap.set(browser!.page, { opacity: 1 });
       await fadeAway(world, ["out", "code", "issued-code", "out-challenge", "sent-verifier", "vs-hash", "vs-pkce", "challenge-ok", "code-ok", "issued-link"], instant);
       await appear(chip(world, "attacker-challenge", "challenge", FORGED_AT.x, FORGED_AT.y, "danger"), instant);
     },

@@ -205,11 +205,11 @@ which came in 2015.
   secret. The end of the flow isn't bound to whoever started it.
 
 **3.2 — PKCE: Proof Key for Code Exchange** *(~2')*
-- Screen: same stage. When Bob clicks Connect, Botify mints a verifier and hashes it into the
-  challenge. The challenge goes to `/authorize` (it may leak, said aloud: it's only a hash);
+- Screen: same stage. Botify mints a verifier and hashes it into the challenge. Bob clicks
+  "Connect with VisitStats" in his browser, and the challenge goes to `/authorize` (it may leak, said aloud: it's only a hash);
   VisitStats stores it and issues the code next to it, a bracket tying the pair. The code comes
   back and a matching bracket ties it to Botify's verifier; the verifier goes to `/token`, where
-  VisitStats checks the hash. Replay of 3.1: the attacker's red challenge is stored with their
+  VisitStats checks the hash and Bob's page shows "VisitStats connected". Replay of 3.1: the attacker's red challenge is stored with their
   red code, two short bubbles ("Me again" / "Ok, I click"), they push the code into Bob's
   callback, and Botify redeems it with Bob's verifier, which doesn't hash to the attacker's
   challenge: `invalid_grant`.
