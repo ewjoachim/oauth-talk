@@ -18,7 +18,8 @@ const at = computed(() => (props.current === "done" ? CONCEPTS.length : CONCEPTS
       <span class="mark" aria-hidden="true">{{ i < at ? "✓" : "" }}</span>
       <slot :concept="concept">
         <span class="shapes"><RoleChip v-for="role in concept.roles" :key="role" :role="role" /></span>
-        {{ concept.label }}
+        <PkcePill v-if="big && concept.key === 'pkce'" />
+        <template v-else>{{ concept.label }}</template>
       </slot>
     </li>
   </ol>

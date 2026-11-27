@@ -37,7 +37,7 @@ WWW-Authenticate: Bearer resource_metadata=
         <pre>{ "issuer": <span class="link-as">"{{ AS_URL }}"</span>,
   "authorization_endpoint": <span class="endpoint front">"{{ AS_URL }}/authorize"</span>,   <span class="door front">authorization endpoint</span>
   "token_endpoint": <span class="endpoint back">"{{ AS_URL }}/token"</span>,{{ pad(`"token_endpoint": "${AS_URL}/token",`) }}   <span class="door back">token endpoint</span>
-  "code_challenge_methods_supported": [ "S256" ], … }{{ pad(`"code_challenge_methods_supported": [ "S256" ], … }`) }}   <span class="door pkce">PKCE</span></pre>
+  "code_challenge_methods_supported": [ "S256" ], … }{{ pad(`"code_challenge_methods_supported": [ "S256" ], … }`) }}   <PkcePill class="door" /></pre>
         <div class="url compare fade" :class="{ on: $clicks >= 4 }"><span class="link-as">{{ AS_URL }}</span><span class="well-known">/.well-known/openid-configuration</span><span class="rfc">OIDC discovery, same JSON</span></div>
       </div>
     </div>
@@ -181,9 +181,6 @@ pre {
   color: var(--back);
 }
 
-.door.pkce {
-  color: var(--accent-pale);
-}
 
 
 .fade {

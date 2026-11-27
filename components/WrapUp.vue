@@ -14,7 +14,8 @@ const ITEMS = [...CONCEPTS, { key: "jwt", label: "JWT" }, { key: "oidc", label: 
     <li v-for="(item, i) in ITEMS" :key="item.key" :style="{ '--i': i }">
       <span class="mark" aria-hidden="true">✓</span>
       <span v-if="item.roles" class="shapes"><RoleChip v-for="role in item.roles" :key="role" :role="role" /></span>
-      {{ item.label }}
+      <PkcePill v-if="item.key === 'pkce'" />
+      <template v-else>{{ item.label }}</template>
     </li>
   </ol>
   <div class="timeline-dock">

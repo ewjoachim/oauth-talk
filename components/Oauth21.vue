@@ -41,7 +41,7 @@ const tilt = (i: number) => ((i * 37) % 9) - 4;
         }"
       >
         <span class="id">{{ card.id }}</span>
-        <span class="title">{{ card.title }}</span>
+        <span class="title"><PkcePill v-if="card.title === 'PKCE'" /><template v-else>{{ card.title }}</template></span>
         <span class="year">{{ card.year }}</span>
       </div>
       <div class="card merged" :class="{ on: $clicks >= 1 }" :style="{ translate: `${piled(STACK.length).x}px ${piled(STACK.length).y}px` }">
@@ -57,7 +57,7 @@ const tilt = (i: number) => ((i * 37) % 9) - 4;
       </thead>
       <tbody>
         <tr v-for="change in CHANGES" :key="change.what">
-          <td class="what">{{ change.what }}</td>
+          <td class="what"><PkcePill v-if="change.what === 'PKCE'" /><template v-else>{{ change.what }}</template></td>
           <td class="before">{{ change.before }}</td>
           <td class="after">{{ change.after }}</td>
         </tr>
