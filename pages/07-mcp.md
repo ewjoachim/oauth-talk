@@ -6,7 +6,7 @@ layout: full
 
 ---
 layout: full
-clicks: 12
+clicks: 19
 ---
 
 <McpDemo :step="$clicks + 1" />
@@ -47,12 +47,24 @@ clicks: 12
 - Domain trust
 
 [click]
+- Not signed in → login
+
+[click]
 - Pre-filled login
+
+[click]
+- Session cookie
+- Back to /authorize
+
+[click]
 - Verified domain
 - Not self-asserted
 
 [click]
+- Allow → code
 - 302 → loopback
+
+[click]
 - iss: mix-up
 
 [click]
@@ -66,9 +78,17 @@ clicks: 12
 - RS256
 
 [click]
+- Bearer token
+- Waiting…
+
+[click]
 - Fetches JWKS once
+
+[click]
 - Local checks
 - Any other aud: rejected
+
+[click]
 - tools/list
 
 [click]
