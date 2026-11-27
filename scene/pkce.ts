@@ -1,12 +1,13 @@
 import { gsap } from "gsap";
 import type { Beat } from "./beat";
 import { chip, LANES, type CoreCtx } from "./coreModel";
-import { BOB_AT, SHORT_VIEW, VISITSTATS_SHORT as VISITSTATS_BOX, bobActor, botifyActor, browserActor, revealLane } from "./layout";
+import { BOB_AT, BOTIFY_SHORT, SHORT_VIEW, VISITSTATS_SHORT as VISITSTATS_BOX, bobActor, botifyActor, browserActor, revealLane } from "./layout";
 import { monoWidth, pathOf, person, provider } from "./objects";
 import { botifyPage } from "./pages";
 import { along, el, fadeIn, text, to, type Point, type World } from "./world";
 
 const VISITSTATS_SHORT = { ...VISITSTATS_BOX, left: VISITSTATS_BOX.left - 30 };
+const BOTIFY_WIDE = { ...BOTIFY_SHORT, left: BOTIFY_SHORT.left - 30 };
 const AT_BOTIFY = { x: 170, y: 556 };
 const BROWSER_LEFT = { x: 656, y: 300 };
 const BROWSER_RIGHT = { x: 1264, y: 300 };
@@ -196,7 +197,7 @@ async function stage(ctx: CoreCtx, instant: boolean) {
   await world.look(SHORT_VIEW, true);
   bobActor(world);
   ctx.browser = browserActor(world);
-  botifyActor(world, { short: true });
+  botifyActor(world, { frame: BOTIFY_WIDE });
   provider(world, "visitstats", {
     label: "VisitStats",
     frame: VISITSTATS_SHORT,

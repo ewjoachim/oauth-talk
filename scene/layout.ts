@@ -14,10 +14,11 @@ export const BROWSER_AT = { x: 960, y: 240 };
 
 type Endpoint = { id: string; label: string; x: number; y: number };
 type Dock = { id: string; x: number; y: number };
-type Extras = { endpoints?: Endpoint[]; docks?: Dock[]; short?: boolean };
+type Frame = { left: number; right: number; top: number; bottom: number };
+type Extras = { endpoints?: Endpoint[]; docks?: Dock[]; short?: boolean; frame?: Frame };
 
 export function botifyActor(world: World, extras: Extras = {}) {
-  const frame = extras.short ? BOTIFY_SHORT : BOTIFY;
+  const frame = extras.frame ?? (extras.short ? BOTIFY_SHORT : BOTIFY);
   return provider(world, "botify", {
     label: "Botify",
     frame,
