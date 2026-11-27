@@ -23,7 +23,7 @@ const JWKS = algParts("J[SON ]W[eb ]K[ey ]S[et]");
 <template>
   <div class="keys">
     <div class="row">
-      <div class="alg">
+      <div class="alg" style="color: var(--front)">
         <div><TermPill color="var(--front)">HS256</TermPill> <span class="kind fade" :class="{ on: $clicks >= 1 }">(symmetric)</span></div>
         <div class="expansion" :class="{ on: $clicks >= 1 }"><template v-for="(part, i) in HS" :key="i"><span v-if="part.added" class="grow" :style="{ '--n': part.text.length }">{{ part.text }}</span><template v-else>{{ part.text }}</template></template></div>
       </div>
@@ -39,7 +39,7 @@ const JWKS = algParts("J[SON ]W[eb ]K[ey ]S[et]");
     </div>
 
     <div class="row fade" :class="{ on: $clicks >= 2 }">
-      <div class="alg">
+      <div class="alg" style="color: var(--role-as)">
         <div><TermPill color="var(--role-as)">RS256</TermPill> <span class="kind fade" :class="{ on: $clicks >= 3 }">(asymmetric)</span></div>
         <div class="expansion" :class="{ on: $clicks >= 3 }"><template v-for="(part, i) in RS" :key="i"><span v-if="part.added" class="grow" :style="{ '--n': part.text.length }">{{ part.text }}</span><template v-else>{{ part.text }}</template></template></div>
       </div>
@@ -93,7 +93,6 @@ const JWKS = algParts("J[SON ]W[eb ]K[ey ]S[et]");
   font-family: var(--font-mono);
   font-size: 30px;
   font-weight: 700;
-  color: var(--jwt-signature);
   white-space: nowrap;
 }
 
@@ -104,6 +103,7 @@ const JWKS = algParts("J[SON ]W[eb ]K[ey ]S[et]");
 }
 
 .expansion {
+  padding-left: 0.58em;
   opacity: 0;
   translate: 0 -100%;
   transition:
@@ -237,7 +237,6 @@ const JWKS = algParts("J[SON ]W[eb ]K[ey ]S[et]");
 
 .jwks-file {
   font-weight: 700;
-  color: var(--jwt-signature);
   white-space: nowrap;
 }
 
