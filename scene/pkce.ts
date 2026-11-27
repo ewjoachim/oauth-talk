@@ -62,13 +62,15 @@ function hashArrow(world: World, id: string, x: number, from: number, until: num
   return world.add(id, g);
 }
 
-function pkceBrace(world: World, id: string, x: number, from: number, until: number) {
+function pkceBrace(world: World, id: string, x: number, from: number, until: number, owner?: string) {
   const g = el("g", { class: "pkce-brace" }, world.layers.objects);
   const edge = x - chipEdge("challenge") - 14;
   const top = from - 24;
   const bottom = until + 24;
+  const middle = (top + bottom) / 2 + 8;
   el("path", { d: `M${edge + 12} ${top} L${edge} ${top} L${edge} ${bottom} L${edge + 12} ${bottom}` }, g);
-  text(g, "PKCE", { x: edge - 12, y: (top + bottom) / 2 + 8, "text-anchor": "end" });
+  if (owner) text(g, owner, { x: edge - 12, y: middle - 16, "text-anchor": "end" });
+  text(g, "PKCE", { x: edge - 12, y: owner ? middle + 16 : middle, "text-anchor": "end" });
   return world.add(id, g);
 }
 
@@ -306,7 +308,7 @@ export const pkceBeats: Beat<CoreCtx>[] = [
     async run({ world }, instant) {
       const arrow = hashArrow(world, "botify-hash", KEPT.x, KEPT.verifier, KEPT.challenge);
       const challenge = chip(world, "challenge", "challenge", KEPT.x, KEPT.challenge, "challenge");
-      const brace = pkceBrace(world, "botify-pkce", KEPT.x, KEPT.verifier, KEPT.challenge);
+      const brace = pkceBrace(world, "botify-pkce", KEPT.x, KEPT.verifier, KEPT.challenge, "Bob's");
       gsap.set([arrow, challenge, brace], { opacity: 0 });
       await to([arrow, challenge], { opacity: 1, duration: 0.5, stagger: 0.3 }, instant);
       await settle(instant);
