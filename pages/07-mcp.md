@@ -6,7 +6,7 @@ layout: full
 
 ---
 layout: full
-clicks: 20
+clicks: 19
 ---
 
 <McpDemo :step="$clicks + 1" />
@@ -39,9 +39,6 @@ clicks: 20
 [click]
 - Front channel
 - resource: RFC 8707
-- Waiting…
-
-[click]
 - Not signed in → login
 
 [click]
