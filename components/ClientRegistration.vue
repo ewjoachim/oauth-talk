@@ -24,15 +24,15 @@ onUnmounted(() => clearTimeout(release));
       <div class="side">
         <div class="credentials reveal" :class="{ on: $clicks >= 1 && !registering }">
           <div class="row">
-            <span class="key">client_id</span>
+            <TermPill class="key" color="#ffd166">client_id</TermPill>
             <span class="value">botify</span>
           </div>
           <div class="row">
-            <span class="key">client_secret</span>
+            <TermPill class="key" color="var(--role-client)">client_secret</TermPill>
             <span class="value">s3cr3t-<span class="masked">••••••••</span></span>
           </div>
           <div class="row">
-            <span class="key">redirect_uri</span>
+            <TermPill class="key" color="#7ee0ff">redirect_uri</TermPill>
             <span class="value">https://app.botify.example/cb</span>
           </div>
         </div>
@@ -181,16 +181,14 @@ label {
 
 .row {
   display: grid;
-  grid-template-columns: 220px 1fr auto;
+  grid-template-columns: auto 1fr;
+  justify-items: start;
   align-items: center;
   gap: 16px;
   font-family: var(--font-mono);
   font-size: 25px;
 }
 
-.key {
-  color: var(--muted);
-}
 
 .value {
   color: var(--text);

@@ -14,11 +14,11 @@ const EXAMPLES = ["Mobile app", "Desktop app", "CLI"];
         <TermPill color="var(--back)">confidential</TermPill>
       </div>
       <div class="credentials">
-        <span class="key">client_id</span>
+        <TermPill class="key" color="#ffd166">client_id</TermPill>
         <span class="value">botify</span>
-        <span class="key">client_secret</span>
+        <TermPill class="key" color="var(--role-client)">client_secret</TermPill>
         <span class="value">s3cr3t-<span class="masked">••••••</span> <span class="tag back">back channel only</span></span>
-        <span class="key">redirect_uri</span>
+        <TermPill class="key" color="#7ee0ff">redirect_uri</TermPill>
         <span class="value">https://app.botify.example/cb</span>
       </div>
     </section>
@@ -29,11 +29,11 @@ const EXAMPLES = ["Mobile app", "Desktop app", "CLI"];
         <TermPill color="var(--accent-pale)">public</TermPill>
       </div>
       <div class="credentials">
-        <span class="key">client_id</span>
+        <TermPill class="key" color="#ffd166">client_id</TermPill>
         <span class="value">botify-cli</span>
-        <span class="key gone">client_secret</span>
+        <TermPill class="key gone" color="var(--role-client)">client_secret</TermPill>
         <span class="value"><span class="gone">none</span> <PkcePill class="tag" /></span>
-        <span class="key">redirect_uri</span>
+        <TermPill class="key" color="#7ee0ff">redirect_uri</TermPill>
         <span class="value">http://127.0.0.1/cb</span>
       </div>
       <div class="examples fade" :class="{ on: $clicks >= 2 }">
@@ -80,14 +80,12 @@ const EXAMPLES = ["Mobile app", "Desktop app", "CLI"];
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
+  justify-items: start;
   gap: 24px 24px;
   font-family: var(--font-mono);
   font-size: 26px;
 }
 
-.key {
-  color: var(--muted);
-}
 
 .value {
   color: var(--text);
