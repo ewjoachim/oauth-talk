@@ -30,7 +30,6 @@ onUnmounted(() => clearTimeout(release));
           <div class="row">
             <span class="key">client_secret</span>
             <span class="value">s3cr3t-<span class="masked">••••••••</span></span>
-            <span class="tag back">back channel only</span>
           </div>
           <div class="row">
             <span class="key">redirect_uri</span>
@@ -214,20 +213,8 @@ label {
   color: var(--muted);
 }
 
-.tag {
-  padding: 4px 14px;
-  border-radius: 999px;
-  font-family: var(--font-body);
-  font-size: 19px;
-  font-weight: 600;
-  white-space: nowrap;
-}
 
 
-.tag.back {
-  background: rgba(153, 235, 71, 0.15);
-  color: var(--back);
-}
 
 .attempts {
   display: grid;
