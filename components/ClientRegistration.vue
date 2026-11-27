@@ -26,7 +26,6 @@ onUnmounted(() => clearTimeout(release));
           <div class="row">
             <span class="key">client_id</span>
             <span class="value">botify</span>
-            <span class="tag public">public</span>
           </div>
           <div class="row">
             <span class="key">client_secret</span>
@@ -224,10 +223,6 @@ label {
   white-space: nowrap;
 }
 
-.tag.public {
-  background: var(--surface-2);
-  color: var(--accent-pale);
-}
 
 .tag.back {
   background: rgba(153, 235, 71, 0.15);
