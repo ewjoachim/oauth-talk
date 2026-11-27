@@ -11,6 +11,11 @@ const TOKEN = `"token_endpoint": "${AS_URL}/token",`.padEnd(AUTHORIZE.length);
 <template>
   <div class="prm">
     <div class="step">
+      <span class="label"><RoleChip role="api">API</RoleChip></span>
+      <div class="start"><span class="link-api">{{ API_URL }}</span></div>
+    </div>
+
+    <div class="step">
       <span class="label method">GET</span>
       <div>
         <div class="url"><span class="link-api">{{ API_URL }}</span><span class="rfc">no token</span></div>
@@ -53,10 +58,10 @@ WWW-Authenticate: Bearer resource_metadata=
 <style scoped>
 .prm {
   position: absolute;
-  inset: 250px 120px 50px;
+  inset: 240px 120px 40px;
   display: grid;
   align-content: start;
-  gap: 22px;
+  gap: 12px;
 }
 
 .step {
