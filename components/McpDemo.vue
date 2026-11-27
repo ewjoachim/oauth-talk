@@ -52,6 +52,7 @@ const NOTE: Record<string, string> = {
             <div class="button">Sign in</div>
           </div>
           <div v-else-if="browser.page === 'consent'" class="page consent">
+            <ClaudeLogo class="logo" />
             <div>
               <div class="title"><b>Claude Code</b> wants to access your Botify account</div>
               <div class="domain">✓ claude.ai</div>
@@ -106,7 +107,6 @@ const NOTE: Record<string, string> = {
             <RoleChip :role="ROLE[selected.from]" />{{ SHORT[selected.from] }}
             <span class="arrow">→</span>
             <RoleChip :role="ROLE[selected.to]" />{{ SHORT[selected.to] }}
-            <span v-if="selected.tag" class="tag">{{ selected.tag }}</span>
           </header>
           <div class="label">Request</div>
           <pre><span v-for="(line, i) in selected.request" :key="i" class="line"><span v-for="(p, j) in parts(line)" :key="j" :class="{ hi: p.hi }">{{ p.text }}</span></span></pre>
@@ -270,6 +270,11 @@ section > header {
   color: var(--text);
 }
 
+.logo {
+  width: 56px;
+  height: 56px;
+}
+
 .logo.small {
   width: 26px;
   height: 26px;
@@ -350,7 +355,7 @@ section > header {
 
 .consent {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: auto 1fr;
   align-content: center;
   gap: 8px 20px;
   padding: 12px 26px;
@@ -464,22 +469,6 @@ section > header {
 .status.s3 { color: var(--info); }
 .status.s4 { color: var(--danger); }
 .status.pending { color: var(--muted); }
-
-.tag {
-  justify-self: end;
-  font-size: 14px;
-  line-height: 1.3;
-  padding: 0 9px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  color: var(--muted);
-}
-
-.detail header .tag {
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-weight: 400;
-}
 
 .label {
   margin: 8px 0 2px;

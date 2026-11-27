@@ -30,7 +30,6 @@ export type Exchange = {
   method: string;
   url: string;
   status: string;
-  tag: string;
   at: number;
   doneAt?: number;
   request: string[];
@@ -54,7 +53,6 @@ export const EXCHANGES: Exchange[] = [
     method: "POST",
     url: MCP_URL,
     status: "401",
-    tag: "MCP",
     at: 2,
     request: [`POST ${MCP_URL}`, "Content-Type: application/json", "", '{ "jsonrpc": "2.0", "id": 1, "method": "initialize", … }'],
     response: [
@@ -71,7 +69,6 @@ export const EXCHANGES: Exchange[] = [
     method: "GET",
     url: "https://mcp.botify.com/.well-known/oauth-protected-resource",
     status: "200",
-    tag: "PRM · RFC 9728",
     at: 3,
     request: ["GET https://mcp.botify.com**/.well-known/oauth-protected-resource**"],
     response: [
@@ -89,7 +86,6 @@ export const EXCHANGES: Exchange[] = [
     method: "GET",
     url: "https://app.botify.com/.well-known/oauth-authorization-server",
     status: "200",
-    tag: "RFC 8414",
     at: 4,
     request: ["GET https://app.botify.com**/.well-known/oauth-authorization-server**"],
     response: [
@@ -114,7 +110,6 @@ export const EXCHANGES: Exchange[] = [
     method: "—",
     url: "generate PKCE",
     status: "",
-    tag: "PKCE · RFC 7636",
     at: 5,
     request: [],
     response: [],
@@ -126,7 +121,6 @@ export const EXCHANGES: Exchange[] = [
     method: "GET",
     url: "https://app.botify.com/oauth/authorize?response_type=code&client_id=…",
     status: "302",
-    tag: "OAuth · RFC 6749",
     at: 6,
     doneAt: 8,
     request: [
@@ -148,7 +142,6 @@ export const EXCHANGES: Exchange[] = [
     method: "GET",
     url: CLIENT_ID,
     status: "200",
-    tag: "CIMD",
     at: 7,
     request: [`GET **${CLIENT_ID}**`],
     response: [
@@ -172,7 +165,6 @@ export const EXCHANGES: Exchange[] = [
     method: "GET",
     url: "https://app.botify.com/login?next=/oauth/authorize…",
     status: "200",
-    tag: "",
     at: 9,
     request: ["GET https://app.botify.com/login?next=/oauth/authorize…"],
     response: ["200 OK", "", "(Botify login page)"],
@@ -184,7 +176,6 @@ export const EXCHANGES: Exchange[] = [
     method: "POST",
     url: "https://app.botify.com/login",
     status: "302",
-    tag: "",
     at: 10,
     request: ["POST https://app.botify.com/login", "", "email=bob@botify.com&password=••••••••", "&next=/oauth/authorize?response_type=code…"],
     response: ["302 Found", "Set-Cookie: session=…", "Location: /oauth/authorize?response_type=code…"],
@@ -196,7 +187,6 @@ export const EXCHANGES: Exchange[] = [
     method: "GET",
     url: "https://app.botify.com/oauth/authorize?response_type=code&client_id=…",
     status: "200",
-    tag: "OAuth · RFC 6749",
     at: 11,
     request: ["GET https://app.botify.com/oauth/authorize?response_type=code…", "Cookie: **session=…**"],
     response: ["200 OK", "", "(consent page: Claude Code · claude.ai · read_write)"],
@@ -208,7 +198,6 @@ export const EXCHANGES: Exchange[] = [
     method: "POST",
     url: "https://app.botify.com/oauth/authorize",
     status: "302",
-    tag: "OAuth · RFC 6749",
     at: 12,
     request: ["POST https://app.botify.com/oauth/authorize", "", "**allow=yes**"],
     response: ["302 Found", `Location: ${REDIRECT}?code=…`],
@@ -220,7 +209,6 @@ export const EXCHANGES: Exchange[] = [
     method: "GET",
     url: `${REDIRECT}?code=…`,
     status: "200",
-    tag: "iss · RFC 9207",
     at: 13,
     request: [
       `GET ${REDIRECT}`,
@@ -237,7 +225,6 @@ export const EXCHANGES: Exchange[] = [
     method: "POST",
     url: "https://app.botify.com/oauth/token/",
     status: "200",
-    tag: "OAuth · RFC 6749",
     at: 14,
     request: [
       "POST https://app.botify.com/oauth/token/",
@@ -267,7 +254,6 @@ export const EXCHANGES: Exchange[] = [
     method: "POST",
     url: MCP_URL,
     status: "200",
-    tag: "Bearer · RFC 6750",
     at: 16,
     doneAt: 18,
     request: [`POST ${MCP_URL}`, `Authorization: Bearer **${SHORT_TOKEN}**`, "", '{ "jsonrpc": "2.0", "id": 1, "method": "initialize", … }'],
@@ -281,7 +267,6 @@ export const EXCHANGES: Exchange[] = [
     method: "GET",
     url: JWKS_URL,
     status: "200",
-    tag: "JWKS · RFC 7517",
     at: 17,
     request: ["GET https://app.botify.com**/.well-known/jwks.json**"],
     response: [
@@ -298,7 +283,6 @@ export const EXCHANGES: Exchange[] = [
     method: "POST",
     url: MCP_URL,
     status: "200",
-    tag: "MCP",
     at: 19,
     request: [`POST ${MCP_URL}`, `Authorization: Bearer ${SHORT_TOKEN}`, "", '{ "jsonrpc": "2.0", "id": 2, "method": **"tools/list"** }'],
     response: ["200 OK", "", '{ "result": { "tools": [ "list_projects", "site_crawler_list", … ] } }'],
