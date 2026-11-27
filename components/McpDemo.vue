@@ -18,7 +18,7 @@ function statusClass(e: (typeof EXCHANGES)[number]) {
   return `s${e.status.charAt(0)}`;
 }
 
-const bare = (url: string) => url.replace(/^https?:\/\//, "");
+const path = (url: string) => (/^https?:/.test(url) ? url.replace(/^https?:\/\/[^/]+/, "") || "/" : url);
 
 function parts(line: string) {
   return line
@@ -75,12 +75,14 @@ const NOTE: Record<string, string> = {
       <section class="log">
         <header>Network</header>
         <div v-if="!rows.length" class="empty">No requests yet</div>
+        <div v-else class="row head"><span>From</span><span>To</span><span>Method</span><span>Status</span><span>Path</span></div>
         <div v-for="e in rows" :key="e.id" class="row" :class="{ selected: e.id === selected?.id, local: e.method === '—', fresh: e.at === step }">
-          <span class="from"><RoleChip :role="ROLE[e.from]" />{{ SHORT[e.from] }}</span>
+          <span class="actor"><RoleChip :role="ROLE[e.from]" />{{ SHORT[e.from] }}</span>
+          <span v-if="e.to === e.from" class="actor muted">—</span>
+          <span v-else class="actor"><RoleChip :role="ROLE[e.to]" />{{ SHORT[e.to] }}</span>
           <span class="method">{{ e.method }}</span>
-          <span class="url">{{ bare(e.url) }}</span>
           <span class="status" :class="[statusClass(e), { fresh: e.doneAt === step }]">{{ done(e) ? e.status : "⋯" }}</span>
-          <span class="tag">{{ e.tag }}</span>
+          <span class="url">{{ path(e.url) }}</span>
         </div>
       </section>
     </div>
@@ -413,7 +415,7 @@ section > header {
 
 .row {
   display: grid;
-  grid-template-columns: 158px 62px 1fr 40px 170px;
+  grid-template-columns: 148px 148px 58px 56px 1fr;
   gap: 10px;
   align-items: center;
   height: 30px;
@@ -435,12 +437,24 @@ section > header {
   color: var(--muted);
 }
 
-.from {
+.actor.muted {
+  color: var(--muted);
+}
+
+.row.head {
+  height: 26px;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.actor {
   display: flex;
   align-items: center;
   gap: 8px;
   font-family: var(--font-body);
-  font-size: 18px;
+  font-size: 17px;
   overflow: hidden;
 }
 
@@ -466,10 +480,6 @@ section > header {
   border-radius: 999px;
   border: 1px solid var(--border);
   color: var(--muted);
-}
-
-.row .tag:empty {
-  display: none;
 }
 
 .detail header .tag {
