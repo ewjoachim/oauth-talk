@@ -4,8 +4,8 @@ import { API_URL, AS_URL } from "../data/openWorld";
 
 const { $clicks } = useSlideContext();
 
-const AUTHORIZE = `"authorization_endpoint": "${AS_URL}/authorize",`;
-const TOKEN = `"token_endpoint": "${AS_URL}/token",`.padEnd(AUTHORIZE.length);
+const WIDEST = `"authorization_endpoint": "${AS_URL}/authorize",`.length;
+const pad = (line: string) => " ".repeat(WIDEST - line.length);
 </script>
 
 <template>
@@ -35,9 +35,9 @@ WWW-Authenticate: Bearer resource_metadata=
       <div>
         <div class="url"><span class="link-as">{{ AS_URL }}</span><span class="well-known">/.well-known/oauth-authorization-server</span><span class="rfc">RFC 8414</span></div>
         <pre>{ "issuer": <span class="link-as">"{{ AS_URL }}"</span>,
-  {{ AUTHORIZE }} <span class="door-ref front"><span class="lane" /><span class="mini-door">authorization endpoint</span></span>
-  {{ TOKEN }} <span class="door-ref back"><span class="lane" /><span class="mini-door">token endpoint</span></span>
-  "code_challenge_methods_supported": [ "S256" ], … }</pre>
+  "authorization_endpoint": <span class="endpoint front">"{{ AS_URL }}/authorize"</span>,   <span class="door front">authorization endpoint</span>
+  "token_endpoint": <span class="endpoint back">"{{ AS_URL }}/token"</span>,{{ pad(`"token_endpoint": "${AS_URL}/token",`) }}   <span class="door back">token endpoint</span>
+  "code_challenge_methods_supported": [ "S256" ], … }{{ pad(`"code_challenge_methods_supported": [ "S256" ], … }`) }}   <span class="door pkce">PKCE</span></pre>
         <div class="url compare fade" :class="{ on: $clicks >= 4 }"><span class="link-as">{{ AS_URL }}</span><span class="well-known">/.well-known/openid-configuration</span><span class="rfc">OIDC discovery, same JSON</span></div>
       </div>
     </div>
@@ -152,48 +152,37 @@ pre {
   box-shadow: 0 0 0 4px rgba(255, 143, 171, 0.2);
 }
 
-.door-ref {
-  display: inline-flex;
-  align-items: center;
-  margin-left: 4px;
-  vertical-align: middle;
+.endpoint {
+  border-radius: 4px;
 }
 
-.lane {
-  position: relative;
-  width: 50px;
-  margin-right: 14px;
-  border-top: 3px dashed var(--front);
+.endpoint.front {
+  color: var(--front);
+  background: color-mix(in srgb, var(--front) 18%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--front) 18%, transparent);
 }
 
-.lane::after {
-  content: "";
-  position: absolute;
-  right: -12px;
-  top: -9px;
-  border: 7.5px solid transparent;
-  border-left: 12px solid var(--front);
-  border-right: none;
+.endpoint.back {
+  color: var(--back);
+  background: color-mix(in srgb, var(--back) 16%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--back) 16%, transparent);
 }
 
-.back .lane {
-  border-top-style: solid;
-  border-top-color: var(--back);
-}
-
-.back .lane::after {
-  border-left-color: var(--back);
-}
-
-.mini-door {
-  padding: 0 14px;
-  border: 2px solid var(--accent-soft);
-  border-radius: 10px;
-  background: var(--bg);
+.door {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 20px;
-  line-height: 30px;
+}
+
+.door.front {
+  color: var(--front);
+}
+
+.door.back {
+  color: var(--back);
+}
+
+.door.pkce {
+  color: var(--accent-pale);
 }
 
 
