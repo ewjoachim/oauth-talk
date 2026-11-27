@@ -519,9 +519,9 @@ tool call, not an LLM.
   is an ordinary resource server (4.4): a token for any other audience, even from the same AS,
   is rejected. It only holds the public key, so it can check tokens but never mint them.
 
-**8.12 — The whole picture**
-- Screen: the full log, each line tagged: RFC 9728, 8414, CIMD, 7636, 8707, 6749, 7519.
-- Explain: nothing MCP-specific was invented: MCP is a profile choosing which existing RFCs to
+**8.12 — The whole picture** (same click as `tools/list`, the demo's last)
+- Screen: the full network log; no spec list.
+- Explain (said aloud): nothing MCP-specific was invented: MCP is a profile choosing which existing RFCs to
   require. Our MCP server works like any compliant one, and these pieces apply to any API
   that wants unknown clients to connect.
 

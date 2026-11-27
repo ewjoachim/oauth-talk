@@ -21,7 +21,7 @@ export const SHORT: Record<Actor, string> = {
 
 export const ROLE: Record<Actor, Role> = Object.fromEntries(ACTORS.map((a) => [a.id, a.role])) as Record<Actor, Role>;
 
-export type View = "config" | "http" | "local" | "decoded" | "summary";
+export type View = "config" | "http" | "local" | "decoded";
 
 export type Exchange = {
   id: string;
@@ -311,7 +311,6 @@ export const STEPS: Record<number, { view: View; exchange?: string }> = {
   17: { view: "http", exchange: "jwks" },
   18: { view: "http", exchange: "retry" },
   19: { view: "http", exchange: "tools" },
-  20: { view: "summary" },
 };
 
 export const LOCAL = [
@@ -325,17 +324,6 @@ export const LOCAL = [
 ];
 
 export const CONFIG = ['{ "mcpServers": {', '    "botify": {', '      "type": "http",', `      "url": **"${MCP_URL}"**`, "} } }"];
-
-export const SUMMARY: [string, string][] = [
-  ["RFC 9728", "PRM: which AS protects this server"],
-  ["RFC 8414", "AS metadata: where the endpoints are"],
-  ["CIMD", "the client_id is a URL"],
-  ["RFC 7636", "PKCE: proof without a secret"],
-  ["RFC 8707", "resource: a token for this server only"],
-  ["RFC 6749", "the authorization code flow"],
-  ["RFC 9207", "iss: no mix-up between servers"],
-  ["RFC 9068 · 7517", "JWT access token, checked with the JWKS"],
-];
 
 export const DECODED = {
   header: MCP.header,
@@ -364,6 +352,4 @@ export const CHAT: { at: number; who: "bob" | "agent"; text: string }[] = [
   { at: 14, who: "agent", text: "Got the code, getting a token…" },
   { at: 15, who: "agent", text: "✓ Signed in to Botify" },
   { at: 19, who: "agent", text: "✓ botify connected · 14 tools" },
-  { at: 20, who: "bob", text: "List my projects" },
-  { at: 20, who: "agent", text: "→ list_projects()" },
 ];

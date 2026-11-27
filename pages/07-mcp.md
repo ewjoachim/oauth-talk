@@ -6,7 +6,7 @@ layout: full
 
 ---
 layout: full
-clicks: 19
+clicks: 18
 ---
 
 <McpDemo :step="$clicks + 1" />
@@ -90,8 +90,6 @@ clicks: 19
 
 [click]
 - tools/list
-
-[click]
 - Nothing MCP-specific
 - A profile of RFCs
 - Any API

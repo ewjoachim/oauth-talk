@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { BROWSER, CHAT, CONFIG, DECODED, EXCHANGES, LOCAL, ROLE, SHORT, STEPS, SUMMARY } from "../data/mcpFlow";
+import { BROWSER, CHAT, CONFIG, DECODED, EXCHANGES, LOCAL, ROLE, SHORT, STEPS } from "../data/mcpFlow";
 import { MCP } from "../data/mcpDemo";
 
 const props = defineProps<{ step: number }>();
@@ -9,7 +9,7 @@ const current = computed(() => STEPS[props.step]);
 const rows = computed(() => EXCHANGES.filter((e) => e.at <= props.step));
 const selected = computed(() => EXCHANGES.find((e) => e.id === current.value.exchange));
 const browser = computed(() => BROWSER[props.step]);
-const chat = computed(() => CHAT.filter((line) => line.at <= props.step).slice(-5));
+const chat = computed(() => CHAT.filter((line) => line.at <= props.step).slice(-4));
 
 const done = (e: (typeof EXCHANGES)[number]) => (e.doneAt ?? e.at) <= props.step;
 
@@ -80,17 +80,8 @@ const NOTE: Record<string, string> = {
         </template>
 
         <template v-else-if="current.view === 'local'">
-          <header><RoleChip role="client" />Agent, locally · nothing sent yet</header>
+          <header><RoleChip role="client" />Claude Code, locally · nothing sent yet</header>
           <pre><span v-for="(line, i) in LOCAL" :key="i" class="line"><span v-for="(p, j) in parts(line)" :key="j" :class="{ hi: p.hi }">{{ p.text }}</span></span></pre>
-        </template>
-
-        <template v-else-if="current.view === 'summary'">
-          <header>Nothing here is MCP-specific</header>
-          <div class="summary">
-            <template v-for="[spec, what] in SUMMARY" :key="spec">
-              <span class="spec">{{ spec }}</span><span>{{ what }}</span>
-            </template>
-          </div>
         </template>
 
         <template v-else-if="current.view === 'decoded'">
@@ -515,18 +506,6 @@ pre {
 .ok {
   color: var(--back);
   font-weight: 700;
-}
-
-.summary {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 12px 24px;
-  font-size: 24px;
-}
-
-.spec {
-  font-family: var(--font-mono);
-  color: var(--well-known);
 }
 
 .token {
