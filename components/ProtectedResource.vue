@@ -11,12 +11,7 @@ const TOKEN = `"token_endpoint": "${AS_URL}/token",`.padEnd(AUTHORIZE.length);
 <template>
   <div class="prm">
     <div class="step">
-      <span class="label"><RoleChip role="api">API</RoleChip></span>
-      <div class="start"><span class="link-api">{{ API_URL }}</span></div>
-    </div>
-
-    <div class="step">
-      <span class="label method">GET</span>
+      <span class="label"><span class="method">GET</span><RoleChip role="api">API</RoleChip></span>
       <div>
         <div class="url"><span class="link-api">{{ API_URL }}</span><span class="rfc">no token</span></div>
         <pre class="fade" :class="{ on: $clicks >= 1 }"><span class="status">401 Unauthorized</span>
@@ -26,7 +21,7 @@ WWW-Authenticate: Bearer resource_metadata=
     </div>
 
     <div class="step fade" :class="{ on: $clicks >= 2 }">
-      <span class="label method">GET</span>
+      <span class="label"><span class="method">GET</span><RoleChip role="api">API</RoleChip></span>
       <div>
         <div class="url"><span class="link-api">{{ API_URL.slice(0, -1) }}</span><span class="well-known">/.well-known/oauth-protected-resource</span><span class="rfc">RFC 9728</span></div>
         <pre>{ "resource": <span class="link-api">"{{ API_URL }}"</span>,
@@ -36,12 +31,7 @@ WWW-Authenticate: Bearer resource_metadata=
     </div>
 
     <div class="step fade" :class="{ on: $clicks >= 3 }">
-      <span class="label"><RoleChip role="as">issuer</RoleChip></span>
-      <div class="start"><span class="link-as">{{ AS_URL }}</span></div>
-    </div>
-
-    <div class="step fade" :class="{ on: $clicks >= 3 }">
-      <span class="label method">GET</span>
+      <span class="label"><span class="method">GET</span><RoleChip role="as">issuer</RoleChip></span>
       <div>
         <div class="url"><span class="link-as">{{ AS_URL }}</span><span class="well-known">/.well-known/oauth-authorization-server</span><span class="rfc">RFC 8414</span></div>
         <pre>{ "issuer": <span class="link-as">"{{ AS_URL }}"</span>,
@@ -58,10 +48,10 @@ WWW-Authenticate: Bearer resource_metadata=
 <style scoped>
 .prm {
   position: absolute;
-  inset: 240px 120px 40px;
+  inset: 250px 120px 50px;
   display: grid;
   align-content: start;
-  gap: 12px;
+  gap: 22px;
 }
 
 .step {
@@ -72,6 +62,9 @@ WWW-Authenticate: Bearer resource_metadata=
 }
 
 .label {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
   padding-top: 6px;
   font-family: var(--font-mono);
   font-size: 26px;
@@ -87,11 +80,6 @@ WWW-Authenticate: Bearer resource_metadata=
 .method {
   font-weight: 700;
   color: var(--text);
-}
-
-.start {
-  font-family: var(--font-mono);
-  font-size: 34px;
 }
 
 .url {

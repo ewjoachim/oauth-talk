@@ -368,7 +368,8 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
   tool. We'll take them one at a time.
 
 **7.3 — Where is your front door?** (kicker: Protected Resource Metadata (PRM))
-- Screen: a chain of two lookups; then, dimmed below the RFC 8414 JSON, the OIDC
+- Screen: a chain of two lookups, each GET labelled with who receives it (◆ API, ◆ API,
+  ▲ issuer); then, dimmed below the RFC 8414 JSON, the OIDC
   `openid-configuration` URL for comparison. The tool, knowing only `https://api.botify.example/`, calls it with no token and gets
   `401` with `WWW-Authenticate: Bearer resource_metadata="…/.well-known/oauth-protected-resource"`, then fetches
   `https://api.botify.example/.well-known/oauth-protected-resource` (RFC 9728) →
