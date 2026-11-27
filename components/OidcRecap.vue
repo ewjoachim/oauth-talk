@@ -6,7 +6,7 @@ import { OIDC_CONCEPTS } from "../data/concepts";
   <ConceptTrack :items="OIDC_CONCEPTS" current="done" big class="recap">
     <template #default="{ concept }">
       <span v-if="concept.key === 'discovery'">Discovery: <span class="well-known">/.well-known/openid-configuration</span></span>
-      <span v-else-if="concept.key === 'userinfo'"><span class="back">/userinfo</span> who the <RoleChip role="user">user</RoleChip> is</span>
+      <span v-else-if="concept.key === 'userinfo'">Standard endpoint <span class="back">/userinfo</span> for identifying the <RoleChip role="user">user</RoleChip></span>
       <span v-else-if="concept.key === 'id-token'"><TermPill color="var(--role-user)">id_token</TermPill> signed identity, for the <RoleChip role="client">client</RoleChip></span>
     </template>
   </ConceptTrack>
