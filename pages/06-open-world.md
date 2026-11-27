@@ -83,7 +83,7 @@ clicks: 3
 
 ---
 layout: full
-clicks: 3
+clicks: 2
 ---
 
 <SlideTitle kicker="The client_id is a URL"><AcronymHeading pattern="C[lient ]I[D ]M[etadata ]D[ocuments]" color="var(--role-client)" /></SlideTitle>
@@ -101,8 +101,6 @@ clicks: 3
 - Stateless
 - SSRF cost
 - Draft
-
-[click]
 - Partners: pre-registered
 - Open: CIMD
 - DCR fallback

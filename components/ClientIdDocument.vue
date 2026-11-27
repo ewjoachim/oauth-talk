@@ -5,11 +5,6 @@ import { AS_URL } from "../data/openWorld";
 const { $clicks } = useSlideContext();
 
 const DOMAIN = "notebook.example";
-const RULES = [
-  { who: "known partner", how: "pre-registration" },
-  { who: "open ecosystem", how: "CIMD" },
-  { who: "server without CIMD", how: "DCR" },
-];
 </script>
 
 <template>
@@ -41,13 +36,6 @@ const RULES = [
       </dl>
     </section>
 
-    <div class="rules fade" :class="{ on: $clicks >= 3 }">
-      <div v-for="rule in RULES" :key="rule.how" class="rule">
-        <span class="when">{{ rule.who }}</span>
-        <span class="arrow">→</span>
-        <span class="how">{{ rule.how }}</span>
-      </div>
-    </div>
   </div>
 </template>
 
@@ -174,33 +162,10 @@ pre b {
   color: var(--back);
 }
 
-.rules {
-  grid-column: 1 / -1;
-  align-self: end;
-  display: flex;
-  gap: 60px;
-}
 
-.rule {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  font-size: 28px;
-  white-space: nowrap;
-}
 
-.when {
-  color: var(--muted);
-}
 
-.arrow {
-  color: var(--muted);
-}
 
-.how {
-  font-weight: 700;
-  color: var(--text);
-}
 
 .fade {
   opacity: 0;
