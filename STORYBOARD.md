@@ -528,7 +528,7 @@ tool call, not an LLM.
 ## 9 · Wrap — 1'
 
 **9.1 — Thank you** (single slide)
-- Screen: kicker "Thank you!", title "Questions? Come and talk to me after". The concept checklist,
+- Screen: kicker "Thank you!", title "Happy to take questions… later". The concept checklist,
   every item ticked, plus JWT, OpenID Connect and CIMD; below it the timeline, every orb lit.
 - Explain: no Q&A in the room; invite people to come and talk afterwards.
 
