@@ -101,7 +101,7 @@ clicks: 3
 
 <SlideTitle kicker="Workload identity" title="No user at all" />
 <WorkloadIdentity />
-<ConceptTrack set="oidc" current="done" />
+<ConceptTrack set="oidc" current="workload" />
 
 <!--
 - GitHub Actions → AWS

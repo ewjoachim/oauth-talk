@@ -351,7 +351,8 @@ keeps a pink highlight from 5.3 to 5.5; 5.3 shows the slide-9 endpoint boxes nex
 discovery document's endpoints. 5.4's token response includes a refresh token.
 
 **5.6 — Recap**
-- Screen: the big ticked checklist: Discovery and .well-known, id_token, /userinfo.
+- Screen: the big ticked checklist: Discovery and .well-known, id_token, /userinfo,
+  workload identity.
 
 ## 6 · OAuth 2.1 — 1'
 

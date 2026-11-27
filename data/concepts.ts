@@ -30,6 +30,7 @@ const OIDC_CONCEPTS: Concept[] = [
   { key: "discovery", label: "Discovery & .well-known" },
   { key: "id-token", label: "id_token" },
   { key: "userinfo", label: "/userinfo endpoint" },
+  { key: "workload", label: "workload identity" },
 ];
 
 const OAUTH21_CONCEPTS: Concept[] = [{ key: "bcp", label: "BCP" }];
