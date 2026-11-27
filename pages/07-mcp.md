@@ -6,7 +6,7 @@ layout: full
 
 ---
 layout: full
-clicks: 19
+clicks: 20
 ---
 
 <McpDemo :step="$clicks + 1" />
@@ -42,11 +42,6 @@ clicks: 19
 - Waiting…
 
 [click]
-- CIMD
-- Only outbound call
-- Domain trust
-
-[click]
 - Not signed in → login
 
 [click]
@@ -54,7 +49,15 @@ clicks: 19
 
 [click]
 - Session cookie
+
+[click]
 - Back to /authorize
+- Validating the request
+
+[click]
+- CIMD
+- Only outbound call
+- Domain trust
 
 [click]
 - Verified domain
