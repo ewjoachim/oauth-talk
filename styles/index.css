@@ -707,6 +707,10 @@
   stroke-dasharray: 12 10;
 }
 
+.attack-path.own-flow {
+  stroke: var(--front);
+}
+
 .face path {
   fill: none;
   stroke: var(--accent-soft);

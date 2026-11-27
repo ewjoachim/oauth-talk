@@ -77,8 +77,8 @@ const OWN_FLOW = { y: 740, attacker: ATTACKER.x + 85, visitstats: VISITSTATS_SHO
 
 async function ownFlow(world: World, instant: boolean) {
   const d = `M${OWN_FLOW.attacker} ${OWN_FLOW.y} L${OWN_FLOW.visitstats} ${OWN_FLOW.y}`;
-  const marker = world.url("arrow-blocked");
-  const path = el("path", { class: "attack-path", d, "marker-start": marker, "marker-end": marker }, world.layers.lanes);
+  const marker = world.url("arrow-front");
+  const path = el("path", { class: "attack-path own-flow", d, "marker-start": marker, "marker-end": marker }, world.layers.lanes);
   world.add("own-flow", path as unknown as SVGGElement);
   await appear(path as unknown as SVGGElement, instant);
 }
