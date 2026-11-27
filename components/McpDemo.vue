@@ -77,7 +77,6 @@ const NOTE: Record<string, string> = {
         <template v-if="current.view === 'config'">
           <header>Claude Code configuration</header>
           <pre><span v-for="(line, i) in CONFIG" :key="i" class="line"><span v-for="(p, j) in parts(line)" :key="j" :class="{ hi: p.hi }">{{ p.text }}</span></span></pre>
-          <p class="aside">One URL. No client_id, no endpoints, no secret.</p>
         </template>
 
         <template v-else-if="current.view === 'local'">
@@ -516,12 +515,6 @@ pre {
 .ok {
   color: var(--back);
   font-weight: 700;
-}
-
-.aside {
-  margin: 18px 0 0;
-  font-size: 22px;
-  color: var(--muted);
 }
 
 .summary {
