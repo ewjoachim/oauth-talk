@@ -19,7 +19,7 @@ const OTHERS = [
         <span class="field">••••••••</span>
         <span class="or">or</span>
         <span class="provider visitstats">Sign in with <strong>VisitStats</strong></span>
-        <span v-for="other in OTHERS" :key="other.name" class="provider other fade" :class="{ on: $clicks >= 2 }">Sign in with <strong>{{ other.name }}</strong></span>
+        <span v-for="other in OTHERS" :key="other.name" class="provider other fade" :class="{ on: $clicks >= 1 }">Sign in with <strong>{{ other.name }}</strong></span>
       </div>
     </BrowserWindow>
 
@@ -29,7 +29,7 @@ const OTHERS = [
         <pre><span class="method">GET</span> api.visitstats.example/me
 <span class="reply">→ { <span class="field-name">"id"</span>: "bob", <span class="field-name">"name"</span>: "Bob" }</span></pre>
       </div>
-      <div v-for="other in OTHERS" :key="other.name" class="call fade" :class="{ on: $clicks >= 2 }">
+      <div v-for="other in OTHERS" :key="other.name" class="call fade" :class="{ on: $clicks >= 1 }">
         <div class="name">{{ other.name }}</div>
         <pre><span class="method">{{ other.request.split(" ")[0] }}</span> {{ other.request.split(" ")[1] }}
 <span class="reply">→ { <template v-for="([key, value], i) in other.fields" :key="key"><span class="field-name">"{{ key }}"</span>: {{ value }}{{ i < other.fields.length - 1 ? ", " : "" }}</template> }</span></pre>
