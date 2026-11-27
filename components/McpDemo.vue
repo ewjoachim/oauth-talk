@@ -147,7 +147,7 @@ const NOTE: Record<string, string> = {
   position: absolute;
   inset: 60px 60px 60px;
   display: grid;
-  grid-template-columns: 960px 1fr;
+  grid-template-columns: 900px 1fr;
   gap: 24px;
 }
 
@@ -415,15 +415,15 @@ section > header {
 
 .row {
   display: grid;
-  grid-template-columns: 148px 148px 58px 56px 1fr;
-  gap: 10px;
+  grid-template-columns: 158px 158px 62px 62px 1fr;
+  gap: 6px;
   align-items: center;
-  height: 30px;
+  height: 46px;
   padding: 0 10px;
   margin: 0 -10px;
   border-radius: 8px;
   font-family: var(--font-mono);
-  font-size: 17px;
+  font-size: 22px;
   white-space: nowrap;
 }
 
@@ -442,10 +442,10 @@ section > header {
 }
 
 .row.head {
-  height: 26px;
-  font-size: 14px;
+  height: 32px;
+  font-size: 15px;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   color: var(--muted);
 }
 
@@ -454,7 +454,7 @@ section > header {
   align-items: center;
   gap: 8px;
   font-family: var(--font-body);
-  font-size: 17px;
+  font-size: 22px;
   overflow: hidden;
 }
 
