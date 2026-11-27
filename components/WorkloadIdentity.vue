@@ -134,11 +134,11 @@ pre {
 
 .check {
   display: grid;
-  grid-template-columns: 44px 130px auto;
+  grid-template-columns: 44px 150px auto;
   align-items: center;
   gap: 18px;
   font-family: var(--font-mono);
-  font-size: 22px;
+  font-size: 25px;
   transition: opacity 0.4s ease;
 }
 
