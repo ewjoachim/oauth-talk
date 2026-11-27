@@ -116,3 +116,15 @@ clicks: 3
 - Check sub
 -->
 
+
+---
+layout: full
+---
+
+<div class="absolute inset-0 grid place-items-center">
+  <OidcRecap />
+</div>
+
+<!--
+- Recap
+-->

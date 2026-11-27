@@ -106,3 +106,15 @@ clicks: 2
 - DCR fallback
 -->
 
+
+---
+layout: full
+---
+
+<div class="absolute inset-0 grid place-items-center">
+  <OpenWorldRecap />
+</div>
+
+<!--
+- Recap
+-->

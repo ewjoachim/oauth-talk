@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { CONCEPTS } from "../data/concepts";
+import { CONCEPTS, type Concept } from "../data/concepts";
 
-const props = defineProps<{ current: string; big?: boolean }>();
+const props = withDefaults(defineProps<{ current: string; big?: boolean; items?: Concept[] }>(), { items: () => CONCEPTS });
 
-const at = computed(() => (props.current === "done" ? CONCEPTS.length : CONCEPTS.findIndex((c) => c.key === props.current)));
+const at = computed(() => (props.current === "done" ? props.items.length : props.items.findIndex((c) => c.key === props.current)));
 </script>
 
 <template>
   <ol class="concept-track" :class="{ big }">
     <li
-      v-for="(concept, i) in CONCEPTS"
+      v-for="(concept, i) in items"
       :key="concept.key"
       :class="{ done: i < at, current: i === at }"
       :style="{ '--i': i }"

@@ -117,3 +117,15 @@ clicks: 2
 - Mobile, desktop, CLI, MCP
 - Can't keep a secret
 -->
+
+---
+layout: full
+---
+
+<div class="absolute inset-0 grid place-items-center">
+  <PkceRecap />
+</div>
+
+<!--
+- Recap
+-->

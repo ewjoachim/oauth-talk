@@ -142,3 +142,14 @@ clicks: 6
 - RFC 9068
 -->
 
+---
+layout: full
+---
+
+<div class="absolute inset-0 grid place-items-center">
+  <JwtRecap />
+</div>
+
+<!--
+- Recap
+-->

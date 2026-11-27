@@ -229,6 +229,10 @@ which came in 2015.
   token works for anyone, so public clients need rotation (or tokens bound to the client's
   key).
 
+**3.4 — Recap**
+- Screen: the big ticked checklist, as in 2.8: PKCE, verifier, challenge, confidential and public
+  clients.
+
 ## Grants — folded into §2
 
 The end-to-end authorization-code pass is told across 2.4 and 2.5. Client credentials and refresh are covered by 2.6 and 2.7, PKCE by
@@ -269,6 +273,9 @@ signed by a real key (`data/jwt.ts`): it decodes and verifies on jwt.io.
   staging server (`iss` ✕), an expired one (`exp` ✕), one meant for another API (`aud` ✕), and
   finally Bob's (all ✓).
 - Explain: pick the algorithm yourself; check the audience. RFC 9068 for JWT access tokens.
+
+**4.5 — Recap**
+- Screen: the big ticked checklist: JWT, JWKS, HS256, RS256.
 
 ## 5 · OIDC: verifiable identity — 4'
 
@@ -343,6 +350,9 @@ The ID token is a real JWT signed with the same key as section 4 (`data/jwt.ts`)
 keeps a pink highlight from 5.3 to 5.5; 5.3 shows the slide-9 endpoint boxes next to the
 discovery document's endpoints. 5.4's token response includes a refresh token.
 
+**5.6 — Recap**
+- Screen: the big ticked checklist: Discovery and .well-known, id_token, /userinfo.
+
 ## 6 · OAuth 2.1 — 1'
 
 **6.1 — Ten years of Best Current Practices (BCP)**
@@ -353,6 +363,9 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
   folded in: PKCE required, implicit and password grants removed, exact redirect URI matching,
   no bearer tokens in query strings. Still an
   IETF draft (-16, Sept 2026), widely implemented already.
+
+**6.2 — Recap**
+- Screen: the big ticked checklist, one item: BCP.
 
 ## 7 · Clients in an open world — 3.5'
 
@@ -419,6 +432,9 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
   native apps can still be impersonated. Status: an IETF working-group draft (2026), young
   but already supported by real servers. Rule of thumb: pre-registration for known partners,
   CIMD for open ecosystems, DCR as fallback for servers that don't support CIMD yet.
+
+**7.6 — Recap**
+- Screen: the big ticked checklist: PRM, DCR, CIMD.
 
 ## 8 · Wrap — 1'
 
