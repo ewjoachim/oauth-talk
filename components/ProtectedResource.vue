@@ -143,13 +143,13 @@ pre {
 .link-api {
   color: var(--role-api);
   background: rgba(126, 224, 255, 0.16);
-  box-shadow: 0 0 0 4px rgba(126, 224, 255, 0.16);
+  box-shadow: -4px 0 0 rgba(126, 224, 255, 0.16), 4px 0 0 rgba(126, 224, 255, 0.16);
 }
 
 .link-as {
   color: var(--role-as);
   background: rgba(255, 143, 171, 0.2);
-  box-shadow: 0 0 0 4px rgba(255, 143, 171, 0.2);
+  box-shadow: -4px 0 0 rgba(255, 143, 171, 0.2), 4px 0 0 rgba(255, 143, 171, 0.2);
 }
 
 .endpoint {
@@ -159,13 +159,13 @@ pre {
 .endpoint.front {
   color: var(--front);
   background: color-mix(in srgb, var(--front) 18%, transparent);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--front) 18%, transparent);
+  box-shadow: -4px 0 0 color-mix(in srgb, var(--front) 18%, transparent), 4px 0 0 color-mix(in srgb, var(--front) 18%, transparent);
 }
 
 .endpoint.back {
   color: var(--back);
   background: color-mix(in srgb, var(--back) 16%, transparent);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--back) 16%, transparent);
+  box-shadow: -4px 0 0 color-mix(in srgb, var(--back) 16%, transparent), 4px 0 0 color-mix(in srgb, var(--back) 16%, transparent);
 }
 
 .door {
