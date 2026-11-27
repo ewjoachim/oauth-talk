@@ -436,8 +436,8 @@ whoever sends it), the selected request/response on the right. Each log line is 
 its spec. The demo signs tokens with RS256 (real Botify uses HS256) so the MCP server has a
 JWKS to fetch.
 
-Actors: Bob, his browser, the **agent** (MCP client, public), the agent's website
-(`agent.example`, hosting its CIMD document), the Botify **MCP server** (RS, `mcp.botify.com`),
+Actors: Bob, his browser, the **agent**: Claude Code (MCP client, public, loopback redirect),
+`claude.ai` hosting its real CIMD document (fetched 2026-11-27, no `logo_uri`), the Botify **MCP server** (RS, `mcp.botify.com`),
 the Botify **AS** (`app.botify.com`). Hosts, scope and metadata are Botify's real public ones.
 
 Shortcuts we still take: Bob's login is pre-filled; the agent's "brain" is a scripted
@@ -472,26 +472,26 @@ tool call, not an LLM.
 
 **8.5 — The agent prepares**
 - Screen: agent's local state: `code_verifier`, `code_challenge`; its `client_id` is
-  `https://agent.example/oauth/client.json`.
+  `https://claude.ai/oauth/claude-code-client-metadata`.
 - Explain: PKCE (2.9), generated per attempt. Nothing has left the agent yet.
 
 **8.6 — To `/authorize`, through the browser**
-- Screen: browser opens `https://app.botify.com/oauth/authorize?response_type=code&client_id=https://agent.example/oauth/client.json&redirect_uri=…&code_challenge=…&code_challenge_method=S256&scope=read_write&resource=https://mcp.botify.com/`.
+- Screen: browser opens `https://app.botify.com/oauth/authorize?response_type=code&client_id=https://claude.ai/oauth/claude-code-client-metadata&redirect_uri=…&code_challenge=…&code_challenge_method=S256&scope=read_write&resource=https://mcp.botify.com/`.
 - Explain: the front channel (2.4). New here: `resource` (RFC 8707) names the server the token
   is for, so its `aud` will be the MCP server.
 
 **8.7 — The AS fetches the client's identity**
-- Screen: AS → `GET https://agent.example/oauth/client.json` → `client_id`, `client_name`,
+- Screen: AS → `GET https://claude.ai/oauth/claude-code-client-metadata` → `client_id`, `client_name`,
   `redirect_uris`, `logo_uri`. Checks light up: `client_id` in the document equals the URL;
   requested `redirect_uri` is listed.
 - Explain: CIMD (7.5). The only time the AS calls out (2.4), and to a public document, not to
-  the agent. Trust is anchored in whoever controls `agent.example`. The MCP spec prefers CIMD
+  the agent. Trust is anchored in whoever controls `claude.ai`. The MCP spec prefers CIMD
   and now marks DCR as deprecated, kept only for older servers.
 
 **8.8 — Login and consent**
 - Screen: Botify login (pre-filled), then consent: "*Agent* wants to connect to your Botify
   account", name and logo from the CIMD document, and under the name the verified domain
-  `agent.example`, prominent.
+  `claude.ai`, prominent.
 - Explain: the consent screen shows a domain the AS verified, not a self-asserted name (the
   DCR weakness of 7.4).
 

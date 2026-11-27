@@ -32,7 +32,6 @@ const NOTE: Record<string, string> = {
   iss: "Botify auth server",
   sub: "Bob",
   aud: "this MCP server only",
-  client_id: "the agent (a URL)",
   exp: "an hour later",
 };
 </script>
@@ -53,10 +52,9 @@ const NOTE: Record<string, string> = {
             <div class="button">Sign in</div>
           </div>
           <div v-else-if="browser.page === 'consent'" class="page consent">
-            <AgentLogo class="logo" />
             <div>
-              <div class="title"><b>Agent</b> wants to access your Botify account</div>
-              <div class="domain">✓ agent.example</div>
+              <div class="title"><b>Claude Code</b> wants to access your Botify account</div>
+              <div class="domain">✓ claude.ai</div>
               <div class="scope">read_write · read and change your projects</div>
             </div>
             <div class="buttons"><span>Cancel</span><span class="allow">Allow</span></div>
@@ -64,7 +62,7 @@ const NOTE: Record<string, string> = {
           <div v-else class="page center connected">✓ Connected to Botify. You can close this tab.</div>
         </div>
         <div v-else key="agent" class="window agent">
-          <div class="bar"><i /><i /><i /><span class="app"><AgentLogo class="logo small" />Agent</span></div>
+          <div class="bar"><i /><i /><i /><span class="app"><ClaudeLogo class="logo small" />Claude Code</span></div>
           <div class="chat">
             <div v-for="line in chat" :key="line.text" class="msg" :class="[line.who, { fresh: line.at === step }]">{{ line.text }}</div>
           </div>
@@ -76,7 +74,7 @@ const NOTE: Record<string, string> = {
         <Transition name="swap" mode="out-in">
         <div :key="step">
         <template v-if="current.view === 'config'">
-          <header>Agent configuration</header>
+          <header>Claude Code configuration</header>
           <pre><span v-for="(line, i) in CONFIG" :key="i" class="line"><span v-for="(p, j) in parts(line)" :key="j" :class="{ hi: p.hi }">{{ p.text }}</span></span></pre>
           <p class="aside">One URL. No client_id, no endpoints, no secret.</p>
         </template>
@@ -321,19 +319,19 @@ section > header {
   display: grid;
   justify-items: center;
   align-content: center;
-  gap: 10px;
+  gap: 6px;
 }
 
 .brand {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 30px;
+  font-size: 26px;
 }
 
 .field,
 .button {
   width: 320px;
-  padding: 6px 12px;
+  padding: 3px 12px;
   border-radius: 8px;
   font-size: 19px;
 }
@@ -352,15 +350,10 @@ section > header {
 
 .consent {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: 1fr;
   align-content: center;
   gap: 8px 20px;
   padding: 12px 26px;
-}
-
-.logo {
-  width: 64px;
-  height: 64px;
 }
 
 .title {

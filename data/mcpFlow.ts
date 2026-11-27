@@ -5,16 +5,16 @@ export type Actor = "browser" | "agent" | "site" | "as" | "mcp";
 
 export const ACTORS: { id: Actor; name: string; host: string; role: Role }[] = [
   { id: "browser", name: "Bob's browser", host: "", role: "user" },
-  { id: "agent", name: "Agent", host: "127.0.0.1:33418", role: "client" },
-  { id: "site", name: "Agent's website", host: "agent.example", role: "client" },
+  { id: "agent", name: "Claude Code", host: "127.0.0.1:33418", role: "client" },
+  { id: "site", name: "Claude Code's website", host: "claude.ai", role: "client" },
   { id: "as", name: "Botify auth server", host: "app.botify.com", role: "as" },
   { id: "mcp", name: "Botify MCP server", host: "mcp.botify.com", role: "api" },
 ];
 
 export const SHORT: Record<Actor, string> = {
   browser: "Browser",
-  agent: "Agent",
-  site: "Agent",
+  agent: "Claude",
+  site: "Claude",
   as: "Botify AS",
   mcp: "Botify MCP",
 };
@@ -40,7 +40,7 @@ export type Exchange = {
 
 const MCP_URL = "https://mcp.botify.com/";
 const AS_URL = "https://app.botify.com/";
-const CLIENT_ID = "https://agent.example/oauth/client.json";
+const CLIENT_ID = "https://claude.ai/oauth/claude-code-client-metadata";
 const REDIRECT = "http://127.0.0.1:33418/callback";
 const JWKS_URL = "https://app.botify.com/.well-known/jwks.json";
 const TOKEN = `${MCP.segments.header}.${MCP.segments.payload}.${MCP.segments.signature}`;
@@ -155,9 +155,12 @@ export const EXCHANGES: Exchange[] = [
       "200 OK",
       "",
       `{ "client_id": **"${CLIENT_ID}"**,`,
-      '  "client_name": "Agent",',
-      '  "logo_uri": "https://agent.example/logo.png",',
-      '  "redirect_uris": [ **"http://127.0.0.1/callback"** ],',
+      '  "client_name": "Claude Code",',
+      '  "client_uri": "https://claude.ai",',
+      '  "redirect_uris": [ "http://localhost/callback",',
+      '                     **"http://127.0.0.1/callback"** ],',
+      '  "grant_types": [ "authorization_code", "refresh_token" ],',
+      '  "response_types": [ "code" ],',
       '  "token_endpoint_auth_method": "none" }',
     ],
     checks: ["client_id = this document's URL", "redirect_uri is listed (loopback: any port)"],
@@ -196,7 +199,7 @@ export const EXCHANGES: Exchange[] = [
     tag: "OAuth · RFC 6749",
     at: 11,
     request: ["GET https://app.botify.com/oauth/authorize?response_type=code…", "Cookie: **session=…**"],
-    response: ["200 OK", "", "(consent page: Agent · agent.example · read_write)"],
+    response: ["200 OK", "", "(consent page: Claude Code · claude.ai · read_write)"],
   },
   {
     id: "consent",
@@ -367,7 +370,7 @@ export const BROWSER: Record<number, { page: Page; url: string }> = {
 };
 
 export const CHAT: { at: number; who: "bob" | "agent"; text: string }[] = [
-  { at: 1, who: "bob", text: "Hello agent, please connect to https://mcp.botify.com/" },
+  { at: 1, who: "bob", text: "Hello Claude, please connect to https://mcp.botify.com/" },
   { at: 1, who: "agent", text: "Connecting to botify…" },
   { at: 2, who: "agent", text: "botify needs you to sign in." },
   { at: 3, who: "agent", text: "Looking up who issues its tokens…" },
