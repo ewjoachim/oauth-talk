@@ -731,6 +731,13 @@
   fill: var(--info);
 }
 
+.pair-link {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
 .pkce-brace path {
   fill: none;
   stroke: var(--info);

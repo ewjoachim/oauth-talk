@@ -238,10 +238,50 @@ clicks: 4
 
 ---
 layout: full
-clicks: 13
+clicks: 7
 ---
 
-<SlideTitle kicker="PKCE" title="OAuth under attack!" />
+<SlideTitle kicker="Code injection" title="OAuth under attack!" />
+<StageScene scene="attack" />
+<ConceptTrack current="pkce" />
+
+<!--
+- Attacker
+- Botify has its secret
+
+[click]
+- Own Connect
+- Attacker's code
+- Keeps URL
+
+[click]
+- "Hey Bob!"
+
+[click]
+- "Yeah?"
+
+[click]
+- "Click that."
+
+[click]
+- "OK."
+
+[click]
+- Botify redeems
+- Code ✓, secret ✓
+
+[click]
+- "Connected"
+- Attacker's account
+- Bob's data → attacker
+-->
+
+---
+layout: full
+clicks: 9
+---
+
+<SlideTitle kicker="PKCE" title="Proof Key for Code Exchange (PKCE)" />
 <StageScene scene="pkce" />
 <ConceptTrack current="pkce" />
 
@@ -274,18 +314,6 @@ clicks: 13
 [click]
 - Attacker's code
 - Keeps URL
-
-[click]
-- "Hey Bob!"
-
-[click]
-- "Yeah?"
-
-[click]
-- "Click that."
-
-[click]
-- "OK."
 
 [click]
 - Injection

@@ -188,16 +188,24 @@ which came in 2015.
   the list is extensible, later RFCs add grants named with URNs (JWT bearer, device code, token
   exchange).
 
-**2.8 — OAuth under attack!: PKCE** *(~2')*
-- Screen: one slide, no `state`. When Bob clicks Connect, Botify mints a verifier and hashes it
-  into the challenge. The challenge goes to `/authorize` (the attacker copies it, useless), the
-  code comes back (the attacker copies it), and the verifier goes to `/token`, where VisitStats
-  checks the hash. Attack 1, code injection: the attacker runs their own flow (their red
-  challenge rides to VisitStats, a red code comes back), then a four-click exchange in speech
-  bubbles ("Hey Bob!" / "yeah?" / "click that" / "ok"), and they push their code into Bob's
-  callback; Botify redeems it with Bob's verifier, which doesn't hash to the
-  attacker's challenge. Attack 2, code interception: the attacker redeems Bob's copied code with
-  no verifier. Both end in `invalid_grant`.
+**2.8 — OAuth under attack!: code injection** *(~1')*
+- Screen: same stage, no PKCE yet. The attacker runs their own flow and VisitStats sends them a
+  red code; a four-click exchange in speech bubbles ("Hey Bob!" / "yeah?" / "click that" /
+  "ok"), and they push their code into Bob's callback. Botify redeems it with its own client
+  secret: ✓ code, ✓ secret, an access token comes back, and Bob's Botify is now connected to
+  the attacker's account.
+- Explain: the client secret doesn't help: Botify redeems the attacker's code with its own
+  secret. The end of the flow isn't bound to whoever started it.
+
+**2.9 — Proof Key for Code Exchange (PKCE)** *(~2')*
+- Screen: same stage. When Bob clicks Connect, Botify mints a verifier and hashes it into the
+  challenge. The challenge goes to `/authorize` (the attacker copies it, useless); VisitStats
+  stores it and issues the code next to it, a bracket tying the pair. The code comes back (the
+  attacker copies it), and the verifier goes to `/token`, where VisitStats checks the hash.
+  Replay of 2.8: the attacker's red challenge is stored with their red code, they push the code
+  into Bob's callback, and Botify redeems it with Bob's verifier, which doesn't hash to the
+  attacker's challenge. Then code interception: the attacker redeems Bob's copied code with no
+  verifier. Both end in `invalid_grant`.
 - Explain: PKCE binds the end of the flow to its start, like 1.0a's verifier. RFC 7636, 2015:
   public clients (mobile, SPA, CLI) can't keep a secret, and a malicious app registered for the
   same custom URL scheme can grab the code. Only the hash travels in the front channel. Built
@@ -205,7 +213,7 @@ which came in 2015.
   injection, the CSRF that `state` used to cover. `state` is left out on purpose: with PKCE
   enforced, the BCP lets PKCE do that job.
 
-**2.9 — No secret needed** *(to build)*
+**2.10 — No secret needed** *(to build)*
 - Screen: back to 2.7's boxes. `authorization_code` gains the PKCE verifier; drop
   `client_credentials`, and the client secret can go: code + verifier → tokens; refresh with
   rotation.
@@ -213,14 +221,14 @@ which came in 2015.
   token works for anyone, so public clients need rotation (or tokens bound to the client's
   key). Sets up MCP: agents are public clients.
 
-**2.10 — Recap**
+**2.11 — Recap**
 - Screen: the concept tracker, big, every item ticked.
 
 ## 3 · Grants — folded into §2
 
 The end-to-end authorization-code pass moved to the MCP finale (§8), the first time the whole
 flow is seen at once. Client credentials and refresh are covered by 2.6 and 2.7, PKCE by
-2.8. The graveyard is cut (see Reserve beats).
+2.9. The graveyard is cut (see Reserve beats).
 
 ## 4 · Interlude: JWT & JWKS — 3.5'
 
@@ -463,7 +471,7 @@ tool call, not an LLM.
 **8.5 — The agent prepares**
 - Screen: agent's local state: `code_verifier`, `code_challenge`; its `client_id` is
   `https://agent.example/oauth/client.json`.
-- Explain: PKCE (2.8), generated per attempt. Nothing has left the agent yet.
+- Explain: PKCE (2.9), generated per attempt. Nothing has left the agent yet.
 
 **8.6 — To `/authorize`, through the browser**
 - Screen: browser opens `https://app.botify.com/oauth/authorize?response_type=code&client_id=https://agent.example/oauth/client.json&redirect_uri=…&code_challenge=…&code_challenge_method=S256&scope=read_write&resource=https://mcp.botify.com/`.
@@ -493,7 +501,7 @@ tool call, not an LLM.
 - Screen: `POST https://app.botify.com/oauth/token/` with `grant_type=authorization_code`, `code`, `code_verifier`,
   `redirect_uri`, `client_id` (URL), `resource`; no client secret. Response: `access_token`,
   `refresh_token`, `expires_in`.
-- Explain: public client (7.1): no secret, PKCE carries the proof (2.8, 2.9).
+- Explain: public client (7.1): no secret, PKCE carries the proof (2.9, 2.10).
 
 **8.11 — ⌨ Decode the access token, the MCP server validates it**
 - Screen: JWT decoder: header `alg: HS256`; claims `iss = https://app.botify.com/`, `sub`,
