@@ -1,7 +1,7 @@
 <template>
   <ConceptTrack set="oauth21" current="done" big class="recap">
     <template #default>
-      <span><TermPill color="var(--accent-pale)">BCP</TermPill> Best Current Practices, folded into OAuth 2.1</span>
+      <span><TermPill color="var(--accent-pale)">BCP</TermPill> Best Current Practices</span>
     </template>
   </ConceptTrack>
 </template>
