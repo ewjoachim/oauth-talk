@@ -45,14 +45,14 @@ const show = (value: unknown) => JSON.stringify(value);
         <RoleChip role="client">Botify</RoleChip>
         <span class="aud">aud: {{ ID.aud }}</span>
       </div>
-      <div class="route wrong fade" :class="{ on: $clicks >= 4 }">
+      <div class="route wrong fade" :class="{ on: $clicks >= 2 }">
         <span class="token id">id_token</span>
         <span class="arrow">→</span>
         <RoleChip role="api">VisitStats API</RoleChip>
         <span class="aud">✕ aud: {{ ID.aud }}</span>
       </div>
 
-      <div class="userinfo fade" :class="{ on: $clicks >= 5 }">
+      <div class="userinfo fade" :class="{ on: $clicks >= 4 }">
         <div class="replaced"><s>/me</s> <s>/user</s> <s>verify_credentials</s></div>
         <pre><span class="method">GET</span> {{ ID.iss }}/userinfo
 → { "sub": "bob", "email": "bob@acme.com", "name": "Bob" }</pre>

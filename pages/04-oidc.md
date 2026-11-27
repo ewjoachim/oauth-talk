@@ -68,7 +68,7 @@ clicks: 2
 
 ---
 layout: full
-clicks: 5
+clicks: 4
 ---
 
 <SlideTitle kicker="OpenID Connect" title="Identity token" />
@@ -83,13 +83,11 @@ clicks: 5
 [click]
 - Two recipients
 - Courier
+- Wrong aud
 
 [click]
 - sub, aud
 - auth_time, amr
-
-[click]
-- Wrong aud
 
 [click]
 - /userinfo
