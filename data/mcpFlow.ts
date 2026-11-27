@@ -130,7 +130,7 @@ export const EXCHANGES: Exchange[] = [
       `  &code_challenge=${MCP.challenge}`,
       "  &code_challenge_method=S256",
       `  &resource=${MCP_URL}`,
-      "Cookie: (no session)",
+      "Cookie: **(no session)**",
     ],
     response: ["**302 Found**", "Location: **/signin/?next=/oauth/authorize?response_type=code…**"],
   },
