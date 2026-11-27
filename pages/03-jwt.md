@@ -6,7 +6,7 @@ layout: full
 
 ---
 layout: full
-clicks: 5
+clicks: 2
 ---
 
 <SlideTitle kicker="JWT" title="Opaque token vs self-contained token" />
@@ -18,18 +18,11 @@ clicks: 5
 [click]
 - Introspection
 - RFC 7662
-
-[click]
 - Instant revoke
 
 [click]
 - JWT
-
-[click]
 - Local check
-- Cached key
-
-[click]
 - Valid till expiry
 - Short lifetime
 - Our choice

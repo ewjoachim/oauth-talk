@@ -5,7 +5,7 @@ const { $clicks } = useSlideContext();
 
 <template>
   <div class="opaque-vs-jwt">
-    <section v-for="kind in ['opaque', 'jwt']" :key="kind" :class="[kind, { side: $clicks >= 3 }]">
+    <section v-for="kind in ['opaque', 'jwt']" :key="kind" :class="[kind, { side: $clicks >= 2 }]">
       <div class="token">
         <span class="stripe"><span>
           <template v-if="kind === 'opaque'">&lt;random string&gt;</template>
@@ -22,24 +22,14 @@ const { $clicks } = useSlideContext();
   "sub": "bob",
   "scope": "visits:read" }</pre>
       </div>
-      <div v-else class="exchange fade" :class="{ on: $clicks >= 4 }">
-        <span class="label">🔑 public key<br />fetched once</span>
-        <div class="arrows"><div class="link up dashed" /></div>
+      <div v-else class="exchange">
+        <span class="label">read from<br />the token itself</span>
+        <div class="arrows" />
         <pre>{ "sub": "bob",
   "scope": "visits:read",
   "exp": 1796115600 }</pre>
       </div>
-      <RoleChip role="as" class="party">VisitStats authorization server</RoleChip>
-      <div class="traits fade" :class="{ on: $clicks >= (kind === 'opaque' ? 2 : 5) }">
-        <template v-if="kind === 'opaque'">
-          <span class="trait cost">a call per check</span>
-          <span class="trait gain">revoked: instantly</span>
-        </template>
-        <template v-else>
-          <span class="trait gain">no call</span>
-          <span class="trait cost">valid until exp</span>
-        </template>
-      </div>
+      <RoleChip role="as" class="party" :class="{ idle: kind === 'jwt' }">VisitStats authorization server</RoleChip>
     </section>
   </div>
 </template>
@@ -54,7 +44,7 @@ const { $clicks } = useSlideContext();
 
 section {
   display: grid;
-  grid-template-rows: auto 70px auto 240px auto auto;
+  grid-template-rows: auto 70px auto 240px auto;
   justify-items: center;
   align-content: start;
 }
@@ -133,6 +123,10 @@ section + section {
   padding: 14px 26px 14px 20px;
 }
 
+.party.idle {
+  opacity: 0.35;
+}
+
 .link {
   position: relative;
   width: 0;
@@ -171,12 +165,6 @@ section + section {
 .link.down,
 .link.up {
   color: var(--back);
-}
-
-.link.dashed {
-  border-left-style: dashed;
-  color: var(--muted);
-  border-color: var(--muted);
 }
 
 .exchange {
@@ -224,28 +212,6 @@ pre {
   background: var(--surface-2);
   border: 2px solid var(--border);
   line-height: 1.45;
-}
-
-.traits {
-  margin-top: 48px;
-  display: flex;
-  gap: 20px;
-}
-
-.trait {
-  padding: 8px 20px;
-  border-radius: 999px;
-  border: 2px solid;
-  font-family: var(--font-mono);
-  font-size: 24px;
-}
-
-.trait.gain {
-  color: var(--back);
-}
-
-.trait.cost {
-  color: var(--front);
 }
 
 .fade {

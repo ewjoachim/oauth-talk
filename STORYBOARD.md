@@ -235,13 +235,13 @@ flow is seen at once. Client credentials and refresh are covered by 2.6 and 2.7,
 Driven by clicks like the rest of the deck (no live typing). The token is a real RS256 JWT
 signed by a real key (`data/jwt.ts`): it decodes and verifies on jwt.io.
 
-**4.1 — Opaque token vs self-contained token**
+**4.1 — Opaque token vs self-contained token** (2 clicks)
 - Screen: two columns, same parties. Left, `<random string>`: the API calls `POST /introspect`
-  (RFC 7662) on every check. Right, `<data> + <signature>`: the API reads the claims itself,
-  with the AS's public key fetched once. Traits: a call per check / revoked instantly vs no
-  call / valid until `exp`.
-- Explain: OAuth doesn't define the token format. Opaque: revocation is instant, but each check
-  costs a call. Self-contained: no call, but valid until it expires. Hence short lifetimes.
+  (RFC 7662) on every check. Right, `<data> + <signature>`: the API reads `sub`, `scope`, `exp`
+  "from the token itself"; the authorization server is dimmed, no arrow. No key is shown:
+  how the signature is checked (secret or key pair) is 4.3's job.
+- Explain: OAuth doesn't define the token format. Opaque: a call per check, but revocation is
+  instant. Self-contained: no call, but valid until it expires. Hence short lifetimes.
 
 **4.2 — JWT anatomy**
 - Screen: the full access token, then split into header / payload / signature and decoded.
