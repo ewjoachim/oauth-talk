@@ -17,6 +17,7 @@ const show = (value: unknown) => JSON.stringify(value);
 <template>
   <div class="login">
     <section class="left">
+      <pre><span class="method">GET</span> /authorize?…&amp;scope=<span class="id">openid</span> visits:read&amp;…</pre>
       <pre><span class="method">200 OK</span>
 { "access_token": <span class="access">"eyJhbGciOiJSUzI1NiIs…"</span>,
   "refresh_token": <span class="refresh">"8xLqT0vNw…"</span>,
