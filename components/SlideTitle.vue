@@ -1,10 +1,10 @@
 <script setup lang="ts">
-defineProps<{ kicker: string; title: string }>();
+defineProps<{ kicker?: string; title: string }>();
 </script>
 
 <template>
   <div class="slide-title">
-    <div class="kicker">{{ kicker }}</div>
+    <div class="kicker">{{ kicker || "\u00a0" }}</div>
     <h2>{{ title }}</h2>
   </div>
 </template>

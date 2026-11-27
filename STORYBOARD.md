@@ -294,7 +294,8 @@ rely on most at Botify.
 
 **5.3 — One URL, then everything else**
 - Screen: issuer URL → `/.well-known/openid-configuration` → `jwks_uri` → public keys → ✓ on
-  the ID token.
+  the ID token. Each GET is labelled ▲ issuer; the authorization and token
+  endpoint URLs are tinted in their channel colours (orange front, green back) with a plain label.
 - Explain: the OP publishes its metadata (endpoints, supported algorithms) and its public keys
   at well-known URLs. A relying party needs no shared secret and no prior arrangement: configure
   an issuer URL, verify anything it signs. This is what makes the statement portable. Keep
@@ -350,7 +351,7 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
 
 ## 7 · Clients in an open world — 3.5'
 
-**7.1–7.2 — Now Botify issues the tokens** (one slide)
+**7.1–7.2 — Open ecosystem** (one slide, no kicker)
 - Screen: ■ Botify → ▲◆ VisitStats. VisitStats fades, Botify slides to its place and becomes
   ▲ authorization server + ◆ API. Then Acme dashboard's config (endpoints, `client_id`,
   secret) with a "confidential" pill and the "by hand · in advance" sticker from 2.2, a small

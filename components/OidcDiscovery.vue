@@ -6,31 +6,26 @@ const { $clicks } = useSlideContext();
 
 const ISSUER = JWT.idToken.payload.iss;
 const KID = JWT.idToken.header.kid;
-const AUTHORIZE = `"authorization_endpoint": "${ISSUER}/authorize",`;
-const TOKEN = `"token_endpoint": "${ISSUER}/token",`.padEnd(AUTHORIZE.length);
+const WIDEST = `"authorization_endpoint": "${ISSUER}/authorize",`.length;
+const pad = (line: string) => " ".repeat(WIDEST - line.length);
 </script>
 
 <template>
   <div class="discovery">
     <div class="step">
-      <span class="label"><RoleChip role="as">issuer</RoleChip></span>
-      <div class="issuer"><span class="link-issuer">{{ ISSUER }}</span></div>
-    </div>
-
-    <div class="step fade" :class="{ on: $clicks >= 1 }">
-      <span class="label method">GET</span>
+      <span class="label"><span class="method">GET</span><RoleChip role="as">issuer</RoleChip></span>
       <div>
         <div class="url"><span class="link-issuer">{{ ISSUER }}</span><span class="well-known">/.well-known/openid-configuration</span></div>
-        <pre>{ "issuer": <span class="link-issuer">"{{ ISSUER }}"</span>,
-  {{ AUTHORIZE }} <span class="door-ref front"><span class="lane" /><span class="mini-door">authorization endpoint</span></span>
-  {{ TOKEN }} <span class="door-ref back"><span class="lane" /><span class="mini-door">token endpoint</span></span>
+        <pre class="fade" :class="{ on: $clicks >= 1 }">{ "issuer": <span class="link-issuer">"{{ ISSUER }}"</span>,
+  "authorization_endpoint": <span class="endpoint front">"{{ ISSUER }}/authorize"</span>,   <span class="door front">authorization endpoint</span>
+  "token_endpoint": <span class="endpoint back">"{{ ISSUER }}/token"</span>,{{ pad(`"token_endpoint": "${ISSUER}/token",`) }}   <span class="door back">token endpoint</span>
   "userinfo_endpoint": "{{ ISSUER }}/userinfo",<span class="tail"><span class="old-tail" :class="{ gone: $clicks >= 2 }"> … }</span></span><template v-if="$clicks >= 2">
 <span class="arrived">  "jwks_uri": <span class="link-jwks">"{{ ISSUER }}/.well-known/jwks.json"</span>, … }</span></template></pre>
       </div>
     </div>
 
     <div class="step fade" :class="{ on: $clicks >= 2 }">
-      <span class="label method">GET</span>
+      <span class="label"><span class="method">GET</span><RoleChip role="as">issuer</RoleChip></span>
       <div>
         <div class="url"><span class="link-jwks">{{ ISSUER }}/.well-known/jwks.json</span></div>
         <pre>{ "keys": [ { "kid": <span class="link-kid">"{{ KID }}"</span>, "kty": "RSA", "n": "{{ JWT.jwks.keys[0].n.slice(0, 8) }}…" }, … ] }</pre>
@@ -57,6 +52,9 @@ const TOKEN = `"token_endpoint": "${ISSUER}/token",`.padEnd(AUTHORIZE.length);
 }
 
 .label {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
   padding-top: 6px;
   font-family: var(--font-mono);
   font-size: 26px;
@@ -72,11 +70,6 @@ const TOKEN = `"token_endpoint": "${ISSUER}/token",`.padEnd(AUTHORIZE.length);
 .method {
   font-weight: 700;
   color: var(--text);
-}
-
-.issuer {
-  font-family: var(--font-mono);
-  font-size: 34px;
 }
 
 .url {
@@ -108,67 +101,49 @@ pre {
 .link-issuer {
   color: var(--role-as);
   background: rgba(255, 143, 171, 0.2);
-  box-shadow: 0 0 0 4px rgba(255, 143, 171, 0.2);
+  box-shadow: -4px 0 0 rgba(255, 143, 171, 0.2), 4px 0 0 rgba(255, 143, 171, 0.2);
 }
 
 .link-jwks {
   color: var(--accent-pale);
   background: rgba(169, 115, 255, 0.25);
-  box-shadow: 0 0 0 4px rgba(169, 115, 255, 0.25);
+  box-shadow: -4px 0 0 rgba(169, 115, 255, 0.25), 4px 0 0 rgba(169, 115, 255, 0.25);
 }
 
 .link-kid {
   color: var(--jwt-signature);
   background: rgba(255, 184, 107, 0.22);
-  box-shadow: 0 0 0 4px rgba(255, 184, 107, 0.22);
+  box-shadow: -4px 0 0 rgba(255, 184, 107, 0.22), 4px 0 0 rgba(255, 184, 107, 0.22);
 }
 
-.door-ref {
-  display: inline-flex;
-  align-items: center;
-  margin-left: 4px;
-  vertical-align: middle;
+.endpoint {
+  border-radius: 4px;
 }
 
-.lane {
-  position: relative;
-  width: 50px;
-  margin-right: 14px;
-  border-top: 3px dashed var(--front);
+.endpoint.front {
+  color: var(--front);
+  background: color-mix(in srgb, var(--front) 18%, transparent);
+  box-shadow: -4px 0 0 color-mix(in srgb, var(--front) 18%, transparent), 4px 0 0 color-mix(in srgb, var(--front) 18%, transparent);
 }
 
-.lane::after {
-  content: "";
-  position: absolute;
-  right: -12px;
-  top: -9px;
-  border: 7.5px solid transparent;
-  border-left: 12px solid var(--front);
-  border-right: none;
+.endpoint.back {
+  color: var(--back);
+  background: color-mix(in srgb, var(--back) 16%, transparent);
+  box-shadow: -4px 0 0 color-mix(in srgb, var(--back) 16%, transparent), 4px 0 0 color-mix(in srgb, var(--back) 16%, transparent);
 }
 
-.back .lane {
-  border-top-style: solid;
-  border-top-color: var(--back);
-}
-
-.back .lane::after {
-  border-left-color: var(--back);
-}
-
-.mini-door {
-  padding: 0 14px;
-  border: 2px solid var(--accent-soft);
-  border-radius: 10px;
-  background: var(--bg);
+.door {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 20px;
-  line-height: 30px;
 }
 
+.door.front {
+  color: var(--front);
+}
 
-
+.door.back {
+  color: var(--back);
+}
 
 .tail {
   position: relative;

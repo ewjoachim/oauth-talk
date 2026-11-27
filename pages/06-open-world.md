@@ -9,7 +9,7 @@ layout: full
 clicks: 4
 ---
 
-<SlideTitle kicker="Clients in an open world" title="Now Botify issues the tokens" />
+<SlideTitle title="Open ecosystem" />
 <OpenWorld />
 
 <!--
