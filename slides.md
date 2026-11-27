@@ -1,6 +1,6 @@
 ---
 title: OAuth, from the ground up
-duration: 45min
+duration: 43min
 colorSchema: dark
 aspectRatio: 16/9
 canvasWidth: 1920
