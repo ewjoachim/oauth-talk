@@ -15,6 +15,7 @@ const ITEMS = [...CONCEPTS, { key: "jwt", label: "JWT" }, { key: "oidc", label: 
       <span class="mark" aria-hidden="true">✓</span>
       <span v-if="item.roles" class="shapes"><RoleChip v-for="role in item.roles" :key="role" :role="role" /></span>
       <PkcePill v-if="item.key === 'pkce'" />
+      <TermPill v-else-if="item.key === 'cimd'" color="var(--role-client)">CIMD</TermPill>
       <template v-else>{{ item.label }}</template>
     </li>
   </ol>
