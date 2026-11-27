@@ -71,9 +71,6 @@ const { $clicks } = useSlideContext();
           <RoleChip role="api">API</RoleChip>
         </span>
       </div>
-      <div class="bubble botify-q fade" :class="{ on: $clicks >= 4 }">
-        <span class="mark">?</span>who is this tool
-      </div>
     </div>
   </div>
 </template>
@@ -340,18 +337,8 @@ pre {
   background: var(--role-client);
 }
 
-.botify-q {
-  top: -40px;
-  right: -40px;
-  background: var(--role-as);
-}
-
 .tool-q .mark {
   color: var(--role-client);
-}
-
-.botify-q .mark {
-  color: var(--role-as);
 }
 
 .fade {
