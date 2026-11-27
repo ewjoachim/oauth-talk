@@ -428,12 +428,14 @@ export const pkceBeats: Beat<CoreCtx>[] = [
     async run({ world }, instant) {
       const code = await deliverForged(world, instant);
       await to(code, { ...RETURNED_CODE, duration: 0.6 }, instant);
+      await appear(pairLink(world, "forged-botify-link", KEPT.x, RETURNED_CODE.x, RETURNED_CODE.y, -1), instant);
     },
   },
   {
     id: "forged-redeem",
     async run({ world }, instant) {
       const verifier = chip(world, "forged-verifier", "verifier", KEPT.x, KEPT.verifier, "secret");
+      await fadeAway(world, ["forged-botify-link"], instant);
       await redeem(world.get("forged-code"), verifier, instant);
       await pop(verdict(world, "forged-code-ok", true, CODE_OK), instant);
       await settle(instant);
