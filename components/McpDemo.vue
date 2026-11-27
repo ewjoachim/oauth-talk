@@ -38,6 +38,7 @@ const NOTE: Record<string, string> = {
 </script>
 
 <template>
+  <SlideTitle kicker="MCP" :title="current.title" />
   <div class="mcp-demo">
     <div class="left">
       <section class="screen">

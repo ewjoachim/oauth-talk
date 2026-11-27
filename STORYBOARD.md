@@ -430,7 +430,7 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
 The first time the whole authorization-code flow is seen end to end. One continuous, scripted demo: no step skipped, but no real servers. Each request and
 response is abridged to the parameters and headers that matter, the new one highlighted;
 PKCE values, the RSA key and the JWT signature are real, computed once and saved in
-`data/mcpDemo.ts`. One slide per step (`<McpDemo :step="n" />`). Layout: "What Bob sees"
+`data/mcpDemo.ts`. One slide, one click per step (`<McpDemo :step="$clicks + 1" />`). Layout: "What Bob sees"
 (the agent's window or his browser) top left, the network log below it (every request,
 whoever sends it), the selected request/response on the right. Each log line is tagged with
 its spec. The demo signs tokens with RS256 (real Botify uses HS256) so the MCP server has a

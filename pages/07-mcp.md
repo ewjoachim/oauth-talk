@@ -6,169 +6,73 @@ layout: full
 
 ---
 layout: full
+clicks: 12
 ---
 
-<SlideTitle kicker="MCP" title="Zero configuration" />
-<McpDemo :step="1" />
+<McpDemo :step="$clicks + 1" />
 
 <!--
 - Only a URL
 - No client_id
 - Rest of the talk
--->
 
----
-layout: full
----
-
-<SlideTitle kicker="MCP" title="401 tells where to go" />
-<McpDemo :step="2" />
-
-<!--
+[click]
 - No token → 401
 - resource_metadata
--->
 
----
-layout: full
----
-
-<SlideTitle kicker="MCP" title="Protected Resource Metadata" />
-<McpDemo :step="3" />
-
-<!--
+[click]
 - PRM, RFC 9728
 - Which AS
 - Different companies OK
--->
 
----
-layout: full
----
-
-<SlideTitle kicker="MCP" title="Authorization server metadata" />
-<McpDemo :step="4" />
-
-<!--
+[click]
 - RFC 8414
 - issuer check
 - CIMD supported
 - jwks_uri
--->
 
----
-layout: full
----
-
-<SlideTitle kicker="MCP" title="The agent prepares" />
-<McpDemo :step="5" />
-
-<!--
+[click]
 - PKCE, per attempt
 - Loopback listener
 - Nothing sent
--->
 
----
-layout: full
----
-
-<SlideTitle kicker="MCP" title="To /authorize, through the browser" />
-<McpDemo :step="6" />
-
-<!--
+[click]
 - Front channel
 - resource: RFC 8707
 - Waiting…
--->
 
----
-layout: full
----
-
-<SlideTitle kicker="MCP" title="The AS fetches the client's identity" />
-<McpDemo :step="7" />
-
-<!--
+[click]
 - CIMD
 - Only outbound call
 - Domain trust
--->
 
----
-layout: full
----
-
-<SlideTitle kicker="MCP" title="Login and consent" />
-<McpDemo :step="8" />
-
-<!--
+[click]
 - Pre-filled login
 - Verified domain
 - Not self-asserted
--->
 
----
-layout: full
----
-
-<SlideTitle kicker="MCP" title="Code back" />
-<McpDemo :step="9" />
-
-<!--
+[click]
 - 302 → loopback
 - state check
 - iss: mix-up
--->
 
----
-layout: full
----
-
-<SlideTitle kicker="MCP" title="Code → token" />
-<McpDemo :step="10" />
-
-<!--
+[click]
 - code_verifier
 - No secret
 - resource again
--->
 
----
-layout: full
----
-
-<SlideTitle kicker="MCP" title="Decode the access token" />
-<McpDemo :step="11" />
-
-<!--
+[click]
 - Courier: not for the agent
 - aud = MCP server
 - RS256
--->
 
----
-layout: full
----
-
-<SlideTitle kicker="MCP" title="The MCP server checks it" />
-<McpDemo :step="12" />
-
-<!--
+[click]
 - Fetches JWKS once
 - Local checks
 - Any other aud: rejected
 - tools/list
--->
 
----
-layout: full
----
-
-<SlideTitle kicker="MCP" title="The whole picture" />
-<McpDemo :step="13" />
-
-<!--
+[click]
 - Nothing MCP-specific
 - A profile of RFCs
 - Any API

@@ -280,20 +280,20 @@ export const EXCHANGES: Exchange[] = [
   },
 ];
 
-export const STEPS: Record<number, { view: View; exchange?: string }> = {
-  1: { view: "config" },
-  2: { view: "http", exchange: "unauthorized" },
-  3: { view: "http", exchange: "prm" },
-  4: { view: "http", exchange: "as-metadata" },
-  5: { view: "local", exchange: "pkce" },
-  6: { view: "http", exchange: "authorize" },
-  7: { view: "http", exchange: "cimd" },
-  8: { view: "http", exchange: "login" },
-  9: { view: "http", exchange: "callback" },
-  10: { view: "http", exchange: "token" },
-  11: { view: "decoded", exchange: "token" },
-  12: { view: "http", exchange: "retry" },
-  13: { view: "summary" },
+export const STEPS: Record<number, { view: View; title: string; exchange?: string }> = {
+  1: { view: "config", title: "Zero configuration" },
+  2: { view: "http", title: "401 tells where to go", exchange: "unauthorized" },
+  3: { view: "http", title: "Protected Resource Metadata", exchange: "prm" },
+  4: { view: "http", title: "Authorization server metadata", exchange: "as-metadata" },
+  5: { view: "local", title: "The agent prepares", exchange: "pkce" },
+  6: { view: "http", title: "To /authorize, through the browser", exchange: "authorize" },
+  7: { view: "http", title: "The AS fetches the client's identity", exchange: "cimd" },
+  8: { view: "http", title: "Login and consent", exchange: "login" },
+  9: { view: "http", title: "Code back", exchange: "callback" },
+  10: { view: "http", title: "Code → token", exchange: "token" },
+  11: { view: "decoded", title: "Decode the access token", exchange: "token" },
+  12: { view: "http", title: "The MCP server checks it", exchange: "retry" },
+  13: { view: "summary", title: "The whole picture" },
 };
 
 export const LOCAL = [
