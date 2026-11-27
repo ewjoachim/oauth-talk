@@ -176,17 +176,16 @@ label {
   border: 2px solid var(--border);
   background: var(--surface);
   display: grid;
-  gap: 22px;
-}
-
-.row {
-  display: grid;
   grid-template-columns: auto 1fr;
   justify-items: start;
   align-items: center;
-  gap: 16px;
+  gap: 22px 16px;
   font-family: var(--font-mono);
   font-size: 25px;
+}
+
+.row {
+  display: contents;
 }
 
 
