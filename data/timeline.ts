@@ -9,5 +9,4 @@ export const TIMELINE: TimelineEntry[] = [
   { year: 2015, name: "PKCE", question: "get the token safely without a secret" },
   { year: 2025, name: "BCP · OAuth 2.1", question: "the right way today" },
   { year: 2025, name: "PRM · DCR · CIMD", question: "connect a client and a server that never met" },
-  { year: 2025, name: "MCP", question: "all of it at once" },
 ];

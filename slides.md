@@ -49,9 +49,5 @@ src: ./pages/07-open-world.md
 ---
 
 ---
-src: ./pages/08-mcp.md
----
-
----
-src: ./pages/09-wrap.md
+src: ./pages/08-wrap.md
 ---

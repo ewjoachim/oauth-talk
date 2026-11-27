@@ -17,19 +17,19 @@ rehearsal runs long, trim from §5 onwards, never from §2.
 | **VisitStats** | AS + RS (fictional analytics provider) | Placeholder name |
 | **Browser** | User agent | The front channel lives here |
 | **Attacker** | Attacker, unnamed | Toggled on/off in demo beats |
-| Acme dashboard, Acme CLI, AI agent | Clients of Botify in the second half | Confidential / public / MCP |
+| Acme dashboard, any tool | Clients of Botify in section 7 | Confidential / public |
 | CI job, cloud | Workload + relying party in 5.5 | GitHub Actions → AWS/GCP |
 
 Recurring threads:
 - **Front channel vs back channel.** The Stage always draws them as two different lanes.
-- **`aud`, the audience.** "Who is this token for?" comes back in JWT, OIDC, workload identity
-  and MCP.
+- **`aud`, the audience.** "Who is this token for?" comes back in JWT, OIDC and workload
+  identity.
 - **The timeline.** Shown full of "?" at the end of section 1, then fully lit, orb by orb, on
   the final slide. No road-ahead slides in between.
 
 Section dividers open sections 1 to 7 (none for the cold open or the wrap): the full list,
-current one big, past ones ticked: 1 History · 2 OAuth · 3 JWT · 4 OpenID Connect · 5 OAuth 2.1 ·
-6 New features · 7 MCP.
+current one big, past ones ticked: 1 History · 2 OAuth concepts · 3 PKCE · 4 JWT · 5 OpenID
+Connect · 6 OAuth 2.1 · 7 New features.
 
 Each beat = one clicker press. **Screen** is what's shown; **Explain** is the point to get across.
 ⌨ marks a mouse/keyboard interaction.
@@ -227,12 +227,11 @@ which came in 2015.
   `redirect_uri`. Then examples of public clients: mobile app, desktop app, CLI.
 - Explain: a public client can still do the whole flow. Without a secret, a stolen refresh
   token works for anyone, so public clients need rotation (or tokens bound to the client's
-  key). Sets up MCP: agents are public clients.
+  key).
 
 ## Grants — folded into §2
 
-The end-to-end authorization-code pass moved to the MCP finale (§8), the first time the whole
-flow is seen at once. Client credentials and refresh are covered by 2.6 and 2.7, PKCE by
+The end-to-end authorization-code pass is told across 2.4 and 2.5. Client credentials and refresh are covered by 2.6 and 2.7, PKCE by
 3.2. The graveyard is cut (see Reserve beats).
 
 ## 4 · Interlude: JWT & JWKS — 3.5'
@@ -421,111 +420,11 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
   but already supported by real servers. Rule of thumb: pre-registration for known partners,
   CIMD for open ecosystems, DCR as fallback for servers that don't support CIMD yet.
 
-## 8 · MCP: the live demo — 6.5'
+## 8 · Wrap — 1'
 
-The first time the whole authorization-code flow is seen end to end. One continuous, scripted demo: no step skipped, but no real servers. Each request and
-response is abridged to the parameters and headers that matter, the new one highlighted;
-PKCE values, the RSA key and the JWT signature are real, computed once and saved in
-`data/mcpDemo.ts`. One slide, one click per step (`<McpDemo :step="$clicks + 1" />`). One request per click. As in
-Botify's real app, `/oauth/authorize` is login-gated: the AS redirects to `/signin/` first and
-only fetches the client's CIMD document when it validates the request after login. Layout: "What Bob sees"
-(the agent's window or his browser) top left, the network log below it (every request,
-whoever sends it), the selected request/response on the right. Each log line is tagged with
-its spec. The demo signs tokens with RS256 (real Botify uses HS256) so the MCP server has a
-JWKS to fetch.
-
-Actors: Bob, his browser, the **agent**: Claude Code (MCP client, public, loopback redirect),
-`claude.ai` hosting its real CIMD document (fetched 2026-11-27, no `logo_uri`), the Botify **MCP server** (RS, `mcp.botify.com`),
-the Botify **AS** (`app.botify.com`). Hosts, scope and metadata are Botify's real public ones.
-
-Shortcuts we still take: Bob's login is pre-filled; the agent's "brain" is a scripted
-tool call, not an LLM.
-
-**8.1 — Zero configuration**
-- Screen: Bob pastes `https://mcp.botify.com/` into the agent. Empty log.
-- Explain: the agent knows a URL and nothing else: no `client_id`, no endpoints, no
-  pre-arrangement. Everything from the last 30 minutes is how it gets from here to a token.
-
-**8.2 — `401` tells where to go**
-- Screen: `POST https://mcp.botify.com/` (`initialize`) without a token → `401` +
-  `WWW-Authenticate: Bearer scope="read_write", resource_metadata="https://mcp.botify.com/.well-known/oauth-protected-resource"`.
-- Explain: the server says "you need a token, and here's where to learn how to get one".
-
-**8.3 — Protected Resource Metadata**
-- Screen: `GET https://mcp.botify.com/.well-known/oauth-protected-resource` →
-  `{ "resource": "https://mcp.botify.com/", "authorization_servers": ["https://app.botify.com/"],
-  "scopes_supported": ["read_write"] }`.
-- Explain: RFC 9728 (7.3). The API publishes which AS it trusts. The RS and AS can be
-  different services, even different companies.
-
-**8.4 — AS metadata**
-- Screen: `GET https://app.botify.com/.well-known/oauth-authorization-server` → `issuer`,
-  `authorization_endpoint: …/oauth/authorize`, `token_endpoint: …/oauth/token/`,
-  `code_challenge_methods_supported: ["S256"]`, `client_id_metadata_document_supported: true`,
-  `registration_endpoint`.
-- Explain: discovery again (5.3), RFC 8414 flavour. The agent checks that `issuer` matches the
-  URL it came from, then knows the endpoints, and that this AS accepts CIMD, so no
-  registration step is needed (a `registration_endpoint` is there too, for clients that only
-  do DCR). `jwks_uri` is there: the MCP server will need it in 8.11.
-
-**8.5 — The agent prepares**
-- Screen: agent's local state: `code_verifier`, `code_challenge`; its `client_id` is
-  `https://claude.ai/oauth/claude-code-client-metadata`.
-- Explain: PKCE (3.2), generated per attempt. Nothing has left the agent yet.
-
-**8.6 — To `/authorize`, through the browser**
-- Screen: browser opens `https://app.botify.com/oauth/authorize?response_type=code&client_id=https://claude.ai/oauth/claude-code-client-metadata&redirect_uri=…&code_challenge=…&code_challenge_method=S256&scope=read_write&resource=https://mcp.botify.com/`.
-- Explain: the front channel (2.4). New here: `resource` (RFC 8707) names the server the token
-  is for, so its `aud` will be the MCP server.
-
-**8.7 — The AS fetches the client's identity**
-- Screen: AS → `GET https://claude.ai/oauth/claude-code-client-metadata` → `client_id`, `client_name`,
-  `redirect_uris`, `logo_uri`. Checks light up: `client_id` in the document equals the URL;
-  requested `redirect_uri` is listed.
-- Explain: CIMD (7.5). The only time the AS calls out (2.4), and to a public document, not to
-  the agent. Trust is anchored in whoever controls `claude.ai`. The MCP spec prefers CIMD
-  and now marks DCR as deprecated, kept only for older servers.
-
-**8.8 — Login and consent**
-- Screen: Botify login (pre-filled), then consent: "*Agent* wants to connect to your Botify
-  account", name and logo from the CIMD document, and under the name the verified domain
-  `claude.ai`, prominent.
-- Explain: the consent screen shows a domain the AS verified, not a self-asserted name (the
-  DCR weakness of 7.4).
-
-**8.9 — Code back**
-- Screen: `302` → `redirect_uri?code=…`.
-- Explain: the code comes back through the browser (2.4).
-
-**8.10 — Code → token**
-- Screen: `POST https://app.botify.com/oauth/token/` with `grant_type=authorization_code`, `code`, `code_verifier`,
-  `client_id` (URL), `resource`; no client secret, no `redirect_uri` (an OAuth 2.0 check PKCE
-  makes redundant). Response: `access_token`, `token_type`. Optional fields the story doesn't
-  use are left out throughout the demo.
-- Explain: public client (7.1): no secret, PKCE carries the proof (3.2, 3.3).
-
-**8.11 — ⌨ Decode the access token, the MCP server validates it**
-- Screen: decoded token: header `alg: RS256`, `kid`; claims `iss = https://app.botify.com/`, `sub`,
-  `aud = https://mcp.botify.com/`, `client_id`, `scope = read_write`, `exp`. Then retry
-  `POST https://mcp.botify.com/` with `Authorization: Bearer …`; the MCP server fetches the
-  AS's JWKS, checks the RS256 signature with key `kid`, then `iss`, `aud`, `exp`, `scope` →
-  `200` `initialize`, then `tools/list`.
-- Explain: the agent itself doesn't need to read the token (courier, 5.4); we peek for the
-  demo. Note `aud`: thanks to `resource`, it's bound to this MCP server only. The MCP server
-  is an ordinary resource server (4.4): a token for any other audience, even from the same AS,
-  is rejected. It only holds the public key, so it can check tokens but never mint them.
-
-**8.12 — The whole picture** (same click as `tools/list`, the demo's last)
-- Screen: the full network log; no spec list.
-- Explain (said aloud): nothing MCP-specific was invented: MCP is a profile choosing which existing RFCs to
-  require. Our MCP server works like any compliant one, and these pieces apply to any API
-  that wants unknown clients to connect.
-
-## 9 · Wrap — 1'
-
-**9.1 — Thank you** (single slide)
+**8.1 — Thank you** (single slide)
 - Screen: kicker "Thank you!", title "Happy to take questions… later!". The concept checklist,
-  every item ticked, plus JWT, OpenID Connect and CIMD; below it the timeline, whose orbs
+  every item ticked, plus PKCE, JWT, OpenID Connect and CIMD; below it the timeline, whose orbs
   light up one by one in date order (JWT · JWKS dated 2010, its first drafts).
 - Explain: no Q&A in the room; invite people to come and talk afterwards.
 
@@ -570,6 +469,11 @@ tool call, not an LLM.
     Joachim. Botify also has a custom `/profile` (`/me`-style) endpoint; not used in the demo.
 
 ## Reserve beats (cut for time)
+
+**MCP live demo** *(was §8, cut 2026-11-28 for time)*
+- One slide replaying a full Claude Code → Botify MCP connection request by request (401, PRM,
+  AS metadata, CIMD, PKCE, consent, token with `resource`, JWKS, `tools/list`). Its storyboard,
+  `McpDemo.vue`, `data/mcpFlow.ts` and `data/mcpDemo.ts` are in git history before the cut.
 
 **Graveyard** *(was 3.11; no time for dead grants)*
 - Screen: two tombstones: *Implicit* (`response_type=token`, token in the URL) and *Password*

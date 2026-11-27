@@ -1,6 +1,6 @@
 # OAuth talk
 
-Slidev deck for a 45-minute talk on OAuth, from the password anti-pattern to MCP.
+Slidev deck for a 45-minute talk on OAuth, from the password anti-pattern to clients that were never introduced.
 
 ```sh
 npm install

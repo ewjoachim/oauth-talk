@@ -61,7 +61,6 @@ clicks: 2
 [click]
 - JWKS
 - No prior deal
-- MCP later
 -->
 
 ---
