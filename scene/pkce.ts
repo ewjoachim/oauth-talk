@@ -13,7 +13,7 @@ const AT_VISITSTATS = { x: 1840, y: 556 };
 const STACK = 56;
 
 const KEPT = { x: 130, verifier: 765, challenge: 865 };
-const RETURNED_CODE = { x: 410, y: 935 };
+const RETURNED_CODE = { x: 410, y: KEPT.verifier };
 const VS = { x: 1610, verifier: KEPT.verifier, challenge: KEPT.challenge };
 const ISSUED = { x: 1890, y: VS.challenge };
 const REDEEMED = { x: ISSUED.x, y: VS.verifier };
