@@ -1,17 +1,20 @@
 <script setup lang="ts">
 import { useSlideContext } from "@slidev/client";
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
+import { TIMELINE } from "../data/timeline";
 
 const { $clicks } = useSlideContext();
 
 const STAGE_BY_CLICK = [0, 1, 1, 2, 2, 2, 2, 2, 2, 3, 4, 5];
 const stage = computed(() => STAGE_BY_CLICK[Math.min($clicks.value, STAGE_BY_CLICK.length - 1)]);
 
-const reached = computed(() => {
-  if ($clicks.value >= 9) return 3;
-  if ($clicks.value >= 8) return 2;
-  if ($clicks.value >= 2) return 1;
-  return 0;
+const position = (name: string) => TIMELINE.findIndex((entry) => entry.name === name);
+
+const lit = computed(() => {
+  if ($clicks.value >= 9) return ["OAuth 1.0", "OAuth 1.0a", "OAuth 2.0"].map(position);
+  if ($clicks.value >= 8) return ["OAuth 1.0", "OAuth 1.0a"].map(position);
+  if ($clicks.value >= 2) return ["OAuth 1.0"].map(position);
+  return [];
 });
 
 const GOOGLE = ["#4285f4", "#ea4335", "#fbbc05", "#4285f4", "#34a853", "#ea4335"];
@@ -177,7 +180,7 @@ Authorization: OAuth oauth_token="ad180jjd733klru7",
       <ConceptTrack v-if="stage >= 4" current="none" />
     </Transition>
     <div class="timeline-dock" :class="{ focus: stage === 5 }">
-      <SpecTimeline :reached="reached" :future="stage === 5" />
+      <SpecTimeline :lit="lit" :future="stage === 5" />
     </div>
   </div>
 </template>

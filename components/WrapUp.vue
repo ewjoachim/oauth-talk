@@ -15,7 +15,7 @@ const ITEMS = [...CONCEPTS, { key: "jwt", label: "JWT" }, { key: "oidc", label: 
     </li>
   </ol>
   <div class="timeline-dock">
-    <SpecTimeline :reached="TIMELINE.length" />
+    <SpecTimeline :lit="TIMELINE.map((_, i) => i)" />
   </div>
 </template>
 

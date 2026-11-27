@@ -7,20 +7,13 @@ const props = defineProps<{ arriving: string; lit?: string[] }>();
 
 const position = (name: string) => TIMELINE.findIndex((entry) => entry.name === name);
 const index = position(props.arriving);
-const lit = (props.lit ?? []).map(position);
+const before = ["OAuth 1.0", "OAuth 1.0a", "OAuth 2.0", ...(props.lit ?? [])].map(position);
 
-const ORIGINS = 3;
 const ARRIVED_AFTER_MS = 1400;
-
-function unbroken(withArriving: boolean) {
-  let n = 0;
-  while (n < ORIGINS || lit.includes(n) || (withArriving && n === index)) n++;
-  return n;
-}
 
 const active = useIsSlideActive();
 const play = ref(false);
-const reached = ref(unbroken(false));
+const shown = ref(before);
 let arrival: ReturnType<typeof setTimeout> | undefined;
 
 watch(
@@ -29,9 +22,9 @@ watch(
     if (!now) return;
     clearTimeout(arrival);
     play.value = false;
-    reached.value = unbroken(false);
+    shown.value = before;
     requestAnimationFrame(() => requestAnimationFrame(() => (play.value = true)));
-    arrival = setTimeout(() => (reached.value = unbroken(true)), ARRIVED_AFTER_MS);
+    arrival = setTimeout(() => (shown.value = [...before, index]), ARRIVED_AFTER_MS);
   },
   { immediate: true },
 );
@@ -40,7 +33,7 @@ watch(
 <template>
   <SlideTitle kicker="2012 → today" title="The road ahead" />
   <div class="timeline-dock">
-    <SpecTimeline :reached="reached" :lit="lit" future :arriving="index" :play="play" />
+    <SpecTimeline :lit="shown" future :arriving="index" :play="play" />
   </div>
 </template>
 

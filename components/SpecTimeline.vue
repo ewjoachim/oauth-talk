@@ -2,19 +2,18 @@
 import { computed } from "vue";
 import { TIMELINE } from "../data/timeline";
 
-const props = defineProps<{ reached: number; lit?: number[]; future?: boolean; questions?: boolean; arriving?: number; play?: boolean }>();
+const props = defineProps<{ lit: number[]; future?: boolean; questions?: boolean; arriving?: number; play?: boolean }>();
 
-const progress = computed(() => {
-  if (props.reached <= 1) return 0;
-  return (props.reached - 1) / (TIMELINE.length - 1);
-});
+const last = computed(() => Math.max(-1, ...props.lit));
+
+const progress = computed(() => Math.max(0, last.value) / (TIMELINE.length - 1));
 
 const label = (name: string) => name.replaceAll(" · ", "\u00a0· ");
 
 function state(i: number) {
   if (i === props.arriving) return "arriving";
-  if (i < props.reached || props.lit?.includes(i)) return "lit";
-  return props.future ? "ghost" : "hidden";
+  if (props.lit.includes(i)) return "lit";
+  return props.future || i < last.value ? "ghost" : "hidden";
 }
 </script>
 
