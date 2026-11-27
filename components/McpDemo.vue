@@ -99,8 +99,7 @@ const NOTE: Record<string, string> = {
           <pre class="token"><span class="jwt-header">{{ MCP.segments.header.slice(0, 18) }}…</span>.<span class="jwt-payload">{{ MCP.segments.payload.slice(0, 18) }}…</span>.<span class="jwt-signature">{{ MCP.segments.signature.slice(0, 18) }}…</span></pre>
           <pre class="jwt-header">{{ show(DECODED.header).replaceAll(",", ", ") }}</pre>
           <pre class="claims"><span v-for="[key, value] in Object.entries(DECODED.payload)" :key="key" class="line" :class="{ hi: key === 'aud' }"><span class="key">"{{ key }}"</span>: {{ show(value) }}<span v-if="NOTE[key]" class="note">  ← {{ NOTE[key] }}</span></span></pre>
-          <p class="aside">Signed with Botify's private key: anyone can check it with the JWKS.</p>
-        </template>
+          </template>
 
         <template v-else-if="selected">
           <header>
