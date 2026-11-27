@@ -142,7 +142,7 @@ Authorization: OAuth oauth_token="ad180jjd733klru7",
 
         <section v-else-if="stage === 3" key="oauth2" class="oauth2">
           <div class="kicker">&nbsp;</div>
-          <h2>OAuth 2.0: simpler, so it won</h2>
+          <h2>OAuth 2.0</h2>
           <div class="diff">
             <div class="swap">
               <div class="dropped">
