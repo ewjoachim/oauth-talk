@@ -152,7 +152,7 @@ export const EXCHANGES: Exchange[] = [
     url: "https://app.botify.com/signin/",
     status: "302",
     at: 8,
-    request: ["POST https://app.botify.com/signin/", "", "email=bob@botify.com&password=**hunter2**", "&next=/oauth/authorize?response_type=code…"],
+    request: ["POST https://app.botify.com/signin/", "", "email=bob@botify.com&password=hunter2", "&next=/oauth/authorize?response_type=code…"],
     response: ["302 Found", "Set-Cookie: session=…", "Location: /oauth/authorize?response_type=code…"],
   },
   {
