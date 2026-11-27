@@ -43,7 +43,8 @@ const NOTE: Record<string, string> = {
     <div class="left">
       <section class="screen">
         <header>What Bob sees</header>
-        <div v-if="browser" class="window">
+        <Transition name="swap" mode="out-in">
+        <div v-if="browser" :key="browser.page" class="window">
           <div class="bar"><i /><i /><i /><span>{{ browser.url }}</span></div>
           <div v-if="browser.page === 'loading'" class="page center"><span class="spinner" /></div>
           <div v-else-if="browser.page === 'login'" class="page login">
@@ -63,28 +64,31 @@ const NOTE: Record<string, string> = {
           </div>
           <div v-else class="page center connected">✓ Connected to Botify. You can close this tab.</div>
         </div>
-        <div v-else class="window agent">
+        <div v-else key="agent" class="window agent">
           <div class="bar"><i /><i /><i /><span class="app"><AgentLogo class="logo small" />Agent</span></div>
           <div class="chat">
-            <div v-for="(line, i) in chat" :key="i" class="msg" :class="line.who">{{ line.text }}</div>
+            <div v-for="line in chat" :key="line.text" class="msg" :class="[line.who, { fresh: line.at === step }]">{{ line.text }}</div>
           </div>
         </div>
+        </Transition>
       </section>
 
       <section class="log">
         <header>Network</header>
         <div v-if="!rows.length" class="empty">No requests yet</div>
-        <div v-for="e in rows" :key="e.id" class="row" :class="{ selected: e.id === selected?.id, local: e.method === '—' }">
+        <div v-for="e in rows" :key="e.id" class="row" :class="{ selected: e.id === selected?.id, local: e.method === '—', fresh: e.at === step }">
           <span class="from"><RoleChip :role="ROLE[e.from]" />{{ SHORT[e.from] }}</span>
           <span class="method">{{ e.method }}</span>
           <span class="url">{{ bare(e.url) }}</span>
-          <span class="status" :class="statusClass(e)">{{ done(e) ? e.status : "⋯" }}</span>
+          <span class="status" :class="[statusClass(e), { fresh: e.doneAt === step }]">{{ done(e) ? e.status : "⋯" }}</span>
           <span class="tag">{{ e.tag }}</span>
         </div>
       </section>
     </div>
 
     <section class="detail">
+      <Transition name="swap" mode="out-in">
+      <div :key="step">
       <template v-if="current.view === 'config'">
         <header>Agent configuration</header>
         <pre><span v-for="(line, i) in CONFIG" :key="i" class="line"><span v-for="(p, j) in parts(line)" :key="j" :class="{ hi: p.hi }">{{ p.text }}</span></span></pre>
@@ -131,6 +135,8 @@ const NOTE: Record<string, string> = {
           <li v-for="check in selected.checks" :key="check"><span class="ok">✓</span>{{ check }}</li>
         </ul>
       </template>
+      </div>
+      </Transition>
     </section>
   </div>
 </template>
@@ -172,7 +178,11 @@ section > header {
   color: var(--accent-soft);
 }
 
-.detail > header {
+.detail header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
   text-transform: none;
   letter-spacing: 0;
   font-family: var(--font-body);
@@ -181,7 +191,7 @@ section > header {
   color: var(--text);
 }
 
-.detail > header :deep(.role-chip),
+.detail header :deep(.role-chip),
 .row :deep(.role-chip) {
   padding: 0;
   background: none;
@@ -460,7 +470,7 @@ section > header {
   display: none;
 }
 
-.detail > header .tag {
+.detail header .tag {
   margin-left: auto;
   font-family: var(--font-mono);
   font-weight: 400;
@@ -558,6 +568,20 @@ pre {
   font-family: var(--font-body);
   font-size: 19px;
   color: var(--muted);
+}
+
+.fresh {
+  animation: arrive 0.4s ease both;
+}
+
+.swap-enter-active,
+.swap-leave-active {
+  transition: opacity 0.25s ease;
+}
+
+.swap-enter-from,
+.swap-leave-to {
+  opacity: 0;
 }
 
 @keyframes arrive {
