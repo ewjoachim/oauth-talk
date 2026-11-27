@@ -166,7 +166,17 @@ export const EXCHANGES: Exchange[] = [
     status: "200",
     at: 10,
     doneAt: 12,
-    request: ["GET https://app.botify.com/oauth/authorize?response_type=code…", "Cookie: **session=…**"],
+    request: [
+      "GET https://app.botify.com/oauth/authorize",
+      "  ?response_type=code",
+      `  &client_id=${CLIENT_ID}`,
+      `  &redirect_uri=${REDIRECT}`,
+      "  &scope=read_write",
+      `  &code_challenge=${MCP.challenge}`,
+      "  &code_challenge_method=S256",
+      `  &resource=${MCP_URL}`,
+      "Cookie: **session=…**",
+    ],
     response: ["200 OK", "", "(consent page: Claude Code · claude.ai · read_write)"],
   },
   {
