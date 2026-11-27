@@ -29,7 +29,7 @@ clicks: 2
 
 ---
 layout: full
-clicks: 2
+clicks: 1
 ---
 
 <ClientRegistration />
@@ -44,8 +44,6 @@ clicks: 2
 - client_secret
 - Redirect URI
 - By hand
-
-[click]
 - Exact URI only
 -->
 

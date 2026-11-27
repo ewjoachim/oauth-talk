@@ -37,16 +37,6 @@ onUnmounted(() => clearTimeout(release));
           </div>
         </div>
 
-        <div class="attempts reveal" :class="{ on: $clicks >= 2 }">
-          <div class="attempt ok">
-            <span class="mark">✓</span>
-            <code>redirect_uri=https://app.botify.example/cb</code>
-          </div>
-          <div class="attempt ko">
-            <span class="mark">✕</span>
-            <code>redirect_uri=https://evil.example/cb</code>
-          </div>
-        </div>
 
       </div>
       <div class="form" :class="{ centered: $clicks === 0 || registering }">
@@ -98,8 +88,7 @@ h2 {
 }
 
 .form,
-.credentials,
-.attempts {
+.credentials {
   transition:
     translate 0.8s cubic-bezier(0.65, 0, 0.35, 1),
     opacity 0.5s ease;
@@ -216,54 +205,13 @@ label {
 
 
 
-.attempts {
-  display: grid;
-  gap: 18px;
-}
 
-.attempt {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  font-size: 25px;
-}
 
-.attempt code {
-  padding: 0;
-  background: none;
-  font-family: var(--font-mono);
-  font-size: 25px;
-}
 
-.mark {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  font-weight: 700;
-}
 
-.ok .mark {
-  background: rgba(153, 235, 71, 0.15);
-  color: var(--back);
-}
 
-.ok code {
-  color: var(--text);
-}
 
-.ko .mark {
-  background: rgba(255, 92, 122, 0.15);
-  color: var(--danger);
-}
 
-.ko code {
-  color: var(--danger);
-  text-decoration: line-through;
-  text-decoration-thickness: 3px;
-}
 
 .sticker {
   position: absolute;
