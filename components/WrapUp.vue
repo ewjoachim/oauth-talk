@@ -6,7 +6,7 @@ const ITEMS = [...CONCEPTS, { key: "jwt", label: "JWT" }, { key: "oidc", label: 
 </script>
 
 <template>
-  <SlideTitle kicker="Thank you!" title="Happy to take questions… later" />
+  <SlideTitle kicker="Thank you!" title="Happy to take questions… later!" />
   <ol class="checklist">
     <li v-for="(item, i) in ITEMS" :key="item.key" :style="{ '--i': i }">
       <span class="mark" aria-hidden="true">✓</span>
