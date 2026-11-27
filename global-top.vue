@@ -24,8 +24,31 @@ watch(currentSlideNo, (slide, previous) => {
 
 const now = ref(Date.now());
 let tick: ReturnType<typeof setInterval> | undefined;
-onMounted(() => (tick = setInterval(() => (now.value = Date.now()), 1000)));
-onUnmounted(() => clearInterval(tick));
+
+function shiftTimer(event: KeyboardEvent) {
+  if (event.code !== "KeyT" || event.metaKey || event.ctrlKey || event.altKey) return;
+  if (event.target instanceof HTMLElement && event.target.closest("input, textarea, [contenteditable]")) return;
+  const timer = sharedState.timer;
+  const at = Date.now();
+  const paused = timer.status === "running" ? undefined : timer.status === "paused" ? timer.pausedAt : at;
+  const elapsed = (paused ?? at) - (timer.status === "stopped" ? at : timer.startedAt);
+  const shifted = Math.max(0, elapsed + (event.shiftKey ? -60_000 : 60_000));
+  sharedState.timer = {
+    ...timer,
+    status: paused === undefined ? "running" : "paused",
+    startedAt: (paused ?? at) - shifted,
+    pausedAt: paused ?? 0,
+  };
+}
+
+onMounted(() => {
+  tick = setInterval(() => (now.value = Date.now()), 1000);
+  window.addEventListener("keydown", shiftTimer);
+});
+onUnmounted(() => {
+  clearInterval(tick);
+  window.removeEventListener("keydown", shiftTimer);
+});
 
 const expected = computed(() => {
   const timer = sharedState.timer;
