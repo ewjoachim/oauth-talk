@@ -87,6 +87,10 @@ const EXAMPLES = ["Mobile app", "Desktop app", "CLI"];
 }
 
 
+.key {
+  justify-self: end;
+}
+
 .value {
   color: var(--text);
   white-space: nowrap;

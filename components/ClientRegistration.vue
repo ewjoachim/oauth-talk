@@ -188,6 +188,10 @@ label {
   display: contents;
 }
 
+.key {
+  justify-self: end;
+}
+
 
 .value {
   color: var(--text);
