@@ -34,9 +34,9 @@ const at = computed(() => (props.current === "done" ? CONCEPTS.length : CONCEPTS
   padding: 0;
   list-style: none;
   display: flex;
-  gap: 20px;
+  gap: 26px;
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 20px;
   color: var(--border);
 }
 
@@ -69,11 +69,11 @@ li:not(.done):not(.current) .shapes {
 .mark {
   display: grid;
   place-items: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 5px;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
   border: 2px solid currentColor;
-  font-size: 13px;
+  font-size: 17px;
   line-height: 1;
 }
 
