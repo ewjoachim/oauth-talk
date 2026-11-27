@@ -341,14 +341,14 @@ clicks: 2
 
 <!--
 - Botify: confidential
-- Secret + verifier
+- Server keeps the secret
 
 [click]
-- Verifier is enough
-- Drop the secret
+- Public client
+- No secret: PKCE instead
+- Loopback redirect
 
 [click]
-- Public clients
 - Mobile, desktop, CLI
 - Can't keep a secret
 -->

@@ -215,9 +215,10 @@ which came in 2015.
   enforced, the BCP lets PKCE do that job.
 
 **2.10 — No secret needed** (kicker: Confidential and public clients)
-- Screen: ■ Botify, tagged *confidential*, sends `POST /token` with code, `code_verifier` (PKCE
-  pill), `client_id` and `client_secret`. The secret line is struck out: the request still
-  works. Then three *public* clients (mobile app, desktop app, CLI), each with the PKCE pill.
+- Screen: two registration boxes like 2.2's. Left: ■ Botify, *confidential*: `client_id`,
+  `client_secret` (back channel only), `redirect_uri`. Right: ■ Botify CLI, *public*: same
+  fields, but `client_secret` struck out ("none") with the PKCE pill in its place, and a loopback
+  `redirect_uri`. Then examples of public clients: mobile app, desktop app, CLI.
 - Explain: a public client can still do the whole flow. Without a secret, a stolen refresh
   token works for anyone, so public clients need rotation (or tokens bound to the client's
   key). Sets up MCP: agents are public clients.

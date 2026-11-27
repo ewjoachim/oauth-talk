@@ -3,29 +3,41 @@ import { useSlideContext } from "@slidev/client";
 
 const { $clicks } = useSlideContext();
 
-const PUBLIC = ["Mobile app", "Desktop app", "CLI"];
+const EXAMPLES = ["Mobile app", "Desktop app", "CLI"];
 </script>
 
 <template>
   <div class="no-secret">
-    <section class="request">
+    <section class="side">
       <div class="who">
         <RoleChip role="client">Botify</RoleChip>
         <TermPill color="var(--back)">confidential</TermPill>
       </div>
-      <pre><span class="method">POST</span> /token
-grant_type=authorization_code
-&amp;code=<span class="code">SplxlOBeZQQY…</span>
-&amp;code_verifier=<span class="verifier">dBjftJeZ4CVP…</span>  <PkcePill class="small" />
-&amp;client_id=<span class="client">botify</span>
-<span class="secret" :class="{ gone: $clicks >= 1 }">&amp;client_secret=<span class="client">s3cr3t-••••</span></span></pre>
+      <div class="credentials">
+        <span class="key">client_id</span>
+        <span class="value">botify</span>
+        <span class="key">client_secret</span>
+        <span class="value">s3cr3t-<span class="masked">••••••</span> <span class="tag back">back channel only</span></span>
+        <span class="key">redirect_uri</span>
+        <span class="value">https://app.botify.example/cb</span>
+      </div>
     </section>
 
-    <section class="public fade" :class="{ on: $clicks >= 2 }">
-      <div v-for="name in PUBLIC" :key="name" class="card">
-        <RoleChip role="client">{{ name }}</RoleChip>
+    <section class="side fade" :class="{ on: $clicks >= 1 }">
+      <div class="who">
+        <RoleChip role="client">Botify CLI</RoleChip>
         <TermPill color="var(--accent-pale)">public</TermPill>
-        <PkcePill />
+      </div>
+      <div class="credentials">
+        <span class="key">client_id</span>
+        <span class="value">botify-cli</span>
+        <span class="key gone">client_secret</span>
+        <span class="value"><span class="gone">none</span> <PkcePill class="tag" /></span>
+        <span class="key">redirect_uri</span>
+        <span class="value">http://127.0.0.1/cb</span>
+      </div>
+      <div class="examples fade" :class="{ on: $clicks >= 2 }">
+        <RoleChip v-for="name in EXAMPLES" :key="name" role="client">{{ name }}</RoleChip>
       </div>
     </section>
   </div>
@@ -34,17 +46,16 @@ grant_type=authorization_code
 <style scoped>
 .no-secret {
   position: absolute;
-  inset: 260px 120px 160px;
+  inset: 270px 120px 120px;
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 100px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 60px;
   align-items: start;
-  align-content: center;
 }
 
-.request {
+.side {
   display: grid;
-  gap: 22px;
+  gap: 24px;
   justify-items: start;
 }
 
@@ -52,85 +63,75 @@ grant_type=authorization_code
   display: flex;
   align-items: center;
   gap: 18px;
-  font-size: 36px;
+  font-size: 34px;
   font-weight: 600;
 }
 
 .who :deep(.term-pill) {
-  font-size: 28px;
+  font-size: 26px;
 }
 
-pre {
-  margin: 0;
-  padding: 24px 32px;
-  border-radius: 18px;
-  background: var(--surface-2);
+.credentials {
+  justify-self: stretch;
+  padding: 30px 36px;
+  border-radius: 22px;
   border: 2px solid var(--border);
+  background: var(--surface);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 24px 24px;
   font-family: var(--font-mono);
-  font-size: 32px;
-  line-height: 1.6;
+  font-size: 26px;
+}
+
+.key {
+  color: var(--muted);
+}
+
+.value {
   color: var(--text);
+  white-space: nowrap;
 }
 
-pre :deep(.term-pill.small) {
-  font-size: 24px;
-  vertical-align: middle;
+.masked {
+  letter-spacing: 0.1em;
+  color: var(--muted);
 }
 
-.method {
-  font-weight: 700;
+.gone {
+  text-decoration: line-through;
+  text-decoration-color: var(--danger);
+  text-decoration-thickness: 3px;
+  opacity: 0.45;
 }
 
-.code {
-  color: var(--front);
+.tag {
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
-.verifier {
+.tag.back {
+  background: rgba(153, 235, 71, 0.15);
   color: var(--back);
 }
 
-.client {
-  color: var(--role-client);
+.credentials :deep(.term-pill.tag) {
+  font-family: var(--font-body);
+  font-size: 20px;
 }
 
-.secret {
-  text-decoration-line: line-through;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 3px;
-  transition:
-    text-decoration-color 0.4s ease,
-    opacity 0.5s ease 0.5s;
-}
-
-.secret.gone {
-  text-decoration-color: var(--danger);
-  opacity: 0.3;
-}
-
-.public {
-  display: grid;
-  gap: 30px;
-  padding-top: 90px;
-}
-
-.card {
+.examples {
   display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 26px 32px;
-  border: 2px solid var(--border);
-  border-radius: 20px;
-  background: var(--surface);
-  font-size: 36px;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+  font-size: 30px;
   font-weight: 600;
-}
-
-.card :deep(.role-chip) {
-  margin-right: auto;
-}
-
-.card :deep(.term-pill) {
-  font-size: 28px;
 }
 
 .fade {
