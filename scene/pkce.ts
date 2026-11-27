@@ -235,8 +235,8 @@ const bubbleBeats: Beat<CoreCtx>[] = [
     },
   },
   { id: "yeah", run: ({ world }, instant) => say(world, "bob-says", "Yeah?", instant) },
-  { id: "click-that", run: ({ world }, instant) => say(world, "attacker-says", "click that", instant) },
-  { id: "ok", run: ({ world }, instant) => say(world, "bob-says", "ok", instant) },
+  { id: "click-that", run: ({ world }, instant) => say(world, "attacker-says", "Click that", instant) },
+  { id: "ok", run: ({ world }, instant) => say(world, "bob-says", "Ok", instant) },
 ];
 
 const STOLEN_TOKEN = { x: KEPT.x, y: KEPT.verifier };
