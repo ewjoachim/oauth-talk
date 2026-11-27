@@ -17,7 +17,7 @@ defineProps<{ role: "user" | "client" | "as" | "api" }>();
 <style scoped>
 .role-chip {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: 0.4em;
   padding: 0.1em 0.6em 0.1em 0.4em;
   border-radius: 999px;
@@ -32,6 +32,7 @@ defineProps<{ role: "user" | "client" | "as" | "api" }>();
 }
 
 svg {
+  align-self: center;
   width: 1.1em;
   height: 1.1em;
   flex: none;
