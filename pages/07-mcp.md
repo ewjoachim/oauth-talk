@@ -53,7 +53,6 @@ clicks: 12
 
 [click]
 - 302 → loopback
-- state check
 - iss: mix-up
 
 [click]
