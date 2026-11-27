@@ -281,7 +281,7 @@ rely on most at Botify.
   endpoint and field names: N buttons, N integrations. And the access token itself says "may
   read visits", not "this is Bob, for you, logged in just now".
 
-**5.2 — A signed identity statement**
+**5.2 — A standardized signed identity statement**
 - Screen: the ID token as a sentence: "*VisitStats* (`iss`) says *user 42* (`sub`), *for
   Botify* (`aud`), *until 10:36* (`exp`)", signed. Timeline: 2014.
 - Explain: the OpenID Foundation (not IETF, hence no RFC numbers) standardises identity as a
