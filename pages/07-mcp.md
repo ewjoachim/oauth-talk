@@ -8,7 +8,7 @@ layout: full
 layout: full
 ---
 
-<SlideTitle kicker="MCP · step 1 of 13" title="Zero configuration" />
+<SlideTitle kicker="MCP" title="Zero configuration" />
 <McpDemo :step="1" />
 
 <!--
@@ -21,7 +21,7 @@ layout: full
 layout: full
 ---
 
-<SlideTitle kicker="MCP · step 2 of 13" title="401 tells where to go" />
+<SlideTitle kicker="MCP" title="401 tells where to go" />
 <McpDemo :step="2" />
 
 <!--
@@ -33,7 +33,7 @@ layout: full
 layout: full
 ---
 
-<SlideTitle kicker="MCP · step 3 of 13" title="Protected Resource Metadata" />
+<SlideTitle kicker="MCP" title="Protected Resource Metadata" />
 <McpDemo :step="3" />
 
 <!--
@@ -46,7 +46,7 @@ layout: full
 layout: full
 ---
 
-<SlideTitle kicker="MCP · step 4 of 13" title="Authorization server metadata" />
+<SlideTitle kicker="MCP" title="Authorization server metadata" />
 <McpDemo :step="4" />
 
 <!--
@@ -60,7 +60,7 @@ layout: full
 layout: full
 ---
 
-<SlideTitle kicker="MCP · step 5 of 13" title="The agent prepares" />
+<SlideTitle kicker="MCP" title="The agent prepares" />
 <McpDemo :step="5" />
 
 <!--
@@ -73,7 +73,7 @@ layout: full
 layout: full
 ---
 
-<SlideTitle kicker="MCP · step 6 of 13" title="To /authorize, through the browser" />
+<SlideTitle kicker="MCP" title="To /authorize, through the browser" />
 <McpDemo :step="6" />
 
 <!--
@@ -86,7 +86,7 @@ layout: full
 layout: full
 ---
 
-<SlideTitle kicker="MCP · step 7 of 13" title="The AS fetches the client's identity" />
+<SlideTitle kicker="MCP" title="The AS fetches the client's identity" />
 <McpDemo :step="7" />
 
 <!--
@@ -99,7 +99,7 @@ layout: full
 layout: full
 ---
 
-<SlideTitle kicker="MCP · step 8 of 13" title="Login and consent" />
+<SlideTitle kicker="MCP" title="Login and consent" />
 <McpDemo :step="8" />
 
 <!--
@@ -112,7 +112,7 @@ layout: full
 layout: full
 ---
 
-<SlideTitle kicker="MCP · step 9 of 13" title="Code back" />
+<SlideTitle kicker="MCP" title="Code back" />
 <McpDemo :step="9" />
 
 <!--
@@ -125,7 +125,7 @@ layout: full
 layout: full
 ---
 
-<SlideTitle kicker="MCP · step 10 of 13" title="Code → token" />
+<SlideTitle kicker="MCP" title="Code → token" />
 <McpDemo :step="10" />
 
 <!--
@@ -138,7 +138,7 @@ layout: full
 layout: full
 ---
 
-<SlideTitle kicker="MCP · step 11 of 13" title="Decode the access token" />
+<SlideTitle kicker="MCP" title="Decode the access token" />
 <McpDemo :step="11" />
 
 <!--
@@ -151,7 +151,7 @@ layout: full
 layout: full
 ---
 
-<SlideTitle kicker="MCP · step 12 of 13" title="The MCP server checks it" />
+<SlideTitle kicker="MCP" title="The MCP server checks it" />
 <McpDemo :step="12" />
 
 <!--
@@ -165,7 +165,7 @@ layout: full
 layout: full
 ---
 
-<SlideTitle kicker="MCP · step 13 of 13" title="The whole picture" />
+<SlideTitle kicker="MCP" title="The whole picture" />
 <McpDemo :step="13" />
 
 <!--
