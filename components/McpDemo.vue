@@ -48,7 +48,7 @@ const NOTE: Record<string, string> = {
           <div v-else-if="browser.page === 'login'" class="page login">
             <div class="brand">botify</div>
             <div class="field">bob@botify.com</div>
-            <div class="field">••••••••••</div>
+            <div class="field">•••••••</div>
             <div class="button">Sign in</div>
           </div>
           <div v-else-if="browser.page === 'consent'" class="page consent">
