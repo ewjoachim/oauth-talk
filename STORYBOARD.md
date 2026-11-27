@@ -429,10 +429,12 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
 
 The first time the whole authorization-code flow is seen end to end. One continuous, scripted demo: no step skipped, but no real servers. Each request and
 response is abridged to the parameters and headers that matter, the new one highlighted;
-PKCE values and JWT signatures are computed for real (WebCrypto). Each clicker press sends
-the next message. Layout: the Stage
-(actors and lanes) on top, the network log below, the selected request/response expanded on
-the side. Each log line is tagged with its RFC and the talk section where we saw it.
+PKCE values, the RSA key and the JWT signature are real, computed once and saved in
+`data/mcpDemo.ts`. One slide per step (`<McpDemo :step="n" />`). Layout: "What Bob sees"
+(the agent's window or his browser) top left, the network log below it (every request,
+whoever sends it), the selected request/response on the right. Each log line is tagged with
+its spec. The demo signs tokens with RS256 (real Botify uses HS256) so the MCP server has a
+JWKS to fetch.
 
 Actors: Bob, his browser, the **agent** (MCP client, public), the agent's website
 (`agent.example`, hosting its CIMD document), the Botify **MCP server** (RS, `mcp.botify.com`),
@@ -466,7 +468,7 @@ tool call, not an LLM.
 - Explain: discovery again (5.3), RFC 8414 flavour. The agent checks that `issuer` matches the
   URL it came from, then knows the endpoints, and that this AS accepts CIMD, so no
   registration step is needed (a `registration_endpoint` is there too, for clients that only
-  do DCR). Note what's *not* there: no `jwks_uri`. We'll see why in 8.11.
+  do DCR). `jwks_uri` is there: the MCP server will need it in 8.11.
 
 **8.5 — The agent prepares**
 - Screen: agent's local state: `code_verifier`, `code_challenge`; its `client_id` is
@@ -504,17 +506,15 @@ tool call, not an LLM.
 - Explain: public client (7.1): no secret, PKCE carries the proof (2.9, 2.10).
 
 **8.11 — ⌨ Decode the access token, the MCP server validates it**
-- Screen: JWT decoder: header `alg: HS256`; claims `iss = https://app.botify.com/`, `sub`,
+- Screen: decoded token: header `alg: RS256`, `kid`; claims `iss = https://app.botify.com/`, `sub`,
   `aud = https://mcp.botify.com/`, `client_id`, `scope = read_write`, `exp`. Then retry
-  `POST https://mcp.botify.com/` with `Authorization: Bearer …`; the MCP server checks the
-  HS256 signature with the secret it shares with the AS, then `iss`, `aud`, `exp`, `scope` →
+  `POST https://mcp.botify.com/` with `Authorization: Bearer …`; the MCP server fetches the
+  AS's JWKS, checks the RS256 signature with key `kid`, then `iss`, `aud`, `exp`, `scope` →
   `200` `initialize`, then `tools/list`.
 - Explain: the agent itself doesn't need to read the token (courier, 5.4); we peek for the
   demo. Note `aud`: thanks to `resource`, it's bound to this MCP server only. The MCP server
   is an ordinary resource server (4.4): a token for any other audience, even from the same AS,
-  is rejected. And the missing `jwks_uri` from 8.4: the token is signed with a shared secret
-  (4.3), so there's no public key to publish. Simple, and fine because the same company runs
-  the AS and the MCP server, but whoever holds the secret can also *mint* tokens.
+  is rejected. It only holds the public key, so it can check tokens but never mint them.
 
 **8.12 — The whole picture**
 - Screen: the full log, each line tagged: RFC 9728, 8414, CIMD, 7636, 8707, 6749, 7519.
