@@ -503,8 +503,9 @@ tool call, not an LLM.
 
 **8.10 — Code → token**
 - Screen: `POST https://app.botify.com/oauth/token/` with `grant_type=authorization_code`, `code`, `code_verifier`,
-  `redirect_uri`, `client_id` (URL), `resource`; no client secret. Response: `access_token`,
-  `refresh_token`, `expires_in`.
+  `client_id` (URL), `resource`; no client secret, no `redirect_uri` (an OAuth 2.0 check PKCE
+  makes redundant). Response: `access_token`, `token_type`. Optional fields the story doesn't
+  use are left out throughout the demo.
 - Explain: public client (7.1): no secret, PKCE carries the proof (2.9, 2.10).
 
 **8.11 — ⌨ Decode the access token, the MCP server validates it**
