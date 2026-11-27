@@ -242,7 +242,7 @@ export const EXCHANGES: Exchange[] = [
       "Content-Type: application/x-www-form-urlencoded",
       "",
       "grant_type=authorization_code",
-      `&code=${MCP.code}`,
+      `&code=**${MCP.code}**`,
       `&redirect_uri=${REDIRECT}`,
       `&client_id=${CLIENT_ID}`,
       `&code_verifier=**${MCP.verifier}**`,
