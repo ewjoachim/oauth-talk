@@ -51,6 +51,7 @@ const { $clicks } = useSlideContext();
       <div class="head">
         <RoleChip role="client" class="who">Any tool</RoleChip>
         <span class="kind public">public</span>
+        <span class="kind pkce">mandatory PKCE</span>
       </div>
       <div class="window">
         <span class="label">API URL</span>
@@ -144,7 +145,8 @@ const { $clicks } = useSlideContext();
   color: var(--back);
 }
 
-.kind.public {
+.kind.public,
+.kind.pkce {
   background: var(--surface-2);
   color: var(--accent-pale);
 }
