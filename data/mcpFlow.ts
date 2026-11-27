@@ -73,7 +73,7 @@ export const EXCHANGES: Exchange[] = [
     status: "200",
     tag: "PRM · RFC 9728",
     at: 3,
-    request: ["GET https://mcp.botify.com/.well-known/oauth-protected-resource"],
+    request: ["GET https://mcp.botify.com**/.well-known/oauth-protected-resource**"],
     response: [
       "200 OK",
       "",
@@ -91,7 +91,7 @@ export const EXCHANGES: Exchange[] = [
     status: "200",
     tag: "RFC 8414",
     at: 4,
-    request: ["GET https://app.botify.com/.well-known/oauth-authorization-server"],
+    request: ["GET https://app.botify.com**/.well-known/oauth-authorization-server**"],
     response: [
       "200 OK",
       "",
@@ -150,7 +150,7 @@ export const EXCHANGES: Exchange[] = [
     status: "200",
     tag: "CIMD",
     at: 7,
-    request: [`GET ${CLIENT_ID}`],
+    request: [`GET **${CLIENT_ID}**`],
     response: [
       "200 OK",
       "",
@@ -207,7 +207,7 @@ export const EXCHANGES: Exchange[] = [
     status: "302",
     tag: "OAuth · RFC 6749",
     at: 12,
-    request: ["POST https://app.botify.com/oauth/authorize", "", "allow=yes"],
+    request: ["POST https://app.botify.com/oauth/authorize", "", "**allow=yes**"],
     response: ["302 Found", `Location: ${REDIRECT}?code=…`],
   },
   {
@@ -280,7 +280,7 @@ export const EXCHANGES: Exchange[] = [
     status: "200",
     tag: "JWKS · RFC 7517",
     at: 17,
-    request: [`GET ${JWKS_URL}`],
+    request: ["GET https://app.botify.com**/.well-known/jwks.json**"],
     response: [
       "200 OK",
       "",
@@ -297,7 +297,7 @@ export const EXCHANGES: Exchange[] = [
     status: "200",
     tag: "MCP",
     at: 19,
-    request: [`POST ${MCP_URL}`, `Authorization: Bearer ${SHORT_TOKEN}`, "", '{ "jsonrpc": "2.0", "id": 2, "method": "tools/list" }'],
+    request: [`POST ${MCP_URL}`, `Authorization: Bearer ${SHORT_TOKEN}`, "", '{ "jsonrpc": "2.0", "id": 2, "method": **"tools/list"** }'],
     response: ["200 OK", "", '{ "result": { "tools": [ "list_projects", "site_crawler_list", … ] } }'],
   },
 ];
