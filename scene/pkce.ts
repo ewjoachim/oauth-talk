@@ -21,7 +21,6 @@ const CODE_OK = { x: ISSUED.x + 65, y: (ISSUED.y + REDEEMED.y) / 2 };
 const CHALLENGE_OK = { x: 1800, y: CODE_OK.y };
 const ATTACKER = { x: 960, y: 640 };
 const SNATCHED = { x: ATTACKER.x + 190, y: ATTACKER.y - 30 };
-const SNATCHED_CODE = { x: SNATCHED.x, y: SNATCHED.y + STACK * 1.5 };
 const FORGED_AT = { x: ATTACKER.x - 150, y: ATTACKER.y - 30 };
 const BROWSER_MIDDLE = { x: 960, y: 300 };
 const BACK_Y = 880;
@@ -321,20 +320,10 @@ export const pkceBeats: Beat<CoreCtx>[] = [
       gsap.set(out, { opacity: 0 });
       await to(out, { opacity: 1, duration: 0.3 }, instant);
       await settle(instant);
-      const copy = carrier(world, "snatched", [{ id: "snatched-challenge", label: "challenge", cls: "challenge" }], BROWSER_RIGHT);
-      const leak = chip(world, "leak-pill", "URLs leak", ATTACKER.x, ATTACKER.y - 120, "leak");
-      gsap.set([copy, leak], { opacity: 0 });
-      if (instant) {
-        gsap.set(out, AT_VISITSTATS);
-        gsap.set(copy, { ...SNATCHED, opacity: 1 });
-        gsap.set(leak, { opacity: 1 });
-      } else {
+      if (instant) gsap.set(out, AT_VISITSTATS);
+      else {
         await along(out, pathOf(world, "frontIn"), true, BROWSER_LEFT, false, 0.9);
         await to(out, { ...BROWSER_RIGHT, duration: 0.5, ease: "none" }, false);
-        gsap.set(copy, { opacity: 1 });
-        await to(copy, { ...SNATCHED, duration: 0.9, ease: "power2.inOut" }, false);
-        await to(leak, { opacity: 1, duration: 0.4 }, false);
-        await settle(false);
         await along(out, pathOf(world, "frontOut"), false, AT_VISITSTATS, false, 0.9);
       }
       const kept = drop(world, "out-challenge", out);
@@ -355,15 +344,19 @@ export const pkceBeats: Beat<CoreCtx>[] = [
       await to(code, { x: 0, y: 0, duration: 0.6 }, instant);
       await settle(instant);
       const copy = carrier(world, "snatched-code", [{ id: "snatched-code-chip", label: "code", cls: "leak" }], BROWSER_MIDDLE);
+      const leak = chip(world, "leak-pill", "URLs leak", ATTACKER.x, ATTACKER.y - 120, "leak");
+      gsap.set(leak, { opacity: 0 });
       if (instant) {
         gsap.set(back, AT_BOTIFY);
-        gsap.set(copy, SNATCHED_CODE);
+        gsap.set(copy, SNATCHED);
+        gsap.set(leak, { opacity: 1 });
       } else {
         gsap.set(copy, { opacity: 0 });
         await along(back, pathOf(world, "frontOut"), true, BROWSER_RIGHT, false, 0.9);
         await to(back, { ...BROWSER_MIDDLE, duration: 0.3, ease: "none" }, false);
         gsap.set(copy, { opacity: 1 });
-        await to(copy, { ...SNATCHED_CODE, duration: 0.9, ease: "power2.inOut" }, false);
+        await to(copy, { ...SNATCHED, duration: 0.9, ease: "power2.inOut" }, false);
+        await to(leak, { opacity: 1, duration: 0.4 }, false);
         await settle(false);
         await to(back, { ...BROWSER_LEFT, duration: 0.3, ease: "none" }, false);
         await along(back, pathOf(world, "frontIn"), false, AT_BOTIFY, false, 0.9);
