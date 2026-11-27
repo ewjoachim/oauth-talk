@@ -249,7 +249,6 @@ export const EXCHANGES: Exchange[] = [
     ],
     response: [
       "200 OK",
-      "",
       `{ "access_token": **"${SHORT_TOKEN}"**,`,
       '  "token_type": "Bearer",',
       '  "expires_in": 3600,',

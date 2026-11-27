@@ -9,7 +9,7 @@ const current = computed(() => STEPS[props.step]);
 const rows = computed(() => EXCHANGES.filter((e) => e.at <= props.step));
 const selected = computed(() => EXCHANGES.find((e) => e.id === current.value.exchange));
 const browser = computed(() => BROWSER[props.step]);
-const chat = computed(() => CHAT.filter((line) => line.at <= props.step).slice(-6));
+const chat = computed(() => CHAT.filter((line) => line.at <= props.step).slice(-5));
 
 const done = (e: (typeof EXCHANGES)[number]) => (e.doneAt ?? e.at) <= props.step;
 
@@ -72,72 +72,72 @@ const NOTE: Record<string, string> = {
         </Transition>
       </section>
 
-      <section class="log">
-        <header>Network</header>
-        <div v-if="!rows.length" class="empty">No requests yet</div>
-        <div v-else class="row head"><span>From</span><span>To</span><span>Method</span><span>Status</span><span>Path</span></div>
-        <div v-for="e in rows" :key="e.id" class="row" :class="{ selected: e.id === selected?.id, local: e.method === '—', fresh: e.at === step }">
-          <span class="actor"><RoleChip :role="ROLE[e.from]" />{{ SHORT[e.from] }}</span>
-          <span v-if="e.to === e.from" class="actor muted">—</span>
-          <span v-else class="actor"><RoleChip :role="ROLE[e.to]" />{{ SHORT[e.to] }}</span>
-          <span class="method">{{ e.method }}</span>
-          <span class="status" :class="[statusClass(e), { fresh: e.doneAt === step }]">{{ done(e) ? e.status : "⋯" }}</span>
-          <span class="url">{{ path(e.url) }}</span>
+      <section class="detail">
+        <Transition name="swap" mode="out-in">
+        <div :key="step">
+        <template v-if="current.view === 'config'">
+          <header>Agent configuration</header>
+          <pre><span v-for="(line, i) in CONFIG" :key="i" class="line"><span v-for="(p, j) in parts(line)" :key="j" :class="{ hi: p.hi }">{{ p.text }}</span></span></pre>
+          <p class="aside">One URL. No client_id, no endpoints, no secret.</p>
+        </template>
+
+        <template v-else-if="current.view === 'local'">
+          <header><RoleChip role="client" />Agent, locally · nothing sent yet</header>
+          <pre><span v-for="(line, i) in LOCAL" :key="i" class="line"><span v-for="(p, j) in parts(line)" :key="j" :class="{ hi: p.hi }">{{ p.text }}</span></span></pre>
+        </template>
+
+        <template v-else-if="current.view === 'summary'">
+          <header>Nothing here is MCP-specific</header>
+          <div class="summary">
+            <template v-for="[spec, what] in SUMMARY" :key="spec">
+              <span class="spec">{{ spec }}</span><span>{{ what }}</span>
+            </template>
+          </div>
+        </template>
+
+        <template v-else-if="current.view === 'decoded'">
+          <header><RoleChip role="client" />access_token, decoded</header>
+          <pre class="token"><span class="jwt-header">{{ MCP.segments.header.slice(0, 18) }}…</span>.<span class="jwt-payload">{{ MCP.segments.payload.slice(0, 18) }}…</span>.<span class="jwt-signature">{{ MCP.segments.signature.slice(0, 18) }}…</span></pre>
+          <pre class="jwt-header">{{ show(DECODED.header).replaceAll(",", ", ") }}</pre>
+          <pre class="claims"><span v-for="[key, value] in Object.entries(DECODED.payload)" :key="key" class="line" :class="{ hi: key === 'aud' }"><span class="key">"{{ key }}"</span>: {{ show(value) }}<span v-if="NOTE[key]" class="note">  ← {{ NOTE[key] }}</span></span></pre>
+          <p class="aside">Signed with Botify's private key: anyone can check it with the JWKS.</p>
+        </template>
+
+        <template v-else-if="selected">
+          <header>
+            <RoleChip :role="ROLE[selected.from]" />{{ SHORT[selected.from] }}
+            <span class="arrow">→</span>
+            <RoleChip :role="ROLE[selected.to]" />{{ SHORT[selected.to] }}
+            <span v-if="selected.tag" class="tag">{{ selected.tag }}</span>
+          </header>
+          <div class="label">Request</div>
+          <pre><span v-for="(line, i) in selected.request" :key="i" class="line"><span v-for="(p, j) in parts(line)" :key="j" :class="{ hi: p.hi }">{{ p.text }}</span></span></pre>
+          <template v-if="done(selected)">
+            <div class="label">Response</div>
+            <pre><span v-for="(line, i) in selected.response" :key="i" class="line"><span v-for="(p, j) in parts(line)" :key="j" :class="{ hi: p.hi }">{{ p.text }}</span></span></pre>
+          </template>
+          <div v-else class="label waiting">Response · waiting…</div>
+          <ul v-if="selected.checks && done(selected)" class="checks">
+            <li v-for="check in selected.checks" :key="check"><span class="ok">✓</span>{{ check }}</li>
+          </ul>
+        </template>
         </div>
+        </Transition>
       </section>
     </div>
 
-    <section class="detail">
-      <Transition name="swap" mode="out-in">
-      <div :key="step">
-      <template v-if="current.view === 'config'">
-        <header>Agent configuration</header>
-        <pre><span v-for="(line, i) in CONFIG" :key="i" class="line"><span v-for="(p, j) in parts(line)" :key="j" :class="{ hi: p.hi }">{{ p.text }}</span></span></pre>
-        <p class="aside">One URL. No client_id, no endpoints, no secret.</p>
-      </template>
-
-      <template v-else-if="current.view === 'local'">
-        <header><RoleChip role="client" />Agent, locally · nothing sent yet</header>
-        <pre><span v-for="(line, i) in LOCAL" :key="i" class="line"><span v-for="(p, j) in parts(line)" :key="j" :class="{ hi: p.hi }">{{ p.text }}</span></span></pre>
-      </template>
-
-      <template v-else-if="current.view === 'summary'">
-        <header>Nothing here is MCP-specific</header>
-        <div class="summary">
-          <template v-for="[spec, what] in SUMMARY" :key="spec">
-            <span class="spec">{{ spec }}</span><span>{{ what }}</span>
-          </template>
-        </div>
-      </template>
-
-      <template v-else-if="current.view === 'decoded'">
-        <header><RoleChip role="client" />access_token, decoded</header>
-        <pre class="token"><span class="jwt-header">{{ MCP.segments.header.slice(0, 18) }}…</span>.<span class="jwt-payload">{{ MCP.segments.payload.slice(0, 18) }}…</span>.<span class="jwt-signature">{{ MCP.segments.signature.slice(0, 18) }}…</span></pre>
-        <pre class="jwt-header">{{ show(DECODED.header).replaceAll(",", ", ") }}</pre>
-        <pre class="claims"><span v-for="[key, value] in Object.entries(DECODED.payload)" :key="key" class="line" :class="{ hi: key === 'aud' }"><span class="key">"{{ key }}"</span>: {{ show(value) }}<span v-if="NOTE[key]" class="note">  ← {{ NOTE[key] }}</span></span></pre>
-        <p class="aside">Signed with Botify's private key: anyone can check it with the JWKS.</p>
-      </template>
-
-      <template v-else-if="selected">
-        <header>
-          <RoleChip :role="ROLE[selected.from]" />{{ SHORT[selected.from] }}
-          <span class="arrow">→</span>
-          <RoleChip :role="ROLE[selected.to]" />{{ SHORT[selected.to] }}
-          <span v-if="selected.tag" class="tag">{{ selected.tag }}</span>
-        </header>
-        <div class="label">Request</div>
-        <pre><span v-for="(line, i) in selected.request" :key="i" class="line"><span v-for="(p, j) in parts(line)" :key="j" :class="{ hi: p.hi }">{{ p.text }}</span></span></pre>
-        <template v-if="done(selected)">
-          <div class="label">Response</div>
-          <pre><span v-for="(line, i) in selected.response" :key="i" class="line"><span v-for="(p, j) in parts(line)" :key="j" :class="{ hi: p.hi }">{{ p.text }}</span></span></pre>
-        </template>
-        <div v-else class="label waiting">Response · waiting…</div>
-        <ul v-if="selected.checks && done(selected)" class="checks">
-          <li v-for="check in selected.checks" :key="check"><span class="ok">✓</span>{{ check }}</li>
-        </ul>
-      </template>
+    <section class="log">
+      <header>Network</header>
+      <div v-if="!rows.length" class="empty">No requests yet</div>
+      <div v-else class="row head"><span>From</span><span>To</span><span>Method</span><span>Status</span><span>Path</span></div>
+      <div v-for="e in rows" :key="e.id" class="row" :class="{ selected: e.id === selected?.id, local: e.method === '—', fresh: e.at === step }">
+        <span class="actor"><RoleChip :role="ROLE[e.from]" />{{ SHORT[e.from] }}</span>
+        <span v-if="e.to === e.from" class="actor muted">—</span>
+        <span v-else class="actor"><RoleChip :role="ROLE[e.to]" />{{ SHORT[e.to] }}</span>
+        <span class="method">{{ e.method }}</span>
+        <span class="status" :class="[statusClass(e), { fresh: e.doneAt === step }]">{{ done(e) ? e.status : "⋯" }}</span>
+        <span class="url">{{ path(e.url) }}</span>
       </div>
-      </Transition>
     </section>
   </div>
 </template>
@@ -147,13 +147,13 @@ const NOTE: Record<string, string> = {
   position: absolute;
   inset: 60px 60px 60px;
   display: grid;
-  grid-template-columns: 840px 1fr;
+  grid-template-columns: 960px 1fr;
   gap: 24px;
 }
 
 .left {
   display: grid;
-  grid-template-rows: 400px 1fr;
+  grid-template-rows: 300px 1fr;
   gap: 20px;
   min-height: 0;
 }
@@ -489,7 +489,7 @@ section > header {
 }
 
 .label {
-  margin: 14px 0 4px;
+  margin: 8px 0 2px;
   font-family: var(--font-mono);
   font-size: 16px;
   text-transform: uppercase;
@@ -520,7 +520,7 @@ pre {
 
 .checks {
   list-style: none;
-  margin: 16px 0 0;
+  margin: 8px 0 0;
   padding: 0;
   font-size: 22px;
   animation: arrive 0.5s ease 0.6s both;
