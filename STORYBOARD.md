@@ -97,7 +97,7 @@ Each beat = one clicker press. **Screen** is what's shown; **Explain** is the po
 - Screen: future slots in grey (2014, 2015, … 2025).
 - Explain: we'll fill these in as we go.
 
-## 2 · Core concepts — 9'
+## 2 · OAuth concepts — 9'
 
 Every slide carries the concept tracker (top right): servers, client, user & scopes,
 2 channels, 2 endpoints, tokens, grant types, PKCE. The current one is highlighted,
