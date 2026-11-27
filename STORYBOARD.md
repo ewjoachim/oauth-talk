@@ -525,26 +525,12 @@ tool call, not an LLM.
   require. Our MCP server works like any compliant one, and these pieces apply to any API
   that wants unknown clients to connect.
 
-## 9 · Wrap — 1.5'
+## 9 · Wrap — 1'
 
-**9.1 — The questions we answered**
-- Screen: the timeline from 1.5, complete. Each slot now shows its spec and the question it
-  answers: OAuth 2.0 (2012) "let an app act for me without my password", PKCE (2015) "get
-  the token safely without a secret", JWT/JWKS (2015) "trust a token without calling the
-  issuer", OIDC (2014) "know who someone, or something, is", security BCP / OAuth 2.1
-  "the right way today", PRM + CIMD (2025) "connect a client and a server that never met",
-  MCP (2025) "all of it at once".
-- Explain: walk the path once, from the password form of 0.1 to an agent connecting to an
-  API it had never heard of. Each step was a small spec answering one question the previous
-  one left open.
-
-**9.2 — Questions**
-- Screen: the timeline stays on screen.
-- Explain: one sentence: OAuth isn't one big protocol, it's a stack of small specs, each
-  answering one question. Next time you meet an acronym, ask which question it answers, and
-  place it on this map. Then take questions; point at the timeline to anchor each answer.
-
----
+**9.1 — Thank you** (single slide)
+- Screen: kicker "Thank you!", title "Questions? Come and talk to me after". The concept checklist,
+  every item ticked, plus JWT, OpenID Connect and CIMD; below it the timeline, every orb lit.
+- Explain: no Q&A in the room; invite people to come and talk afterwards.
 
 ## Verified (2026-10-26)
 
