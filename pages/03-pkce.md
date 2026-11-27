@@ -11,6 +11,7 @@ clicks: 8
 
 <SlideTitle kicker="Code injection" title="OAuth under attack!" />
 <StageScene scene="attack" />
+<ConceptTrack set="pkce" current="none" />
 
 <!--
 - Attacker
@@ -54,6 +55,7 @@ clicks: 9
 
 <SlideTitle><AcronymHeading pattern="P[roof ]K[ey for ]C[ode ]E[xchange]" color="var(--info)" /></SlideTitle>
 <StageScene scene="pkce" />
+<ConceptTrack set="pkce" :current="$clicks < 1 ? 'pkce' : $clicks < 2 ? 'verifier' : 'challenge'" />
 
 <!--
 - Attacker
@@ -103,6 +105,7 @@ clicks: 2
 
 <SlideTitle kicker="Confidential and public clients" title="No secret needed" />
 <NoSecret />
+<ConceptTrack set="pkce" current="clients" />
 
 <!--
 - Botify: confidential

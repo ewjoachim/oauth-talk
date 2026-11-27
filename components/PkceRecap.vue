@@ -1,9 +1,5 @@
-<script setup lang="ts">
-import { PKCE_CONCEPTS } from "../data/concepts";
-</script>
-
 <template>
-  <ConceptTrack :items="PKCE_CONCEPTS" current="done" big class="recap">
+  <ConceptTrack set="pkce" current="done" big class="recap">
     <template #default="{ concept }">
       <span v-if="concept.key === 'pkce'"><PkcePill /> binds the code to the client that asked for it</span>
       <span v-else-if="concept.key === 'verifier'"><TermPill color="var(--back)">verifier</TermPill> random, kept by the client until <span class="back">/token</span></span>

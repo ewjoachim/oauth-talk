@@ -11,6 +11,7 @@ clicks: 4
 
 <SlideTitle title="Open ecosystem" />
 <OpenWorld />
+<ConceptTrack set="open-world" current="none" />
 
 <!--
 - Botify as client
@@ -40,6 +41,7 @@ clicks: 4
 
 <SlideTitle kicker="Where is your front door?"><AcronymHeading pattern="P[rotected ]R[esource ]M[etadata]" color="var(--role-api)" /></SlideTitle>
 <ProtectedResource />
+<ConceptTrack set="open-world" current="prm" />
 
 <!--
 - Only a URL
@@ -66,6 +68,7 @@ clicks: 3
 
 <SlideTitle kicker="Who is this tool?"><AcronymHeading pattern="D[ynamic ]C[lient ]R[egistration]" color="var(--role-client)" /></SlideTitle>
 <DynamicRegistration />
+<ConceptTrack set="open-world" current="dcr" />
 
 <!--
 - N × M forms
@@ -88,6 +91,7 @@ clicks: 2
 
 <SlideTitle kicker="The client_id is a URL"><AcronymHeading pattern="C[lient ]I[D ]M[etadata ]D[ocuments]" color="var(--role-client)" /></SlideTitle>
 <ClientIdDocument />
+<ConceptTrack set="open-world" current="cimd" />
 
 <!--
 - URL client_id

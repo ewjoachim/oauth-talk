@@ -11,6 +11,7 @@ clicks: 2
 
 <SlideTitle kicker="OpenID Connect" title="Sign in with…" />
 <SignInWith />
+<ConceptTrack set="oidc" current="none" />
 
 <!--
 - Login via VisitStats
@@ -30,6 +31,7 @@ clicks: 1
 
 <SlideTitle kicker="OpenID Connect" title="A standardized signed identity claim" />
 <IdStatement />
+<ConceptTrack set="oidc" current="none" />
 
 <!--
 - OIDC, 2014
@@ -50,6 +52,7 @@ clicks: 2
 
 <SlideTitle kicker="OpenID Connect" title="One URL, then everything else" />
 <OidcDiscovery />
+<ConceptTrack set="oidc" current="discovery" />
 
 <!--
 - Issuer URL
@@ -70,6 +73,7 @@ clicks: 4
 
 <SlideTitle kicker="OpenID Connect" title="Identity token" />
 <IdTokenLogin />
+<ConceptTrack set="oidc" :current="$clicks < 4 ? 'id-token' : 'userinfo'" />
 
 <!--
 - scope=openid
@@ -97,6 +101,7 @@ clicks: 3
 
 <SlideTitle kicker="Workload identity" title="No user at all" />
 <WorkloadIdentity />
+<ConceptTrack set="oidc" current="done" />
 
 <!--
 - GitHub Actions → AWS

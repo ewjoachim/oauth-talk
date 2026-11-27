@@ -11,6 +11,7 @@ clicks: 2
 
 <SlideTitle kicker="OAuth 2.1" title="Ten years of Best Current Practices (BCP)" />
 <Oauth21 />
+<ConceptTrack set="oauth21" current="bcp" />
 
 <!--
 - 2012 + patches

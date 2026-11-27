@@ -1,9 +1,5 @@
-<script setup lang="ts">
-import { OIDC_CONCEPTS } from "../data/concepts";
-</script>
-
 <template>
-  <ConceptTrack :items="OIDC_CONCEPTS" current="done" big class="recap">
+  <ConceptTrack set="oidc" current="done" big class="recap">
     <template #default="{ concept }">
       <span v-if="concept.key === 'discovery'">Discovery: <span class="well-known">/.well-known/openid-configuration</span></span>
       <span v-else-if="concept.key === 'userinfo'"><RoleChip role="user">user</RoleChip>: standard endpoint <span class="back">/userinfo</span></span>

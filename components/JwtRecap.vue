@@ -1,9 +1,5 @@
-<script setup lang="ts">
-import { JWT_CONCEPTS } from "../data/concepts";
-</script>
-
 <template>
-  <ConceptTrack :items="JWT_CONCEPTS" current="done" big class="recap">
+  <ConceptTrack set="jwt" current="done" big class="recap">
     <template #default="{ concept }">
       <span v-if="concept.key === 'jwt'"><TermPill color="#ffd166">JWT</TermPill> self-contained, signed token</span>
       <span v-else-if="concept.key === 'jwks'"><TermPill color="var(--accent-pale)">JWKS</TermPill> the <RoleChip role="as">AS</RoleChip> public keys</span>

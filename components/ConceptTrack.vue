@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { CONCEPTS, type Concept } from "../data/concepts";
+import { CONCEPT_SETS } from "../data/concepts";
 
-const props = withDefaults(defineProps<{ current: string; big?: boolean; items?: Concept[] }>(), { items: () => CONCEPTS });
+const props = withDefaults(defineProps<{ current: string; big?: boolean; set?: keyof typeof CONCEPT_SETS }>(), { set: "core" });
 
-const at = computed(() => (props.current === "done" ? props.items.length : props.items.findIndex((c) => c.key === props.current)));
+const items = computed(() => CONCEPT_SETS[props.set]);
+const at = computed(() => (props.current === "done" ? items.value.length : items.value.findIndex((c) => c.key === props.current)));
 </script>
 
 <template>

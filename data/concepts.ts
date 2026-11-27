@@ -12,30 +12,39 @@ export const CONCEPTS: Concept[] = [
   { key: "grant-types", label: "grant types" },
 ];
 
-export const PKCE_CONCEPTS: Concept[] = [
+const PKCE_CONCEPTS: Concept[] = [
   { key: "pkce", label: "PKCE" },
   { key: "verifier", label: "verifier" },
   { key: "challenge", label: "challenge" },
   { key: "clients", label: "public & confidential clients" },
 ];
 
-export const JWT_CONCEPTS: Concept[] = [
+const JWT_CONCEPTS: Concept[] = [
   { key: "jwt", label: "JWT" },
-  { key: "jwks", label: "JWKS" },
   { key: "hs256", label: "HS256" },
   { key: "rs256", label: "RS256" },
+  { key: "jwks", label: "JWKS" },
 ];
 
-export const OIDC_CONCEPTS: Concept[] = [
+const OIDC_CONCEPTS: Concept[] = [
   { key: "discovery", label: "Discovery & .well-known" },
   { key: "id-token", label: "id_token" },
   { key: "userinfo", label: "/userinfo endpoint" },
 ];
 
-export const OAUTH21_CONCEPTS: Concept[] = [{ key: "bcp", label: "BCP" }];
+const OAUTH21_CONCEPTS: Concept[] = [{ key: "bcp", label: "BCP" }];
 
-export const OPEN_WORLD_CONCEPTS: Concept[] = [
+const OPEN_WORLD_CONCEPTS: Concept[] = [
   { key: "prm", label: "PRM" },
   { key: "dcr", label: "DCR" },
   { key: "cimd", label: "CIMD" },
 ];
+
+export const CONCEPT_SETS = {
+  core: CONCEPTS,
+  pkce: PKCE_CONCEPTS,
+  jwt: JWT_CONCEPTS,
+  oidc: OIDC_CONCEPTS,
+  oauth21: OAUTH21_CONCEPTS,
+  "open-world": OPEN_WORLD_CONCEPTS,
+};
