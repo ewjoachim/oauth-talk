@@ -322,7 +322,7 @@ onUnmounted(stop);
   align-items: center;
   gap: 20px;
   font-size: 24px;
-  color: var(--accent-pale);
+  color: var(--c-client-id);
   opacity: 0;
   transition: opacity 0.3s ease;
 }

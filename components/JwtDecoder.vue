@@ -80,7 +80,7 @@ const payloadLines = computed(() =>
 
 <template>
   <div class="decoder">
-    <div class="definition"><AcronymHeading pattern="J[SON ]W[eb ]T[oken]" color="var(--accent-pale)" :at="1" /></div>
+    <div class="definition"><AcronymHeading pattern="J[SON ]W[eb ]T[oken]" color="var(--c-jwt)" :at="1" /></div>
     <p class="token" :class="{ split }" :style="{ '--per-row': PER_ROW }">
       <span v-for="(row, r) in rows" :key="r" class="row" :class="{ squeeze: row.some((piece) => piece.cls === 'dot') }"><span v-for="(piece, i) in row" :key="i" :class="piece.cls">{{ piece.text }}</span></span>
     </p>

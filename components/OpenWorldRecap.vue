@@ -1,9 +1,9 @@
 <template>
   <ConceptTrack set="open-world" current="done" big class="recap">
     <template #default="{ concept }">
-      <span v-if="concept.key === 'prm'"><TermPill color="var(--role-api)">PRM</TermPill> the <RoleChip role="api">API</RoleChip> points to its <RoleChip role="as">Authorization Server</RoleChip></span>
-      <span v-else-if="concept.key === 'dcr'"><TermPill color="var(--role-client)">DCR</TermPill> the <RoleChip role="client">client</RoleChip> registers itself</span>
-      <span v-else-if="concept.key === 'cimd'"><TermPill color="var(--role-client)">CIMD</TermPill> the client_id is a URL</span>
+      <span v-if="concept.key === 'prm'"><TermPill color="var(--c-prm)">PRM</TermPill> the <RoleChip role="api">API</RoleChip> points to its <RoleChip role="as">Authorization Server</RoleChip></span>
+      <span v-else-if="concept.key === 'dcr'"><TermPill color="var(--c-dcr)">DCR</TermPill> the <RoleChip role="client">client</RoleChip> registers itself</span>
+      <span v-else-if="concept.key === 'cimd'"><TermPill color="var(--c-cimd)">CIMD</TermPill> the client_id is a URL</span>
     </template>
   </ConceptTrack>
 </template>

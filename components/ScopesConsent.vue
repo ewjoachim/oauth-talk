@@ -168,7 +168,7 @@ h2 {
   padding: 4px 12px;
   border-radius: 8px;
   background: #1d1b2e;
-  color: var(--role-as);
+  color: var(--c-scope);
   font-family: var(--font-mono);
   font-size: 20px;
 }

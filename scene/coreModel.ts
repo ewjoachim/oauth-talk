@@ -147,13 +147,13 @@ function envelope(world: World, tag: string) {
 type Payload = { label: string; color: string }[];
 
 const PAYLOAD = {
-  client: { label: "client_id", color: "#ffd166" },
-  redirect: { label: "redirect_uri", color: "#7ee0ff" },
-  scope: { label: "scope", color: "#ff8fab" },
-  code: { label: "code", color: "var(--front)" },
-  secret: { label: "client secret", color: "var(--role-client)" },
-  access: { label: "access token", color: "var(--accent-pale)" },
-  refresh: { label: "refresh token", color: "#8fe3a8" },
+  client: { label: "client_id", color: "var(--c-client-id)" },
+  redirect: { label: "redirect_uri", color: "var(--c-redirect)" },
+  scope: { label: "scope", color: "var(--c-scope)" },
+  code: { label: "code", color: "var(--c-code)" },
+  secret: { label: "client secret", color: "var(--c-secret)" },
+  access: { label: "access token", color: "var(--c-access)" },
+  refresh: { label: "refresh token", color: "var(--c-refresh)" },
 };
 const AUTHORIZE_PAYLOAD = [PAYLOAD.client, PAYLOAD.redirect, PAYLOAD.scope];
 const PAYLOAD_STEP = 54;
@@ -378,9 +378,9 @@ async function callbackRedirect(world: World, browser: Browser, instant: boolean
 
 const AUTHORIZE_PARAMS = [
   { text: "response_type=code", color: "#c7a3ff", explanation: "send me back a code" },
-  { text: "client_id=botify", color: "#ffd166", explanation: "who is asking" },
-  { text: "redirect_uri=https://app.botify.example/cb", color: "#7ee0ff", explanation: "where to send the answer" },
-  { text: "scope=visits:read", color: "#ff8fab", explanation: "what for" },
+  { text: "client_id=botify", color: "var(--c-client-id)", explanation: "who is asking" },
+  { text: "redirect_uri=https://app.botify.example/cb", color: "var(--c-redirect)", explanation: "where to send the answer" },
+  { text: "scope=visits:read", color: "var(--c-scope)", explanation: "what for" },
 ];
 const REQUEST_BOX = { x: 290, y: 330, width: 1360, height: 400 };
 const REQUEST_ROW = { x: 360, first: 410, step: 64, explanationX: 1210 };

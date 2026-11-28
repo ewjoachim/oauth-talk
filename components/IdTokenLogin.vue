@@ -142,19 +142,19 @@ pre {
 }
 
 .access {
-  color: var(--accent-pale);
+  color: var(--c-access);
 }
 
 .id {
-  color: var(--role-user);
+  color: var(--c-id-token);
 }
 
 .refresh {
-  color: #8fe3a8;
+  color: var(--c-refresh);
 }
 
 .scope {
-  color: #ff8fab;
+  color: var(--c-scope);
 }
 
 .part {

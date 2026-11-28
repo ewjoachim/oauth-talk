@@ -222,15 +222,15 @@ mark {
 }
 
 mark.access {
-  color: var(--accent-pale);
+  color: var(--c-access);
 }
 
 mark.refresh {
-  color: #8fe3a8;
+  color: var(--c-refresh);
 }
 
 mark.client {
-  color: var(--role-client);
+  color: var(--c-secret);
 }
 
 @media (prefers-reduced-motion: reduce) {

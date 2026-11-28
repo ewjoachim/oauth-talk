@@ -24,15 +24,15 @@ onUnmounted(() => clearTimeout(release));
       <div class="side">
         <div class="credentials reveal" :class="{ on: $clicks >= 1 && !registering }">
           <div class="row">
-            <TermPill class="key" color="#ffd166">client_id</TermPill>
+            <TermPill class="key" color="var(--c-client-id)">client_id</TermPill>
             <span class="value">botify</span>
           </div>
           <div class="row">
-            <TermPill class="key" color="var(--role-client)">client_secret</TermPill>
+            <TermPill class="key" color="var(--c-secret)">client_secret</TermPill>
             <span class="value">s3cr3t-<span class="masked">••••••••</span></span>
           </div>
           <div class="row">
-            <TermPill class="key" color="#7ee0ff">redirect_uri</TermPill>
+            <TermPill class="key" color="var(--c-redirect)">redirect_uri</TermPill>
             <span class="value">https://app.botify.example/cb</span>
           </div>
         </div>

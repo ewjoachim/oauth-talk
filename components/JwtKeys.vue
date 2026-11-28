@@ -22,8 +22,8 @@ const RS = algParts("R[SA + ]S[HA-]256");
 <template>
   <div class="keys">
     <div class="row">
-      <div class="alg" style="color: var(--front)">
-        <div><TermPill color="var(--front)">HS256</TermPill> <span class="kind fade" :class="{ on: $clicks >= 1 }">(symmetric)</span></div>
+      <div class="alg" style="color: var(--c-hs256)">
+        <div><TermPill color="var(--c-hs256)">HS256</TermPill> <span class="kind fade" :class="{ on: $clicks >= 1 }">(symmetric)</span></div>
         <div class="expansion" :class="{ on: $clicks >= 1 }"><template v-for="(part, i) in HS" :key="i"><span v-if="part.added" class="grow" :style="{ '--n': part.text.length }">{{ part.text }}</span><template v-else>{{ part.text }}</template></template></div>
       </div>
       <div class="holder">
@@ -38,8 +38,8 @@ const RS = algParts("R[SA + ]S[HA-]256");
     </div>
 
     <div class="row fade" :class="{ on: $clicks >= 2 }">
-      <div class="alg" style="color: var(--role-as)">
-        <div><TermPill color="var(--role-as)">RS256</TermPill> <span class="kind fade" :class="{ on: $clicks >= 3 }">(asymmetric)</span></div>
+      <div class="alg" style="color: var(--c-rs256)">
+        <div><TermPill color="var(--c-rs256)">RS256</TermPill> <span class="kind fade" :class="{ on: $clicks >= 3 }">(asymmetric)</span></div>
         <div class="expansion" :class="{ on: $clicks >= 3 }"><template v-for="(part, i) in RS" :key="i"><span v-if="part.added" class="grow" :style="{ '--n': part.text.length }">{{ part.text }}</span><template v-else>{{ part.text }}</template></template></div>
       </div>
       <div class="holder">
@@ -59,7 +59,7 @@ const RS = algParts("R[SA + ]S[HA-]256");
   "kid": <mark>"{{ current.kid }}"</mark> }</pre>
       <span class="match" aria-hidden="true">→</span>
       <div class="doc">
-        <div class="jwks-title"><AcronymHeading pattern="J[SON ]W[eb ]K[ey ]S[et]" color="var(--jwt-signature)" :at="5" /></div>
+        <div class="jwks-title"><AcronymHeading pattern="J[SON ]W[eb ]K[ey ]S[et]" color="var(--c-jwks)" :at="5" /></div>
         <div class="url"><span class="method">GET</span> https://visitstats.example/.well-known/<span class="jwks-file">jwks.json</span></div>
         <pre>{ "keys": [
 <span class="fade" :class="{ on: $clicks >= 6 }">  { "kid": "{{ NEXT.kid }}", "kty": "RSA", "n": "{{ NEXT.n }}" },
@@ -151,7 +151,7 @@ const RS = algParts("R[SA + ]S[HA-]256");
 }
 
 .key.secret {
-  color: var(--front);
+  color: var(--c-hs256);
 }
 
 .key.private {

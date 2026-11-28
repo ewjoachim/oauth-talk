@@ -97,15 +97,15 @@ pre {
 }
 
 .link-doc {
-  color: #ffd166;
-  background: rgba(255, 209, 102, 0.16);
-  box-shadow: 0 0 0 4px rgba(255, 209, 102, 0.16);
+  color: var(--c-client-id);
+  background: color-mix(in srgb, var(--c-client-id) 16%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-client-id) 16%, transparent);
 }
 
 .link-cb {
-  color: #7ee0ff;
-  background: rgba(126, 224, 255, 0.16);
-  box-shadow: 0 0 0 4px rgba(126, 224, 255, 0.16);
+  color: var(--c-redirect);
+  background: color-mix(in srgb, var(--c-redirect) 16%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-redirect) 16%, transparent);
 }
 
 

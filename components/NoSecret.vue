@@ -11,14 +11,14 @@ const EXAMPLES = ["Mobile app", "Desktop app", "CLI", "MCP"];
     <section class="side">
       <div class="who">
         <RoleChip role="client">Botify</RoleChip>
-        <TermPill color="var(--back)">confidential</TermPill>
+        <TermPill color="var(--c-confidential)">confidential</TermPill>
       </div>
       <div class="credentials">
-        <TermPill class="key" color="#ffd166">client_id</TermPill>
+        <TermPill class="key" color="var(--c-client-id)">client_id</TermPill>
         <span class="value">botify</span>
-        <TermPill class="key" color="var(--role-client)">client_secret</TermPill>
+        <TermPill class="key" color="var(--c-secret)">client_secret</TermPill>
         <span class="value">s3cr3t-<span class="masked">••••••</span> <span class="tag back">back channel only</span></span>
-        <TermPill class="key" color="#7ee0ff">redirect_uri</TermPill>
+        <TermPill class="key" color="var(--c-redirect)">redirect_uri</TermPill>
         <span class="value">https://app.botify.example/cb</span>
       </div>
     </section>
@@ -26,14 +26,14 @@ const EXAMPLES = ["Mobile app", "Desktop app", "CLI", "MCP"];
     <section class="side fade" :class="{ on: $clicks >= 1 }">
       <div class="who">
         <RoleChip role="client">Botify CLI</RoleChip>
-        <TermPill color="var(--accent-pale)">public</TermPill>
+        <TermPill color="var(--c-public)">public</TermPill>
       </div>
       <div class="credentials">
-        <TermPill class="key" color="#ffd166">client_id</TermPill>
+        <TermPill class="key" color="var(--c-client-id)">client_id</TermPill>
         <span class="value">botify-cli</span>
-        <TermPill class="key gone" color="var(--role-client)">client_secret</TermPill>
+        <TermPill class="key gone" color="var(--c-secret)">client_secret</TermPill>
         <span class="value"><span class="gone">none</span> <PkcePill class="tag" /></span>
-        <TermPill class="key" color="#7ee0ff">redirect_uri</TermPill>
+        <TermPill class="key" color="var(--c-redirect)">redirect_uri</TermPill>
         <span class="value">http://127.0.0.1/cb</span>
       </div>
       <div class="examples fade" :class="{ on: $clicks >= 2 }">

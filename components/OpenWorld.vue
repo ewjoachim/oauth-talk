@@ -30,7 +30,7 @@ const { $clicks } = useSlideContext();
     <div class="dashboard fade" :class="{ on: $clicks >= 2 }">
       <div class="head">
         <RoleChip role="client" class="who">Acme dashboard</RoleChip>
-        <TermPill class="kind" color="var(--back)">confidential</TermPill>
+        <TermPill class="kind" color="var(--c-confidential)">confidential</TermPill>
       </div>
       <pre><span class="key">authorize_url</span>  {{ AS_URL }}/authorize
 <span class="key">token_url</span>      {{ AS_URL }}/token
@@ -50,7 +50,7 @@ const { $clicks } = useSlideContext();
     <div class="tool fade" :class="{ on: $clicks >= 3 }">
       <div class="head">
         <RoleChip role="client" class="who">Any tool</RoleChip>
-        <TermPill class="kind" color="var(--accent-pale)">public</TermPill>
+        <TermPill class="kind" color="var(--c-public)">public</TermPill>
         <PkcePill class="kind">mandatory PKCE</PkcePill>
       </div>
       <div class="window">
@@ -152,7 +152,7 @@ pre {
 }
 
 .secret {
-  color: var(--back);
+  color: var(--c-secret);
 }
 
 .sticker {

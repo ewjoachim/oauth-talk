@@ -28,25 +28,25 @@
   --jwt-header: #c9c4d6;
   --jwt-payload: #d2b2ff;
   --jwt-signature: #ffb86b;
-  --well-known: #ffd166;
+  --well-known: var(--c-jwks);
 
-  --c-client-id: #ffd166;
-  --c-secret: var(--role-client);
-  --c-redirect: #7ee0ff;
-  --c-scope: #ff8fab;
+  --c-client-id: #2dd4bf;
+  --c-secret: #f072c8;
+  --c-redirect: #8fa0ff;
+  --c-scope: #ff9e7a;
   --c-code: var(--front);
   --c-access: var(--accent-pale);
   --c-refresh: #8fe3a8;
-  --c-verifier: var(--back);
+  --c-verifier: var(--c-secret);
   --c-challenge: var(--info);
-  --c-confidential: var(--back);
-  --c-public: var(--accent-pale);
+  --c-confidential: var(--c-secret);
+  --c-public: var(--info);
   --c-jwt: var(--accent-pale);
-  --c-hs256: var(--front);
+  --c-hs256: var(--c-secret);
   --c-rs256: var(--role-as);
   --c-jwks: var(--jwt-signature);
   --c-id-token: var(--role-user);
-  --c-workload: #2dd4bf;
+  --c-workload: var(--c-client-id);
   --c-bcp: var(--accent-pale);
   --c-prm: var(--role-api);
   --c-dcr: var(--role-client);
@@ -500,19 +500,19 @@
 }
 
 .stage-chip.leak rect {
-  stroke: var(--front);
+  stroke: var(--c-code);
 }
 
 .stage-chip.leak text {
-  fill: var(--front);
+  fill: var(--c-code);
 }
 
 .stage-chip.secret rect {
-  stroke: var(--back);
+  stroke: var(--c-verifier);
 }
 
 .stage-chip.secret text {
-  fill: var(--back);
+  fill: var(--c-verifier);
 }
 
 .stage-chip.danger rect {
@@ -647,19 +647,19 @@
 }
 
 .stage-chip.access rect {
-  stroke: var(--accent-pale);
+  stroke: var(--c-access);
 }
 
 .stage-chip.access text {
-  fill: var(--accent-pale);
+  fill: var(--c-access);
 }
 
 .stage-chip.refresh rect {
-  stroke: #8fe3a8;
+  stroke: var(--c-refresh);
 }
 
 .stage-chip.refresh text {
-  fill: #8fe3a8;
+  fill: var(--c-refresh);
 }
 
 .stage-chip.client rect {
@@ -758,11 +758,11 @@
 }
 
 .stage-chip.challenge rect {
-  stroke: var(--info);
+  stroke: var(--c-challenge);
 }
 
 .stage-chip.challenge text {
-  fill: var(--info);
+  fill: var(--c-challenge);
 }
 
 .pair-link {
@@ -801,6 +801,8 @@
   margin-left: 16px;
   border-radius: 4px;
   color: var(--well-known);
-  background: rgba(255, 209, 102, 0.16);
-  box-shadow: -4px 0 0 rgba(255, 209, 102, 0.16), 4px 0 0 rgba(255, 209, 102, 0.16);
+  background: color-mix(in srgb, var(--well-known) 16%, transparent);
+  box-shadow:
+    -4px 0 0 color-mix(in srgb, var(--well-known) 16%, transparent),
+    4px 0 0 color-mix(in srgb, var(--well-known) 16%, transparent);
 }

@@ -272,7 +272,7 @@ export const attackBeats: Beat<CoreCtx>[] = [
     async run({ world }, instant) {
       const code = await deliverForged(world, instant);
       await to(code, { ...RETURNED_CODE, duration: 0.6 }, instant);
-      await appear(chip(world, "sent-secret", "client secret", KEPT.x, KEPT.verifier, "client"), instant);
+      await appear(chip(world, "sent-secret", "client secret", KEPT.x, KEPT.verifier, "secret"), instant);
     },
   },
   {

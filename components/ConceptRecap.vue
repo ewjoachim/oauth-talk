@@ -36,31 +36,31 @@
 }
 
 .pill.access {
-  color: var(--accent-pale);
+  color: var(--c-access);
 }
 
 .pill.refresh {
-  color: #8fe3a8;
+  color: var(--c-refresh);
 }
 
 .pill.client {
-  color: var(--role-client);
+  color: var(--c-secret);
 }
 
 .pill.code {
-  color: var(--front);
+  color: var(--c-code);
 }
 
 .pill.client-id {
-  color: #ffd166;
+  color: var(--c-client-id);
 }
 
 .pill.redirect {
-  color: #7ee0ff;
+  color: var(--c-redirect);
 }
 
 .pill.scope {
-  color: #ff8fab;
+  color: var(--c-scope);
 }
 
 .front,
