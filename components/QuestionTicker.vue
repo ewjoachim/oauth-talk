@@ -13,7 +13,7 @@ let frame = 0;
 function run() {
   const width = track.value?.clientWidth ?? 0;
   const copy = (belt.value?.scrollWidth ?? 0) / 2;
-  offset.value = width;
+  offset.value = width / 4;
   let last = performance.now();
   const step = (time: number) => {
     offset.value -= ((time - last) / 1000) * SPEED;
