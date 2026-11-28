@@ -11,6 +11,8 @@ const active = useIsSlideActive();
     <div class="section">
       <span class="name">OAuth concepts</span>
       <span class="pills">
+        <RoleChip role="user">User</RoleChip>
+        <RoleChip role="client">Client</RoleChip>
         <RoleChip role="as">Authorization Server</RoleChip>
         <RoleChip role="api">Resource Server</RoleChip>
         <TermPill color="var(--c-client-id)">client_id</TermPill>
@@ -75,7 +77,7 @@ const active = useIsSlideActive();
 <style scoped>
 .sections {
   position: absolute;
-  top: 300px;
+  top: 260px;
   left: 120px;
   right: 120px;
   display: grid;
@@ -127,6 +129,6 @@ const active = useIsSlideActive();
   position: absolute;
   left: 120px;
   right: 120px;
-  bottom: 160px;
+  bottom: 110px;
 }
 </style>
