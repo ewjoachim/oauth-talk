@@ -332,7 +332,7 @@ rely on most at Botify.
 
 *Workload identity*
 
-**5.5 — No user at all: CI → cloud**
+**5.5 — Workload identity** (kicker: No user at all; title is the pill)
 - Screen: a GitHub Actions job gets a JWT from `https://token.actions.githubusercontent.com`:
   `sub: repo:acme/infra:ref:refs/heads/main`, `aud: sts.amazonaws.com`. It presents it to AWS,
   whose trust configuration lists the issuer URL, the expected `aud` and a condition on `sub`

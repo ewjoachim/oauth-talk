@@ -99,7 +99,7 @@ layout: full
 clicks: 3
 ---
 
-<SlideTitle kicker="Workload identity" title="No user at all" />
+<SlideTitle kicker="No user at all"><TermPill color="var(--c-workload)">Workload identity</TermPill></SlideTitle>
 <WorkloadIdentity />
 <ConceptTrack set="oidc" current="workload" />
 
