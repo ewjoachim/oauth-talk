@@ -1,5 +1,5 @@
 ---
-title: OAuth, from the ground up
+title: OAuth, behind the code
 duration: 43min
 colorSchema: dark
 aspectRatio: 16/9
