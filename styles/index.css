@@ -30,6 +30,28 @@
   --jwt-signature: #ffb86b;
   --well-known: #ffd166;
 
+  --c-client-id: #ffd166;
+  --c-secret: var(--role-client);
+  --c-redirect: #7ee0ff;
+  --c-scope: #ff8fab;
+  --c-code: var(--front);
+  --c-access: var(--accent-pale);
+  --c-refresh: #8fe3a8;
+  --c-verifier: var(--back);
+  --c-challenge: var(--info);
+  --c-confidential: var(--back);
+  --c-public: var(--accent-pale);
+  --c-jwt: var(--accent-pale);
+  --c-hs256: var(--front);
+  --c-rs256: var(--role-as);
+  --c-jwks: var(--jwt-signature);
+  --c-id-token: var(--role-user);
+  --c-workload: #2dd4bf;
+  --c-bcp: var(--accent-pale);
+  --c-prm: var(--role-api);
+  --c-dcr: var(--role-client);
+  --c-cimd: var(--role-client);
+
   --font-display: "Space Grotesk", Arial, sans-serif;
   --font-body: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;

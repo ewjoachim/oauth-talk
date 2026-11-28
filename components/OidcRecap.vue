@@ -3,7 +3,7 @@
     <template #default="{ concept }">
       <span v-if="concept.key === 'discovery'">Discovery: <span class="well-known">/.well-known/openid-configuration</span></span>
       <span v-else-if="concept.key === 'userinfo'"><RoleChip role="user">user</RoleChip>: standard endpoint <span class="back">/userinfo</span></span>
-      <span v-else-if="concept.key === 'workload'">Workload identity: an <TermPill color="var(--role-user)">id_token</TermPill> for a <RoleChip role="client">CI job</RoleChip>, no user at all</span>
+      <span v-else-if="concept.key === 'workload'"><TermPill color="var(--c-workload)">workload identity</TermPill> an <TermPill color="var(--role-user)">id_token</TermPill> for a <RoleChip role="client">CI job</RoleChip>, no user at all</span>
       <span v-else-if="concept.key === 'id-token'"><TermPill color="var(--role-user)">id_token</TermPill> signed identity, for the <RoleChip role="client">client</RoleChip></span>
     </template>
   </ConceptTrack>

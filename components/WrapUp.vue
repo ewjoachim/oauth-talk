@@ -1,73 +1,126 @@
 <script setup lang="ts">
 import { useIsSlideActive } from "@slidev/client";
-import { CONCEPTS } from "../data/concepts";
 import { TIMELINE } from "../data/timeline";
 
 const active = useIsSlideActive();
-
-const ITEMS = [...CONCEPTS, { key: "pkce", label: "PKCE" }, { key: "jwt", label: "JWT" }, { key: "oidc", label: "OpenID Connect" }, { key: "cimd", label: "CIMD" }];
 </script>
 
 <template>
   <SlideTitle kicker="Thank you!" title="Happy to take questions… later!" />
-  <ol class="checklist">
-    <li v-for="(item, i) in ITEMS" :key="item.key" :style="{ '--i': i }">
-      <span class="mark" aria-hidden="true">✓</span>
-      <span v-if="item.roles" class="shapes"><RoleChip v-for="role in item.roles" :key="role" :role="role" /></span>
-      <PkcePill v-if="item.key === 'pkce'" />
-      <TermPill v-else-if="item.key === 'cimd'" color="var(--role-client)">CIMD</TermPill>
-      <template v-else>{{ item.label }}</template>
-    </li>
-  </ol>
+  <div class="sections">
+    <div class="section">
+      <span class="name">OAuth concepts</span>
+      <span class="pills">
+        <RoleChip role="as">Authorization Server</RoleChip>
+        <RoleChip role="api">Resource Server</RoleChip>
+        <TermPill color="var(--c-client-id)">client_id</TermPill>
+        <TermPill color="var(--c-secret)">client_secret</TermPill>
+        <TermPill color="var(--c-redirect)">redirect_uri</TermPill>
+        <TermPill color="var(--c-scope)">scope</TermPill>
+        <span class="front">front channel</span>
+        <span class="front">/authorize</span>
+        <span class="back">back channel</span>
+        <span class="back">/token</span>
+        <TermPill color="var(--c-access)">access token</TermPill>
+        <TermPill color="var(--c-refresh)">refresh token</TermPill>
+        <TermPill color="var(--c-code)">authorization_code</TermPill>
+      </span>
+    </div>
+    <div class="section">
+      <span class="name">PKCE</span>
+      <span class="pills">
+        <PkcePill />
+        <TermPill color="var(--c-verifier)">verifier</TermPill>
+        <TermPill color="var(--c-challenge)">challenge</TermPill>
+        <TermPill color="var(--c-confidential)">confidential</TermPill>
+        <TermPill color="var(--c-public)">public</TermPill>
+      </span>
+    </div>
+    <div class="section">
+      <span class="name">JWT</span>
+      <span class="pills">
+        <TermPill color="var(--c-jwt)">JWT</TermPill>
+        <TermPill color="var(--c-hs256)">HS256</TermPill>
+        <TermPill color="var(--c-rs256)">RS256</TermPill>
+        <TermPill color="var(--c-jwks)">JWKS</TermPill>
+      </span>
+    </div>
+    <div class="section">
+      <span class="name">OpenID Connect</span>
+      <span class="pills">
+        <span class="well-known">/.well-known</span>
+        <TermPill color="var(--c-id-token)">id_token</TermPill>
+        <span class="back">/userinfo</span>
+        <TermPill color="var(--c-workload)">workload identity</TermPill>
+      </span>
+    </div>
+    <div class="section">
+      <span class="name">OAuth 2.1</span>
+      <span class="pills"><TermPill color="var(--c-bcp)">BCP</TermPill></span>
+    </div>
+    <div class="section">
+      <span class="name">New features</span>
+      <span class="pills">
+        <TermPill color="var(--c-prm)">PRM</TermPill>
+        <TermPill color="var(--c-dcr)">DCR</TermPill>
+        <TermPill color="var(--c-cimd)">CIMD</TermPill>
+      </span>
+    </div>
+  </div>
   <div class="timeline-dock">
     <SpecTimeline :lit="TIMELINE.map((_, i) => i)" :reveal="active" />
   </div>
 </template>
 
 <style scoped>
-.checklist {
+.sections {
   position: absolute;
-  top: 330px;
+  top: 300px;
   left: 120px;
   right: 120px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 30px 40px;
+  grid-template-columns: auto 1fr;
+  gap: 18px 30px;
   font-family: var(--font-mono);
-  font-size: 32px;
+  font-size: 24px;
 }
 
-li {
+.section {
+  display: contents;
+}
+
+.name {
+  padding-top: 4px;
+  text-align: right;
+  color: var(--muted);
+}
+
+.pills {
   display: flex;
-  align-items: center;
-  gap: 18px;
-  white-space: nowrap;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 16px;
 }
 
-.shapes {
-  display: flex;
+.front,
+.back {
+  text-decoration-line: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
 }
 
-.shapes :deep(.role-chip) {
-  padding: 0;
-  background: none;
+.front {
+  color: var(--front);
+  text-decoration-style: dashed;
 }
 
-.mark {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 11px;
-  border: 3px solid #7fc79a;
-  color: #8fe3a8;
-  font-size: 26px;
-  line-height: 1;
-  animation: tick 0.4s ease backwards;
-  animation-delay: calc(0.3s + var(--i) * 0.12s);
+.back {
+  color: var(--back);
+  text-decoration-style: solid;
+}
+
+.well-known {
+  margin-left: 0;
 }
 
 .timeline-dock {
@@ -75,12 +128,5 @@ li {
   left: 120px;
   right: 120px;
   bottom: 160px;
-}
-
-@keyframes tick {
-  from {
-    opacity: 0;
-    scale: 0.4;
-  }
 }
 </style>
