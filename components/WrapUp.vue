@@ -24,7 +24,7 @@ const title = computed(() => {
   <SlideTitle kicker="Thank you! · RFC 1925 · 1996" class="countdown">
     <Transition name="swap" mode="out-in"><span :key="phase" class="swap"><JackpotText v-if="phase === 'questions'" :text="title" /><template v-else>{{ title }}</template></span></Transition>
   </SlideTitle>
-  <QuestionTicker :on="$clicks >= 2" />
+  <QuestionTicker :on="phase === 'questions' && left > 60" />
   <div class="sections">
     <div class="section">
       <span class="name">OAuth concepts</span>

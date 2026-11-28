@@ -1,6 +1,6 @@
 ---
 layout: full
-clicks: 2
+clicks: 1
 ---
 
 <WrapUp />
@@ -11,7 +11,5 @@ clicks: 2
 [click]
 - Questions: after the talk
 - Thank you
-
-[click]
-- Silence? Question ticker
+- Ticker: suggested questions
 -->
