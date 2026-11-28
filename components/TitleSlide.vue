@@ -2,7 +2,7 @@
   <div class="title-slide">
     <div class="kicker">Botify Engineering Week · December 2026</div>
     <h1>OAuth, from the&nbsp;ground&nbsp;up</h1>
-    <p>From password form to no password form in just 14 years.</p>
+    <p>We stopped typing passwords into other people’s apps. It only took 18 years.</p>
     <div class="credits">
       <span><b>Content</b> Joachim Jablon</span>
       <span><b>Slide design</b> Joachim Jablon, Slidev &amp; Claude</span>
