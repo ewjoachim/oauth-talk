@@ -304,7 +304,7 @@ rely on most at Botify.
   handed around. Vocabulary: the issuer is the *OpenID Provider* (OP), the consumer the
   *Relying Party* (RP). Same brand as the OpenID of 1.1, but a full redesign on top of OAuth.
 
-**5.3 — One URL, then everything else**
+**5.3 — Discovery: everything from a single URL**
 - Screen: issuer URL → `/.well-known/openid-configuration` → `jwks_uri` → public keys → ✓ on
   the ID token. Each GET is labelled ▲ issuer; the authorization and token
   endpoint URLs are tinted in their channel colours (orange front, green back) with a plain label.
@@ -315,7 +315,7 @@ rely on most at Botify.
 
 *User identity*
 
-**5.4 — Identity token**
+**5.4 — id_token** (kicker: Identity token; title is the pill)
 - Screen: `scope=openid` → token response includes `id_token`, decoded: `aud =
   botify-client-id`, `auth_time` (+ `acr`/`amr`), `iss`, `sub`, `exp`. Then the 5.1 providers
   collapse into one `/userinfo`.

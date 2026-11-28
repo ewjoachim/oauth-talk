@@ -50,7 +50,7 @@ layout: full
 clicks: 2
 ---
 
-<SlideTitle kicker="OpenID Connect" title="One URL, then everything else" />
+<SlideTitle kicker="OpenID Connect" title="Discovery: everything from a single URL" />
 <OidcDiscovery />
 <ConceptTrack set="oidc" current="discovery" />
 
