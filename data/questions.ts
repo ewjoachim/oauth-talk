@@ -9,4 +9,5 @@ export const QUESTIONS = [
   "Should our MCP server accept CIMD clients?",
   "How long should an access token live?",
   "What's the device flow, and when do I need it?",
+  "Did you really spend one billion tokens and 5kg CO2e generating this talk?",
 ];
