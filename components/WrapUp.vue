@@ -29,9 +29,9 @@ const title = computed(() => {
         <TermPill color="var(--c-secret)">client_secret</TermPill>
         <TermPill color="var(--c-redirect)">redirect_uri</TermPill>
         <TermPill color="var(--c-scope)">scope</TermPill>
-        <span class="front">front channel</span>
+        <TermPill color="var(--front)" dashed>front channel</TermPill>
         <span class="front">/authorize</span>
-        <span class="back">back channel</span>
+        <TermPill color="var(--back)">back channel</TermPill>
         <span class="back">/token</span>
         <TermPill color="var(--c-access)">access token</TermPill>
         <TermPill color="var(--c-refresh)">refresh token</TermPill>

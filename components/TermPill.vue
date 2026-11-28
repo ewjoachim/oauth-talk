@@ -1,9 +1,9 @@
 <script setup lang="ts">
-defineProps<{ color: string }>();
+defineProps<{ color: string; dashed?: boolean }>();
 </script>
 
 <template>
-  <span class="term-pill" :style="{ '--pill': color }"><slot /></span>
+  <span class="term-pill" :class="{ dashed }" :style="{ '--pill': color }"><slot /></span>
 </template>
 
 <style scoped>
@@ -16,5 +16,9 @@ defineProps<{ color: string }>();
   color: var(--pill);
   font-weight: 600;
   white-space: nowrap;
+}
+
+.term-pill.dashed {
+  border-style: dashed;
 }
 </style>
