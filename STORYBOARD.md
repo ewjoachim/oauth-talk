@@ -448,7 +448,7 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
 **8.1 — Thank you** (single slide, 1 click: the title reads "Wrapping up", then turns into the
 countdown, and a slow ticker of suggested questions starts along the top while more than a
 minute is left)
-- Screen: kicker "Thank you! · RFC 1925 · 1996" (the April 1st "Twelve Networking Truths"). The title follows the talk timer: while time is left it counts
+- Screen: kicker "RFC 1925 · 1996 · Thank you!" ("Thank you!" fades in with the click) (the April 1st "Twelve Networking Truths"). The title follows the talk timer: while time is left it counts
   down "N min SS s for questions!", once over it reads "Happy to take questions… later!". Below,
   every recap pill grouped by section (roles, OAuth concepts, PKCE, JWT, OpenID Connect,
   OAuth 2.1, new features); then the timeline, whose orbs light up one by one in date order

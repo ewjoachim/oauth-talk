@@ -23,7 +23,7 @@ const title = computed(() => {
 <template>
   <SlideTitle class="countdown">
     <template #kicker>
-      <Transition name="swap" mode="out-in"><span :key="$clicks < 1 ? 'rfc' : 'thanks'" class="swap">{{ $clicks < 1 ? "RFC 1925 · 1996" : "Thank you! · RFC 1925 · 1996" }}</span></Transition>
+      RFC 1925 · 1996<span class="thanks" :class="{ on: $clicks >= 1 }"> · Thank you!</span>
     </template>
     <Transition name="swap" mode="out-in"><span :key="phase" class="swap"><JackpotText v-if="phase === 'questions'" :text="title" /><template v-else>{{ title }}</template></span></Transition>
   </SlideTitle>
@@ -148,6 +148,15 @@ const title = computed(() => {
 
 .countdown :deep(h2) {
   font-variant-numeric: tabular-nums;
+}
+
+.thanks {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.thanks.on {
+  opacity: 1;
 }
 
 .swap {
