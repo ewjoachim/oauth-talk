@@ -19,6 +19,8 @@ defineProps<{ color: string; dashed?: boolean }>();
 }
 
 .term-pill.dashed {
-  border-style: dashed;
+  border-color: transparent;
+  outline: 0.12em dashed var(--pill);
+  outline-offset: -0.12em;
 }
 </style>
