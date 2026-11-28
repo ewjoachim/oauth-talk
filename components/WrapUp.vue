@@ -6,9 +6,10 @@ import { TIMELINE } from "../data/timeline";
 
 const active = useIsSlideActive();
 const { remaining } = useTalkTimer();
+const LATE_START = 120;
 
 const title = computed(() => {
-  const left = Math.floor(remaining.value ?? 0);
+  const left = remaining.value === undefined ? 0 : Math.floor(remaining.value + LATE_START);
   if (left <= 0) return "Happy to take questions… later!";
   const [minutes, seconds] = [Math.floor(left / 60), left % 60];
   return minutes ? `${minutes} min ${String(seconds).padStart(2, "0")} s for questions!` : `${seconds} s for questions!`;
