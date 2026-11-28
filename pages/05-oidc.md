@@ -71,7 +71,7 @@ layout: full
 clicks: 4
 ---
 
-<SlideTitle kicker="OpenID Connect" title="Identity token" />
+<SlideTitle kicker="Identity token"><TermPill color="var(--c-id-token)">id_token</TermPill></SlideTitle>
 <IdTokenLogin />
 <ConceptTrack set="oidc" :current="$clicks < 4 ? 'id-token' : 'userinfo'" />
 
