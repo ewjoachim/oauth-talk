@@ -1,14 +1,16 @@
 <script setup lang="ts">
-import { useIsSlideActive } from "@slidev/client";
+import { useIsSlideActive, useSlideContext } from "@slidev/client";
 import { computed } from "vue";
 import { useTalkTimer } from "../composables/talkTimer";
 import { TIMELINE } from "../data/timeline";
 
 const active = useIsSlideActive();
+const { $clicks } = useSlideContext();
 const { remaining } = useTalkTimer();
 const LATE_START = 120;
 
 const title = computed(() => {
+  if ($clicks.value < 1) return "Wrapping up";
   const left = remaining.value === undefined ? 0 : Math.floor(remaining.value + LATE_START);
   if (left <= 0) return "Happy to take questions… later!";
   const [minutes, seconds] = [Math.floor(left / 60), left % 60];
