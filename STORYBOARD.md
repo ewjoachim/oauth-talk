@@ -8,6 +8,12 @@ delivery in English.
 Priority: the base of the protocol (§0–§4) must be crystal clear, so it keeps its time. If
 rehearsal runs long, trim from §5 onwards, never from §2.
 
+## Kickers
+
+Every kicker names the spec behind the slide and its year (RFC 6749 · 2012 across section 2,
+RFC 7636 · 2015 on PKCE, …). History stages keep their dates. Slides with no spec behind them
+(the key card, Open ecosystem) have none. The wrap-up pairs "Thank you!" with an April 1st RFC.
+
 ## Cast
 
 | Name | Role | Notes |
@@ -220,7 +226,7 @@ which came in 2015.
   injection, the CSRF that `state` used to cover. `state` is left out on purpose: with PKCE
   enforced, the BCP lets PKCE do that job.
 
-**3.3 — No secret needed** (kicker: Confidential and public clients)
+**3.3 — No secret needed** (kicker: RFC 8252 · 2017)
 - Screen: two registration boxes like 2.2's. Left: ■ Botify, *confidential*: `client_id`,
   `client_secret` (back channel only), `redirect_uri`. Right: ■ Botify CLI, *public*: same
   fields, but `client_secret` struck out ("none") with the PKCE pill in its place, and a loopback
@@ -315,7 +321,7 @@ rely on most at Botify.
 
 *User identity*
 
-**5.4 — id_token** (kicker: Identity token; title is the pill)
+**5.4 — id_token** (kicker: OpenID Connect Core · 2014; title is the pill)
 - Screen: `scope=openid` → token response includes `id_token`, decoded: `aud =
   botify-client-id`, `auth_time` (+ `acr`/`amr`), `iss`, `sub`, `exp`. Then the 5.1 providers
   collapse into one `/userinfo`.
@@ -332,7 +338,7 @@ rely on most at Botify.
 
 *Workload identity*
 
-**5.5 — Workload identity** (kicker: No user at all; title is the pill)
+**5.5 — Workload identity** (kicker: OpenID Connect Core · 2014; title is the pill)
 - Screen: a GitHub Actions job gets a JWT from `https://token.actions.githubusercontent.com`:
   `sub: repo:acme/infra:ref:refs/heads/main`, `aud: sts.amazonaws.com`. It presents it to AWS,
   whose trust configuration lists the issuer URL, the expected `aud` and a condition on `sub`
@@ -387,7 +393,7 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
   things are missing: the tool doesn't know where to get a token, and Botify doesn't know the
   tool. We'll take them one at a time.
 
-**7.3 — PRM: Protected Resource Metadata** (kicker: Where is your front door?; the acronym pill expands on click 1)
+**7.3 — PRM: Protected Resource Metadata** (kicker: RFC 9728 · 2025; the acronym pill expands on click 1)
 - Screen: a chain of two lookups, each GET labelled with who receives it (◆ API, ◆ API,
   ▲ issuer); then, dimmed below the RFC 8414 JSON, the OIDC
   `openid-configuration` URL for comparison. The tool, knowing only `https://api.botify.example/`, calls it with no token and gets
@@ -405,7 +411,7 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
   tool went from one URL to everything it needs to run a code flow. (It's a companion spec,
   not part of OAuth 2.1.) The AS and the API can even be run by different companies.
 
-**7.4 — DCR: Dynamic Client Registration** (kicker: Who is this tool?; the acronym pill expands on click 1)
+**7.4 — DCR: Dynamic Client Registration** (kicker: RFC 7591 · 2015; the acronym pill expands on click 1)
 - Screen: grid 4 tools × 3 APIs, each cell a form icon ("N×M forms, by hand"). Then
   `POST /register` → `201 client_id`, the cells turn into random IDs. Then a "Botify"
   registration from evil.example, also 201 ("no auth, any name"). Then red "+312", "+7,820"…
@@ -417,7 +423,7 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
   self-asserted, which makes consent-screen phishing easy; and every install registers a new
   client, so the table grows forever and the IDs mean nothing.
 
-**7.5 — CIMD: Client ID Metadata Documents** (kicker: The client_id is a URL; the acronym pill expands on click 1)
+**7.5 — CIMD: Client ID Metadata Documents** (kicker: IETF draft · 2025; the acronym pill expands on click 1)
 - Screen: `/authorize?client_id=https://notebook.example/oauth/client.json&redirect_uri=…`. Then
   Botify GETs that URL: the JSON (client_id, name, logo, redirect_uris), "only whoever controls
   notebook.example can publish this". Then the grid again, one green URL per tool spanning all
@@ -440,7 +446,7 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
 ## 8 · Wrap — 1'
 
 **8.1 — Thank you** (single slide)
-- Screen: kicker "Thank you!". The title follows the talk timer: while time is left it counts
+- Screen: kicker "Thank you! · RFC 3514 · 2003" (the April 1st "evil bit" RFC). The title follows the talk timer: while time is left it counts
   down "N min SS s for questions!", once over it reads "Happy to take questions… later!". Below,
   every recap pill grouped by section (roles, OAuth concepts, PKCE, JWT, OpenID Connect,
   OAuth 2.1, new features); then the timeline, whose orbs light up one by one in date order

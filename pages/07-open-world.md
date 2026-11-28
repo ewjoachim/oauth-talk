@@ -39,7 +39,7 @@ layout: full
 clicks: 4
 ---
 
-<SlideTitle kicker="Where is your front door?"><AcronymHeading pattern="P[rotected ]R[esource ]M[etadata]" color="var(--role-api)" /></SlideTitle>
+<SlideTitle kicker="RFC 9728 · 2025"><AcronymHeading pattern="P[rotected ]R[esource ]M[etadata]" color="var(--role-api)" /></SlideTitle>
 <ProtectedResource />
 <ConceptTrack set="open-world" current="prm" />
 
@@ -66,7 +66,7 @@ layout: full
 clicks: 3
 ---
 
-<SlideTitle kicker="Who is this tool?"><AcronymHeading pattern="D[ynamic ]C[lient ]R[egistration]" color="var(--role-client)" /></SlideTitle>
+<SlideTitle kicker="RFC 7591 · 2015"><AcronymHeading pattern="D[ynamic ]C[lient ]R[egistration]" color="var(--role-client)" /></SlideTitle>
 <DynamicRegistration />
 <ConceptTrack set="open-world" current="dcr" />
 
@@ -89,7 +89,7 @@ layout: full
 clicks: 2
 ---
 
-<SlideTitle kicker="The client_id is a URL"><AcronymHeading pattern="C[lient ]I[D ]M[etadata ]D[ocuments]" color="var(--role-client)" /></SlideTitle>
+<SlideTitle kicker="IETF draft · 2025"><AcronymHeading pattern="C[lient ]I[D ]M[etadata ]D[ocuments]" color="var(--role-client)" /></SlideTitle>
 <ClientIdDocument />
 <ConceptTrack set="open-world" current="cimd" />
 

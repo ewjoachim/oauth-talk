@@ -9,7 +9,7 @@ layout: full
 clicks: 2
 ---
 
-<SlideTitle kicker="JWT" title="Opaque token vs self-contained token" />
+<SlideTitle kicker="RFC 7519 · 2015" title="Opaque token vs self-contained token" />
 <OpaqueVsJwt />
 <ConceptTrack set="jwt" current="jwt" />
 
@@ -34,7 +34,7 @@ layout: full
 clicks: 7
 ---
 
-<SlideTitle kicker="JWT" title="JWT anatomy" />
+<SlideTitle kicker="RFC 7519 · 2015" title="JWT anatomy" />
 <JwtDecoder />
 <ConceptTrack set="jwt" current="jwt" />
 
@@ -74,7 +74,7 @@ layout: full
 clicks: 6
 ---
 
-<SlideTitle kicker="JWKS" title="One secret, or a key pair" />
+<SlideTitle kicker="RFC 7517 · 2015" title="One secret, or a key pair" />
 <JwtKeys />
 <ConceptTrack set="jwt" :current="$clicks < 2 ? 'hs256' : $clicks < 4 ? 'rs256' : 'jwks'" />
 
@@ -111,7 +111,7 @@ layout: full
 clicks: 6
 ---
 
-<SlideTitle kicker="JWT" title="Before you trust it" />
+<SlideTitle kicker="RFC 9068 · 2021" title="Before you trust it" />
 <JwtChecklist />
 <ConceptTrack set="jwt" current="done" />
 

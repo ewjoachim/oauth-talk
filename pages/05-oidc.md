@@ -9,7 +9,7 @@ layout: full
 clicks: 2
 ---
 
-<SlideTitle kicker="OpenID Connect" title="Sign in with…" />
+<SlideTitle kicker="OpenID Connect Core · 2014" title="Sign in with…" />
 <SignInWith />
 <ConceptTrack set="oidc" current="none" />
 
@@ -29,7 +29,7 @@ layout: full
 clicks: 1
 ---
 
-<SlideTitle kicker="OpenID Connect" title="A standardized signed identity claim" />
+<SlideTitle kicker="OpenID Connect Core · 2014" title="A standardized signed identity claim" />
 <IdStatement />
 <ConceptTrack set="oidc" current="none" />
 
@@ -50,7 +50,7 @@ layout: full
 clicks: 2
 ---
 
-<SlideTitle kicker="OpenID Connect" title="Discovery: everything from a single URL" />
+<SlideTitle kicker="OpenID Connect Discovery · 2014" title="Discovery: everything from a single URL" />
 <OidcDiscovery />
 <ConceptTrack set="oidc" current="discovery" />
 
@@ -71,7 +71,7 @@ layout: full
 clicks: 4
 ---
 
-<SlideTitle kicker="Identity token"><TermPill color="var(--c-id-token)">id_token</TermPill></SlideTitle>
+<SlideTitle kicker="OpenID Connect Core · 2014"><TermPill color="var(--c-id-token)">id_token</TermPill></SlideTitle>
 <IdTokenLogin />
 <ConceptTrack set="oidc" :current="$clicks < 4 ? 'id-token' : 'userinfo'" />
 
@@ -99,7 +99,7 @@ layout: full
 clicks: 3
 ---
 
-<SlideTitle kicker="No user at all"><TermPill color="var(--c-workload)">Workload identity</TermPill></SlideTitle>
+<SlideTitle kicker="OpenID Connect Core · 2014"><TermPill color="var(--c-workload)">Workload identity</TermPill></SlideTitle>
 <WorkloadIdentity />
 <ConceptTrack set="oidc" current="workload" />
 

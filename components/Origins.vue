@@ -141,7 +141,7 @@ Authorization: OAuth oauth_token="ad180jjd733klru7",
         </section>
 
         <section v-else-if="stage === 3" key="oauth2" class="oauth2">
-          <div class="kicker">&nbsp;</div>
+          <div class="kicker">RFC 6749 · 2012</div>
           <h2>OAuth 2.0</h2>
           <div class="diff">
             <div class="swap">

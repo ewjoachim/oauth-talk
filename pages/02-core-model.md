@@ -9,7 +9,7 @@ layout: full
 clicks: 2
 ---
 
-<SlideTitle kicker="Servers" title="The two parts of VisitStats" />
+<SlideTitle kicker="RFC 6749 · 2012" title="The two parts of VisitStats" />
 <StageScene scene="roles" />
 <VisitStatsSite class="absolute left-[120px] top-[250px] w-[900px] h-[755px]" />
 <ConceptTrack current="servers" />
@@ -81,7 +81,7 @@ layout: full
 clicks: 16
 ---
 
-<SlideTitle kicker="Channels" title="The two roads" />
+<SlideTitle kicker="RFC 6749 · 2012" title="The two roads" />
 <StageScene scene="channels" />
 <ConceptTrack current="channels" />
 
@@ -155,7 +155,7 @@ layout: full
 clicks: 4
 ---
 
-<SlideTitle kicker="Endpoints" title="The two doors" />
+<SlideTitle kicker="RFC 6749 · 2012" title="The two doors" />
 <StageScene scene="endpoints" />
 <ConceptTrack current="endpoints" />
 
@@ -212,7 +212,7 @@ layout: full
 clicks: 4
 ---
 
-<SlideTitle kicker="Grant types" title="The many grants" />
+<SlideTitle kicker="RFC 6749 · 2012" title="The many grants" />
 <StageScene scene="grants" />
 <ConceptTrack current="grant-types" />
 

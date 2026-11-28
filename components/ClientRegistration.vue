@@ -17,7 +17,7 @@ onUnmounted(() => clearTimeout(release));
 
 <template>
   <div class="registration">
-    <div class="kicker">Before any flow</div>
+    <div class="kicker">RFC 6749 · 2012</div>
     <h2>Botify registers with VisitStats</h2>
 
     <div class="stage">

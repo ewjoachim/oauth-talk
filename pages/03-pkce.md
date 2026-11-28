@@ -9,7 +9,7 @@ layout: full
 clicks: 8
 ---
 
-<SlideTitle kicker="Code injection" title="OAuth under attack!" />
+<SlideTitle kicker="RFC 9700 · 2025" title="OAuth under attack!" />
 <StageScene scene="attack" />
 <ConceptTrack set="pkce" current="none" />
 
@@ -53,7 +53,7 @@ layout: full
 clicks: 9
 ---
 
-<SlideTitle><AcronymHeading pattern="P[roof ]K[ey for ]C[ode ]E[xchange]" color="var(--info)" /></SlideTitle>
+<SlideTitle kicker="RFC 7636 · 2015"><AcronymHeading pattern="P[roof ]K[ey for ]C[ode ]E[xchange]" color="var(--info)" /></SlideTitle>
 <StageScene scene="pkce" />
 <ConceptTrack set="pkce" :current="$clicks < 1 ? 'pkce' : $clicks < 2 ? 'verifier' : 'challenge'" />
 
@@ -103,7 +103,7 @@ layout: full
 clicks: 2
 ---
 
-<SlideTitle kicker="Confidential and public clients" title="No secret needed" />
+<SlideTitle kicker="RFC 8252 · 2017" title="No secret needed" />
 <NoSecret />
 <ConceptTrack set="pkce" current="clients" />
 

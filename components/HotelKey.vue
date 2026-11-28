@@ -8,7 +8,7 @@ const words = ["delegated", "scoped", "time-limited", "revocable"];
 
 <template>
   <div class="hotel">
-    <div class="kicker">How hotels solved it</div>
+    <div class="kicker">&nbsp;</div>
     <h2>The key card</h2>
 
     <div class="stage">

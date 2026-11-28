@@ -6,7 +6,7 @@ const { $clicks } = useSlideContext();
 
 <template>
   <div class="tokens">
-    <div class="kicker">Tokens</div>
+    <div class="kicker">RFC 6749 · 2012</div>
     <h2>The two types of token</h2>
 
     <div class="rows">
