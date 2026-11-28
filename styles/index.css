@@ -39,8 +39,8 @@
   --c-refresh: #8fe3a8;
   --c-verifier: var(--c-secret);
   --c-challenge: var(--info);
-  --c-confidential: var(--c-secret);
-  --c-public: var(--info);
+  --c-confidential: #cddc39;
+  --c-public: #e3c48d;
   --c-jwt: var(--accent-pale);
   --c-hs256: var(--c-secret);
   --c-rs256: var(--role-as);
