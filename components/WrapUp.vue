@@ -17,7 +17,7 @@ const title = computed(() => {
 </script>
 
 <template>
-  <SlideTitle kicker="Thank you! · RFC 3514 · 2003" :title="title" class="countdown" />
+  <SlideTitle kicker="Thank you! · RFC 1925 · 1996" :title="title" class="countdown" />
   <div class="sections">
     <div class="section">
       <span class="name">OAuth concepts</span>
