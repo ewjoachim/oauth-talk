@@ -21,7 +21,10 @@ const title = computed(() => {
 </script>
 
 <template>
-  <SlideTitle kicker="Thank you! · RFC 1925 · 1996" class="countdown">
+  <SlideTitle class="countdown">
+    <template #kicker>
+      <Transition name="swap" mode="out-in"><span :key="$clicks < 1 ? 'rfc' : 'thanks'" class="swap">{{ $clicks < 1 ? "RFC 1925 · 1996" : "Thank you! · RFC 1925 · 1996" }}</span></Transition>
+    </template>
     <Transition name="swap" mode="out-in"><span :key="phase" class="swap"><JackpotText v-if="phase === 'questions'" :text="title" /><template v-else>{{ title }}</template></span></Transition>
   </SlideTitle>
   <QuestionTicker :on="phase === 'questions' && left > 60" />

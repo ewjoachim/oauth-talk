@@ -4,7 +4,7 @@ defineProps<{ kicker?: string; title?: string }>();
 
 <template>
   <div class="slide-title">
-    <div class="kicker">{{ kicker || "\u00a0" }}</div>
+    <div class="kicker"><slot name="kicker">{{ kicker || "\u00a0" }}</slot></div>
     <h2><slot>{{ title }}</slot></h2>
   </div>
 </template>
