@@ -9,17 +9,21 @@ const { $clicks } = useSlideContext();
 const { remaining } = useTalkTimer();
 const LATE_START = 120;
 
+const left = computed(() => (remaining.value === undefined ? 0 : Math.floor(remaining.value + LATE_START)));
+const phase = computed(() => ($clicks.value < 1 ? "wrapping" : left.value > 0 ? "questions" : "later"));
+
 const title = computed(() => {
-  if ($clicks.value < 1) return "Wrapping up";
-  const left = remaining.value === undefined ? 0 : Math.floor(remaining.value + LATE_START);
-  if (left <= 0) return "Happy to take questions… later!";
-  const [minutes, seconds] = [Math.floor(left / 60), left % 60];
+  if (phase.value === "wrapping") return "Wrapping up";
+  if (phase.value === "later") return "Happy to take questions… later!";
+  const [minutes, seconds] = [Math.floor(left.value / 60), left.value % 60];
   return minutes ? `${minutes} min ${String(seconds).padStart(2, "0")} s for questions!` : `${seconds} s for questions!`;
 });
 </script>
 
 <template>
-  <SlideTitle kicker="Thank you! · RFC 1925 · 1996" :title="title" class="countdown" />
+  <SlideTitle kicker="Thank you! · RFC 1925 · 1996" class="countdown">
+    <Transition name="swap" mode="out-in"><span :key="phase" class="swap"><JackpotText v-if="phase === 'questions'" :text="title" /><template v-else>{{ title }}</template></span></Transition>
+  </SlideTitle>
   <div class="sections">
     <div class="section">
       <span class="name">OAuth concepts</span>
@@ -140,6 +144,39 @@ const title = computed(() => {
 
 .countdown :deep(h2) {
   font-variant-numeric: tabular-nums;
+}
+
+.swap {
+  display: inline-block;
+}
+
+.swap-enter-active,
+.swap-leave-active {
+  transition:
+    opacity 0.35s ease,
+    translate 0.35s ease;
+}
+
+.swap-enter-from {
+  opacity: 0;
+  translate: 0 0.4em;
+}
+
+.swap-leave-to {
+  opacity: 0;
+  translate: 0 -0.4em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swap-enter-active,
+  .swap-leave-active {
+    transition: opacity 0.2s ease;
+  }
+
+  .swap-enter-from,
+  .swap-leave-to {
+    translate: 0 0;
+  }
 }
 
 .timeline-dock {
