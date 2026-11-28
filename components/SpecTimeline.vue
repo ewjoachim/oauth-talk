@@ -8,7 +8,17 @@ const last = computed(() => Math.max(-1, ...props.lit));
 
 const progress = computed(() => Math.max(0, last.value) / (TIMELINE.length - 1));
 
-const label = (name: string) => name.replaceAll(" · ", "\u00a0· ");
+const PILLS: Record<string, string> = {
+  JWT: "var(--c-jwt)",
+  JWKS: "var(--c-jwks)",
+  PKCE: "var(--info)",
+  BCP: "var(--c-bcp)",
+  PRM: "var(--c-prm)",
+  DCR: "var(--c-dcr)",
+  CIMD: "var(--c-cimd)",
+};
+
+const parts = (name: string) => name.split(" · ").map((text) => ({ text, pill: PILLS[text] }));
 
 function state(i: number) {
   if (props.lit.includes(i)) return props.reveal ? "arriving" : "lit";
@@ -23,8 +33,9 @@ function state(i: number) {
     <div v-for="(entry, i) in TIMELINE" :key="entry.name" class="entry" :class="state(i)" :style="{ '--i': i }">
       <span class="year">{{ entry.year }}</span>
       <span class="dot" />
-      <span v-if="state(i) === 'arriving'" class="name"><span class="unknown">?</span><span class="known">{{ label(entry.name) }}</span></span>
-      <span v-else class="name">{{ state(i) === "ghost" ? "?" : label(entry.name) }}</span>
+      <span v-if="state(i) === 'arriving'" class="name"><span class="unknown">?</span><span class="known"><template v-for="part in parts(entry.name)" :key="part.text"><TermPill v-if="part.pill" :color="part.pill">{{ part.text }}</TermPill><span v-else>{{ part.text }}</span></template></span></span>
+      <span v-else-if="state(i) === 'ghost'" class="name">?</span>
+      <span v-else class="name"><template v-for="part in parts(entry.name)" :key="part.text"><TermPill v-if="part.pill" :color="part.pill">{{ part.text }}</TermPill><span v-else>{{ part.text }}</span></template></span>
       <span v-if="questions" class="question">{{ entry.question }}</span>
     </div>
   </div>
@@ -95,6 +106,15 @@ function state(i: number) {
     box-shadow 0.5s ease;
 }
 
+.name,
+.known {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 8px;
+}
+
 .name {
   font-family: var(--font-display);
   font-weight: 700;
@@ -102,6 +122,10 @@ function state(i: number) {
   line-height: 1.15;
   color: var(--text);
   text-wrap: balance;
+}
+
+.name :deep(.term-pill) {
+  font-family: var(--font-mono);
 }
 
 .question {
