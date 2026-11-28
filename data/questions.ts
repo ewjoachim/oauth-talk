@@ -1,7 +1,7 @@
 export const QUESTIONS = [
   "Is the real Botify setup different from what you showed?",
-  "In CIMD, the AS fetches metadata on the client: what if the client is behind a firewall?",
   "Why not just API keys?",
+  "In CIMD, the AS fetches metadata on the client: what if the client is behind a firewall?",
   "JWT or opaque tokens for our API?",
   "Do we still need state with PKCE?",
   "Where should a CLI store its refresh token?",
