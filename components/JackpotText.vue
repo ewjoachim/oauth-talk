@@ -70,11 +70,11 @@ const chars = computed(() => {
 }
 
 .roll-enter-from {
-  translate: 0 -100%;
+  translate: 0 100%;
 }
 
 .roll-leave-to {
-  translate: 0 100%;
+  translate: 0 -100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
