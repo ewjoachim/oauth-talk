@@ -440,10 +440,12 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
 ## 8 · Wrap — 1'
 
 **8.1 — Thank you** (single slide)
-- Screen: kicker "Thank you!", title "Happy to take questions… later!". The concept checklist,
-  every item ticked, plus PKCE, JWT, OpenID Connect and CIMD; below it the timeline, whose orbs
-  light up one by one in date order (JWT · JWKS dated 2010, its first drafts).
-- Explain: no Q&A in the room; invite people to come and talk afterwards.
+- Screen: kicker "Thank you!". The title follows the talk timer: while time is left it counts
+  down "N min SS s for questions!", once over it reads "Happy to take questions… later!". Below,
+  every recap pill grouped by section (roles, OAuth concepts, PKCE, JWT, OpenID Connect,
+  OAuth 2.1, new features); then the timeline, whose orbs light up one by one in date order
+  (JWT · JWKS dated 2010, its first drafts), acronyms shown as their pills.
+- Explain: if time is left, take questions; otherwise invite people to come and talk afterwards.
 
 ## Verified (2026-10-26)
 

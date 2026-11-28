@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { configs, sharedState, useNav } from "@slidev/client";
-import { computed, onMounted, onUnmounted, ref, watch } from "vue";
+import { sharedState, useNav } from "@slidev/client";
+import { computed, onMounted, onUnmounted, watch } from "vue";
+import { useTalkTimer } from "./composables/talkTimer";
 
 const { slides, currentSlideNo, clicks, isPresenter, isPrintMode } = useNav();
 const dev = import.meta.env.DEV;
@@ -13,17 +14,11 @@ const progress = computed(() => {
   return total > 1 ? (before + clicks.value) / (total - 1) : 0;
 });
 
-function seconds(value: unknown) {
-  const match = /^(\d+)\s*min$/.exec(String(value ?? ""));
-  return match ? Number(match[1]) * 60 : 0;
-}
-
 watch(currentSlideNo, (slide, previous) => {
   if (previous === 1 && slide !== 1) sharedState.timer = { status: "running", slides: {}, startedAt: Date.now(), pausedAt: 0 };
 });
 
-const now = ref(Date.now());
-let tick: ReturnType<typeof setInterval> | undefined;
+const { total, elapsed } = useTalkTimer();
 
 function shiftTimer(event: KeyboardEvent) {
   if (event.code !== "KeyT" || event.metaKey || event.ctrlKey || event.altKey) return;
@@ -41,22 +36,10 @@ function shiftTimer(event: KeyboardEvent) {
   };
 }
 
-onMounted(() => {
-  tick = setInterval(() => (now.value = Date.now()), 1000);
-  window.addEventListener("keydown", shiftTimer);
-});
-onUnmounted(() => {
-  clearInterval(tick);
-  window.removeEventListener("keydown", shiftTimer);
-});
+onMounted(() => window.addEventListener("keydown", shiftTimer));
+onUnmounted(() => window.removeEventListener("keydown", shiftTimer));
 
-const expected = computed(() => {
-  const timer = sharedState.timer;
-  const total = seconds(configs.duration);
-  if (!timer || timer.status === "stopped" || !timer.startedAt || !total) return undefined;
-  const end = timer.status === "paused" ? timer.pausedAt : now.value;
-  return Math.min(1, (end - timer.startedAt) / 1000 / total);
-});
+const expected = computed(() => (elapsed.value === undefined ? undefined : Math.min(1, elapsed.value / total.value)));
 
 const shared = computed(() => (expected.value === undefined ? progress.value : Math.min(progress.value, expected.value)));
 const gap = computed(() => (expected.value === undefined ? 0 : Math.abs(progress.value - expected.value)));

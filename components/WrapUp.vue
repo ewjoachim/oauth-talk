@@ -1,12 +1,22 @@
 <script setup lang="ts">
 import { useIsSlideActive } from "@slidev/client";
+import { computed } from "vue";
+import { useTalkTimer } from "../composables/talkTimer";
 import { TIMELINE } from "../data/timeline";
 
 const active = useIsSlideActive();
+const { remaining } = useTalkTimer();
+
+const title = computed(() => {
+  const left = Math.floor(remaining.value ?? 0);
+  if (left <= 0) return "Happy to take questions… later!";
+  const [minutes, seconds] = [Math.floor(left / 60), left % 60];
+  return minutes ? `${minutes} min ${String(seconds).padStart(2, "0")} s for questions!` : `${seconds} s for questions!`;
+});
 </script>
 
 <template>
-  <SlideTitle kicker="Thank you!" title="Happy to take questions… later!" />
+  <SlideTitle kicker="Thank you!" :title="title" class="countdown" />
   <div class="sections">
     <div class="section">
       <span class="name">OAuth concepts</span>
@@ -123,6 +133,10 @@ const active = useIsSlideActive();
 
 .well-known {
   margin-left: 0;
+}
+
+.countdown :deep(h2) {
+  font-variant-numeric: tabular-nums;
 }
 
 .timeline-dock {
