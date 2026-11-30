@@ -1,9 +1,8 @@
 <template>
   <div class="title-slide">
-    <div class="kicker">Botify Engineering Week · December 2026</div>
+    <div class="kicker">Botify Engineering Week · December 2026 · Joachim Jablon</div>
     <h1>OAuth, behind the&nbsp;<TermPill color="var(--c-code)">code</TermPill></h1>
     <p>We stopped typing passwords into other people’s apps. It only took 18 years.</p>
-    <div class="credits">Joachim Jablon</div>
   </div>
 </template>
 
@@ -40,13 +39,4 @@ h1 {
   text-wrap: balance;
 }
 
-.credits {
-  position: absolute;
-  left: 160px;
-  bottom: 90px;
-  display: flex;
-  gap: 48px;
-  font-size: 24px;
-  color: var(--muted);
-}
 </style>
