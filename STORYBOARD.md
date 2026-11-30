@@ -62,7 +62,8 @@ Each beat = one clicker press. **Screen** is what's shown; **Explain** is the po
 - Screen: a hotel front desk handing out a key card; master key crossed out.
 - Explain: you don't get the master key. The front desk checks who you are, then issues a card
   that opens *one* door, expires at checkout, and can be cancelled at the desk without changing
-  any lock. Map it: front desk = authorization server, door = API, card = access token.
+  any lock. Only the card gets a name on screen: access token (the front desk and the door are named
+  later, in section 2).
   Title: **delegated · scoped · time-limited · revocable**.
 
 ## 1 · Origins — 1.5'
