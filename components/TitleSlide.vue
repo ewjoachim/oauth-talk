@@ -3,10 +3,7 @@
     <div class="kicker">Botify Engineering Week · December 2026</div>
     <h1>OAuth, behind the&nbsp;<TermPill color="var(--c-code)">code</TermPill></h1>
     <p>We stopped typing passwords into other people’s apps. It only took 18 years.</p>
-    <div class="credits">
-      <span><b>Content</b> Joachim Jablon</span>
-      <span><b>Slide design</b> Joachim Jablon, Slidev &amp; Claude</span>
-    </div>
+    <div class="credits">Joachim Jablon</div>
   </div>
 </template>
 
@@ -51,15 +48,5 @@ h1 {
   gap: 48px;
   font-size: 24px;
   color: var(--muted);
-}
-
-.credits b {
-  margin-right: 10px;
-  font-family: var(--font-mono);
-  font-size: 18px;
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent-soft);
 }
 </style>
