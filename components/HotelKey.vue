@@ -19,7 +19,7 @@ const words = ["delegated", "scoped", "time-limited", "revocable"];
           <span class="until">all doors</span>
         </div>
         <figcaption>master key</figcaption>
-        <div class="tag">= the password</div>
+        <div class="tag">password</div>
         <span class="strike" />
       </figure>
 
