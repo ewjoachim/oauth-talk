@@ -44,6 +44,12 @@ Each beat = one clicker press. **Screen** is what's shown; **Explain** is the po
 
 ## 0 · Cold open — 2'
 
+**0.0 — Speedrun** (1 click)
+- Screen: a speedrun splits panel, game "Mentioning AI in a talk not about AI", category Any%.
+  The timer runs in green from the moment the slide appears; the click (on saying "AI") stops
+  it and turns it blue. World record: 0.00, by every other talk.
+- Explain: nothing, it's the joke. Then on with the talk.
+
 **0.1 — The password form**
 - Screen: a Botify-styled "Connect VisitStats" form asking for Bob's VisitStats email and password,
   empty. One click: a cursor fills in both fields and presses Connect.
