@@ -31,6 +31,7 @@ const words = ["delegated", "scoped", "time-limited", "revocable"];
             <path d="M100 90 V78 M88 74 H112" />
           </svg>
           <figcaption>front desk</figcaption>
+          <div class="tag reveal" :class="{ on: $clicks >= 2 }">authorization server</div>
         </figure>
 
         <span class="arrow" aria-hidden="true">→</span>
@@ -54,6 +55,7 @@ const words = ["delegated", "scoped", "time-limited", "revocable"];
             <path d="M78 46 H122" />
           </svg>
           <figcaption>door 412</figcaption>
+          <div class="tag reveal" :class="{ on: $clicks >= 2 }">API</div>
         </figure>
       </div>
     </div>

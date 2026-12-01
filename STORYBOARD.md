@@ -58,14 +58,6 @@ Each beat = one clicker press. **Screen** is what's shown; **Explain** is the po
   The only way to revoke is changing the password, which breaks every integration at once,
   including the legitimate ones. And it's incompatible with 2FA/SSO.
 
-**0.3 — The hotel key card**
-- Screen: a hotel front desk handing out a key card; master key crossed out.
-- Explain: you don't get the master key. The front desk checks who you are, then issues a card
-  that opens *one* door, expires at checkout, and can be cancelled at the desk without changing
-  any lock. Only the card gets a name on screen: access token (the front desk and the door are named
-  later, in section 2).
-  Title: **delegated · scoped · time-limited · revocable**.
-
 ## 1 · Origins — 1.5'
 
 **1.1 — Before OAuth, and its birth (2006–2007)**
@@ -110,6 +102,13 @@ Every slide carries the concept tracker (top right): servers, client, user & sco
 2 channels, 2 endpoints, tokens, grant types, PKCE. The current one is highlighted,
 earlier ones are ticked. Slide 1.3 shows the same list ("and brought"), minus PKCE,
 which came in 2015.
+
+**2.0 — The hotel key card** (opens the section)
+- Screen: a hotel front desk handing out a key card; master key crossed out.
+- Explain: you don't get the master key. The front desk checks who you are, then issues a card
+  that opens *one* door, expires at checkout, and can be cancelled at the desk without changing
+  any lock. Map it: front desk = authorization server, door = API, card = access token.
+  Title: **delegated · scoped · time-limited · revocable**.
 
 **2.1 — The two parts of VisitStats**
 - Screen: VisitStats' dashboard (Bob's visits) in a browser, next to the VisitStats box. The

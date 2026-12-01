@@ -6,6 +6,35 @@ layout: full
 
 ---
 layout: full
+clicks: 3
+---
+
+<HotelKey />
+<ConceptTrack current="none" />
+
+<!--
+- Hotels
+- Master key
+
+[click]
+- Front desk
+- One door
+
+[click]
+- Desk = AS
+- Card = token
+- Door = API
+- Cancel card
+
+[click]
+- Delegated
+- Scoped
+- Time-limited
+- Revocable
+-->
+
+---
+layout: full
 clicks: 2
 ---
 
