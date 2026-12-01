@@ -17,6 +17,7 @@ function algParts(full: string) {
 
 const HS = algParts("H[MAC + ]S[HA-]256");
 const RS = algParts("R[SA + ]S[HA-]256");
+const ES = algParts("E[CDSA + ]S[HA-]256");
 </script>
 
 <template>
@@ -41,6 +42,8 @@ const RS = algParts("R[SA + ]S[HA-]256");
       <div class="alg" style="color: var(--c-rs256)">
         <div><TermPill color="var(--c-rs256)">RS256</TermPill> <span class="kind fade" :class="{ on: $clicks >= 3 }">(asymmetric)</span></div>
         <div class="expansion" :class="{ on: $clicks >= 3 }"><template v-for="(part, i) in RS" :key="i"><span v-if="part.added" class="grow" :style="{ '--n': part.text.length }">{{ part.text }}</span><template v-else>{{ part.text }}</template></template></div>
+        <div class="variant"><TermPill color="var(--c-rs256)">ES256</TermPill></div>
+        <div class="expansion" :class="{ on: $clicks >= 3 }"><template v-for="(part, i) in ES" :key="i"><span v-if="part.added" class="grow" :style="{ '--n': part.text.length }">{{ part.text }}</span><template v-else>{{ part.text }}</template></template></div>
       </div>
       <div class="holder">
         <RoleChip role="as">VisitStats</RoleChip>
@@ -93,6 +96,10 @@ const RS = algParts("R[SA + ]S[HA-]256");
   font-size: 30px;
   font-weight: 700;
   white-space: nowrap;
+}
+
+.variant {
+  margin-top: 14px;
 }
 
 .kind {
