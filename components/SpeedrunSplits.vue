@@ -65,11 +65,6 @@ const time = computed(() => format(elapsed.value));
         <span class="delta" />
         <span class="split">{{ stopped ? time : "—" }}</span>
       </li>
-      <li>
-        <span class="name">Get back on topic</span>
-        <span class="delta" />
-        <span class="split">—</span>
-      </li>
     </ol>
 
     <div class="timer">{{ time }}</div>
