@@ -51,7 +51,3 @@ src: ./pages/07-open-world.md
 ---
 src: ./pages/08-wrap.md
 ---
-
----
-src: ./pages/09-qna.md
----
