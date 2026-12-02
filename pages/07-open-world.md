@@ -1,17 +1,11 @@
 ---
 layout: full
----
-
-<SectionDivider :current="7" />
-
----
-layout: full
 clicks: 4
 ---
 
 <SlideTitle title="Open ecosystem" />
 <OpenWorld />
-<ConceptTrack set="open-world" current="none" />
+<ConceptTrack set="oauth21" current="prm" />
 
 <!--
 - Botify as client
@@ -41,7 +35,7 @@ clicks: 4
 
 <SlideTitle kicker="RFC 9728 · 2025"><AcronymHeading pattern="P[rotected ]R[esource ]M[etadata]" color="var(--role-api)" /></SlideTitle>
 <ProtectedResource />
-<ConceptTrack set="open-world" current="prm" />
+<ConceptTrack set="oauth21" current="prm" />
 
 <!--
 - Only a URL
@@ -68,7 +62,7 @@ clicks: 3
 
 <SlideTitle kicker="RFC 7591 · 2015"><AcronymHeading pattern="D[ynamic ]C[lient ]R[egistration]" color="var(--role-client)" /></SlideTitle>
 <DynamicRegistration />
-<ConceptTrack set="open-world" current="dcr" />
+<ConceptTrack set="oauth21" current="dcr" />
 
 <!--
 - N × M forms
@@ -91,7 +85,7 @@ clicks: 2
 
 <SlideTitle kicker="IETF draft · 2025"><AcronymHeading pattern="C[lient ]I[D ]M[etadata ]D[ocuments]" color="var(--role-client)" /></SlideTitle>
 <ClientIdDocument />
-<ConceptTrack set="open-world" current="cimd" />
+<ConceptTrack set="oauth21" current="cimd" />
 
 <!--
 - URL client_id
@@ -116,7 +110,7 @@ layout: full
 ---
 
 <div class="absolute inset-0 grid place-items-center">
-  <OpenWorldRecap />
+  <Oauth21Recap />
 </div>
 
 <!--

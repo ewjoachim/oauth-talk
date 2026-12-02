@@ -78,12 +78,9 @@ const title = computed(() => {
       </span>
     </div>
     <div class="section">
-      <span class="name">OAuth 2.1</span>
-      <span class="pills"><TermPill color="var(--c-bcp)">BCP</TermPill></span>
-    </div>
-    <div class="section">
-      <span class="name">New features</span>
+      <span class="name">OAuth 2.1 &amp; new features</span>
       <span class="pills">
+        <TermPill color="var(--c-bcp)">BCP</TermPill>
         <TermPill color="var(--c-prm)">PRM</TermPill>
         <TermPill color="var(--c-dcr)">DCR</TermPill>
         <TermPill color="var(--c-cimd)">CIMD</TermPill>

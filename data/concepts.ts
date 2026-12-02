@@ -33,13 +33,13 @@ const OIDC_CONCEPTS: Concept[] = [
   { key: "workload", label: "workload identity" },
 ];
 
-const OAUTH21_CONCEPTS: Concept[] = [{ key: "bcp", label: "BCP" }];
-
-const OPEN_WORLD_CONCEPTS: Concept[] = [
+const OAUTH21_CONCEPTS: Concept[] = [
+  { key: "bcp", label: "BCP" },
   { key: "prm", label: "PRM" },
   { key: "dcr", label: "DCR" },
   { key: "cimd", label: "CIMD" },
 ];
+
 
 export const CONCEPT_SETS = {
   core: CONCEPTS,
@@ -47,5 +47,4 @@ export const CONCEPT_SETS = {
   jwt: JWT_CONCEPTS,
   oidc: OIDC_CONCEPTS,
   oauth21: OAUTH21_CONCEPTS,
-  "open-world": OPEN_WORLD_CONCEPTS,
 };

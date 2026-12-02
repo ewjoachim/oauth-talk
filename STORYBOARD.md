@@ -33,9 +33,9 @@ Recurring threads:
 - **The timeline.** Shown full of "?" at the end of section 1, then fully lit, orb by orb, on
   the final slide. No road-ahead slides in between.
 
-Section dividers open sections 1 to 7 (none for the cold open or the wrap): the full list,
+Section dividers open sections 1 to 6 (none for the cold open or the wrap): the full list,
 current one big, past ones ticked: 1 History · 2 OAuth concepts · 3 PKCE · 4 JWT · 5 OpenID
-Connect · 6 OAuth 2.1 · 7 New features.
+Connect · 6 OAuth 2.1 & new features.
 
 Each beat = one clicker press. **Screen** is what's shown; **Explain** is the point to get across.
 ⌨ marks a mouse/keyboard interaction.
@@ -366,7 +366,7 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
 - Screen: the big ticked checklist: Discovery and .well-known, id_token, /userinfo,
   workload identity.
 
-## 6 · OAuth 2.1 — 1'
+## 6 · OAuth 2.1 & new features — 4.5'
 
 **6.1 — Ten years of Best Current Practices (BCP)**
 - Screen: RFC cards: 6749, 6750, 6819, 7636, 8252, browser-apps BCP, 9700 (8628, device flow,
@@ -377,12 +377,7 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
   no bearer tokens in query strings. Still an
   IETF draft (-16, Sept 2026), widely implemented already.
 
-**6.2 — Recap**
-- Screen: the big ticked checklist, one item: BCP.
-
-## 7 · Clients in an open world — 3.5'
-
-**7.1–7.2 — Open ecosystem** (one slide, no kicker)
+**6.2 — Open ecosystem** (one slide, no kicker)
 - Screen: ■ Botify → ▲◆ VisitStats. VisitStats fades, Botify slides to its place and becomes
   ▲ authorization server + ◆ API. Then Acme dashboard's config (endpoints, `client_id`,
   secret) with a "confidential" pill and the "by hand · in advance" sticker from 2.2, a small
@@ -399,7 +394,7 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
   things are missing: the tool doesn't know where to get a token, and Botify doesn't know the
   tool. We'll take them one at a time.
 
-**7.3 — PRM: Protected Resource Metadata** (kicker: RFC 9728 · 2025; the acronym pill expands on click 1)
+**6.3 — PRM: Protected Resource Metadata** (kicker: RFC 9728 · 2025; the acronym pill expands on click 1)
 - Screen: a chain of two lookups, each GET labelled with who receives it (◆ API, ◆ API,
   ▲ issuer); then, dimmed below the RFC 8414 JSON, the OIDC
   `openid-configuration` URL for comparison. The tool, knowing only `https://api.botify.example/`, calls it with no token and gets
@@ -417,7 +412,7 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
   tool went from one URL to everything it needs to run a code flow. (It's a companion spec,
   not part of OAuth 2.1.) The AS and the API can even be run by different companies.
 
-**7.4 — DCR: Dynamic Client Registration** (kicker: RFC 7591 · 2015; the acronym pill expands on click 1)
+**6.4 — DCR: Dynamic Client Registration** (kicker: RFC 7591 · 2015; the acronym pill expands on click 1)
 - Screen: grid 4 tools × 3 APIs, each cell a form icon ("N×M forms, by hand"). Then
   `POST /register` → `201 client_id`, the cells turn into random IDs. Then a "Botify"
   registration from evil.example, also 201 ("no auth, any name"). Then red "+312", "+7,820"…
@@ -429,7 +424,7 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
   self-asserted, which makes consent-screen phishing easy; and every install registers a new
   client, so the table grows forever and the IDs mean nothing.
 
-**7.5 — CIMD: Client ID Metadata Documents** (kicker: IETF draft · 2025; the acronym pill expands on click 1)
+**6.5 — CIMD: Client ID Metadata Documents** (kicker: IETF draft · 2025; the acronym pill expands on click 1)
 - Screen: `/authorize?client_id=https://notebook.example/oauth/client.json&redirect_uri=…`. Then
   Botify GETs that URL: the JSON (client_id, name, logo, redirect_uris), "only whoever controls
   notebook.example can publish this". Then the grid again, one green URL per tool spanning all
@@ -446,18 +441,18 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
   but already supported by real servers. Rule of thumb: pre-registration for known partners,
   CIMD for open ecosystems, DCR as fallback for servers that don't support CIMD yet.
 
-**7.6 — Recap**
-- Screen: the big ticked checklist: PRM, DCR, CIMD.
+**6.6 — Recap** (BCP, PRM, DCR, CIMD)
+- Screen: the big ticked checklist: BCP, PRM, DCR, CIMD.
 
-## 8 · Wrap — 1'
+## 7 · Wrap — 1'
 
-**8.1 — Thank you** (single slide, 1 click: the title reads "Wrapping up", then turns into the
+**7.1 — Thank you** (single slide, 1 click: the title reads "Wrapping up", then turns into the
 countdown, and a slow ticker of suggested questions starts along the top while more than a
 minute is left)
 - Screen: kicker "RFC 1925 · 1996 · Thank you!" ("Thank you!" fades in with the click) (the April 1st "Twelve Networking Truths"). The title follows the talk timer: while time is left it counts
   down "N min SS s for questions!", once over it reads "Happy to take questions… later!". Below,
   every recap pill grouped by section (roles, OAuth concepts, PKCE, JWT, OpenID Connect,
-  OAuth 2.1, new features); then the timeline, whose orbs light up one by one in date order
+  OAuth 2.1 & new features); then the timeline, whose orbs light up one by one in date order
   (JWT · JWKS dated 2010, its first drafts), acronyms shown as their pills.
 - Explain: if time is left, take questions; otherwise invite people to come and talk afterwards.
 
