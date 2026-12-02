@@ -21,6 +21,7 @@ watch(
     cancelAnimationFrame(frame);
     if (!isActive) return;
     if ($clicks.value < 1) final.value = null;
+    else if (final.value === null) final.value = 0;
     startedAt.value = performance.now();
     tick();
   },
@@ -69,10 +70,6 @@ const time = computed(() => format(elapsed.value));
 
     <div class="timer">{{ time }}</div>
 
-    <dl class="stats">
-      <dt>Previous segment</dt>
-      <dd>—</dd>
-    </dl>
   </div>
 </template>
 
@@ -157,7 +154,7 @@ header {
 }
 
 .timer {
-  padding: 10px 32px 0;
+  padding: 10px 32px 20px;
   text-align: right;
   font-family: var(--font-mono);
   font-size: 150px;
@@ -176,20 +173,5 @@ header {
   text-shadow: 0 0 30px color-mix(in srgb, var(--done) 45%, transparent);
 }
 
-.stats {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px 24px;
-  margin: 0;
-  padding: 14px 32px 24px;
-  font-size: 26px;
-  color: var(--muted);
-}
 
-.stats dd {
-  margin: 0;
-  text-align: right;
-  font-family: var(--font-mono);
-  color: var(--text);
-}
 </style>
