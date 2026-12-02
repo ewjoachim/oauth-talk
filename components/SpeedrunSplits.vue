@@ -70,6 +70,8 @@ const time = computed(() => format(elapsed.value));
     <div class="timer">{{ time }}</div>
 
     <dl class="stats">
+      <dt>Previous segment</dt>
+      <dd>—</dd>
       <dt>World record</dt>
       <dd>0.00 <span class="by">by every other talk</span></dd>
     </dl>
