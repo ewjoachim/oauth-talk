@@ -35,7 +35,7 @@ Recurring threads:
 
 Section dividers open sections 1 to 6 (none for the cold open or the wrap): the full list,
 current one big, past ones ticked: 1 History · 2 OAuth concepts · 3 PKCE · 4 JWT · 5 OpenID
-Connect · 6 OAuth 2.1 & new features.
+Connect · 6 Present day.
 
 Each beat = one clicker press. **Screen** is what's shown; **Explain** is the point to get across.
 ⌨ marks a mouse/keyboard interaction.
@@ -366,7 +366,7 @@ discovery document's endpoints. 5.4's token response includes a refresh token.
 - Screen: the big ticked checklist: Discovery and .well-known, id_token, /userinfo,
   workload identity.
 
-## 6 · OAuth 2.1 & new features — 4.5'
+## 6 · Present day — 4.5'
 
 **6.1 — Ten years of Best Current Practices (BCP)**
 - Screen: RFC cards: 6749, 6750, 6819, 7636, 8252, browser-apps BCP, 9700 (8628, device flow,
@@ -452,7 +452,7 @@ minute is left)
 - Screen: kicker "RFC 1925 · 1996 · Thank you!" ("Thank you!" fades in with the click) (the April 1st "Twelve Networking Truths"). The title follows the talk timer: while time is left it counts
   down "N min SS s for questions!", once over it reads "Happy to take questions… later!". Below,
   every recap pill grouped by section (roles, OAuth concepts, PKCE, JWT, OpenID Connect,
-  OAuth 2.1 & new features); then the timeline, whose orbs light up one by one in date order
+  Present day); then the timeline, whose orbs light up one by one in date order
   (JWT · JWKS dated 2010, its first drafts), acronyms shown as their pills.
 - Explain: if time is left, take questions; otherwise invite people to come and talk afterwards.
 
