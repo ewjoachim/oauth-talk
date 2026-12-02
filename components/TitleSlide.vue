@@ -3,6 +3,7 @@
     <div class="kicker">Botify Engineering Week · December 2026 · Joachim Jablon</div>
     <h1><TermPill color="var(--accent)">OAuth</TermPill>, beyond the&nbsp;<TermPill color="var(--c-code)">code</TermPill></h1>
     <p>We stopped typing passwords into other people’s apps. It only took 18 years.</p>
+    <a class="repo" href="https://github.com/ewjoachim/oauth-talk" target="_blank">github.com/ewjoachim/oauth-talk</a>
   </div>
 </template>
 
@@ -37,6 +38,16 @@ h1 {
   color: var(--accent-pale);
   opacity: 1;
   text-wrap: balance;
+}
+
+.repo {
+  align-self: flex-start;
+  margin-top: 56px;
+  font-family: var(--font-mono);
+  font-size: 28px;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 2px solid color-mix(in srgb, var(--muted) 50%, transparent);
 }
 
 </style>
