@@ -1,7 +1,7 @@
 <template>
   <div class="title-slide">
     <div class="kicker">Botify Engineering Week · December 2026 · Joachim Jablon</div>
-    <h1><TermPill color="var(--accent)">OAuth</TermPill>, behind the&nbsp;<TermPill color="var(--c-code)">code</TermPill></h1>
+    <h1><TermPill color="var(--accent)">OAuth</TermPill>, beyond the&nbsp;<TermPill color="var(--c-code)">code</TermPill></h1>
     <p>We stopped typing passwords into other people’s apps. It only took 18 years.</p>
   </div>
 </template>

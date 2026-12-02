@@ -1,5 +1,5 @@
 ---
-title: OAuth, behind the code
+title: OAuth, beyond the code
 duration: 43min
 colorSchema: dark
 aspectRatio: 16/9
