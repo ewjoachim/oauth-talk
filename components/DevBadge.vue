@@ -1,18 +1,19 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from "vue";
-import DEVS from "./botify-devs.json";
+
+const DEVS = ["Alice", "Carol", "Dave", "Erin", "Frank", "Grace", "Heidi", "Judy", "Mallory", "Niaj", "Olivia", "Oscar", "Peggy", "Rupert", "Sybil", "Trent", "Victor", "Walter"];
+const TINTS = ["#a973ff", "#ff8fab", "#7ee0ff", "#ffd166", "#8fe3a8", "#ffb86b", "#8fa0ff", "#2dd4bf"];
 
 const props = defineProps<{ still?: boolean }>();
 
 const order = [...DEVS].sort(() => Math.random() - 0.5);
 const index = ref(0);
-const avatar = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+const tint = (name: string) => TINTS[DEVS.indexOf(name) % TINTS.length];
 
 let timer: ReturnType<typeof setInterval> | undefined;
 
 onMounted(() => {
   if (props.still) return;
-  for (const dev of order) new Image().src = avatar(dev.avatar);
   timer = setInterval(() => (index.value = (index.value + 1) % order.length), 700);
 });
 
@@ -23,8 +24,8 @@ onUnmounted(() => clearInterval(timer));
   <span class="dev-badge">
     <Transition name="swap" mode="out-in">
       <span :key="index" class="who">
-        <span class="name">{{ order[index].name.split(" ")[0] }}</span>
-        <img :src="avatar(order[index].avatar)" alt="" />
+        <span class="name">{{ order[index] }}</span>
+        <span class="avatar" :style="{ '--tint': tint(order[index]) }" aria-hidden="true">{{ order[index][0] }}</span>
       </span>
     </Transition>
   </span>
@@ -42,12 +43,17 @@ onUnmounted(() => clearInterval(timer));
   color: var(--text);
 }
 
-img {
+.avatar {
+  display: grid;
+  place-items: center;
   width: 44px;
   height: 44px;
+  box-sizing: border-box;
   border-radius: 50%;
   border: 2px solid var(--role-client);
-  object-fit: cover;
+  background: color-mix(in srgb, var(--tint) 25%, var(--surface));
+  color: var(--tint);
+  font-weight: 700;
 }
 
 .name {
