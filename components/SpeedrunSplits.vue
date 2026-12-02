@@ -72,8 +72,6 @@ const time = computed(() => format(elapsed.value));
     <dl class="stats">
       <dt>Previous segment</dt>
       <dd>—</dd>
-      <dt>World record</dt>
-      <dd>0.00 <span class="by">by every other talk</span></dd>
     </dl>
   </div>
 </template>
@@ -193,12 +191,5 @@ header {
   text-align: right;
   font-family: var(--font-mono);
   color: var(--text);
-}
-
-.by {
-  margin-left: 10px;
-  font-family: var(--font-body);
-  font-size: 20px;
-  color: var(--muted);
 }
 </style>
